@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101115">
+<title>Concept C, Sculptural Minimalism · Portfolio 2.0 prototype</title>
+<script>
+  (function () { var p = localStorage.getItem('p2-theme') || 'system', d = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    var r = document.documentElement; r.dataset.theme = d ? 'dark' : 'light'; r.dataset.pref = p;
+    setTimeout(function () { if (!window.P2) { r.classList.remove('js'); } }, 2500); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  /* Minimal chrome: no borders on the bar, small quiet links, one copper object carries the page. */
+  .brand svg circle { stroke: var(--fg); }
+  .brand svg path { fill: var(--primary); }
+  .nav-list a { font-size: .875rem; color: var(--muted); }
+  .nav-list a:hover, .nav-list a[aria-current="true"] { color: var(--fg); }
+  .nav-list .ctrl { border-color: transparent; color: var(--muted); }
+  .nav-list .ctrl:hover { border-color: var(--border-control); color: var(--fg); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: hidden; display: grid; align-items: end; }
+  .sculpture { position: absolute; inset: 0 0 0 48%; }
+  .sculpture canvas, .sculpture .fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sculpture .fallback {
+    background: radial-gradient(circle at 64% 44%, rgba(var(--graphic-hi), .9) 0 2%, rgba(var(--graphic-accent), .9) 9%, rgba(var(--graphic-accent), .35) 17%, transparent 24%);
+    transition: opacity 600ms;
+  }
+  .sculpture canvas { opacity: 0; transform: scale(.96); }
+  .entered .sculpture canvas.ready { opacity: 1; transform: none; transition: opacity 1350ms var(--ease-out) 50ms, transform 1600ms var(--ease-out) 50ms; }
+  .hero-copy { position: relative; padding-bottom: clamp(2.5rem, 7vh, 5rem); max-width: 40rem; }
+  .identity { font: 500 .8125rem/1.4 var(--font-mono); color: var(--muted); margin-bottom: 1.25rem; --d: 220ms; }
+  .headline { font: 500 clamp(2.4rem, 5vw, 5rem)/1.02 var(--font-display); letter-spacing: -.04em; }
+  .headline .kw { color: var(--primary); }
+  .js .headline .mask-line > span { transform: translateY(108%); }
+  .js.entered .headline .mask-line > span { transform: none; transition: transform 850ms var(--ease-out) 340ms; }
+  .js.entered .headline .mask-line:nth-child(2) > span { transition-delay: 420ms; }
+  .support { margin-top: 1.5rem; color: var(--muted); max-width: 44ch; --d: 700ms; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; --d: 850ms; }
+  .quiet-link { font-weight: 600; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: var(--border-control); }
+  .quiet-link:hover { text-decoration-color: var(--primary); color: var(--primary); }
+  .hero-side { position: absolute; right: 0; bottom: clamp(2.5rem, 7vh, 5rem); left: 0; pointer-events: none; }
+  .hero-side .container { display: flex; justify-content: flex-end; }
+  .hero-side .ctrl { pointer-events: auto; border-color: transparent; color: var(--muted); }
+  .hero-side .ctrl:hover { border-color: var(--border-control); color: var(--fg); }
+
+  /* ---------- Sections ---------- */
+  section.block { padding-block: clamp(6rem, 14vw, 12rem); }
+  .label { font: 500 .8125rem/1.4 var(--font-mono); color: var(--muted); }
+  .section-title { font: 500 clamp(2.2rem, 4.8vw, 4.5rem)/1.02 var(--font-display); letter-spacing: -.04em; max-width: 14ch; }
+
+  .project { margin-top: clamp(3rem, 8vw, 6rem); }
+  .project-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-control); flex-wrap: wrap; }
+  .project-head h3 { font: 500 clamp(2rem, 4vw, 3.5rem)/1 var(--font-display); letter-spacing: -.035em; }
+  .project-head p { color: var(--muted); }
+  .project .wire { margin-top: 2rem; aspect-ratio: 21 / 9; border-radius: var(--radius-sm); }
+  .js .project .wire[data-reveal] { clip-path: inset(100% 0 0 0); }
+  .js .project .wire[data-reveal].in { clip-path: inset(0); transition: clip-path 1000ms var(--ease-out); }
+  .project-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+  .project-body p { color: var(--muted); max-width: 52ch; }
+  .project-body dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.5rem; align-content: start; font-size: .9375rem; }
+  .project-body dt { color: var(--muted); }
+  .todo { color: var(--status); font: 500 .8125rem var(--font-mono); }
+  .project-links { display: flex; gap: 1.5rem; margin-top: 1.25rem; }
+  .others { margin-top: clamp(4rem, 8vw, 6rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .others a { text-decoration: none; display: block; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .others strong { display: block; font: 500 1.375rem/1.2 var(--font-display); letter-spacing: -.02em; }
+  .others span { color: var(--muted); font-size: .875rem; }
+  .others a:hover strong { color: var(--primary); }
+
+  /* Development approach: a real sequence, so numbered stages are justified */
+  .approach { background: var(--surface); }
+  .stages { position: relative; margin-top: clamp(3rem, 6vw, 5rem); }
+  .stage-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; list-style: none; padding: 0; }
+  .path { position: absolute; left: 0; right: 0; top: 7px; height: 2px; width: 100%; overflow: visible; }
+  .path line { stroke: var(--border-control); stroke-width: 1; }
+  .path .draw { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 1000; stroke-dashoffset: 0; }
+  .js .approach .path .draw { stroke-dashoffset: 1000; }
+  .js .approach .stages.in .path .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1400ms var(--ease-in-out); }
+  .stage { position: relative; padding-top: 2.25rem; counter-increment: s; }
+  .stage::before { content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary); }
+  .stage .num { font: 500 .8125rem var(--font-mono); color: var(--muted); }
+  .stage h3 { font: 500 1.5rem/1.1 var(--font-display); letter-spacing: -.02em; margin: .35rem 0 .6rem; }
+  .stage p { color: var(--muted); font-size: .9375rem; }
+  .js .stage { opacity: 0; transform: translateY(10px); }
+  .js .stages.in .stage { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+  .js .stages.in .stage:nth-of-type(2) { transition-delay: 200ms; }
+  .js .stages.in .stage:nth-of-type(3) { transition-delay: 450ms; }
+  .js .stages.in .stage:nth-of-type(4) { transition-delay: 700ms; }
+  .js .stages.in .stage:nth-of-type(5) { transition-delay: 950ms; }
+  .draft { margin-top: 2.5rem; font: 400 .75rem/1.5 var(--font-mono); color: var(--muted); }
+
+  footer { padding: 3rem 0 5rem; color: var(--muted); font-size: .9375rem; }
+
+  @media (max-width: 860px) {
+    .hero { align-items: end; }
+    .sculpture { inset: var(--header-h) 0 auto 0; height: 44svh; }
+    .hero-copy { padding-top: calc(var(--header-h) + 44svh); }
+    .hero-side { position: static; padding-bottom: 2rem; }
+    .hero-side .container { justify-content: flex-start; }
+    .project-body, .others { grid-template-columns: 1fr; }
+    .project .wire { aspect-ratio: 4 / 3; }
+    .stages { padding-left: 2rem; }
+    .stage-list { grid-template-columns: 1fr; gap: 2rem; }
+    .path { left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: 100%; }
+    .stage { padding-top: 0; }
+    .stage::before { left: -2rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top" aria-label="Robert Bicknell, home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke-width="1.25"/><path d="M17 6a11 11 0 0 1 0 22z"/></svg>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://robert-bicknell.com/resume.pdf">Résumé</a></li>
+        <li><button class="ctrl" type="button" data-theme-toggle><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span data-theme-label>System</span></button></li>
+      </ul>
+    </nav>
+    <button class="ctrl menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#work">Work</a><a href="#approach">Approach</a><a href="#contact">Contact</a><a href="https://robert-bicknell.com/resume.pdf">Résumé</a>
+    <button class="ctrl" type="button" data-theme-toggle><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>Theme: <span data-theme-label>System</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="sculpture" aria-hidden="true"><div class="fallback"></div><canvas id="sculpture"></canvas></div>
+    <div class="container">
+      <div class="hero-copy">
+        <p class="identity enter">Robert Bicknell, full-stack developer</p>
+        <h1 class="headline" id="hero-h">
+          <span class="sr-only">Engineering digital experiences with purpose, precision, creativity and intention.</span>
+          <span aria-hidden="true">
+            <span class="mask-line"><span>Engineering digital experiences</span></span>
+            <span class="mask-line"><span>with <span class="kw"><span class="on">purpose.</span><span>precision.</span><span>creativity.</span><span>intention.</span></span></span></span>
+          </span>
+        </h1>
+        <p class="support enter">I design and develop modern web applications that bring together thoughtful interfaces, maintainable architecture, and meaningful functionality.</p>
+        <div class="actions enter">
+          <a class="btn btn-primary" href="#work">Explore my work</a>
+          <a class="quiet-link" href="https://robert-bicknell.com/resume.pdf">Download résumé</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side"><div class="container">
+      <button class="ctrl" type="button" data-motion-toggle aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.5" height="10" fill="currentColor"/><rect x="9.5" y="3" width="2.5" height="10" fill="currentColor"/></svg><span data-motion-label>Pause motion</span></button>
+    </div></div>
+  </section>
+
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="container">
+      <h2 class="section-title reveal-mask" id="work-h"><span class="mask-line"><span>Selected work</span></span></h2>
+      <article class="project" aria-labelledby="wbc-h">
+        <div class="project-head"><h3 id="wbc-h">Warriors Blood Coffee</h3><p>Team project, website</p></div>
+        <div class="wire" data-reveal><span class="wire-note">Wireframe: real project screenshot required</span></div>
+        <div class="project-body">
+          <div>
+            <p>A React coffee brand website built with Vite as a collaborative project, focused on component-driven UI.</p>
+            <div class="project-links"><a class="quiet-link" href="#work">Read the case study</a><a class="quiet-link" href="https://github.com/joshuasilvazero-source/warriors-blood-coffee-silva">Repository</a></div>
+          </div>
+          <dl><dt>Role</dt><dd><span class="todo">To confirm with Robert</span></dd><dt>Stack</dt><dd>React, JavaScript, Vite, CSS</dd></dl>
+        </div>
+      </article>
+      <div class="others">
+        <a href="https://github.com/RBicknell0523/Coffee-Website-Bicknell"><strong>The Beans Place</strong><span>Vite, JavaScript, CSS</span></a>
+        <a href="https://github.com/RBicknell0523/Salon-Site-Bicknell"><strong>Barber Shop Website</strong><span>HTML, CSS, JavaScript</span></a>
+        <a href="https://github.com/RBicknell0523/Salon-Site2-Bicknell"><strong>Salon Site</strong><span>HTML, CSS, JavaScript</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block approach" id="approach" aria-labelledby="ap-h">
+    <div class="container">
+      <h2 class="section-title reveal-mask" id="ap-h"><span class="mask-line"><span>How I work</span></span></h2>
+      <div class="stages" data-reveal>
+        <svg class="path" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 2"><line x1="0" y1="1" x2="1000" y2="1"/><line class="draw" x1="0" y1="1" x2="1000" y2="1"/></svg>
+        <ol class="stage-list">
+        <li class="stage"><span class="num">1</span><h3>Discover</h3><p>Understand the objective and who the work is for.</p></li>
+        <li class="stage"><span class="num">2</span><h3>Design</h3><p>Shape the interface and structure before building.</p></li>
+        <li class="stage"><span class="num">3</span><h3>Engineer</h3><p>Build maintainable components and clear data flow.</p></li>
+        <li class="stage"><span class="num">4</span><h3>Validate</h3><p>Test behavior, accessibility and performance.</p></li>
+        <li class="stage"><span class="num">5</span><h3>Deliver</h3><p>Ship, document and follow through.</p></li>
+        </ol>
+      </div>
+      <p class="draft">Stage names come from the spec. Descriptions are draft copy for Robert to confirm against real practice.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="container">Concept C prototype. About, capabilities, experience and contact are designed in Phase 03.</div></footer>
+<div class="proto-tag">Concept C · Sculptural Minimalism</div>
+
+<script src="shared/p2.js"></script>
+<script>
+  // Raymarched copper sculpture: two interlocked, slowly twisting tori blended with a smooth union.
+  // Dark: polished copper with controlled highlights. Light: darker bronze, paper reflections, soft contact shadow.
+  P2.glCanvas({
+    canvas: document.getElementById('sculpture'), fallback: document.querySelector('.sculpture .fallback'),
+    pointer: true, scale: .85, mobileScale: .9, fps: 30, mobileFps: 20, timeOffset: 4,
+    frag: [
+      'mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
+      'float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
+      'float tor(vec3 p,vec2 q){vec2 v=vec2(length(p.xz)-q.x,p.y);return length(v)-q.y;}',
+      'float map(vec3 p){',
+      ' p.xz*=rot(t*.12+(ptr.x-.5)*.6); p.yz*=rot(.5+(ptr.y-.5)*.4+sp*.8);',
+      ' vec3 a=p; a.xy*=rot(a.z*.35+t*.07);',
+      ' float d1=tor(a,vec2(.95,.26));',
+      ' vec3 b=p; b.xy*=rot(1.5708); b.yz*=rot(t*.09); b.x-=.35;',
+      ' float d2=tor(b,vec2(.62,.19));',
+      ' return smin(d1,d2,.28);}',
+      'vec3 nor(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}',
+      'void main(){',
+      ' vec2 uv=(gl_FragCoord.xy-.5*r)/r.y; float asp=r.x/r.y;',
+      ' vec3 ro=vec3(0.,0.,6.2), rd=normalize(vec3(uv,-1.7));',
+      ' float dist=0.; float hit=0.;',
+      ' for(int i=0;i<56;i++){vec3 p=ro+rd*dist; float d=map(p); if(d<.0015){hit=1.;break;} dist+=d*.9; if(dist>6.) break;}',
+      ' if(hit<.5){',
+      '  float sh=0.; if(lt>.5){ float g=length(uv-vec2(0.,-.95)); sh=smoothstep(.75,.0,g)*.12; }',
+      '  gl_FragColor=vec4(acc*.4,sh); return; }',
+      ' vec3 p=ro+rd*dist; vec3 n=nor(p);',
+      ' vec3 l=normalize(vec3(-.5,.8,.6)); vec3 l2=normalize(vec3(.8,-.2,.4));',
+      ' float dif=max(dot(n,l),0.); float dif2=max(dot(n,l2),0.)*.35;',
+      ' vec3 h1=normalize(l-rd); float spc=pow(max(dot(n,h1),0.),48.);',
+      ' float fre=pow(1.-max(dot(n,-rd),0.),3.);',
+      ' vec3 refl=reflect(rd,n); float up=refl.y;',
+      ' float strip=smoothstep(.42,.48,up)*(1.-smoothstep(.62,.68,up)); float side=smoothstep(.55,.9,refl.x)*.7;',
+      ' vec3 envc=lt>.5? mix(acc*.55,mix(acc,base,.5),smoothstep(-.4,.35,up))+vec3(1.)*(strip+side)*.30',
+      '               : mix(base*1.2,acc*.95,smoothstep(-.4,.35,up))+hi*(strip+side)*.85;',
+      ' vec3 col=envc*(.55+.45*dif+dif2)*mix(vec3(1.),acc*1.35,.25)+hi*spc*(lt>.5?.45:.85)+envc*fre*.3;',
+      ' gl_FragColor=vec4(col,1.);',
+      '}'
+    ].join('\n')
+  });
+</script>
+</body>
+</html>

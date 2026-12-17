@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101115">
+<title>Concept A, Cinematic Editorial · Portfolio 2.0 prototype</title>
+<script>
+  (function () { var p = localStorage.getItem('p2-theme') || 'system', d = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    var r = document.documentElement; r.dataset.theme = d ? 'dark' : 'light'; r.dataset.pref = p;
+    // Failsafe: if the behavior script never runs, show everything.
+    setTimeout(function () { if (!window.P2) { r.classList.remove('js'); } }, 2500); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  :root { --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif; }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 450ms; }
+
+  /* Header skin: hairline under a solid surface once scrolled */
+  .brand svg rect { stroke: var(--primary); }
+  .brand svg text { fill: var(--fg); }
+  .brand-name { font: 700 1.25rem/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+  .js .brand { opacity: 0; transform: translateY(-8px); }
+  .js.entered .brand { opacity: 1; transform: none; transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: min(100svh, 980px); display: grid; align-items: center; overflow: hidden; padding: calc(var(--header-h) + 2rem) 0 3rem; }
+  .hero-visual { position: absolute; inset: 0 0 0 30%; }
+  .hero-visual canvas, .hero-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-visual canvas { opacity: 0; transition: opacity 1350ms var(--ease-out) 50ms; }
+  .entered .hero-visual canvas.ready { opacity: 1; }
+  .hero-fallback { background:
+      radial-gradient(42% 55% at 68% 46%, rgba(var(--graphic-accent), .55), transparent 70%),
+      radial-gradient(30% 30% at 80% 30%, rgba(var(--graphic-hi), .25), transparent 70%);
+    transition: opacity 600ms; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+  .hero-copy { grid-column: 1 / 9; }
+  .identity { font: 500 .8125rem/1.4 var(--font-mono); color: var(--muted); margin-bottom: 1.5rem; --d: 220ms; }
+  .headline { font: 800 clamp(3rem, 8.2vw, 7.75rem)/.86 var(--font-display); text-transform: uppercase; letter-spacing: -.005em; margin-left: -.03em; }
+  .headline .mask-line > span { transform: none; }
+  .js .headline .mask-line > span { transform: translateY(108%); }
+  .js.entered .headline .mask-line > span { transform: none; transition: transform 850ms var(--ease-out) 340ms; }
+  .js.entered .headline .mask-line:nth-child(2) > span { transition-delay: 420ms; }
+  .js.entered .headline .mask-line:nth-child(3) > span { transition-delay: 500ms; }
+  .headline .kw { color: var(--primary); }
+  .support { max-width: 46ch; margin-top: 2rem; font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); color: var(--muted); --d: 700ms; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; --d: 850ms; }
+  .hero-foot { position: absolute; left: 0; right: 0; bottom: 1.25rem; }
+  .hero-foot .container { display: flex; justify-content: flex-end; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding-block: var(--section); }
+  .section-title { font: 800 clamp(2.5rem, 6vw, 4.75rem)/.9 var(--font-display); text-transform: uppercase; }
+  .section-intro { color: var(--muted); max-width: 52ch; margin-top: 1rem; }
+  .head-row { display: flex; align-items: end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+
+  /* Selected work: asymmetric, varied scale */
+  .flagship { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; margin-top: clamp(3rem, 6vw, 5rem); align-items: end; }
+  .flag-media { grid-column: 1 / 9; aspect-ratio: 16 / 10; border-radius: var(--radius-md); view-transition-name: wbc-media; }
+  .js .flag-media[data-reveal] { clip-path: inset(12% 0 12% 0 round var(--radius-md)); }
+  .js .flag-media[data-reveal] .wire-inner { transform: scale(1.12); }
+  .js .flag-media[data-reveal].in { clip-path: inset(0 0 0 0 round var(--radius-md)); transition: clip-path var(--dur-image) var(--ease-out); }
+  .js .flag-media[data-reveal].in .wire-inner { transform: none; transition: transform 1000ms var(--ease-out); }
+  .wire-inner { position: absolute; inset: 0; background: inherit; }
+  .flag-copy { grid-column: 9 / 13; padding-bottom: .5rem; }
+  .meta { font: 500 .8125rem/1.4 var(--font-mono); color: var(--muted); }
+  .flag-copy h3 { font: 800 clamp(2rem, 3.2vw, 2.75rem)/.95 var(--font-display); text-transform: uppercase; margin: .6rem 0 1rem; view-transition-name: wbc-title; }
+  .flag-copy p { color: var(--muted); }
+  dl.facts { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: 1.25rem 0 1.5rem; font-size: .9375rem; }
+  dl.facts dt { color: var(--muted); }
+  .todo { color: var(--status); font-family: var(--font-mono); font-size: .8125rem; }
+  .text-link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+  .text-link:hover { color: var(--primary); }
+  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+  .secondary { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; margin-top: clamp(4rem, 8vw, 7rem); }
+  .sec-entry { grid-column: 6 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
+  .sec-entry .wire { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+  .sec-entry h3 { font: 700 clamp(1.6rem, 2.4vw, 2.1rem)/1 var(--font-display); text-transform: uppercase; margin: .4rem 0 .6rem; }
+  .archive { grid-column: 1 / 5; grid-row: 1; align-self: end; }
+  .archive h3 { font: 600 1rem/1.3 var(--font-body); margin-bottom: .75rem; }
+  .archive ul { list-style: none; padding: 0; border-top: 1px solid var(--border); }
+  .archive li { border-bottom: 1px solid var(--border); }
+  .archive a { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; text-decoration: none; }
+  .archive a:hover strong { color: var(--primary); }
+  .archive span { color: var(--muted); font-size: .875rem; }
+
+  /* About: portrait + narrative */
+  .about { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: start; }
+  .portrait { grid-column: 1 / 6; position: relative; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 4 / 5; background: var(--elevated); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(1) contrast(1.05) brightness(.95); }
+  .portrait::after { content: ""; position: absolute; inset: 0; background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }
+  .js .portrait[data-reveal] { clip-path: inset(0 0 100% 0 round var(--radius-md)); }
+  .js .portrait[data-reveal].in { clip-path: inset(0 0 0 0 round var(--radius-md)); transition: clip-path 1000ms var(--ease-out); }
+  .about-copy { grid-column: 7 / 13; padding-top: 2rem; }
+  .about-copy p { max-width: 58ch; color: var(--muted); }
+  .about-copy p + p { margin-top: 1rem; }
+  .about-copy p:first-of-type { color: var(--fg); font-size: 1.1875rem; }
+  .service { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .service dd { font: 700 clamp(1.8rem, 2.6vw, 2.4rem)/1 var(--font-display); }
+  .service dt { color: var(--muted); font-size: .875rem; margin-top: .4rem; }
+  .service div { display: flex; flex-direction: column-reverse; }
+  .social { display: flex; gap: 1.5rem; margin-top: 2rem; }
+
+  footer { padding: 3rem 0 5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9375rem; }
+
+  @media (max-width: 860px) {
+    .hero { min-height: auto; padding-top: calc(var(--header-h) + 1.5rem); align-items: start; }
+    .hero-visual { inset: auto 0 0 0; height: 46%; position: absolute; }
+    .hero-copy { grid-column: 1 / -1; padding-bottom: 42vh; }
+    .actions .btn { flex: 1 1 100%; }
+    .flagship, .secondary, .about-grid { grid-template-columns: 1fr; row-gap: 1.5rem; }
+    .flag-media, .flag-copy, .sec-entry, .archive, .portrait, .about-copy { grid-column: 1; grid-row: auto; }
+    .sec-entry { grid-template-columns: 1fr; }
+    .archive { margin-top: 2rem; }
+    .about-copy { padding-top: 0; }
+    .service { grid-template-columns: 1fr; }
+    .brand-name { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand enter-brand" href="#top" aria-label="Robert Bicknell, home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" fill="none" stroke-width="1.5"/><text x="17" y="22.5" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="16">RB</text></svg>
+      <span class="brand-name">Robert Bicknell</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://robert-bicknell.com/resume.pdf">Résumé</a></li>
+        <li><button class="ctrl" type="button" data-theme-toggle><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span data-theme-label>System</span></button></li>
+      </ul>
+    </nav>
+    <button class="ctrl menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://robert-bicknell.com/resume.pdf">Résumé</a>
+    <button class="ctrl" type="button" data-theme-toggle><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>Theme: <span data-theme-label>System</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-fallback"></div>
+      <canvas id="ribbons"></canvas>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="identity enter">Robert Bicknell, full-stack developer</p>
+        <h1 class="headline" id="hero-h">
+          <span class="sr-only">Engineering digital experiences with purpose, precision, creativity and intention.</span>
+          <span aria-hidden="true">
+            <span class="mask-line"><span>Engineering</span></span>
+            <span class="mask-line"><span>digital experiences</span></span>
+            <span class="mask-line"><span>with <span class="kw"><span class="on">purpose.</span><span>precision.</span><span>creativity.</span><span>intention.</span></span></span></span>
+          </span>
+        </h1>
+        <p class="support enter">I design and develop modern web applications that bring together thoughtful interfaces, maintainable architecture, and meaningful functionality.</p>
+        <div class="actions enter">
+          <a class="btn btn-primary" href="#work">Explore my work</a>
+          <a class="btn" href="https://robert-bicknell.com/resume.pdf">Download résumé</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot"><div class="container">
+      <button class="ctrl" type="button" data-motion-toggle aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.5" height="10" fill="currentColor"/><rect x="9.5" y="3" width="2.5" height="10" fill="currentColor"/></svg><span data-motion-label>Pause motion</span></button>
+    </div></div>
+  </section>
+
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="container">
+      <div class="head-row">
+        <h2 class="section-title reveal-mask" id="work-h"><span class="mask-line"><span>Selected work</span></span></h2>
+        <p class="section-intro">Projects with real code behind them. Media slots below are wireframes until screenshots are supplied.</p>
+      </div>
+
+      <article class="flagship" aria-labelledby="wbc-h">
+        <div class="flag-media wire" data-reveal><div class="wire-inner"></div><span class="wire-note">Wireframe: real project screenshot required</span></div>
+        <div class="flag-copy">
+          <p class="meta">Team project, website</p>
+          <h3 id="wbc-h">Warriors Blood Coffee</h3>
+          <p>A React coffee brand website built with Vite as a collaborative project, focused on component-driven UI.</p>
+          <dl class="facts">
+            <dt>Role</dt><dd><span class="todo">To confirm with Robert</span></dd>
+            <dt>Built with</dt><dd>React, JavaScript, Vite, CSS</dd>
+          </dl>
+          <div class="links">
+            <a class="text-link" href="a-case-study.html">Read the case study</a>
+            <a class="text-link" href="https://github.com/joshuasilvazero-source/warriors-blood-coffee-silva">Repository</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="secondary">
+        <article class="sec-entry" aria-label="Second featured project, pending">
+          <div class="wire"><span class="wire-note">Wireframe: second featured project</span></div>
+          <div>
+            <p class="meta">Pending verification</p>
+            <h3>Featured slot</h3>
+            <p style="color:var(--muted)">Candidates in the spec (Dark Horde, Legacy Leaders 7) need scope, permission and assets before they appear here.</p>
+          </div>
+        </article>
+        <div class="archive">
+          <h3>Earlier projects</h3>
+          <ul>
+            <li><a href="https://github.com/RBicknell0523/Coffee-Website-Bicknell"><strong>The Beans Place</strong><span>Vite, JavaScript</span></a></li>
+            <li><a href="https://github.com/RBicknell0523/Salon-Site-Bicknell"><strong>Barber Shop Website</strong><span>HTML, CSS, JS</span></a></li>
+            <li><a href="https://github.com/RBicknell0523/Salon-Site2-Bicknell"><strong>Salon Site</strong><span>HTML, CSS, JS</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block about" id="about" aria-labelledby="about-h">
+    <div class="container about-grid">
+      <figure class="portrait" data-reveal><img src="assets/avatar.png" width="1086" height="1448" alt="Portrait of Robert Bicknell in a navy suit"></figure>
+      <div class="about-copy">
+        <h2 class="section-title reveal-mask" id="about-h"><span class="mask-line"><span>Discipline,</span></span><span class="mask-line"><span>carried forward</span></span></h2>
+        <div style="margin-top:2rem">
+          <p>Before pursuing software development, I spent seven years in the United States Army, serving as a noncommissioned officer and medical supervisor.</p>
+          <p>That experience shaped how I approach complex problems: understand the objective, communicate clearly, take ownership, and follow through.</p>
+          <p>Today, I bring those same principles into software engineering, building applications that balance thoughtful design with practical functionality.</p>
+        </div>
+        <dl class="service">
+          <div><dt>U.S. Army, 2019 to 2026</dt><dd>7 years</dd></div>
+          <div><dt>Allied personnel trained</dt><dd>500+</dd></div>
+          <div><dt>Equipment managed</dt><dd>$500K+</dd></div>
+        </dl>
+        <div class="social"><a class="text-link" href="https://github.com/RBicknell0523">GitHub</a><a class="text-link" href="https://www.linkedin.com/in/robert-bicknell-81b04440b/">LinkedIn</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="container">Concept A prototype. Contact, capabilities, experience and approach sections are designed in Phase 03.</div></footer>
+<div class="proto-tag">Concept A · Cinematic Editorial</div>
+
+<script src="shared/p2.js"></script>
+<script>
+  // Atmospheric copper ribbons. Focal point sits right of the text; light theme draws ink-like bands on paper.
+  P2.glCanvas({
+    canvas: document.getElementById('ribbons'),
+    fallback: document.querySelector('.hero-fallback'),
+    pointer: true, scale: .7, mobileScale: .4, fps: 30, mobileFps: 20, timeOffset: 6,
+    frag: [
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}',
+      'void main(){',
+      ' vec2 uv=gl_FragCoord.xy/r; float asp=r.x/r.y; vec2 p=vec2(uv.x*asp,uv.y);',
+      ' vec2 m=(ptr-.5)*.08; float col=0.; float spec=0.;',
+      ' for(int i=0;i<7;i++){ float fi=float(i);',
+      '  float y=.5+.18*sin(p.x*(1.1+fi*.17)+t*(.18+fi*.03)+fi*1.7)+.08*sin(p.x*3.1-t*.21+fi)+(n(vec2(p.x*1.4+fi,t*.08))-.5)*.22+m.y-sp*.15+(fi-3.)*.035;',
+      '  float w=.010+.018*(.5+.5*sin(fi*2.3+t*.2+p.x*1.7));',
+      '  float d=abs(uv.y-y);',
+      '  float band=smoothstep(w*3.5,0.,d);',
+      '  float edge=smoothstep(w*.9,0.,abs(d-w*.6));',
+      '  col+=band*(.10+.05*fi/7.); spec+=edge*(.5+.5*sin(p.x*6.+t*.6+fi))*.35;',
+      ' }',
+      ' float focus=smoothstep(.0,.55,uv.x)*(1.-smoothstep(.85,1.05,uv.x)*.6)*smoothstep(.02,.25,uv.y)*smoothstep(1.,.75,uv.y);',
+      ' col*=focus; spec*=focus;',
+      ' vec3 c=mix(acc,hi,clamp(spec,0.,1.));',
+      ' float a=clamp(col*1.6+spec,0.,1.);',
+      ' if(lt>.5){a*=.85;}',
+      ' gl_FragColor=vec4(c,a);',
+      '}'
+    ].join('\n')
+  });
+</script>
+</body>
+</html>

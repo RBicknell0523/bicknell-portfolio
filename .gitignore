@@ -36,3 +36,6 @@ next-env.d.ts
 
 # Claude Code worktrees / local tooling
 .claude/worktrees/
+
+# Playwright CLI session logs
+.playwright-cli/
