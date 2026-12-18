@@ -12,7 +12,7 @@ export function Philosophy({ id, lines }: { id: string; lines: string[] }) {
       <SectionHead id={`${id}-h`} lines={lines} intro={intro} />
       {/* role="list": Safari stops announcing a list once its numbers are styled away. */}
       <Reveal as="ol" variant="trace" role="list" className="lg:grid lg:grid-cols-5">
-        {steps.map(({ name, description }, i) => (
+        {steps.map(({ name, description, example }, i) => (
           <li
             key={name}
             className="relative grid grid-cols-[2.5rem_1fr] gap-x-5 pb-10 last:pb-0 lg:block lg:pr-6 lg:pb-0 lg:last:pr-0"
@@ -34,6 +34,7 @@ export function Philosophy({ id, lines }: { id: string; lines: string[] }) {
             <div className="pt-1.5 lg:pt-6">
               <h3 className="font-display text-2xl font-extrabold uppercase">{name}</h3>
               <p className="mt-2 max-w-[48ch] text-muted-foreground">{description}</p>
+              <p className="mt-3 max-w-[48ch] text-sm font-medium">{example}</p>
             </div>
           </li>
         ))}

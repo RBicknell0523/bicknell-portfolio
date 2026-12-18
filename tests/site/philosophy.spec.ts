@@ -14,6 +14,7 @@ test.describe('development philosophy', () => {
     for (const [i, step] of philosophy.steps.entries()) {
       await expect(items.nth(i).getByRole('heading', { level: 3, name: step.name, exact: true })).toBeVisible();
       await expect(items.nth(i).getByText(step.description)).toBeVisible();
+      await expect(items.nth(i).getByText(step.example)).toBeVisible();
     }
   });
 

@@ -1,6 +1,6 @@
 import { Container } from '@/components/layout/Container';
 import { hero } from '@/content/hero';
-import { navigation, site } from '@/content/site';
+import { fromPage, navigation, site } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { BrandMark } from './BrandMark';
@@ -8,7 +8,7 @@ import { BrandMark } from './BrandMark';
 const linkClass = cn('inline-flex min-h-11 items-center text-sm font-medium hover:text-primary', colorTransition);
 
 /** Site footer: the same brand mark and links as the header. The year is set when the site is built. */
-export function SiteFooter() {
+export function SiteFooter({ home }: { home?: string }) {
   return (
     <footer className="border-t border-border surface-glass py-10">
       <Container className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -21,7 +21,8 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6">
-            {[...navigation, { label: 'Back to top', href: '#top' }].map(({ label, href }) => (
+            {/* Back to top stays on the current page. */}
+            {[...navigation.map(({ label, href }) => ({ label, href: fromPage(href, home) })), { label: 'Back to top', href: '#top' }].map(({ label, href }) => (
               <li key={href}>
                 <a href={href} className={linkClass}>
                   {label}

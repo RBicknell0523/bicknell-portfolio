@@ -40,9 +40,9 @@ const TYPE = [
 const MOTION = [
   { name: 'Micro', value: '180ms', use: 'Buttons, links, focus' },
   { name: 'Component', value: '380ms', use: 'Navigation, toggles, markers' },
-  { name: 'Keyword', value: '600ms', use: 'Hero keyword swap' },
-  { name: 'Section', value: '700ms', use: 'Masked heading reveals' },
-  { name: 'Image', value: '900ms', use: 'Project media reveals' },
+  { name: 'Keyword', value: '280ms + 440ms', use: 'Hero keyword: one word out, then the next in' },
+  { name: 'Section', value: '600ms', use: 'Masked heading reveals' },
+  { name: 'Image', value: '600ms', use: 'Project media reveals' },
   { name: 'Theme', value: '320ms', use: 'Colour change between themes' },
   { name: 'Arrive easing', value: 'cubic-bezier(.16, 1, .3, 1)', use: 'Anything entering' },
   { name: 'State easing', value: 'cubic-bezier(.65, 0, .35, 1)', use: 'Toggles and swaps' },

@@ -6,7 +6,7 @@ import { certificates, education, roles, type Role } from '@/content/experience'
 function RoleArticle({ role }: { role: Role }) {
   const headingId = `${role.id}-h`;
   return (
-    <article id={role.id} aria-labelledby={headingId} className="border-b border-input py-10 first:pt-0 lg:py-14 lg:first:pt-0">
+    <article id={role.id} aria-labelledby={headingId} className="border-b border-input py-8 first:pt-0 lg:py-14 lg:first:pt-0">
       <div className="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
         <h3 id={headingId} className="font-display text-project font-extrabold uppercase">
           {role.organization}
@@ -15,16 +15,16 @@ function RoleArticle({ role }: { role: Role }) {
       </div>
       <p className="mt-2 font-medium">{role.title}</p>
       {role.program ? <p className="text-sm text-muted-foreground">{role.program}</p> : null}
-      <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+      <dl className="mt-5 grid grid-cols-2 gap-x-5 lg:mt-6 lg:gap-x-8">
         {role.figures.map(({ value, label }) => (
           // The label comes first for screen readers; the number shows first.
-          <div key={label} className="flex flex-col-reverse justify-end">
+          <div key={label} className="flex flex-col-reverse justify-end border-t border-input pt-3 sm:border-t-0 sm:pt-0">
             <dt className="mt-1 text-sm text-muted-foreground">{label}</dt>
             <dd className="font-display text-section font-extrabold text-primary">{value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-6 max-w-[62ch] text-muted-foreground">{role.description}</p>
+      <p className="mt-5 max-w-[62ch] text-muted-foreground lg:mt-6">{role.description}</p>
       <ul aria-label="Focus areas" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
         {role.focus.map((area) => (
           <li key={area}>{area}</li>
@@ -51,7 +51,7 @@ export function Experience({ id, lines }: { id: string; lines: string[] }) {
           {roles.map((role) => (
             <RoleArticle key={role.id} role={role} />
           ))}
-          <div className="pt-10 lg:pt-14">
+          <div className="pt-8 lg:pt-14">
             <h3 className="font-display text-2xl font-extrabold uppercase">{education.title}</h3>
             <p className="mt-4 font-medium">{education.school}</p>
             <p>{education.program}</p>
@@ -59,7 +59,7 @@ export function Experience({ id, lines }: { id: string; lines: string[] }) {
             <p className="mt-1 text-sm font-medium">{education.status}</p>
             <p className="mt-3 max-w-[62ch] text-muted-foreground">{education.description}</p>
           </div>
-          <div className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2">
+          <div className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:mt-12">
             {certificates.map(({ title, items }) => (
             <div key={title}>
               <h3 className="font-display text-2xl font-extrabold uppercase">{title}</h3>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
-import { navigation } from '@/content/site';
+import { fromPage, navigation } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
  * JavaScript or when hydration fails. JavaScript adds: Escape closes it and returns focus,
  * and it closes after choosing a link, clicking elsewhere, or tabbing past the end.
  */
-export function MobileMenu({ className }: { className?: string }) {
+export function MobileMenu({ home, className }: { home?: string; className?: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export function MobileMenu({ className }: { className?: string }) {
           {navigation.map(({ label, href }) => (
             <li key={href} className="border-b border-border">
               <a
-                href={href}
+                href={fromPage(href, home)}
                 onClick={() => {
                   if (ref.current) ref.current.open = false;
                 }}

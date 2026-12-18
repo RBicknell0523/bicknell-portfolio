@@ -1,7 +1,7 @@
 import { Container } from '@/components/layout/Container';
 import { StickyHeaderOffset } from '@/components/layout/StickyHeaderOffset';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
-import { navigation, site } from '@/content/site';
+import { fromPage, navigation, site } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { BrandMark } from './BrandMark';
@@ -20,8 +20,8 @@ export function SkipLink() {
   );
 }
 
-/** Site header: sticky only where it fits (Phase 03 H1). Links collapse into a menu below 1024px. */
-export function SiteHeader() {
+/** Site header: sticky only where it fits (Phase 03 H1). Links collapse into a menu below 1024px. Pages other than the homepage pass its address as home. */
+export function SiteHeader({ home }: { home?: string }) {
   return (
     <>
       <StickyHeaderOffset />
@@ -39,7 +39,7 @@ export function SiteHeader() {
           />
           <div className="relative flex min-h-20 items-center justify-between gap-3 py-3">
             <a
-              href="#top"
+              href={fromPage('#top', home)}
               data-enter
               className={cn('inline-flex min-h-11 items-center gap-3 font-semibold hover:text-primary', colorTransition)}
             >
@@ -52,7 +52,7 @@ export function SiteHeader() {
                   {navigation.map(({ label, href }) => (
                     <li key={href}>
                       <a
-                        href={href}
+                        href={fromPage(href, home)}
                         className={cn(
                           'inline-flex min-h-11 items-center px-3 text-[.9375rem] font-medium hover:text-primary',
                           colorTransition,
@@ -65,7 +65,7 @@ export function SiteHeader() {
                 </ul>
               </nav>
               <ThemeToggle className="hidden sm:inline-flex" />
-              <MobileMenu className="lg:hidden" />
+              <MobileMenu home={home} className="lg:hidden" />
             </div>
           </div>
         </Container>

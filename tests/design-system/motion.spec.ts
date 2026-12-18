@@ -119,9 +119,44 @@ test.describe('motion preference', () => {
   test('keyword rotates, with only one word visible once settled', async ({ page }) => {
     await page.goto(DS);
     expect(await keywordMoves(page)).toBe(true);
-    await page.waitForTimeout(900); // let the 600ms swap finish
-    const visible = await page.evaluate(() => [...document.querySelectorAll('.kw > span')].filter((s) => Number(getComputedStyle(s).opacity) > 0.01).length);
+    await page.waitForTimeout(900); // let the 720ms swap finish
+    const visible = await page.evaluate(() => [...document.querySelectorAll('.kw > span')].filter((s) => getComputedStyle(s).visibility === 'visible').length);
     expect(visible).toBe(1);
+  });
+
+  test('keyword swap never shows two words at once, and never fades them', async ({ page }) => {
+    await page.goto(DS);
+    const result = await page.evaluate(
+      () =>
+        new Promise<{ words: number; most: number; moved: boolean; faded: boolean }>((resolve) => {
+          const spans = [...document.querySelectorAll<HTMLElement>('.kw > span')];
+          const box = document.querySelector('.kw')!;
+          const seen = new Set<number>();
+          let most = 0;
+          let moved = false;
+          let faded = false;
+          const start = performance.now();
+          const tick = () => {
+            const edge = box.getBoundingClientRect();
+            const inView = spans.filter((s) => {
+              const r = s.getBoundingClientRect();
+              // More than one pixel inside the clipped box counts as showing.
+              return getComputedStyle(s).visibility === 'visible' && Math.min(r.bottom, edge.bottom) - Math.max(r.top, edge.top) > 1;
+            });
+            inView.forEach((s) => seen.add(spans.indexOf(s)));
+            most = Math.max(most, inView.length);
+            moved ||= inView.some((s) => getComputedStyle(s).transform !== 'none');
+            faded ||= spans.some((s) => getComputedStyle(s).opacity !== '1');
+            if (performance.now() - start < 7000) requestAnimationFrame(tick);
+            else resolve({ words: seen.size, most, moved, faded });
+          };
+          tick();
+        }),
+    );
+    expect(result.words).toBeGreaterThanOrEqual(2);
+    expect(result.moved, 'the swap was sampled while moving').toBe(true);
+    expect(result.most).toBe(1);
+    expect(result.faded).toBe(false);
   });
 
   test('keyword stops while the tab is hidden', async ({ page }) => {

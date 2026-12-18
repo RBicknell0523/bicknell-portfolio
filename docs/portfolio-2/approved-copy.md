@@ -129,6 +129,10 @@ Connect with me.
 - Description: Robert Bicknell is a full-stack developer and U.S. Army veteran combining leadership experience, technical instruction, and modern web development. Explore his projects, technical capabilities, and professional journey.
 - Biography: Full-stack developer, U.S. Army veteran, and web development instructor with a background in team leadership, technical education, and collaborative problem-solving. Focused on building responsive interfaces, maintainable applications, and thoughtfully designed digital experiences.
 
+## Not approved yet
+
+Written in refinement 2 and waiting for Robert: the Liquid Mirror and ERA Solutions LMS descriptions, "My part" lists, case studies, the AI note, one example per philosophy step, and the capability examples. They are in `src/content/projects.ts`, `philosophy.ts` and `capabilities.ts`.
+
 ## Facts to confirm before publishing
 
 Compared on 2026-12-18 with `public/resume.pdf` and the live site. None of these block the preview. Each one blocks release of the section it affects.

@@ -30,6 +30,19 @@ test.describe('experience', () => {
     }
   });
 
+  test('figures sit side by side on phones and fit their column', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(PREVIEW);
+    for (const role of roles) {
+      const cells = await page.locator(`#${role.id} dl > div`).evaluateAll((els) =>
+        els.map((el) => ({ top: el.getBoundingClientRect().top, fits: [...el.children].every((c) => c.scrollWidth <= c.clientWidth) })),
+      );
+      expect(cells).toHaveLength(2);
+      expect(cells[0].top).toBe(cells[1].top);
+      expect(cells.every((cell) => cell.fits)).toBe(true);
+    }
+  });
+
   test('outdated claims stay off the page', async ({ page }) => {
     await page.goto(PREVIEW);
     const text = await page.getByRole('main').innerText();

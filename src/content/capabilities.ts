@@ -2,8 +2,7 @@
   Technical capabilities. Intro, areas, descriptions and tools approved by Robert on 2026-12-18
   (docs/portfolio-2/approved-copy.md): use them as written. The diagram words are interface labels.
 */
-/** Ids of featured projects (projects.ts). Examples come from each project's code and history. */
-type ProjectId = 'legacy-leaders-7' | 'dark-horde' | 'portfolio-2';
+import type { ProjectId } from './projects';
 
 export type DiagramNode = 'browser' | 'ui' | 'api' | 'database' | 'repository' | 'deploy';
 
@@ -25,6 +24,10 @@ export const capabilities = {
     'The browser sends a request to a Next.js interface, which calls an API route, which queries a database. Code moves from a Git repository through build and deploy to the running application.',
   diagramNote: 'An illustration, not a specific project.',
   examplesTitle: 'Where I used it',
+  /** On each row of the list, from 1024px. */
+  show: 'Show in diagram',
+  shown: 'In the diagram',
+  // Examples come from each project's code, history and pull requests.
   areas: [
     {
       name: 'Frontend Development',
@@ -32,8 +35,8 @@ export const capabilities = {
       tools: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML/CSS'],
       covers: ['browser', 'ui'],
       examples: [
+        { project: 'liquid-mirror', detail: 'service tabs, booking cart and date picker' },
         { project: 'legacy-leaders-7', detail: 'story, process and video sections' },
-        { project: 'portfolio-2', detail: 'reusable section and motion components' },
       ],
     },
     {
@@ -41,7 +44,10 @@ export const capabilities = {
       description: 'Working with application logic, RESTful APIs, and databases to connect interfaces with meaningful functionality.',
       tools: ['Node.js', 'MySQL', 'MongoDB', 'REST APIs'],
       covers: ['api', 'database'],
-      examples: [{ project: 'portfolio-2', detail: 'contact form API with server-side checks' }],
+      examples: [
+        { project: 'liquid-mirror', detail: 'Square checkout and inquiry APIs' },
+        { project: 'era-lms', detail: 'database work for the student Showcase' },
+      ],
     },
     {
       name: 'UI/UX & Design Systems',
@@ -51,7 +57,7 @@ export const capabilities = {
       covers: ['ui'],
       examples: [
         { project: 'legacy-leaders-7', detail: 'original redesign concept' },
-        { project: 'dark-horde', detail: 'in-game interface design' },
+        { project: 'portfolio-2', detail: 'design tokens for two themes' },
       ],
     },
     {
@@ -60,8 +66,8 @@ export const capabilities = {
       tools: ['Git', 'GitHub', 'Testing', 'Code Review', 'Deployment'],
       covers: ['repository', 'deploy'],
       examples: [
+        { project: 'era-lms', detail: 'pull requests and code review with a team' },
         { project: 'dark-horde', detail: 'automated tests and releases' },
-        { project: 'portfolio-2', detail: 'browser and accessibility tests' },
       ],
     },
   ] satisfies { name: string; description: string; tools: string[]; covers: DiagramNode[]; examples: { project: ProjectId; detail: string }[] }[],

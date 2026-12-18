@@ -1,136 +1,128 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import type { ReactNode } from 'react';
 import { Section } from '@/components/layout/Section';
 import { SectionHead } from '@/components/layout/SectionHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/button';
-import { archiveProjects, featuredProjects, work, type FeaturedProject } from '@/content/projects';
+import { archiveProjects, cardProjects, featuredProjects, work, type Project } from '@/content/projects';
+import { caseStudyPath } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
+import { NewTab } from './NewTab';
 
-const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
+const textLink = cn('inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4 hover:text-primary', colorTransition);
 
-/** One labelled fact: label left, value right. */
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+/** Title, short description, contributions and links. Tools, process and status are in the case study. */
+function ProjectText({ project, featured }: { project: Project; featured?: boolean }) {
   return (
-    <div className="grid grid-cols-[6.5rem_1fr] gap-x-3 border-b border-border py-3">
-      <dt className="font-mono text-meta leading-6 text-muted-foreground">{label}</dt>
-      <dd>{children}</dd>
-    </div>
-  );
-}
-
-function ProjectMedia({ project, sizes }: { project: FeaturedProject; sizes: string }) {
-  if (project.image) {
-    return (
-      <>
-        <Reveal variant="clip">
-          <div className="overflow-hidden rounded-md border border-border elevate">
-            <Image data-reveal-inner src={project.image.src} alt={project.image.alt} width={1600} height={1000} sizes={sizes} className="h-auto w-full" />
-          </div>
-        </Reveal>
-        {project.details ? (
-          <div className="mt-4 grid grid-cols-2 gap-4 lg:mt-6 lg:gap-6">
-            {project.details.map(({ src, alt, caption }) => (
-              <figure key={src}>
-                <div className="overflow-hidden rounded-sm border border-border elevate">
-                  <Image src={src} alt={alt} width={1600} height={1000} sizes="(min-width: 64rem) 30vw, 50vw" className="h-auto w-full" />
-                </div>
-                <figcaption className="mt-2 text-sm text-muted-foreground">{caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+    <>
+      <h3 id={`${project.id}-h`} className="font-display text-project font-extrabold uppercase">
+        {project.title}
+      </h3>
+      <p className="mt-3 max-w-[62ch] text-muted-foreground">{project.description}</p>
+      <h4 className="mt-5 text-sm font-semibold text-primary">{work.partTitle}</h4>
+      <ul className={cn('mt-1 leading-snug font-medium', featured && 'text-lg')}>
+        {project.part.map((item) => (
+          <li key={item} className="py-1">
+            {item}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Button asChild variant={featured ? 'metal' : 'outline'} size="lg" className="max-sm:w-full">
+          <a href={caseStudyPath(project.id)}>
+            Read the case study
+            <span className="sr-only">: {project.title}</span>
+            <ArrowRight aria-hidden="true" />
+          </a>
+        </Button>
+        {project.link ? (
+          <a href={project.link.href} target="_blank" rel="noopener noreferrer" className={textLink}>
+            {project.link.label}
+            <span className="sr-only">: {project.title}</span>
+            <NewTab />
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
         ) : null}
-      </>
-    );
-  }
-  // Obsidian in both themes, like the screenshots around it.
-  return (
-    <dl data-theme="dark" className="grid h-full gap-x-8 rounded-md border border-border surface-glass p-5 text-foreground elevate sm:grid-cols-2 md:p-8">
-      {project.features?.map(({ name, detail }) => (
-        <div key={name} className="border-b border-border py-5 last:border-b-0 sm:nth-last-[-n+2]:border-b-0">
-          <dt className="font-display text-project font-extrabold uppercase">{name}</dt>
-          <dd className="mt-1 text-muted-foreground">{detail}</dd>
-        </div>
-      ))}
-    </dl>
+      </div>
+    </>
   );
 }
 
 /* Where the picture and the text sit from 1024px. Written out in full so Tailwind finds every class. */
-const LAYOUTS = {
-  lead: { text: 'lg:col-span-4 lg:col-start-9', media: 'lg:col-span-8 lg:col-start-1', sizes: '(min-width: 90rem) 56rem, (min-width: 64rem) 64vw, 100vw' },
-  right: { text: 'lg:col-span-5 lg:col-start-1', media: 'lg:col-span-7 lg:col-start-6', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
-  left: { text: 'lg:col-span-5 lg:col-start-8', media: 'lg:col-span-7 lg:col-start-1', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
-} as const;
-const ORDER = ['lead', 'right', 'left'] as const;
+const LAYOUTS = [
+  { text: 'lg:col-span-4 lg:col-start-9', media: 'lg:col-span-8 lg:col-start-1', sizes: '(min-width: 90rem) 56rem, (min-width: 64rem) 64vw, 100vw' },
+  { text: 'lg:col-span-5 lg:col-start-1', media: 'lg:col-span-7 lg:col-start-6', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
+  { text: 'lg:col-span-5 lg:col-start-8', media: 'lg:col-span-7 lg:col-start-1', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
+] as const;
 
-function FeaturedArticle({ project, layout }: { project: FeaturedProject; layout: keyof typeof LAYOUTS }) {
-  const headingId = `${project.id}-h`;
-  const { text, media, sizes } = LAYOUTS[layout];
+function FeaturedArticle({ project, layout }: { project: Project; layout: (typeof LAYOUTS)[number] }) {
+  const { image } = project;
   return (
-    <article id={project.id} aria-labelledby={headingId} className="grid-site items-start gap-y-8">
-      {/* Text comes first for reading order and phones; LAYOUTS places both from 1024px. */}
-      <div className={cn('col-span-4 md:col-span-8 lg:row-start-1', text)}>
-        <h3 id={headingId} className="font-display text-project font-extrabold uppercase">
-          {project.title}
-        </h3>
-        <p className="mt-3 max-w-[62ch] text-muted-foreground">{project.description}</p>
-        {project.part ? (
-          <>
-            <h4 className="mt-6 text-sm font-semibold text-primary">My part</h4>
-            <ul className="mt-1 text-lg leading-snug font-medium">
-              {project.part.map((item) => (
-                <li key={item} className="py-1">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
-        <dl className="mt-6 border-t border-border">
-          <Fact label="Type">{project.type}</Fact>
-          <Fact label="Built with">
-            <ul className="flex flex-wrap gap-x-4">
-              {project.tools.map((tool) => (
-                <li key={tool}>{tool}</li>
-              ))}
-            </ul>
-          </Fact>
-          {project.aiAssisted ? <Fact label="Process">{work.aiNote}</Fact> : null}
-          <Fact label="Status">{project.status}</Fact>
-        </dl>
-        {project.link ? (
-          <Button asChild variant="outline" size="lg" className="mt-6">
-            <a href={project.link.href} target="_blank" rel="noopener noreferrer">
-              {project.link.label}
-              <span className="sr-only">: {project.title}</span>
-              <NewTab />
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          </Button>
-        ) : null}
+    <article id={project.id} aria-labelledby={`${project.id}-h`} className="grid-site items-center gap-y-6">
+      {/* The heading is first in the code for screen readers. The picture shows first on phones, and beside the text from 1024px. */}
+      <div className={cn('order-2 col-span-4 md:col-span-8 lg:row-start-1', layout.text)}>
+        <ProjectText project={project} featured />
       </div>
-      <div className={cn('col-span-4 md:col-span-8 lg:row-start-1 lg:h-full', media)}>
-        <ProjectMedia project={project} sizes={sizes} />
-      </div>
+      {image ? (
+        <Reveal variant="clip" className={cn('order-1 col-span-4 md:col-span-8 lg:row-start-1', layout.media)}>
+          <div className="overflow-hidden rounded-md border border-border elevate">
+            <Image data-reveal-inner src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={layout.sizes} className="h-auto w-full" />
+          </div>
+        </Reveal>
+      ) : null}
     </article>
   );
 }
 
-/** Selected work (Concept D): featured projects as spec sheets, earlier projects as a compact list. */
+function ProjectCard({ project }: { project: Project }) {
+  const { image, features } = project;
+  return (
+    <article
+      id={project.id}
+      aria-labelledby={`${project.id}-h`}
+      className="col-span-4 flex flex-col overflow-hidden rounded-md border border-border bg-card elevate md:col-span-8 lg:col-span-6"
+    >
+      <div className="order-2 p-5 md:p-8">
+        <ProjectText project={project} />
+      </div>
+      {image ? (
+        <div className="order-1 border-b border-border">
+          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
+        </div>
+      ) : (
+        // Obsidian in both themes, like the screenshots around it. The details are in the case study.
+        <ul data-theme="dark" aria-label={`${project.title} features`} className="order-1 grid aspect-16/10 grid-cols-2 content-evenly gap-x-6 border-b border-border surface-glass p-5 text-foreground md:p-8">
+          {features?.map(({ name }) => (
+            <li key={name} className="font-display text-project font-extrabold uppercase">
+              {name}
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+/** Selected work (Concept D): three large projects, two cards, and earlier projects as an index table. */
 export function SelectedWork({ id, lines }: { id: string; lines: string[] }) {
   return (
     <Section id={id} labelledBy={`${id}-h`}>
       <SectionHead id={`${id}-h`} lines={lines} intro={work.intro} />
-      <div className="space-y-20 lg:space-y-28">
+      <div className="space-y-16 lg:space-y-28">
         {featuredProjects.map((project, i) => (
-          <FeaturedArticle key={project.id} project={project} layout={ORDER[i % ORDER.length]} />
+          <FeaturedArticle key={project.id} project={project} layout={LAYOUTS[i % LAYOUTS.length]} />
         ))}
       </div>
 
-      <h3 className="mt-24 border-b border-input pb-4 font-display text-project font-extrabold uppercase lg:mt-32">{work.archiveTitle}</h3>
+      <div className="mt-16 grid-site gap-y-8 lg:mt-28">
+        {cardProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </div>
+      <p className="mt-8 max-w-[62ch] text-sm text-muted-foreground">{work.aiNote}</p>
+
+      <h3 className="mt-20 border-b border-input pb-4 font-display text-project font-extrabold uppercase lg:mt-28">{work.archiveTitle}</h3>
       <ul>
         {archiveProjects.map((project) => (
           <li key={project.title} className="grid-site gap-y-3 border-b border-border py-6">
@@ -143,12 +135,7 @@ export function SelectedWork({ id, lines }: { id: string; lines: string[] }) {
               <dd className="text-muted-foreground">{project.tools.join(', ')}</dd>
             </dl>
             <p className="col-span-4 md:col-span-3 lg:col-span-2 lg:text-right">
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn('inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-primary lg:min-h-8', colorTransition)}
-              >
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className={cn(textLink, 'text-sm lg:min-h-8')}>
                 View the code
                 <span className="sr-only">: {project.title}</span>
                 <NewTab />

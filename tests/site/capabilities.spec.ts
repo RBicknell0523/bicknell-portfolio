@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { capabilities, diagramLabels } from '../../src/content/capabilities';
-import { featuredProjects } from '../../src/content/projects';
+import { projects } from '../../src/content/projects';
 import { PREVIEW } from '../helpers';
 
 /* Phase 03D: capabilities. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
@@ -43,7 +43,7 @@ test.describe('capabilities', () => {
         await page.mouse.click(now.x + 20, now.y + now.height / 2);
       }
       await expect(button(area.name)).toHaveAttribute('aria-pressed', 'true');
-      await expect(section.locator('button[aria-pressed="true"]')).toHaveCount(1);
+      await expect(section.getByRole('button', { pressed: true })).toHaveCount(1);
       expect(await highlighted(page)).toEqual([...area.covers].sort());
       await expect(section.locator('[aria-live]')).toHaveText(`${area.name}: ${area.covers.map((id) => diagramLabels[id].name).join(' and ')}`);
     }
@@ -57,23 +57,47 @@ test.describe('capabilities', () => {
       const items = section.getByRole('list', { name: `${area.name} examples` }).getByRole('listitem');
       await expect(items).toHaveCount(area.examples.length);
       for (const [i, { project, detail }] of area.examples.entries()) {
-        const link = items.nth(i).getByRole('link', { name: featuredProjects.find((p) => p.id === project)!.title });
+        const link = items.nth(i).getByRole('link', { name: projects.find((p) => p.id === project)!.title });
         await expect(link).toHaveAttribute('href', `#${project}`);
         await expect(page.locator(`article#${project}`)).toHaveCount(1);
         await expect(items.nth(i)).toContainText(detail);
       }
     }
     // The last area is not selected: its link must win over the row-wide button.
-    await section.getByRole('list', { name: `${capabilities.areas[3].name} examples` }).getByRole('link').first().click();
-    await expect(page).toHaveURL(/#dark-horde$/);
+    const last = capabilities.areas[3];
+    await section.getByRole('list', { name: `${last.name} examples` }).getByRole('link').first().click();
+    await expect(page).toHaveURL(new RegExp(`#${last.examples[0].project}$`));
     await expect(section.getByRole('button', { name: capabilities.areas[0].name })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('phones get plain headings, with no buttons that seem to do nothing', async ({ page }) => {
+  test('phones get the diagram first, with its buttons and result in one screen', async ({ page }) => {
     await page.setViewportSize(PHONE);
     await page.goto(PREVIEW);
-    await expect(page.locator('#capabilities').getByRole('button')).toHaveCount(0);
-    await expect(page.locator('#capabilities').getByText(capabilities.hint)).toBeHidden();
+    const section = page.locator('#capabilities');
+    const buttons = section.getByRole('group', { name: 'Areas' }).getByRole('button');
+    await expect(buttons).toHaveText(capabilities.areas.map((a) => a.name));
+    await expect(section.getByRole('button')).toHaveCount(capabilities.areas.length);
+    for (const [i, area] of capabilities.areas.entries()) {
+      await buttons.nth(i).click();
+      await expect(section.getByRole('button', { pressed: true })).toHaveText(area.name);
+      expect(await highlighted(page)).toEqual([...area.covers].sort());
+    }
+    const top = (await buttons.first().boundingBox())!.y;
+    const diagram = (await section.getByRole('img', { name: capabilities.diagramTitle }).boundingBox())!;
+    expect(diagram.y + diagram.height - top).toBeLessThan(PHONE.height);
+    expect((await section.getByRole('heading', { level: 3 }).first().boundingBox())!.y).toBeGreaterThan(diagram.y + diagram.height);
+  });
+
+  test('the hint shows once at every size, and each row says what it does on desktop', async ({ page }) => {
+    const section = page.locator('#capabilities');
+    await page.goto(PREVIEW);
+    for (const viewport of [DESKTOP, PHONE]) {
+      await page.setViewportSize(viewport);
+      await expect(section.getByText(capabilities.hint).filter({ visible: true })).toHaveCount(1);
+    }
+    await page.setViewportSize(DESKTOP);
+    await expect(section.getByText(capabilities.shown).filter({ visible: true })).toHaveCount(1);
+    await expect(section.getByText(capabilities.show).filter({ visible: true })).toHaveCount(capabilities.areas.length - 1);
   });
 
   test('diagram has a text description and stays readable on phones', async ({ page }) => {

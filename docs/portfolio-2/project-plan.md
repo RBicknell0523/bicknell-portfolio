@@ -1,16 +1,13 @@
-# Project line-up: next changes
+# Project line-up
 
-**Source:** Robert, 2026-12-18. **Start:** after the changes from Codex's design review.
+**Source:** Robert, 2026-12-18. **Built in:** [refinement 2](refinement-2.md).
 
-| Project | Plan | Needed first |
+| Project | Shown as | Still needed |
 |---|---|---|
-| Liquid Mirror Auto Spa | Gets its own feature | Robert's part, status, and the owner's OK to show the business |
-| ERA Solutions learning management system | Added. Robert creates designs and work tickets for it | ERA Solutions' OK: its repository is private. Also which images and details can be public, and Robert's part |
-| Dark Horde | Becomes a card, not a large section | Robert's screenshots, with other players' names hidden |
-
-## Also check then
-
-- Capabilities links to `#dark-horde` and to other featured projects. Update them when the line-up changes.
-- The learning management system or Liquid Mirror may give Backend & Databases a real database example. Check the code and Robert's part first.
+| Liquid Mirror Auto Spa | Large, first | Nothing. Robert confirmed it may be featured, 2026-12-18 |
+| ERA Solutions learning management system | Large | ERA Solutions' OK to show its screens publicly, before the branch is pushed |
+| Legacy Leaders 7 | Large | Nothing |
+| Dark Horde | Card | Robert's screenshots, with other players' names hidden |
+| Portfolio 2.0 | Card | New pictures after the last visual change |
 
 Decided: the About heading stays "Discipline, carried forward."

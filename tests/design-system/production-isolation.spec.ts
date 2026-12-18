@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { projects } from '../../src/content/projects';
+import { caseStudyPath } from '../../src/content/site';
 
 /*
   Platform-independent style baseline for the live homepage controls (Codex re-review P3).
@@ -80,6 +82,8 @@ import { DS, PREVIEW } from '../helpers';
   The live homepage must keep its own styles, fonts and behaviour while Phase 02 lives on the
   preview route, and shared ui/ changes must not alter its controls (except focus styling).
 */
+const CASE_STUDIES = projects.map(({ id }) => caseStudyPath(id));
+
 test.describe('production isolation', () => {
   test('live homepage renders with its own styles and fonts, no console errors', async ({ page }) => {
     const errors: string[] = [];
@@ -215,7 +219,7 @@ test.describe('production isolation', () => {
     });
   }
 
-  for (const path of [DS, PREVIEW]) {
+  for (const path of [DS, PREVIEW, ...CASE_STUDIES]) {
     test(`preview route is served but not indexed when the flag is on: ${path}`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
@@ -226,7 +230,7 @@ test.describe('production isolation', () => {
 
 test.describe('production build without the preview flag @flag-off', () => {
   test('preview routes return 404 and the homepage still works', async ({ request }) => {
-    for (const path of [DS, PREVIEW]) expect((await request.get(path)).status(), path).toBe(404);
+    for (const path of [DS, PREVIEW, ...CASE_STUDIES]) expect((await request.get(path)).status(), path).toBe(404);
     const home = await request.get('/');
     expect(home.status()).toBe(200);
     expect(await home.text()).not.toMatch(/Portfolio 2\.0 design system|Driven by/);

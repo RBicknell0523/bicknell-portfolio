@@ -280,8 +280,8 @@ The spec's §2.2 values are used unchanged. I checked every text pair (WCAG 2.2 
 |---|---|
 | `--dur-micro` | 180ms |
 | `--dur-component` | 380ms |
-| `--dur-section` | 700ms |
-| `--dur-image` | 900ms |
+| `--dur-section` | 600ms |
+| `--dur-image` | 600ms |
 | `--dur-theme` | 320ms |
 | `--ease-out` | `cubic-bezier(.16,1,.3,1)` (arrivals) |
 | `--ease-in-out` | `cubic-bezier(.65,0,.35,1)` (state changes) |

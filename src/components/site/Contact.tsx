@@ -5,6 +5,7 @@ import { contact } from '@/content/contact';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { ContactForm } from './ContactForm';
+import { NewTab } from './NewTab';
 
 /** Contact: heading and ways to reach Robert on the left, the form beside them on the right. */
 export function Contact({ id, lines }: { id: string; lines: string[] }) {
@@ -31,7 +32,7 @@ export function Contact({ id, lines }: { id: string; lines: string[] }) {
                     <span className="min-w-0 break-words">
                       {newTab ? <span className="sr-only">{label}: </span> : null}
                       {text}
-                      {newTab ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                      {newTab ? <NewTab /> : null}
                     </span>
                   </a>
                 </dd>
