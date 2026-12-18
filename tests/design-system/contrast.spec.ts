@@ -61,21 +61,42 @@ test.describe('copper button contrast', () => {
 
       results.rest = await worstContrast(page, button);
 
-      // Real hover: the 700ms background-position slide must actually run (Codex re-review:
-      // a utility transition once overrode it and the fill jumped). Then sample its frames.
+      // Real hover: the 700ms background-position slide must actually run (first re-review: a
+      // utility transition once overrode it and the fill jumped). To sample it reliably under load
+      // (second re-review), the slide is caught as it starts, paused, and stepped through its
+      // timeline with the Web Animations API instead of fixed waits.
+      type SlideWindow = Window & { __slide?: Animation[] };
+      await button.evaluate((b) => {
+        const w = window as SlideWindow;
+        w.__slide = [];
+        b.addEventListener('transitionrun', (e) => {
+          if (!/^background-position/.test((e as TransitionEvent).propertyName)) return;
+          for (const a of b.getAnimations()) {
+            if (/^background-position/.test((a as CSSTransition).transitionProperty ?? '') && !w.__slide!.includes(a)) {
+              a.pause();
+              w.__slide!.push(a);
+            }
+          }
+        });
+      });
       await button.hover();
-      await page.waitForTimeout(60);
-      const motion = await button.evaluate((b) => ({
-        position: getComputedStyle(b).backgroundPosition,
-        // Engines report the longhand (background-position-x).
-        running: b.getAnimations().some((a) => /^background-position/.test((a as CSSTransition).transitionProperty ?? '')),
-      }));
-      expect(motion.running, 'background-position transition is running').toBe(true);
-      expect(motion.position, 'mid-slide, not jumped to the end').not.toMatch(/^10% /);
-      for (const t of [60, 180, 300, 450, 650, 900]) {
-        await page.waitForTimeout(t === 60 ? 60 : 120);
+      await expect
+        .poll(() => page.evaluate(() => (window as SlideWindow).__slide!.length), { message: 'background-position transition runs on hover' })
+        .toBeGreaterThan(0);
+      const seek = (t: number) =>
+        page.evaluate((t) => {
+          for (const a of (window as SlideWindow).__slide!) a.currentTime = t;
+          return getComputedStyle(document.querySelector('[data-sample]')!).backgroundPositionX;
+        }, t);
+      const ends = { start: await seek(0), middle: await seek(350) };
+      expect(ends.middle, `mid-slide position differs from the start (${ends.start})`).not.toBe(ends.start);
+      expect(ends.middle, 'mid-slide position is not the end state').not.toBe('10%');
+      for (const t of [60, 180, 300, 450, 650]) {
+        await seek(t);
         results[`hover ${t}ms`] = await worstContrast(page, button);
       }
+      await page.evaluate(() => (window as SlideWindow).__slide!.forEach((a) => a.finish()));
+      results['hover settled'] = await worstContrast(page, button);
       await page.mouse.move(0, 0);
       await page.waitForTimeout(900);
 

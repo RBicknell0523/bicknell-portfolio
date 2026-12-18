@@ -105,6 +105,8 @@ test.describe('production isolation', () => {
   test('live homepage controls look the same as before remediation', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
+    // networkidle doesn't mean the app has rendered (second re-review: WebKit on Linux read 0 controls).
+    await expect(page.locator('#contact form')).toBeVisible();
     const styles = await readControlStyles(page);
     if (process.env.UPDATE_CONTROL_BASELINE === '1') {
       writeFileSync(CONTROL_BASELINE, JSON.stringify(styles, null, 2) + '\n');
@@ -114,6 +116,53 @@ test.describe('production isolation', () => {
     expect(styles.map((s) => `${s.tag} ${s.label}`)).toEqual(baseline.map((s) => `${s.tag} ${s.label}`));
     styles.forEach((s, i) => expectControlStyleClose(s, baseline[i]));
   });
+
+  // Second re-review: the shader's other failure paths get permanent coverage too. Each runs a real
+  // failure inside a working WebGL2 context; browsers without WebGL2 are covered by the test below.
+  const shaderFailures = {
+    'shader compile failure': () => {
+      const original = WebGL2RenderingContext.prototype.shaderSource;
+      WebGL2RenderingContext.prototype.shaderSource = function (shader, source) {
+        return original.call(this, shader, `${source}\n#error forced test failure\n`);
+      };
+    },
+    'program link failure': () => {
+      const original = WebGL2RenderingContext.prototype.getProgramParameter;
+      WebGL2RenderingContext.prototype.getProgramParameter = function (program, pname) {
+        return pname === this.LINK_STATUS ? false : original.call(this, program, pname);
+      };
+    },
+    'context lost while rendering': null,
+  } as const;
+  for (const [scenario, inject] of Object.entries(shaderFailures)) {
+    test(`live homepage falls back to the static background on ${scenario}`, async ({ page }) => {
+      if (inject) await page.addInitScript(inject);
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto('/', { waitUntil: 'networkidle' });
+      test.skip(!(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))), 'no WebGL2 in this browser build');
+      if (!inject) {
+        // The shader must be running first, then the context is taken away.
+        await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('#hero canvas')!).display)).toBe('block');
+        await page.evaluate(() => {
+          const gl = document.querySelector<HTMLCanvasElement>('#hero canvas')!.getContext('webgl2')!;
+          gl.getExtension('WEBGL_lose_context')!.loseContext();
+        });
+      }
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('#contact form')).toBeVisible();
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const canvas = document.querySelector('#hero canvas')!;
+            return { canvas: getComputedStyle(canvas).display, gradient: getComputedStyle(canvas.nextElementSibling!).display };
+          }),
+        )
+        .toEqual({ canvas: 'none', gradient: 'block' });
+      expect(errors).toEqual([]);
+    });
+  }
 
   test('live homepage still renders when WebGL is unavailable (Codex re-review P1)', async ({ page }) => {
     // Same effect as WebGL disabled or a blocklisted GPU, in every browser engine.
