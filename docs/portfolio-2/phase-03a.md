@@ -1,6 +1,6 @@
 # Portfolio 2.0, Phase 03A: navigation and hero
 
-**Status:** built on `redesign/portfolio-2`, waiting for Robert's review. Not on the live site.
+**Status:** built on `redesign/portfolio-2`. Look approved by Robert on 2026-12-18. Not on the live site.
 **See it:** `/preview`, only in builds made with `ENABLE_DESIGN_PREVIEW=1`. Other builds return 404.
 **Wording:** [approved-copy.md](approved-copy.md). **Requirements:** [phase-03-requirements.md](phase-03-requirements.md).
 
