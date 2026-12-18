@@ -40,7 +40,7 @@ No new dependencies.
 | Project | Source, 2026-12-18 |
 |---|---|
 | Liquid Mirror Auto Spa | Its public repository and live site. Pictures taken with every form and payment request blocked; nothing was submitted |
-| ERA Solutions LMS | Robert's own pull requests: student Showcase (merged), staff review, finished-lesson access (both open). Pictures are cropped from screenshots Robert attached to them. They show sample students. The design mock-ups in the repository are by a teammate, so they are not used |
+| ERA Solutions LMS | Robert's own pull requests: student Showcase (merged), staff review, finished-lesson access (both open). Pictures are cropped from screenshots Robert attached to them. They show sample students. The design mock-ups in the repository are by a teammate, so they are not used. Robert confirmed on 2026-12-18 that ERA Solutions agreed to the screens being public |
 | Legacy Leaders 7 | Robert's commits |
 | Dark Horde | README, changelog and workflows |
 | Portfolio 2.0 | This repository |
@@ -49,7 +49,6 @@ No new dependencies.
 
 | Item | Revisit when |
 |---|---|
-| **ERA Solutions' OK** to show LMS screens publicly. Robert chose the pictures; the company's agreement isn't recorded | Before this branch is pushed: the portfolio repository is public |
 | All new wording: the Liquid Mirror and LMS descriptions, case studies, philosophy examples, the AI note and the capability examples | Robert reviews this round |
 | "Key decisions" on Liquid Mirror and Portfolio 2.0 describe what was built. Only Robert can confirm they made each call | Robert reviews this round |
 | The LMS uses PostgreSQL. No shown project uses MySQL or MongoDB, which the approved tools list and diagram name | Robert names a project, or adds PostgreSQL |
