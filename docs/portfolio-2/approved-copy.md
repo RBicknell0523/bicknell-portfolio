@@ -2,7 +2,7 @@
 
 **Source:** Robert, 2026-12-18. This replaces all earlier draft copy, including "Engineering digital experiences with purpose."
 **Rule:** use this wording as written. Don't rewrite it to fill space. Each section moves into `src/content/` when that section is built.
-**In code now:** hero, selected work, capabilities, about, development philosophy, contact, navigation, page title and description, section headings (`src/content/`).
+**In code now:** hero, selected work, capabilities, about, experience, development philosophy, contact, navigation, page title and description, section headings (`src/content/`).
 
 ## Voice
 
@@ -39,14 +39,14 @@ I believe good development begins with understanding the problem, not simply wri
 
 ## Professional experience
 
-### ERA Solutions, May 2026 – August 2026
+### ERA Solutions, June 2026 – Present
 
-Contractor / Apprentice Developer. Technical Instruction · Military Outreach · Web Development
+Apprentice Developer, in a U.S. Department of Labor apprenticeship. Technical Instruction · Military Outreach · Web Development
 
-- 50+ students instructed
-- 5 classes instructed
+- 100+ students instructed
+- 12 classes instructed
 
-Delivered HTML and CSS instruction, developed educational materials, and supported Soldiers pursuing technical training and professional certification. Served as a liaison between military leadership, prospective students, and ERA Academy stakeholders.
+Deliver HTML and CSS instruction, develop educational materials, and support Soldiers pursuing technical training and professional certification. Serve as a liaison between military leadership, prospective students, and ERA Academy stakeholders.
 
 ### United States Army, September 2019 – January 2026
 
@@ -57,7 +57,7 @@ Noncommissioned Officer / Medical Supervisor. Leadership · Operations · Person
 
 Led medical and operational teams in demanding environments, balancing personnel development, logistics, resource accountability, and operational responsibilities. Developed a leadership approach centered on communication, adaptability, and ownership.
 
-### Education: ERA Academy, Full-Stack Web Development, February 2026 – July 2026
+### Education: ERA Academy, Full-Stack Web Development, February 2026 – July 2026. All courses completed
 
 Pursued full-stack web development training encompassing frontend and backend development, database design, API integration, and responsive web applications. Applied these concepts through coursework, practical development projects, and technical assessments.
 
@@ -135,11 +135,12 @@ Compared on 2026-12-18 with `public/resume.pdf` and the live site. None of these
 
 | Item | What disagrees | Needed from Robert |
 |---|---|---|
-| Army service length | Résumé text and live site say seven years. Sept 2019 – Jan 2026 is about six years four months | Exact dates or length |
-| ERA Solutions dates | New wording: May – August 2026. Résumé: "Jun 2026" | Correct dates, and whether the role has ended |
-| ERA Solutions instruction | 50+ students, 5 classes and HTML/CSS teaching are **not** in the repository's résumé, which describes promotion and recruitment | Confirm the figures, then update the résumé |
-| Instructor status | Answered: current (Robert, 2026-12-18). The biography no longer says "former" | Nothing for About. If teaching was through ERA Solutions, its August 2026 end date needs checking |
-| ERA Academy | Live site says in progress. Résumé: Feb – Jul 2026 | Completed or not |
+| Army service length | Answered: September 2019 to January 2026, months only (Robert, 2026-12-18). The résumé and live site still say seven years; the dates give about six years four months | Update the résumé before release |
+| ERA Solutions dates | Answered: started June 2026, ongoing (Robert, 2026-12-18). The wording above was changed to the present tense to match | Whether "Contractor" still applies: it was removed |
+| ERA Solutions instruction | Answered: 12 classes and over 100 students so far (Robert, 2026-12-18) | Recheck the figures at release, then update the résumé |
+| Apprenticeship | Robert: an official Department of Labor apprenticeship. The government's own term is "Registered Apprenticeship" | Whether the program's paperwork uses that term |
+| Instructor status | Answered: current, at ERA Solutions (Robert, 2026-12-18). The biography no longer says "former" | Nothing |
+| ERA Academy | Answered: all courses completed (Robert, 2026-12-18). The live site still says in progress | Nothing |
 | "Certified" | Titles read from the certificates on 2026-12-18. Certifications: Certified MySQL Backend Developer, Certified ReactJS Framework Developer, COITB Professional Python Developer. Certificates of completion (courses): HTML & CSS Design Course, Professional JavaScript Course | Approve listing the two groups separately, with these titles |
 | Python | Answered: the certificate is dated July 2026. The live site still says pending, and the draft above calls it coursework | Approve listing it as a certification |
 | Legacy Leaders 7 | Permission to show it: **confirmed by Robert, 2026-12-18**. Contribution, from the commit history: the original redesign concept, then Our Story, process, footer, Voices, heading animation, accessibility, SEO and speed work on the shared site, built with two teammates | Which name to show: a branch renames the site to Legacy Leaders 007 |

@@ -40,4 +40,4 @@
 | One real test message to Robert's inbox | Before release, with Robert's approval |
 | Phone number is on the live site but left out here | Robert reviews this section |
 | Form labels, messages and the footer are new words, not part of the approved copy | Robert reviews this section |
-| Experience section is not on the page yet | Robert confirms the dates and figures in [approved-copy.md](approved-copy.md) |
+| Experience section was not on the page yet | Done: 03G |

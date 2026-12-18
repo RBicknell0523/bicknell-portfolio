@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { About } from '@/components/site/About';
 import { Capabilities } from '@/components/site/Capabilities';
 import { Contact } from '@/components/site/Contact';
+import { Experience } from '@/components/site/Experience';
 import { Hero } from '@/components/site/Hero';
 import { Philosophy } from '@/components/site/Philosophy';
 import { SelectedWork } from '@/components/site/SelectedWork';
@@ -18,6 +19,7 @@ const components: Record<(typeof sections)[number]['id'], ComponentType<{ id: st
   projects: SelectedWork,
   capabilities: Capabilities,
   about: About,
+  experience: Experience,
   philosophy: Philosophy,
   contact: Contact,
 };

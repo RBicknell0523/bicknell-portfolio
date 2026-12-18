@@ -28,6 +28,6 @@
 
 | Item | Revisit when |
 |---|---|
-| Service figures (500+ trained, $500K+ managed) | The experience section is built |
-| GitHub and LinkedIn links | The contact section is built |
-| Robert is a current instructor, but the ERA Solutions wording ends August 2026 | Before the experience section is built |
+| Service figures (500+ trained, $500K+ managed) | Done: in the experience section (03G) |
+| GitHub and LinkedIn links | Done: in the contact section (03F) |
+| ERA Solutions wording ended August 2026 | Done: corrected to ongoing (03G) |

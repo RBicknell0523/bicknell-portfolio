@@ -25,6 +25,7 @@ export const sections = [
   { id: 'projects', lines: ['Ideas into', 'implementation.'] },
   { id: 'capabilities', lines: ['The tools', 'behind the work.'] },
   { id: 'about', lines: ['A different path.', 'A shared purpose.'] },
+  { id: 'experience', lines: ['Professional', 'experience'] },
   { id: 'philosophy', lines: ['Good development', 'starts with', 'understanding.'] },
   { id: 'contact', lines: ["Let's start", 'a conversation.'] },
 ] as const;
