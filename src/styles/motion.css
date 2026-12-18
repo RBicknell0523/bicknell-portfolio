@@ -46,6 +46,10 @@
 [data-reveal='fade'] { transition: opacity var(--dur-section) var(--ease-arrive), transform var(--dur-section) var(--ease-arrive); }
 .motion-ok [data-reveal='fade']:not([data-revealed]) { opacity: 0; transform: translateY(18px); }
 
+/* Line drawing: needs pathLength="1" on the path. */
+[data-reveal='trace'] [data-trace] { stroke-dasharray: 1; transition: stroke-dashoffset 1600ms var(--ease-state); }
+.motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace] { stroke-dashoffset: 1; }
+
 /* Keyword swap: inline-grid sizes to the widest word, so the line never reflows. */
 .kw { display: inline-grid; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
 /* Inactive words also fade, so tall glyphs never peek past the clip edge. */

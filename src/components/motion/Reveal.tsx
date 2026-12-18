@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, type ComponentPropsWithoutRef, type ElementType } from 'react';
 
-type RevealVariant = 'mask' | 'clip' | 'fade';
+type RevealVariant = 'mask' | 'clip' | 'fade' | 'trace';
 
 type RevealProps<T extends ElementType> = {
   as?: T;
-  /** mask: masked text lines (use with MaskLines). clip: geometric mask on the first child. fade: opacity and rise. */
+  /** mask: masked text lines (use with MaskLines). clip: geometric mask on the first child. fade: opacity and rise. trace: draws [data-trace] lines. */
   variant?: RevealVariant;
 } & Omit<ComponentPropsWithoutRef<T>, 'as'>;
 

@@ -24,3 +24,11 @@
 /* About portrait: monochrome with a copper wash (Concept D). */
 [data-portrait] img { filter: grayscale(1) contrast(1.05) brightness(.95); }
 [data-portrait]::after { content: ''; position: absolute; inset: 0; background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }
+
+/* Capabilities: still contour lines in the empty bottom right corner, clear of the text. */
+[data-contours] {
+  --contour-mask: radial-gradient(circle at 100% 100%, #000, transparent min(26rem, 55vw));
+  background: repeating-radial-gradient(circle at 104% 104%, transparent 0 18px, rgba(var(--graphic-accent), .3) 18px 19px);
+  -webkit-mask-image: var(--contour-mask);
+  mask-image: var(--contour-mask);
+}
