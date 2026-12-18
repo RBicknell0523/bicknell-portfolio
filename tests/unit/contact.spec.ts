@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import nodemailer from 'nodemailer';
 import { buildContactMail, CONTACT_ERRORS, CONTACT_LIMITS, handleContact, validateContact, type ContactMail } from '../../src/lib/contact';
+import { checkContactFields, FIELD_ERRORS } from '../../src/lib/contact-rules';
 
 /*
   Node-only tests for contact validation (R10). No network: sends go to a fake sender or to
@@ -124,5 +125,29 @@ test.describe('contact handler', () => {
     const r = await handleContact(valid, undefined, async () => calls++);
     expect(r).toEqual({ status: 500, body: { error: CONTACT_ERRORS.failed } });
     expect(calls).toBe(0);
+  });
+});
+
+test.describe('form checks match the server (Phase 03 C2)', () => {
+  const at = (field: 'name' | 'message', length: number) => ({ ...valid, [field]: 'x'.repeat(length) });
+  for (const field of ['name', 'message'] as const) {
+    test(`${field}: same limit in the form and on the server`, () => {
+      const max = CONTACT_LIMITS[field];
+      expect(checkContactFields(at(field, max))).toEqual({});
+      expect(validateContact(at(field, max)).ok).toBe(true);
+      expect(checkContactFields(at(field, max + 1))).toEqual({ [field]: FIELD_ERRORS[field].long });
+      expect(validateContact(at(field, max + 1))).toEqual({ ok: false, error: CONTACT_ERRORS.tooLong });
+    });
+  }
+
+  test('the form never blocks an email the server accepts', () => {
+    for (const email of ['a@b.co', 'first.last+tag@sub.example.com', "o'brien@example.org", `${'a'.repeat(64)}@example.com`, 'x@xn--bcher-kva.example']) {
+      expect(validateContact({ ...valid, email }).ok, email).toBe(true);
+      expect(checkContactFields({ ...valid, email }), email).toEqual({});
+    }
+  });
+
+  test('blank fields are caught before sending', () => {
+    expect(Object.keys(checkContactFields({ name: ' ', email: '', message: '\n' }))).toEqual(['name', 'email', 'message']);
   });
 });

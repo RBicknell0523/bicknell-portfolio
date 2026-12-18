@@ -21,7 +21,7 @@ test.describe('content', () => {
       'Driven by curiosity. Built with purpose, precision, intention, and care.',
     );
     await expect(page.getByText(hero.intro)).toBeVisible();
-    await expect(page.getByText(hero.identity)).toBeVisible();
+    await expect(page.getByRole('main').getByText(hero.identity)).toBeVisible();
     const levels = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => Number(h.tagName[1])));
     expect(levels.filter((l) => l === 1)).toHaveLength(1);
     levels.slice(1).forEach((l, i) => expect(l - levels[i]).toBeLessThanOrEqual(1));

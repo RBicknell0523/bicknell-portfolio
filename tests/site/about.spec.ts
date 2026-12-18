@@ -11,7 +11,6 @@ test.describe('about', () => {
     for (const text of [about.lead, ...about.paragraphs, about.closing]) {
       await expect(section.getByText(text, { exact: true })).toBeVisible();
     }
-    await expect(section.getByText(/hasn't been built yet/)).toHaveCount(0);
   });
 
   test('portrait loads only when needed, with a description (M3)', async ({ page }) => {

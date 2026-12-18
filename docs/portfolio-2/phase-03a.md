@@ -51,7 +51,6 @@ Evidence: [screenshots and Lighthouse data](evidence/phase-03/).
 
 | Item | Why it's open | Revisit when |
 |---|---|---|
-| Section headings on `/preview` have no content, only a "not built yet" note | They give the navigation real destinations | Each section is built (03B onwards) |
 | No "current section" highlight in the navigation | Needs finished sections | All sections exist |
 | Simulated mobile Lighthouse performance is below the 90 target | Opening a WebGL context is one blocking step inside the browser (2 to 404 ms measured, cold and warm). Without WebGL the page scores 100. Moving the ribbons to a worker (`OffscreenCanvas`) would remove it, at the cost of more code and a second path for older browsers | Before release, once every section exists |
 | SEO score of 60 | The preview is deliberately `noindex` | The page replaces `/` |

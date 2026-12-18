@@ -1,4 +1,7 @@
 import { toASCII } from 'tr46';
+import { CONTACT_ERRORS, CONTACT_LIMITS, type ContactInput } from './contact-rules';
+
+export { CONTACT_ERRORS, CONTACT_LIMITS, type ContactInput };
 
 /*
   Contact form validation and message building (Phase 02 remediation, R10).
@@ -17,11 +20,9 @@ import { toASCII } from 'tr46';
     Quoted local parts and IP-literal domains are not accepted: a documented subset for a
     portfolio contact form (Codex accepted this trade-off in the second re-review).
 */
-export const CONTACT_LIMITS = { name: 100, email: 254, message: 5000 } as const;
 /** Largest request body accepted, in bytes of the raw body (5,000 four-byte characters plus JSON fit). */
 export const MAX_BODY_BYTES = 32 * 1024;
 
-export type ContactInput = { name: string; email: string; message: string };
 export type ContactValidation = { ok: true; value: ContactInput } | { ok: false; error: string };
 
 const HEADER_UNSAFE = /[\u0000-\u001f\u007f]/;
@@ -51,15 +52,6 @@ function validPunycode(domain: string): boolean {
 function validEmail(email: string): boolean {
   return EMAIL.test(email) && validPunycode(email.slice(email.lastIndexOf('@') + 1));
 }
-
-export const CONTACT_ERRORS = {
-  invalid: 'Invalid request.',
-  required: 'All fields are required.',
-  tooLong: 'One or more fields are too long.',
-  email: 'Please enter a valid email address.',
-  characters: 'Name and email cannot contain line breaks or control characters.',
-  failed: 'Failed to send message. Please try again.',
-} as const;
 
 export function validateContact(body: unknown): ContactValidation {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return { ok: false, error: CONTACT_ERRORS.invalid };

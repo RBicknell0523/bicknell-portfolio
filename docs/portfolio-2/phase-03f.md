@@ -1,0 +1,41 @@
+# Portfolio 2.0, Phase 03F: contact and footer
+
+**Status:** built on `redesign/portfolio-2`, waiting for Robert's review. Not on the live site.
+**See it:** `/preview#contact`, only in builds made with `ENABLE_DESIGN_PREVIEW=1`.
+
+## What was built
+
+| Part | Where |
+|---|---|
+| Approved wording, links and form labels | `src/content/contact.ts` |
+| Section and form | `src/components/site/Contact.tsx`, `ContactForm.tsx` |
+| Footer | `src/components/site/SiteFooter.tsx` |
+| Limits and messages shared by form and server | `src/lib/contact-rules.ts` (moved out of `contact.ts`; the server behaves as before) |
+| Tests | `tests/site/contact.spec.ts`, `tests/unit/contact.spec.ts` |
+
+## How the form behaves
+
+- Errors appear beside each field, say how to fix it, and focus moves to the first one.
+- While sending, a second click does nothing.
+- If sending fails, everything typed stays in place. After 30 seconds without an answer, it says it couldn't confirm the message was sent.
+- The button works only once the page's JavaScript is running. The email address is always shown beside the form.
+
+## Results (2026-12-18, Windows)
+
+| Check | Result |
+|---|---|
+| Full browser matrix | 610 passed, 12 intentional skips, 3 failed. The 3 were one outdated test in each browser; after correcting it, its whole file passed in all three |
+| Build without the preview flag returns 404 | 3 passed |
+| Lint, contrast, types, build | Pass |
+| Real email delivery from this form | **Not tested.** Every browser test replaces the email route with a stand-in |
+| Lighthouse | Not rerun |
+
+## Open items
+
+| Item | Revisit when |
+|---|---|
+| Spam protection (C6): Vercel Firewall rate rule, a honeypot field or a hosted store | Before release. Needs Robert's decision |
+| One real test message to Robert's inbox | Before release, with Robert's approval |
+| Phone number is on the live site but left out here | Robert reviews this section |
+| Form labels, messages and the footer are new words, not part of the approved copy | Robert reviews this section |
+| Experience section is not on the page yet | Robert confirms the dates and figures in [approved-copy.md](approved-copy.md) |

@@ -20,7 +20,7 @@ export const navigation = [
   { label: 'Résumé', href: RESUME_URL },
 ] as const;
 
-/** Section headings in page order, one entry per visual line. Phase 03B onwards adds each section's content. */
+/** Section headings in page order, one entry per visual line. Each section's content is in its own file here. */
 export const sections = [
   { id: 'projects', lines: ['Ideas into', 'implementation.'] },
   { id: 'capabilities', lines: ['The tools', 'behind the work.'] },
