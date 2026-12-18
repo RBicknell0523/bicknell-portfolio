@@ -188,28 +188,46 @@ test.describe('accessibility', () => {
     expect(r.targetTop).toBeGreaterThanOrEqual(r.headerBottom);
   });
 
-  // Codex re-review: the header wraps (up to 140px) at tablet widths, more under reduced motion
-  // because of the pause control's note. Sticky viewports at several widths, both motion settings.
-  for (const width of [768, 900, 1024, 1440]) {
+  // Codex re-reviews: the header wraps (up to 140px) at tablet widths, more under reduced motion
+  // because of the pause control's note. Sticky viewports at several sizes, both motion settings.
+  const stickyViewports = [
+    { width: 768, height: 550 },
+    { width: 768, height: 1024 },
+    { width: 900, height: 1024 },
+    { width: 1024, height: 1024 },
+    { width: 1440, height: 1024 },
+  ];
+  for (const { width, height } of stickyViewports) {
     for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-      test(`focus stays clear of the sticky header at ${width}px (reduced motion: ${reducedMotion})`, async ({ page }) => {
+      test(`focus stays clear of the sticky header at ${width}x${height} (reduced motion: ${reducedMotion})`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion });
-        await page.setViewportSize({ width, height: 1024 });
-        // Codex's sequence: open the field's fragment, Tab forward, Shift+Tab back.
+        await page.setViewportSize({ width, height });
+        const measure = () =>
+          page.evaluate(() => {
+            const h = document.querySelector('header')!;
+            const sticky = getComputedStyle(h).position === 'sticky';
+            const f = document.getElementById('ds-name')!.getBoundingClientRect();
+            return { sticky, headerBottom: h.getBoundingClientRect().bottom, top: f.top };
+          });
+
+        // 1. Initial fragment landing, before any key press (second re-review: the browser scrolls
+        //    before the header is measured, and Tab + Shift+Tab used to hide the problem).
         await page.goto(`${DS}#ds-name`);
+        await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-offset'))).not.toBe('');
+        await page.waitForTimeout(150);
+        const landing = await measure();
+        if (landing.sticky) expect(landing.top, `initial landing: field top vs header bottom ${landing.headerBottom}`).toBeGreaterThanOrEqual(landing.headerBottom);
+
+        // 2. First re-review sequence: Tab forward, Shift+Tab back.
         await page.locator('#ds-name').focus();
         await page.keyboard.press('Tab');
         await page.keyboard.press('Shift+Tab');
         await page.waitForTimeout(100);
-        const r = await page.evaluate(() => {
-          const h = document.querySelector('header')!;
-          const sticky = getComputedStyle(h).position === 'sticky';
-          const f = document.activeElement!.getBoundingClientRect();
-          return { sticky, headerBottom: h.getBoundingClientRect().bottom, id: document.activeElement!.id, top: f.top };
-        });
-        expect(r.id).toBe('ds-name');
-        if (r.sticky) expect(r.top, `field top vs header bottom ${r.headerBottom}`).toBeGreaterThanOrEqual(r.headerBottom);
-        // And every tab stop from the top of the page.
+        expect(await page.evaluate(() => document.activeElement?.id)).toBe('ds-name');
+        const back = await measure();
+        if (back.sticky) expect(back.top, `after Shift+Tab: field top vs header bottom ${back.headerBottom}`).toBeGreaterThanOrEqual(back.headerBottom);
+
+        // 3. Every tab stop from the top of the page.
         await page.goto(DS);
         const stops = await tabStops(page);
         const headerBottom = await page.evaluate(() => {
