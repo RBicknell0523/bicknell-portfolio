@@ -1,6 +1,6 @@
 # Portfolio 2.0, Phase 01: Creative direction and concept exploration
 
-**Status:** Robert prefers Concept A with parts of B. That combination is built as Concept D (see §1). Waiting for approval of D before Phase 02, which has not started.
+**Status:** **Concept D approved by Robert on 2026-12-17**, including the obsidian and metallic copper tokens and Big Shoulders Display as the display face. Phase 01 is closed. Phase 02 (design system foundation) has not started.
 **Branch:** `redesign/portfolio-2-phase-01` (local, not pushed). Production files are unchanged.
 **Source of truth:** [`../redesign-handoff/creative-direction-specification.md`](../redesign-handoff/creative-direction-specification.md) and [`../redesign-handoff/README.md`](../redesign-handoff/README.md)
 **Date:** 2026-12-17
@@ -28,6 +28,18 @@ Then open http://127.0.0.1:4310/. Screenshots of every concept (both themes, 144
 ---
 
 ## 1. Direction after review: Concept D (A with B's parts)
+
+> **Decision (2026-12-17):** Robert approved Concept D as the Portfolio 2.0 direction. This settles three items the spec (§12) lists as pending: final composition, palette contrast and typography fit. Still pending, and not to be inferred:
+> - hero copy
+> - the exact logo
+> - the headshot treatment
+> - featured projects
+> - project screenshots
+> - client permission
+> - project scope
+> - credentials
+> - availability messaging
+> - motion dependencies
 
 **Robert's feedback (2026-12-17):**
 - **Preferred base:** A, Cinematic Editorial.
