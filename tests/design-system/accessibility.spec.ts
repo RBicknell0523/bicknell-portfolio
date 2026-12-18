@@ -30,25 +30,39 @@ async function tabStops(page: Page, max = 40) {
   const stops: { name: string; outlineStyle: string; outlineWidth: number; outlineColor: string; bg: string; box: { top: number; bottom: number; width: number; height: number } }[] = [];
   for (let i = 0; i < max; i++) {
     await page.keyboard.press('Tab');
+    await page.waitForTimeout(220); // let transition-colors (150ms) settle: measure what users see
     const s = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
-      const cs = getComputedStyle(el);
+      // Normalise any CSS colour (oklab, color-mix, alpha) to opaque rgb via a canvas,
+      // compositing translucent backgrounds over the theme background.
+      const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+      const toRgba = (c: string) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = '#000';
+        ctx.fillStyle = c;
+        ctx.fillRect(0, 0, 1, 1);
+        return [...ctx.getImageData(0, 0, 1, 1).data];
+      };
       const scope = el.closest('[data-theme]') ?? document.documentElement;
-      let bgEl: Element | null = el.parentElement;
-      let bg = 'rgba(0, 0, 0, 0)';
-      while (bgEl && (bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) {
-        bg = getComputedStyle(bgEl).backgroundColor;
-        bgEl = bgEl.parentElement;
+      const base = toRgba(getComputedStyle(scope).backgroundColor);
+      let bg = base.slice(0, 3);
+      for (let node: Element | null = el.parentElement; node; node = node.parentElement) {
+        const c = toRgba(getComputedStyle(node).backgroundColor);
+        if (c[3] === 0) continue;
+        const a = c[3] / 255;
+        bg = c.slice(0, 3).map((v, i) => v * a + base[i] * (1 - a));
+        break;
       }
-      if (bg === 'rgba(0, 0, 0, 0)') bg = getComputedStyle(scope).backgroundColor;
+      const cs = getComputedStyle(el);
+      const oc = toRgba(cs.outlineColor);
       const r = el.getBoundingClientRect();
       return {
         name: `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30)}"`,
         outlineStyle: cs.outlineStyle,
         outlineWidth: parseFloat(cs.outlineWidth),
-        outlineColor: cs.outlineColor,
-        bg,
+        outlineColor: `rgb(${oc.slice(0, 3).join(', ')})`,
+        bg: `rgb(${bg.map(Math.round).join(', ')})`,
         box: { top: r.top, bottom: r.bottom, width: r.width, height: r.height },
       };
     });
@@ -175,7 +189,8 @@ test.describe('accessibility', () => {
     await page.goto(DS);
     const h = page.locator('#controls-h');
     await expect(h).toHaveAccessibleName('Copper and controls');
-    expect((await h.innerText()).replace(/\s+/g, ' ').trim()).toBe('Copper and controls');
+    // innerText applies text-transform (uppercase display type), so compare case-insensitively.
+    expect((await h.innerText()).replace(/\s+/g, ' ').trim().toLowerCase()).toBe('copper and controls');
     expect(await h.evaluate((el) => getComputedStyle(el).userSelect)).not.toBe('none');
   });
 });

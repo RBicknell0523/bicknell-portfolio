@@ -39,6 +39,23 @@ test.describe('production isolation', () => {
     expect(styles.join('\n') + '\n').toMatchSnapshot('homepage-controls.txt');
   });
 
+  for (const forced of [false, true]) {
+    test(`live homepage form controls keep a visible focus outline${forced ? ' in forced colours' : ''}`, async ({ page, browserName }) => {
+      test.skip(forced && browserName !== 'chromium', 'forced-colors emulation is Chromium-only in Playwright');
+      if (forced) await page.emulateMedia({ forcedColors: 'active' });
+      await page.goto('/', { waitUntil: 'networkidle' });
+      const field = page.locator('main input').first();
+      await field.scrollIntoViewIfNeeded();
+      await field.focus();
+      await page.keyboard.press('Tab'); // next control, reached by keyboard
+      await page.keyboard.press('Shift+Tab'); // back to the field
+      await page.waitForTimeout(220);
+      const s = await field.evaluate((el) => ({ style: getComputedStyle(el).outlineStyle, width: parseFloat(getComputedStyle(el).outlineWidth) }));
+      expect(s.style).not.toBe('none');
+      expect(s.width).toBeGreaterThanOrEqual(forced ? 1 : 2);
+    });
+  }
+
   test('design-system route is served when the preview flag is on', async ({ page }) => {
     const res = await page.goto(DS);
     expect(res?.status()).toBe(200);
