@@ -178,7 +178,8 @@
 
 @layer base {
   /* Sticky headers reserve this much space for focus scrolling and #anchors (WCAG 2.4.11).
-     The preview header is sticky only at md+ with at least 32rem of height. */
+     The preview header is sticky only at md+ with at least 32rem of height. 6rem is the no-JS
+     default (the header is 65px without JS); StickyHeaderOffset replaces it with the measured height. */
   html { scroll-padding-top: var(--sticky-offset, 0px); }
   @media (width >= 48rem) and (height >= 32rem) {
     :root { --sticky-offset: 6rem; }

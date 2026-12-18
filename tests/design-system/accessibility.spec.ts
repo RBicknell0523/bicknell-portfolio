@@ -27,10 +27,11 @@ async function revealAll(page: Page) {
 
 /** Tabs through the page and returns what each stop looks like while focused. */
 async function tabStops(page: Page, max = 40) {
-  const stops: { name: string; outlineStyle: string; outlineWidth: number; outlineColor: string; bg: string; box: { top: number; bottom: number; width: number; height: number } }[] = [];
+  const stops: { name: string; outlineStyle: string; outlineWidth: number; outlineColor: string; outlineTransition: boolean; bg: string; box: { top: number; bottom: number; width: number; height: number } }[] = [];
   for (let i = 0; i < max; i++) {
     await page.keyboard.press('Tab');
-    await page.waitForTimeout(220); // let transition-colors (150ms) settle: measure what users see
+    // About one frame: focus indicators must be complete immediately, not fade in (Codex re-review).
+    await page.waitForTimeout(20);
     const s = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
@@ -62,6 +63,7 @@ async function tabStops(page: Page, max = 40) {
         outlineStyle: cs.outlineStyle,
         outlineWidth: parseFloat(cs.outlineWidth),
         outlineColor: `rgb(${oc.slice(0, 3).join(', ')})`,
+        outlineTransition: el.getAnimations().some((a) => (a as CSSTransition).transitionProperty === 'outline-color'),
         bg: `rgb(${bg.map(Math.round).join(', ')})`,
         box: { top: r.top, bottom: r.bottom, width: r.width, height: r.height },
       };
@@ -91,6 +93,7 @@ test.describe('accessibility', () => {
       const stops = await tabStops(page);
       expect(stops.length).toBeGreaterThan(8);
       for (const s of stops) {
+        expect.soft(s.outlineTransition, `${s.name} outline-color must not transition`).toBe(false);
         expect.soft(s.outlineStyle, s.name).not.toBe('none');
         expect.soft(s.outlineWidth, s.name).toBeGreaterThanOrEqual(2);
         expect.soft(contrast(rgb(s.outlineColor), rgb(s.bg)), `${s.name} outline vs ${s.bg}`).toBeGreaterThanOrEqual(3);
@@ -184,6 +187,41 @@ test.describe('accessibility', () => {
     });
     expect(r.targetTop).toBeGreaterThanOrEqual(r.headerBottom);
   });
+
+  // Codex re-review: the header wraps (up to 140px) at tablet widths, more under reduced motion
+  // because of the pause control's note. Sticky viewports at several widths, both motion settings.
+  for (const width of [768, 900, 1024, 1440]) {
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+      test(`focus stays clear of the sticky header at ${width}px (reduced motion: ${reducedMotion})`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion });
+        await page.setViewportSize({ width, height: 1024 });
+        // Codex's sequence: open the field's fragment, Tab forward, Shift+Tab back.
+        await page.goto(`${DS}#ds-name`);
+        await page.locator('#ds-name').focus();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Shift+Tab');
+        await page.waitForTimeout(100);
+        const r = await page.evaluate(() => {
+          const h = document.querySelector('header')!;
+          const sticky = getComputedStyle(h).position === 'sticky';
+          const f = document.activeElement!.getBoundingClientRect();
+          return { sticky, headerBottom: h.getBoundingClientRect().bottom, id: document.activeElement!.id, top: f.top };
+        });
+        expect(r.id).toBe('ds-name');
+        if (r.sticky) expect(r.top, `field top vs header bottom ${r.headerBottom}`).toBeGreaterThanOrEqual(r.headerBottom);
+        // And every tab stop from the top of the page.
+        await page.goto(DS);
+        const stops = await tabStops(page);
+        const headerBottom = await page.evaluate(() => {
+          const h = document.querySelector('header')!;
+          return getComputedStyle(h).position === 'sticky' ? h.getBoundingClientRect().bottom : 0;
+        });
+        for (const s of stops.slice(2)) {
+          expect.soft(s.box.top, `${s.name} top vs header bottom ${headerBottom}`).toBeGreaterThanOrEqual(headerBottom - 0.5);
+        }
+      });
+    }
+  }
 
   test('headings copy as single text, with clean accessible names (A6)', async ({ page }) => {
     await page.goto(DS);

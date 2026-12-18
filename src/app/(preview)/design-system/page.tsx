@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { SectionHead } from '@/components/layout/SectionHead';
+import { StickyHeaderOffset } from '@/components/layout/StickyHeaderOffset';
 import { KeywordRotator } from '@/components/motion/KeywordRotator';
 import { MaskLines } from '@/components/motion/MaskLines';
 import { Reveal } from '@/components/motion/Reveal';
@@ -69,8 +70,10 @@ export default function DesignSystemPage() {
   return (
     <>
       {/* Sticky only where it costs little height: md and up, and not on short (zoomed) viewports.
-          design-system.css reserves matching scroll padding so focus and anchors land below it. */}
-      <header className="z-10 border-b border-border bg-background/90 backdrop-blur md:[@media(min-height:32rem)]:sticky md:[@media(min-height:32rem)]:top-0">
+          StickyHeaderOffset keeps scroll padding equal to its measured height, so focus and
+          anchors land below it however it wraps (design-system.css holds the no-JS default). */}
+      <StickyHeaderOffset />
+      <header data-sticky-header className="z-10 border-b border-border bg-background/90 backdrop-blur md:[@media(min-height:32rem)]:sticky md:[@media(min-height:32rem)]:top-0">
         <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
           <p className="font-semibold">
             Portfolio 2.0 design system
