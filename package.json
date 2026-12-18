@@ -37,7 +37,7 @@
     "fslightbox-react": "^1.7.6",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.14.0",
-    "next": "^16.2.6",
+    "next": "^16.5.2",
     "next-auth": "^4.24.13",
     "next-sanity": "^11.6.10",
     "nodemailer": "^7.0.11",
