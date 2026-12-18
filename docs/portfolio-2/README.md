@@ -1,6 +1,6 @@
 # Portfolio 2.0, Phase 01: Creative direction and concept exploration
 
-**Status:** Waiting for Robert's concept approval. Phase 02 has not started.
+**Status:** Robert prefers Concept A with parts of B. That combination is built as Concept D (see §1). Waiting for approval of D before Phase 02, which has not started.
 **Branch:** `redesign/portfolio-2-phase-01` (local, not pushed). Production files are unchanged.
 **Source of truth:** [`../redesign-handoff/creative-direction-specification.md`](../redesign-handoff/creative-direction-specification.md) and [`../redesign-handoff/README.md`](../redesign-handoff/README.md)
 **Date:** 2026-12-17
@@ -21,12 +21,48 @@ Then open http://127.0.0.1:4310/. Screenshots of every concept (both themes, 144
 | `concepts/a-case-study.html` | Case-study route-transition demo (open it from Concept A) |
 | `concepts/b-architectural-engineering.html` | Concept B |
 | `concepts/c-sculptural-minimalism.html` | Concept C |
+| `concepts/d-editorial-engineering.html` | **Concept D: A with B's parts (current direction)** |
 | `concepts/shared/base.css` | Proposed tokens, header, buttons, motion primitives (shared by all three) |
 | `concepts/shared/p2.js` | Theme, menu, pause control, reveals, keyword rotation, WebGL helper |
 
 ---
 
-## 1. Recommendation
+## 1. Direction after review: Concept D (A with B's parts)
+
+**Robert's feedback (2026-12-17):**
+- **Preferred base:** A, Cinematic Editorial.
+- **Keep from B:**
+  - Project spec sheet and index table
+  - Capabilities diagram
+  - Header name block
+  - The interactive contour field, but not in a framed box beside the hero
+- **Hero graphic:** A's copper ribbons.
+- **Headline font:** A's condensed uppercase (Big Shoulders Display).
+
+**What D is (`concepts/d-editorial-engineering.html`, screenshots `screenshots/d-*.png`):**
+
+| Area | Comes from | Notes |
+|---|---|---|
+| Hero | A | Ribbons, condensed masked headline, keyword swap, pause control |
+| Header | B | Grid RB monogram (now in A's display face) with name and role. Role line hides on mobile |
+| Section heads | B structure, A type | Ruled top line, title left, short intro right |
+| Selected Work | B layout, A motion | Spec sheet (category, role, stack, status) beside the media; index table below. A's clip-mask media reveal and the case-study route transition are kept |
+| Capabilities | B | Toggle list plus request-flow diagram with scroll-drawn trace. The contour field is now **unframed and full-bleed behind the diagram**. A soft mask keeps it clear of all text, and the terrain lifts and brightens under the pointer |
+| About | A | Masked monochrome portrait, narrative, service highlights |
+| Not taken | B | Construction grid, Space Grotesk |
+
+**Consequences to approve with D:**
+- **Typography deviates from the spec.** Display type changes from Space Grotesk to Big Shoulders Display; Inter and IBM Plex Mono stay. Spec §2.3 says to "evaluate fit before locking", and this is that decision. Big Shoulders is on Google Fonts under the OFL.
+- **Two WebGL canvases on one page.** The hero and Capabilities never share the screen, and each pauses offscreen, so only one renders at a time. The same device-tier fallback (§9) covers both.
+
+**Fixes made while building D** (also applied to the originals where shared):
+- B's copper trace drew a final segment to nothing; it now ends at the database.
+- The About heading's accessible name read "Discipline,carried forward" (missing space) in A and D.
+- The contour field first ran behind the capability list and intro text; it is now masked to the diagram area on desktop and to the diagram's position on mobile.
+
+---
+
+## 1a. Original recommendation (before Robert's feedback)
 
 **Recommended: Concept B, Architectural Engineering.** Two elements from the other concepts would be worth adopting, each needing your approval.
 
