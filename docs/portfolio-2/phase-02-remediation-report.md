@@ -1,7 +1,7 @@
 # Portfolio 2.0, Phase 02: Remediation report
 
 **Date:** 2026-12-17
-**Branch:** `redesign/portfolio-2` (pushed at `85c2ab8` for the Codex re-review; the re-review fixes in section 21 are local only), plus hotfix branches `hotfix/next-16.5.2` (pushed at `2f06719`, not merged) and `hotfix/webgl-fallback` (local only)
+**Branch:** `redesign/portfolio-2`, pushed to GitHub with the re-review fixes in section 21. Hotfix branches `hotfix/next-16.5.2` (`2f06719`) and `hotfix/webgl-fallback` (`ac0052b`) are both pushed. Neither is merged into `main` or deployed
 **Updated:** 2026-12-17, after the Codex re-review (84.5, changes required). See **section 21**.
 **Scope:** authorized remediation items R1–R12. Phase 03 has **not** started.
 **Evidence folder:** `docs/portfolio-2/evidence/phase-02-remediation/`
@@ -585,7 +585,7 @@ Overall = Σ(score / 10 × weight).
 
 | Finding | Severity | Reproduced | Fix | Guard | Status |
 |---|---|---|---|---|---|
-| Live homepage crashes without WebGL2 | P1 | Yes. Chromium with WebGL off shows "This page couldn't load" (`createShader` on null) | `hotfix/webgl-fallback` (`ac0052b`, off `main`): the shader hook falls back to the existing static gradient when WebGL2 is missing, shaders fail, or the context is lost | `production-isolation.spec`: homepage with WebGL blocked shows h1, contact form and gradient, with no page errors (3 browsers) | **Fixed locally. Not live** until pushed and merged (needs approval) |
+| Live homepage crashes without WebGL2 | P1 | Yes. Chromium with WebGL off shows "This page couldn't load" (`createShader` on null) | `hotfix/webgl-fallback` (`ac0052b`, off `main`): the shader hook falls back to the existing static gradient when WebGL2 is missing, shaders fail, or the context is lost | `production-isolation.spec`: homepage with WebGL blocked shows h1, contact form and gradient, with no page errors (3 browsers) | **Fixed and pushed. Not live** until merged into `main` (needs approval) |
 | Metal button hover slide overridden | P2 | Yes. `transition-colors` replaced the 700ms slide; the fill jumped (Chromium, WebKit) | New `src/lib/transitions.ts` (colour-only list). Metal variant has no transition utility, so `btn-metal`'s slide wins | `contrast.spec` asserts the slide is running mid-hover before sampling frames | **Fixed and verified** |
 | Header covers focus at 768px with reduced motion | P2 | Yes. Header 140px against 96px scroll padding; Name field behind it | `StickyHeaderOffset` sets the scroll padding to the measured header height + 16px (6rem stays as the no-JS default) | New matrix: 768 / 900 / 1024 / 1440px, both motion settings, fragment + Shift+Tab sequence and every tab stop | **Fixed and verified** |
 | Focus outline colour fades in (WebKit contrast) | P2 | Yes. `outline-color` was part of every colour transition | Removed from all six primitives (button, badge, nav trigger, tabs, theme toggle, pause control) via the shared list | Outlines measured one frame after focus, and must have no `outline-color` transition | **Fixed and verified** |
@@ -594,7 +594,7 @@ Overall = Σ(score / 10 × weight).
 | Snapshots are Windows-only | P3 | Yes. Only `-win32` files existed | One JSON baseline recorded from the `main` build. Colours are normalised to RGBA and compared within ±2/255; sizes within ±0.5px | Same test in 3 browsers | **Fixed. Linux not verified** (no Linux machine here) |
 | Report said the hotfix was local | Doc | Yes | Corrected in the header and section 8 | — | **Fixed** |
 
-### Commits (local, after `85c2ab8`)
+### Commits (after `85c2ab8`, all pushed)
 
 | Commit | Summary |
 |---|---|
@@ -635,7 +635,7 @@ The three categories Codex lowered are back to 9: the reasons for each deduction
 
 Notes on the scores:
 - **Maintainability 9 is provisional.** It depends on the baseline passing on Linux, which hasn't been checked.
-- **Build/security stays at 7.** Neither hotfix is live yet: Next 16.5.2 is pushed but not merged; the WebGL fix is local only.
+- **Build/security stays at 7.** Neither hotfix is live yet: both are pushed but not merged into `main`.
 - **Still below 90.** The remaining gaps are unchanged from section 20: mobile lab LCP, the two hotfixes not being live, rate limiting, and no screen-reader or real-device checks.
 
 ### Recommendation
@@ -643,7 +643,7 @@ Notes on the scores:
 **Ready for another Codex re-review. Not ready for Phase 03.**
 
 Next steps, all needing Robert's approval:
-1. Push `hotfix/webgl-fallback` and the updated `redesign/portfolio-2` for Codex.
+1. Codex re-reviews the pushed `hotfix/webgl-fallback` and `redesign/portfolio-2`.
 2. Merge both hotfixes into `main` so Vercel deploys them. This closes the live P1 crash and the Next.js security item.
 3. Decide on the mobile LCP gap (section 20).
 
