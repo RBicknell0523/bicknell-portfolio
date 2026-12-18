@@ -1,7 +1,8 @@
 # Portfolio 2.0, Phase 02: Remediation report
 
 **Date:** 2026-12-17
-**Branch:** `redesign/portfolio-2` (local, **not pushed**), plus local hotfix branch `hotfix/next-16.5.2`
+**Branch:** `redesign/portfolio-2` (pushed at `85c2ab8` for the Codex re-review; the re-review fixes in section 21 are local only), plus hotfix branches `hotfix/next-16.5.2` (pushed at `2f06719`, not merged) and `hotfix/webgl-fallback` (local only)
+**Updated:** 2026-12-17, after the Codex re-review (84.5, changes required). See **section 21**.
 **Scope:** authorized remediation items R1–R12. Phase 03 has **not** started.
 **Evidence folder:** `docs/portfolio-2/evidence/phase-02-remediation/`
 **Inputs:** Codex review (67.5) and `phase-02-remediation-assessment.md` (67.5)
@@ -197,7 +198,7 @@ Compared with `709c83f`: 47 files, excluding the lockfile. The lockfile shrank b
 
 | Item | State |
 |---|---|
-| Branch | `hotfix/next-16.5.2`, commit `2f06719`, based on `origin/main` `bc9d14e` |
+| Branch | `hotfix/next-16.5.2`, commit `2f06719`, based on `origin/main` `bc9d14e`. **Pushed to GitHub** for review (correction: this report first said local only). Not merged into `main`, not deployed |
 | Change | `next` `^16.2.6` → `^16.5.2`. Lockfile changes are inside Next's own tree: 40 updated (sharp and `@img/*` binaries, `@next/swc-*`, `@next/env`, `@swc/helpers`, `nanoid`, `postcss`, `semver`), 14 added (`@next/safe-image-optimization*`, sharp wasm), 1 removed (Next's nested `postcss`) |
 | Checks on `main` + hotfix | Build passes; tsc passes; lint was already broken on `main` (N3). Homepage, image optimisation (200 image/webp), OG image (200 image/png), shader (WebGL animates), contact (400 on empty and missing fields, no valid payload sent), console clean |
 | Audit | `main` full 80 → 77; production 62 → 59 (critical 5 → 4). `next` no longer listed |
@@ -571,3 +572,78 @@ Overall = Σ(score / 10 × weight).
 1. Robert approves pushing `hotfix/next-16.5.2` and merging it into `main`. That closes the production security item and lifts Build/security.
 2. Codex re-reviews this branch.
 3. Robert decides on the mobile LCP gap: fix it now (font subsetting) or accept it as a Phase 06 exception. Either way it should be an explicit decision, not a silent pass.
+
+---
+
+## 21. Re-review addendum (after Codex's re-review, 84.5)
+
+**Codex verdict:** changes required, 84.5. Codex lowered Motion, Accessibility and Maintainability from 9 to 8 and found one P1 on the live site.
+
+**Result of this pass:** every finding was reproduced first, then fixed. Each fix has a regression test, and each test was proven to fail on the code before the fix.
+
+### Findings and status
+
+| Finding | Severity | Reproduced | Fix | Guard | Status |
+|---|---|---|---|---|---|
+| Live homepage crashes without WebGL2 | P1 | Yes. Chromium with WebGL off shows "This page couldn't load" (`createShader` on null) | `hotfix/webgl-fallback` (`ac0052b`, off `main`): the shader hook falls back to the existing static gradient when WebGL2 is missing, shaders fail, or the context is lost | `production-isolation.spec`: homepage with WebGL blocked shows h1, contact form and gradient, with no page errors (3 browsers) | **Fixed locally. Not live** until pushed and merged (needs approval) |
+| Metal button hover slide overridden | P2 | Yes. `transition-colors` replaced the 700ms slide; the fill jumped (Chromium, WebKit) | New `src/lib/transitions.ts` (colour-only list). Metal variant has no transition utility, so `btn-metal`'s slide wins | `contrast.spec` asserts the slide is running mid-hover before sampling frames | **Fixed and verified** |
+| Header covers focus at 768px with reduced motion | P2 | Yes. Header 140px against 96px scroll padding; Name field behind it | `StickyHeaderOffset` sets the scroll padding to the measured header height + 16px (6rem stays as the no-JS default) | New matrix: 768 / 900 / 1024 / 1440px, both motion settings, fragment + Shift+Tab sequence and every tab stop | **Fixed and verified** |
+| Focus outline colour fades in (WebKit contrast) | P2 | Yes. `outline-color` was part of every colour transition | Removed from all six primitives (button, badge, nav trigger, tabs, theme toggle, pause control) via the shared list | Outlines measured one frame after focus, and must have no `outline-color` transition | **Fixed and verified** |
+| Email check: rejects `o'brien@…`, accepts `a@example..com` and similar | P2 | Yes, all cases | RFC 5321 dot-atom local part (max 64) and hyphen-safe domain labels with an alphabetic or punycode top-level domain | 16 new unit cases | **Fixed and verified** |
+| Size limit compares characters to a byte limit | P2 | Yes. 40 KB of "é" passed | The route measures `arrayBuffer().byteLength` | API test: a streamed 34 KB multibyte body with no Content-Length gets 413 | **Fixed and verified** |
+| Snapshots are Windows-only | P3 | Yes. Only `-win32` files existed | One JSON baseline recorded from the `main` build. Colours are normalised to RGBA and compared within ±2/255; sizes within ±0.5px | Same test in 3 browsers | **Fixed. Linux not verified** (no Linux machine here) |
+| Report said the hotfix was local | Doc | Yes | Corrected in the header and section 8 | — | **Fixed** |
+
+### Commits (local, after `85c2ab8`)
+
+| Commit | Summary |
+|---|---|
+| `ac0052b` | (`hotfix/webgl-fallback`) WebGL2 fallback on the live homepage |
+| `2ad4f3e` | Merge the hotfix into `redesign/portfolio-2`. Backup `redesign/portfolio-2-backup` moved to `85c2ab8` first |
+| `1ba42aa` | Metal hover slide restored; focus outlines instant |
+| `72ae790` | Measured sticky-header scroll padding |
+| `35f5672` | Email check and byte-accurate body limit |
+| `030f5b6` | Portable homepage baseline; WebGL regression test |
+| (this commit) | Report addendum |
+
+### Verification
+
+- **Red check:** the pre-fix source (`85c2ab8`) was built and tested against the new tests. 18 failed, covering every finding above.
+- **Hotfix on `main`:** production build and tsc pass. Chromium and Firefox with WebGL off render the full page with no errors. With WebGL on, the shader runs as before.
+- **Full matrix on `redesign/portfolio-2`:**
+  - **344 passed, 0 failed, 8 skipped** (the same intentional skips as before), plus 3 flag-off checks.
+  - Chromium, Firefox and WebKit.
+  - tsc passes, lint passes, and all 46 contrast checks pass.
+- **Not verified:** a Linux run. Codex's Linux run had 297 passed, 6 failed and 8 skipped; the 6 failures were the Windows-only snapshots.
+
+### Rescoring
+
+The three categories Codex lowered are back to 9: the reasons for each deduction are fixed and tested. The other categories are unchanged.
+
+| Category | Weight | Codex re-review | **After this pass** | Weighted |
+|---|---|---|---|---|
+| Design-system architecture | 20% | 9 | 9 | 18.0 |
+| Theme implementation | 15% | 9 | 9 | 13.5 |
+| Motion architecture | 15% | 8 | **9** | 13.5 |
+| Accessibility | 15% | 8 | **9** | 13.5 |
+| Responsive design and typography | 10% | 9 | 9 | 9.0 |
+| Performance | 10% | 8 | 8 | 8.0 |
+| Maintainability and code quality | 5% | 8 | **9** | 4.5 |
+| Build, dependencies and security | 5% | 7 | 7 | 3.5 |
+| Production isolation | 5% | 9 | 9 | 4.5 |
+| **Total** | 100% | **84.5** | | **88.0** |
+
+Notes on the scores:
+- **Maintainability 9 is provisional.** It depends on the baseline passing on Linux, which hasn't been checked.
+- **Build/security stays at 7.** Neither hotfix is live yet: Next 16.5.2 is pushed but not merged; the WebGL fix is local only.
+- **Still below 90.** The remaining gaps are unchanged from section 20: mobile lab LCP, the two hotfixes not being live, rate limiting, and no screen-reader or real-device checks.
+
+### Recommendation
+
+**Ready for another Codex re-review. Not ready for Phase 03.**
+
+Next steps, all needing Robert's approval:
+1. Push `hotfix/webgl-fallback` and the updated `redesign/portfolio-2` for Codex.
+2. Merge both hotfixes into `main` so Vercel deploys them. This closes the live P1 crash and the Next.js security item.
+3. Decide on the mobile LCP gap (section 20).
+
