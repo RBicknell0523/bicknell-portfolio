@@ -241,6 +241,40 @@ test.describe('accessibility', () => {
     }
   }
 
+  // Third re-review: the fragment is visitor-controlled input. Malformed percent-encoding once threw
+  // inside StickyHeaderOffset and replaced the whole preview with the error page.
+  for (const { label, hash, target } of [
+    { label: 'percent-encoded id', hash: '#%64s-name', target: 'ds-name' },
+    { label: 'unknown id', hash: '#wrong', target: null },
+    { label: 'lone percent sign', hash: '#100%', target: null },
+    { label: 'truncated UTF-8 sequence', hash: '#%E0%A4%A', target: null },
+  ]) {
+    test(`URL fragment is handled safely: ${label} (${hash})`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await page.goto(`${DS}${hash}`);
+      // The header was measured, so the fragment code has run; the page is still the preview.
+      await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-offset'))).toMatch(/^[1-9]\d*px$/);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('#ds-name')).toBeAttached();
+      if (target) {
+        await expect
+          .poll(() =>
+            page.evaluate((id) => {
+              const top = document.getElementById(id)!.getBoundingClientRect().top;
+              return top >= document.querySelector('header')!.getBoundingClientRect().bottom && top < window.innerHeight;
+            }, target),
+          )
+          .toBe(true);
+      } else {
+        expect(await page.evaluate(() => window.scrollY), 'no target, so no scrolling').toBe(0);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+
   test('headings copy as single text, with clean accessible names (A6)', async ({ page }) => {
     await page.goto(DS);
     const h = page.locator('#controls-h');

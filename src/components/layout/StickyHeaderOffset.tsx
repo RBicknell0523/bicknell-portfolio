@@ -36,8 +36,13 @@ export function StickyHeaderOffset({ selector = '[data-sticky-header]' }: { sele
     interactions.forEach((type) => window.addEventListener(type, markMoved, { capture: true, passive: true }));
 
     const fragmentTarget = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      return id ? document.getElementById(id) : null;
+      const hash = window.location.hash.slice(1);
+      if (!hash) return null;
+      try {
+        return document.getElementById(decodeURIComponent(hash));
+      } catch {
+        return null; // Malformed percent-encoding (#100%): no target, not a page error.
+      }
     };
 
     let settled = false;
