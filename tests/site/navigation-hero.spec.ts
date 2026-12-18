@@ -258,6 +258,38 @@ test.describe('ribbons and motion', () => {
     await expect(page.locator('.kw > [data-active]')).toHaveText('purpose.');
   });
 
+  // Robert saw a solid copper box: some browser and GPU combinations add a canvas's colour even where it is
+  // fully transparent. Colour must never exceed opacity, so a clear pixel has nothing to add.
+  test('transparent parts of the ribbons carry no colour', async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = WebGLRenderingContext.prototype.drawArrays;
+      WebGLRenderingContext.prototype.drawArrays = function (...args) {
+        original.apply(this, args);
+        const px = new Uint8Array(this.drawingBufferWidth * this.drawingBufferHeight * 4);
+        this.readPixels(0, 0, this.drawingBufferWidth, this.drawingBufferHeight, this.RGBA, this.UNSIGNED_BYTE, px);
+        let excess = 0;
+        let strongest = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          excess = Math.max(excess, Math.max(px[i], px[i + 1], px[i + 2]) - px[i + 3]);
+          strongest = Math.max(strongest, px[i + 3]);
+        }
+        (window as unknown as { ribbonPixels: unknown }).ribbonPixels = { excess, strongest, premultiplied: this.getContextAttributes()?.premultipliedAlpha };
+      };
+    });
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // one frame is enough
+    for (const theme of THEMES) {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(PREVIEW);
+      test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+      await expect.poll(() => ribbonState(page)).toBe('ready');
+      await expect.poll(() => frames(page)).toBeGreaterThan(0);
+      const px = await page.evaluate(() => (window as unknown as { ribbonPixels: { excess: number; strongest: number; premultiplied: boolean } }).ribbonPixels);
+      expect(px.strongest, `${theme}: ribbons are drawn`).toBeGreaterThan(100);
+      expect(px.excess, `${theme}: colour above opacity`).toBeLessThanOrEqual(1);
+      expect(px.premultiplied).toBe(true);
+    }
+  });
+
   test('static glow stays when WebGL is missing (M2)', async ({ page }) => {
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;

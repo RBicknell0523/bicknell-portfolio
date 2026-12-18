@@ -21,6 +21,8 @@
 - With reduced motion, one still frame is drawn.
 - When WebGL is missing, the shader fails, or the graphics context is lost, a static copper glow shows instead.
 
+- Transparent areas carry no colour (premultiplied output). Before this fix, Robert's browser showed a solid copper box behind the ribbons. Afterwards the homepage and isolation specs passed (162 passed, 6 skipped); the full matrix below predates it. The frozen Concept D prototype still has the old blending.
+
 ## Changes from Concept D
 
 - The headline is four short lines, because the approved headline is two sentences.

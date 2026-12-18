@@ -28,7 +28,9 @@ void main(){
   float s=clamp(spec*1.5,0.,1.);
   vec3 c=lt>.5? mix(acc,hi,pow(s,.7)) : mix(acc*.55,mix(acc*1.15,hi,.45),pow(s,.8))+hi*pow(s,6.)*.5;
   float a=lt>.5? clamp(col*1.1+spec*1.6,0.,1.)*.85 : clamp(col*2.+spec*1.3,0.,1.);
-  gl_FragColor=vec4(c,a);
+  // Premultiplied: transparent pixels carry no colour. Some browser and GPU combinations add it anyway,
+  // which showed as a solid copper box.
+  gl_FragColor=vec4(min(c,1.)*a,a);
 }`;
 
 /** A composed frame, used as the starting point and as the still image when motion is off. */
@@ -49,7 +51,7 @@ export type Ribbons = { setPaused: (paused: boolean) => void; destroy: () => voi
  * Stops drawing while paused, off screen, or in a hidden tab.
  */
 export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Options): Ribbons | null {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
   if (!gl) return null;
 
   let uniforms: Record<'r' | 't' | 'lt' | 'acc' | 'hi' | 'ptr', WebGLUniformLocation | null>;
