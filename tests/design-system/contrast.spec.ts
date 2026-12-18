@@ -61,8 +61,17 @@ test.describe('copper button contrast', () => {
 
       results.rest = await worstContrast(page, button);
 
-      // Real hover: sample frames through the 700ms transition, then the settled state.
+      // Real hover: the 700ms background-position slide must actually run (Codex re-review:
+      // a utility transition once overrode it and the fill jumped). Then sample its frames.
       await button.hover();
+      await page.waitForTimeout(60);
+      const motion = await button.evaluate((b) => ({
+        position: getComputedStyle(b).backgroundPosition,
+        // Engines report the longhand (background-position-x).
+        running: b.getAnimations().some((a) => /^background-position/.test((a as CSSTransition).transitionProperty ?? '')),
+      }));
+      expect(motion.running, 'background-position transition is running').toBe(true);
+      expect(motion.position, 'mid-slide, not jumped to the end').not.toMatch(/^10% /);
       for (const t of [60, 180, 300, 450, 650, 900]) {
         await page.waitForTimeout(t === 60 ? 60 : 120);
         results[`hover ${t}ms`] = await worstContrast(page, button);

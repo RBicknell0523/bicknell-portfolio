@@ -2,6 +2,7 @@
 
 import { nextThemePref, readPref, setThemePref, useThemePref, type ThemePref } from '@/lib/theme';
 import { cn } from '@/lib/utils';
+import { colorTransition } from '@/lib/transitions';
 
 const LABEL: Record<ThemePref, string> = { system: 'System', light: 'Light', dark: 'Dark' };
 
@@ -17,7 +18,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Theme: ${LABEL[pref]}. Switch to ${LABEL[next]}`}
       className={cn(
         'inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-4 text-sm font-medium',
-        'transition-colors duration-[var(--dur-micro)] hover:border-primary hover:text-primary',
+        colorTransition,
+        'duration-[var(--dur-micro)] hover:border-primary hover:text-primary',
         className,
       )}
     >

@@ -3,6 +3,7 @@
 import { useId } from 'react';
 import { setMotionPaused, useMotionState } from '@/lib/motion';
 import { cn } from '@/lib/utils';
+import { colorTransition } from '@/lib/transitions';
 
 /**
  * Stops and restarts ongoing motion on the page (WCAG 2.2.2 pause, stop, hide).
@@ -26,7 +27,8 @@ export function PauseMotionButton({ className }: { className?: string }) {
         }}
         className={cn(
           'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium',
-          'transition-colors duration-[var(--dur-micro)]',
+          colorTransition,
+          'duration-[var(--dur-micro)]',
           paused ? 'border-primary bg-muted text-foreground' : 'border-input',
           osReduced ? 'cursor-not-allowed' : 'hover:border-primary hover:text-primary',
         )}
