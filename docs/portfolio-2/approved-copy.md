@@ -2,7 +2,7 @@
 
 **Source:** Robert, 2026-12-18. This replaces all earlier draft copy, including "Engineering digital experiences with purpose."
 **Rule:** use this wording as written. Don't rewrite it to fill space. Each section moves into `src/content/` when that section is built.
-**In code now:** hero, navigation, page title and description, section headings (`src/content/`).
+**In code now:** hero, selected work, navigation, page title and description, section headings (`src/content/`).
 
 ## Voice
 
@@ -143,6 +143,6 @@ Compared on 2026-12-18 with `public/resume.pdf` and the live site. None of these
 | "Certified" | Titles read from the certificates on 2026-12-18. Certifications: Certified MySQL Backend Developer, Certified ReactJS Framework Developer, COITB Professional Python Developer. Certificates of completion (courses): HTML & CSS Design Course, Professional JavaScript Course | Approve listing the two groups separately, with these titles |
 | Python | Answered: the certificate is dated July 2026. The live site still says pending, and the draft above calls it coursework | Approve listing it as a certification |
 | Legacy Leaders 7 | Permission to show it: **confirmed by Robert, 2026-12-18**. Contribution, from the commit history: the original redesign concept, then Our Story, process, footer, Voices, heading animation, accessibility, SEO and speed work on the shared site, built with two teammates | Which name to show: a branch renames the site to Legacy Leaders 007 |
-| Dark Horde | Built, from the code and changelog: roster, marks and shop, kill tracking, crafting, bank, raids and calendar, officer tools, record sharing between members, automated checks and release workflows. Robert wrote nearly all commits. The source repository is private | Whether version 2.1.0 is published, and whether it may be shown |
+| Dark Horde | Built, from the code and changelog: roster, marks and shop, kill tracking, crafting, bank, raids and calendar, officer tools, record sharing between members, automated checks and release workflows. Robert authored nearly all commits, with Claude listed as co-author. The source repository is private | Whether version 2.1.0 is published, and whether it may be shown |
 | Availability | Live site says open to opportunities | Still accurate? |
 | `public/resume.pdf` | The hero and navigation link to it, so it has to agree with the site | Updated file before release |
