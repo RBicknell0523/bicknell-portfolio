@@ -2,7 +2,7 @@
 
 **Source:** Robert, 2026-12-18. This replaces all earlier draft copy, including "Engineering digital experiences with purpose."
 **Rule:** use this wording as written. Don't rewrite it to fill space. Each section moves into `src/content/` when that section is built.
-**In code now:** hero, selected work, capabilities, about, navigation, page title and description, section headings (`src/content/`).
+**In code now:** hero, selected work, capabilities, about, development philosophy, navigation, page title and description, section headings (`src/content/`).
 
 ## Voice
 

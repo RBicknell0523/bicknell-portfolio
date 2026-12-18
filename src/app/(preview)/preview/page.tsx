@@ -6,6 +6,7 @@ import { SectionHead } from '@/components/layout/SectionHead';
 import { About } from '@/components/site/About';
 import { Capabilities } from '@/components/site/Capabilities';
 import { Hero } from '@/components/site/Hero';
+import { Philosophy } from '@/components/site/Philosophy';
 import { SelectedWork } from '@/components/site/SelectedWork';
 import { SiteHeader, SkipLink } from '@/components/site/SiteHeader';
 import { sections, site } from '@/content/site';
@@ -17,6 +18,7 @@ const built: Partial<Record<(typeof sections)[number]['id'], ComponentType<{ id:
   projects: SelectedWork,
   capabilities: Capabilities,
   about: About,
+  philosophy: Philosophy,
 };
 
 /** Portfolio 2.0 homepage, built section by section (Phase 03). Replaces (site)/page.tsx at release. */
@@ -36,7 +38,7 @@ export default function HomePreviewPage() {
           return Built ? (
             <Built key={id} id={id} lines={[...lines]} />
           ) : (
-            <Section key={id} id={id} labelledBy={`${id}-h`} tone="glass">
+            <Section key={id} id={id} labelledBy={`${id}-h`}>
               <SectionHead id={`${id}-h`} lines={[...lines]} />
               <p className="text-muted-foreground">Preview only: this section hasn&apos;t been built yet.</p>
             </Section>

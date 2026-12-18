@@ -50,6 +50,11 @@
 [data-reveal='trace'] [data-trace] { stroke-dasharray: 1; transition: stroke-dashoffset 1600ms var(--ease-state); }
 .motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace] { stroke-dashoffset: 1; }
 
+/* Straight segments drawn one after another: --i is the segment's place in the sequence. */
+[data-reveal='trace'] [data-trace-line] { transform-origin: 0 0; transition: transform 320ms linear calc(var(--i) * 320ms); }
+.motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace-line] { transform: scaleY(0); }
+@media (min-width: 64rem) { .motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace-line] { transform: scaleX(0); } }
+
 /* Keyword swap: inline-grid sizes to the widest word, so the line never reflows. */
 .kw { display: inline-grid; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
 /* Inactive words also fade, so tall glyphs never peek past the clip edge. */
