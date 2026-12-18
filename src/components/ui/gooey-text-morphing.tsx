@@ -29,7 +29,8 @@ export function GooeyText({
   const filterId = `gooey-threshold-${uid}`;
 
   const textsRef = React.useRef(texts);
-  textsRef.current = texts;
+  // Keep the latest texts without restarting the animation loop on inline-array re-renders.
+  React.useEffect(() => { textsRef.current = texts; }, [texts]);
 
   React.useEffect(() => {
     const texts = textsRef.current;
@@ -94,8 +95,7 @@ export function GooeyText({
 
     animate();
     return () => cancelAnimationFrame(animId);
-  // texts intentionally omitted — stored in ref to prevent restart on inline-array re-renders
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // texts intentionally omitted: stored in a ref to prevent restart on inline-array re-renders
   }, [morphTime, cooldownTime]);
 
   return (

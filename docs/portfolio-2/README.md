@@ -1,6 +1,6 @@
 # Portfolio 2.0, Phase 01: Creative direction and concept exploration
 
-**Status:** **Concept D approved by Robert on 2026-12-17**, including the obsidian and metallic copper tokens and Big Shoulders Display as the display face. Phase 01 is closed. Phase 02 (design system foundation) has not started.
+**Status:** **Concept D approved by Robert on 2026-12-17**, including the obsidian and metallic copper tokens and Big Shoulders as the display face. Phase 01 is closed. Phase 02 (design system foundation) is built and waiting for approval; see [`phase-02.md`](phase-02.md).
 **Branch:** `redesign/portfolio-2-phase-01` (local, not pushed). Production files are unchanged.
 **Source of truth:** [`../redesign-handoff/creative-direction-specification.md`](../redesign-handoff/creative-direction-specification.md) and [`../redesign-handoff/README.md`](../redesign-handoff/README.md)
 **Date:** 2026-12-17

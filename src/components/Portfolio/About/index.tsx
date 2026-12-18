@@ -158,13 +158,13 @@ const About = () => {
             </div>
             <div className='glass-card mx-auto mb-6 px-5 py-4 lg:mx-0'>
               <p className='text-foreground/75 leading-relaxed'>
-                I'm a certified full stack web developer and seven-year U.S.
+                I&apos;m a certified full stack web developer and seven-year U.S.
                 Army veteran. My military career built disciplined execution,
                 calm decision-making under pressure, and a proven record of
                 leading teams and leading high-stakes responsibilities. Now I
                 apply that same mission-focus to web development — trained in
                 front-end and back-end through ERA Academy, I build reliable,
-                responsive, and scalable applications. I'm passionate about my
+                responsive, and scalable applications. I&apos;m passionate about my
                 work, and I aim to leverage that passion with my military
                 background and my web development skills to create impactful
                 digital experiences and continue growing as a developer.

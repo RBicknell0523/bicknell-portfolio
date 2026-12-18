@@ -81,6 +81,7 @@ class WebGLRenderer {
   private canvas: HTMLCanvasElement;
   private gl: WebGL2RenderingContext;
   private program: WebGLProgram | null = null;
+  private uniforms: Record<string, WebGLUniformLocation | null> = {};
   private vs: WebGLShader | null = null;
   private fs: WebGLShader | null = null;
   private buffer: WebGLBuffer | null = null;
@@ -169,12 +170,12 @@ void main(){gl_Position=position;}`;
     const position = gl.getAttribLocation(program, "position");
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    (program as any).resolution   = gl.getUniformLocation(program, "resolution");
-    (program as any).time         = gl.getUniformLocation(program, "time");
-    (program as any).move         = gl.getUniformLocation(program, "move");
-    (program as any).touch        = gl.getUniformLocation(program, "touch");
-    (program as any).pointerCount = gl.getUniformLocation(program, "pointerCount");
-    (program as any).pointers     = gl.getUniformLocation(program, "pointers");
+    this.uniforms.resolution   = gl.getUniformLocation(program, "resolution");
+    this.uniforms.time         = gl.getUniformLocation(program, "time");
+    this.uniforms.move         = gl.getUniformLocation(program, "move");
+    this.uniforms.touch        = gl.getUniformLocation(program, "touch");
+    this.uniforms.pointerCount = gl.getUniformLocation(program, "pointerCount");
+    this.uniforms.pointers     = gl.getUniformLocation(program, "pointers");
   }
 
   render(now = 0) {
@@ -185,12 +186,12 @@ void main(){gl_Position=position;}`;
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-    gl.uniform2f((program as any).resolution, this.canvas.width, this.canvas.height);
-    gl.uniform1f((program as any).time, now * 1e-3);
-    gl.uniform2f((program as any).move, this.mouseMove[0], this.mouseMove[1]);
-    gl.uniform2f((program as any).touch, this.mouseCoords[0], this.mouseCoords[1]);
-    gl.uniform1i((program as any).pointerCount, this.nbrOfPointers);
-    gl.uniform2fv((program as any).pointers, this.pointerCoords);
+    gl.uniform2f(this.uniforms.resolution, this.canvas.width, this.canvas.height);
+    gl.uniform1f(this.uniforms.time, now * 1e-3);
+    gl.uniform2f(this.uniforms.move, this.mouseMove[0], this.mouseMove[1]);
+    gl.uniform2f(this.uniforms.touch, this.mouseCoords[0], this.mouseCoords[1]);
+    gl.uniform1i(this.uniforms.pointerCount, this.nbrOfPointers);
+    gl.uniform2fv(this.uniforms.pointers, this.pointerCoords);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 }
