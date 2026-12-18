@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import { MobileTextCycler } from "@/components/ui/mobile-text-cycler";
 
@@ -98,10 +98,10 @@ void main(){gl_Position=position;}`;
 
   private readonly vertices = [-1, 1, -1, -1, 1, 1, 1, -1];
 
-  constructor(canvas: HTMLCanvasElement, scale: number) {
+  constructor(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, scale: number) {
     this.canvas = canvas;
     this.scale = scale;
-    this.gl = canvas.getContext("webgl2")!;
+    this.gl = gl;
     this.shaderSource = defaultShaderSource;
   }
 
@@ -145,10 +145,14 @@ void main(){gl_Position=position;}`;
     }
   }
 
-  setup() {
+  /** Compiles and links the shaders. Returns false if the GPU can't run them. */
+  setup(): boolean {
     const { gl } = this;
-    this.vs = gl.createShader(gl.VERTEX_SHADER)!;
-    this.fs = gl.createShader(gl.FRAGMENT_SHADER)!;
+    const vs = gl.createShader(gl.VERTEX_SHADER);
+    const fs = gl.createShader(gl.FRAGMENT_SHADER);
+    if (!vs || !fs) return false;
+    this.vs = vs;
+    this.fs = fs;
     this.compile(this.vs, this.vertexSrc);
     this.compile(this.fs, this.shaderSource);
     this.program = gl.createProgram()!;
@@ -157,7 +161,9 @@ void main(){gl_Position=position;}`;
     gl.linkProgram(this.program);
     if (!gl.getProgramParameter(this.program, gl.LINK_STATUS)) {
       console.error(gl.getProgramInfoLog(this.program));
+      return false;
     }
+    return true;
   }
 
   init() {
@@ -249,8 +255,14 @@ class PointerHandler {
 
 // ─── Hook ────────────────────────────────────────────────────────────────────
 
+/**
+ * Runs the WebGL2 shader on desktop. Returns `failed: true` when WebGL2 is unavailable
+ * (disabled, blocklisted GPU, old browser), the shaders can't compile, or the context is
+ * lost; the hero then shows the static gradient instead. Content never depends on it.
+ */
 function useShaderBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [failed, setFailed] = useState(false);
   const rafRef = useRef<number | null>(null);
   const rendererRef = useRef<WebGLRenderer | null>(null);
   const pointersRef = useRef<PointerHandler | null>(null);
@@ -286,17 +298,50 @@ function useShaderBackground() {
       r.render(now);
     };
 
-    rendererRef.current = new WebGLRenderer(canvas, dpr);
-    pointersRef.current = new PointerHandler(canvas, dpr);
+    let gl: WebGL2RenderingContext | null = null;
+    try {
+      gl = canvas.getContext("webgl2");
+    } catch {
+      gl = null;
+    }
+    if (!gl) {
+      setFailed(true);
+      return;
+    }
 
-    rendererRef.current.setup();
-    rendererRef.current.init();
+    const renderer = new WebGLRenderer(canvas, gl, dpr);
+    let ready = false;
+    try {
+      ready = renderer.setup();
+      if (ready) renderer.init();
+    } catch (err) {
+      console.error("Shader background unavailable:", err);
+      ready = false;
+    }
+    if (!ready) {
+      renderer.reset();
+      setFailed(true);
+      return;
+    }
+
+    rendererRef.current = renderer;
+    pointersRef.current = new PointerHandler(canvas, dpr);
     resize();
     rafRef.current = requestAnimationFrame(loop);
 
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+      rendererRef.current = null;
+      setFailed(true);
+    };
+
+    canvas.addEventListener("webglcontextlost", onContextLost);
     window.addEventListener("resize", resize);
     window.visualViewport?.addEventListener("resize", resize);
     return () => {
+      canvas.removeEventListener("webglcontextlost", onContextLost);
       window.removeEventListener("resize", resize);
       window.visualViewport?.removeEventListener("resize", resize);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
@@ -304,7 +349,7 @@ function useShaderBackground() {
     };
   }, []);
 
-  return canvasRef;
+  return { canvasRef, failed };
 }
 
 // ─── Component ───────────────────────────────────────────────────────────────
@@ -317,19 +362,19 @@ const AnimatedShaderHero: React.FC<HeroProps> = ({
   buttons,
   className = "",
 }) => {
-  const canvasRef = useShaderBackground();
+  const { canvasRef, failed: shaderFailed } = useShaderBackground();
 
   return (
     <div id="hero" className={`relative w-full min-h-[100svh] ${className}`}>
       {/* Desktop: WebGL shader animation */}
       <canvas
         ref={canvasRef}
-        className="hidden md:block fixed inset-0 w-full h-full touch-none"
+        className={`${shaderFailed ? "hidden" : "hidden md:block"} fixed inset-0 w-full h-full touch-none`}
         style={{ zIndex: -1 }}
       />
-      {/* Mobile: animated gradient background */}
+      {/* Mobile, or desktop without WebGL2: animated gradient background */}
       <div
-        className="md:hidden fixed inset-0 animate-gradient-bg"
+        className={`${shaderFailed ? "" : "md:hidden "}fixed inset-0 animate-gradient-bg`}
         style={{ zIndex: -1, background: "linear-gradient(-45deg, #090909, #1a0800, #000d1a, #0d0018, #150a00)" }}
       />
 
