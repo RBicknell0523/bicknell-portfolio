@@ -12,13 +12,31 @@
 /* Hero background: the static glow shows until the ribbons can draw, and again if they stop. */
 [data-ribbons-glow] {
   background:
-    radial-gradient(42% 55% at 68% 46%, rgba(var(--graphic-accent), .55), transparent 70%),
-    radial-gradient(30% 30% at 80% 30%, rgba(var(--graphic-hi), .25), transparent 70%);
+    radial-gradient(var(--glow-size, 70% 22%) at var(--glow-at, 70% 90%), rgba(var(--graphic-accent), .55), transparent 70%),
+    radial-gradient(30% 30% at 86% var(--glow-top, 100%), rgba(var(--graphic-hi), .25), transparent 70%);
   transition: opacity 600ms var(--ease-state);
+}
+/* Small text over the ribbons: a soft clearing in the page color, sized by the text itself, with no edge to see. */
+[data-clearing] { position: relative; }
+[data-clearing]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -5rem calc(-1 * var(--spacing-gutter));
+  background: linear-gradient(transparent, rgba(var(--graphic-base), .5) 2.5rem, rgba(var(--graphic-base), .91) 5rem calc(100% - 5rem), rgba(var(--graphic-base), .5) calc(100% - 2.5rem), transparent);
+  pointer-events: none;
+}
+/* Wider than the text: fade sideways too, or the clearing would end in a straight line. */
+@media (width >= 35rem) {
+  [data-clearing]::before {
+    inset: -5rem -9rem -5rem -6rem;
+    background: radial-gradient(closest-side, rgba(var(--graphic-base), .86) 30%, rgba(var(--graphic-base), .74) 50%, rgba(var(--graphic-base), .4) 70%, rgba(var(--graphic-base), .12) 88%, transparent);
+  }
 }
 /* Warm light behind the ribbons only, so it never lowers the contrast of the text. */
 [data-hero] { background-image: radial-gradient(80% 7rem at 75% calc(100% - 6.5rem), var(--hero-wash), transparent); }
 @media (width >= 64rem) {
+  [data-ribbons-glow] { --glow-size: 42% 50%; --glow-at: 76% 46%; --glow-top: 30%; }
   [data-hero] { background-image: radial-gradient(54% 48% at 82% 50%, var(--hero-wash), transparent); }
 }
 [data-ribbons] canvas { opacity: 0; transition: opacity 1350ms var(--ease-arrive); }

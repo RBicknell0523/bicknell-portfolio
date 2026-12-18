@@ -200,13 +200,20 @@ test.describe('layout', () => {
           scroll: document.documentElement.scrollWidth,
           client: document.documentElement.clientWidth,
           copyRight: Math.max(...copy),
+          hero: document.querySelector('[data-hero]')!.getBoundingClientRect().toJSON(),
           ribbons: document.querySelector('[data-ribbons]')!.getBoundingClientRect().toJSON(),
         };
       });
       expect(r.scroll).toBeLessThanOrEqual(r.client);
       expect(r.copyRight).toBeLessThanOrEqual(width);
-      // Side by side: text may only touch the first tenth of the ribbons, where the shader has faded out.
-      if (width >= 1024) expect(r.copyRight).toBeLessThanOrEqual(r.ribbons.left + r.ribbons.width * 0.1);
+      // The ribbons are the hero's environment: full height, behind the text, 75 to 85% of a desktop screen.
+      expect(r.ribbons.height).toBe(r.hero.height);
+      expect(r.ribbons.right).toBeGreaterThanOrEqual(r.client);
+      expect(r.ribbons.left).toBeLessThan(r.copyRight);
+      if (width >= 1024) {
+        expect(r.ribbons.width / r.client).toBeGreaterThanOrEqual(0.75);
+        expect(r.ribbons.width / r.client).toBeLessThanOrEqual(0.85);
+      } else expect(r.ribbons.width).toBe(r.client);
     });
   }
 });
@@ -355,6 +362,107 @@ test.describe('ribbons and motion', () => {
     await call('restoreContext');
     await expect.poll(() => ribbonState(page)).toBe('ready');
   });
+});
+
+// The ribbons run behind the text and never stop changing, so contrast is measured on the drawn pixels:
+// the worst pixel behind each text, at moments spread over several minutes, with the pointer in different places.
+test.describe('text stays readable over the ribbons', () => {
+  for (const theme of THEMES) {
+    for (const viewport of [PHONE, DESKTOP]) {
+      test(`worst contrast behind hero text (${theme}, ${viewport.width}px)`, async ({ page, browserName }) => {
+        test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
+        test.setTimeout(120_000);
+        await page.addInitScript(() => {
+          const gl = WebGLRenderingContext.prototype;
+          const { getUniformLocation, uniform1f } = gl;
+          let time: WebGLUniformLocation | null = null;
+          gl.getUniformLocation = function (program, name) {
+            const location = getUniformLocation.call(this, program, name);
+            if (name === 't') time = location;
+            return location;
+          };
+          gl.uniform1f = function (location, value) {
+            uniform1f.call(this, location, location === time ? ((window as unknown as { at?: number }).at ?? value) : value);
+          };
+        });
+        await page.setViewportSize(viewport);
+        await page.emulateMedia({ colorScheme: theme });
+        await page.goto(PREVIEW);
+        test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+        await expect.poll(() => ribbonState(page)).toBe('ready');
+        await page.waitForTimeout(1800); // entrance and fade-in
+        const texts = await page.evaluate(() => {
+          const dark = getComputedStyle(document.documentElement);
+          const found = [...document.querySelectorAll<HTMLElement>('header a, header button, [data-hero] p, h1 > span:not(.sr-only):not(.kw), .kw > [data-active]')]
+            .filter((el) => el.offsetWidth > 1 && el.checkVisibility())
+            .map((el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              const { x, y, width, height } = range.getBoundingClientRect();
+              const metal = el.classList.contains('text-metal');
+              return {
+                name: el.textContent!.trim().slice(0, 24),
+                box: { x, y, width, height },
+                large: !!el.closest('h1'),
+                // The copper word is a gradient: its average stop stands for it.
+                colors: metal ? ['--cu-1', '--cu-2'].map((v) => dark.getPropertyValue(v).trim()) : [getComputedStyle(el).color],
+              };
+            });
+          const style = document.createElement('style');
+          style.textContent = 'header *, [data-hero] a, [data-hero] button, h1, h1 *, [data-hero] p { visibility: hidden !important } [data-clearing]::before { visibility: visible !important }';
+          document.head.append(style);
+          return found;
+        });
+        expect(texts.length).toBeGreaterThan(4);
+        const worst: Record<string, number> = {};
+        for (const [i, at] of [6, 14, 23, 35, 50, 68, 90, 115, 150, 190, 240, 300].entries()) {
+          await page.mouse.move(viewport.width * [0.1, 0.5, 0.95][i % 3], viewport.height * [0.2, 0.8, 0.5, 0.05][i % 4]);
+          await page.evaluate((t) => ((window as unknown as { at: number }).at = t), at);
+          const before = await frames(page);
+          await expect.poll(() => frames(page)).toBeGreaterThan(before + 12); // the pointer eases in
+          const png = (await page.screenshot()).toString('base64');
+          const ratios = await page.evaluate(
+            async ({ png, texts }) => {
+              const image = new Image();
+              image.src = `data:image/png;base64,${png}`;
+              await image.decode();
+              const canvas = document.createElement('canvas');
+              canvas.width = image.width;
+              canvas.height = image.height;
+              const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+              ctx.drawImage(image, 0, 0);
+              const luminance = (c: ArrayLike<number>, o = 0) =>
+                [0.2126, 0.7152, 0.0722].reduce((sum, weight, k) => {
+                  const v = c[o + k] / 255;
+                  return sum + weight * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+                }, 0);
+              const swatch = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+              const parse = (color: string) => {
+                swatch.fillStyle = color;
+                swatch.fillRect(0, 0, 1, 1);
+                return luminance(swatch.getImageData(0, 0, 1, 1).data);
+              };
+              return texts.map(({ box, colors }) => {
+                const { data } = ctx.getImageData(box.x, box.y, box.width, box.height);
+                const inks = colors.map(parse);
+                let low = 21;
+                for (let o = 0; o < data.length; o += 16) {
+                  const behind = luminance(data, o);
+                  const ratio = inks.reduce((sum, ink) => sum + (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05), 0) / inks.length;
+                  low = Math.min(low, ratio);
+                }
+                return low;
+              });
+            },
+            { png, texts },
+          );
+          ratios.forEach((ratio, k) => (worst[texts[k].name] = Math.min(worst[texts[k].name] ?? 21, ratio)));
+        }
+        test.info().annotations.push({ type: 'contrast', description: JSON.stringify(worst) });
+        for (const { name, large } of texts) expect.soft(worst[name], name).toBeGreaterThanOrEqual(large ? 3 : 4.5);
+      });
+    }
+  }
 });
 
 test.describe('robustness and speed', () => {
