@@ -39,6 +39,8 @@
   --cu-2: #e2a576;
   --cu-3: #fbe4cd;
   --cu-4: #c98b5e;
+  /* Button highlight. Dark labels (#060608) on every button stop: lowest is cu-1, 4.81. */
+  --cu-btn-hi: #fbe4cd;
   --glass: linear-gradient(118deg, rgb(170 180 210 / .05) 0%, transparent 32%, transparent 68%, rgb(170 180 210 / .035) 100%);
 }
 
@@ -61,11 +63,14 @@
   --graphic-base: 245, 242, 237;
   --graphic-accent: 156, 90, 53;
   --graphic-hi: 74, 36, 16;
-  /* Every stop at least 3.67 on paper (large text). Button stops at least 5.35 with white. */
+  /* Display ramp (--metal): lowest stop cu-3 is 3.67 on paper and 4.10 on white, so metal TEXT is
+     large-only (24px+, or 18.66px+ bold). Buttons use --metal-button instead (see below). */
   --cu-1: #4a2410;
   --cu-2: #9c5a35;
   --cu-3: #b06d45;
   --cu-4: #6b3519;
+  /* Button highlight. White labels on every button stop: lowest is this one, 5.10 (cu-2 5.35). */
+  --cu-btn-hi: #a05d37;
   --glass: none;
 }
 
@@ -93,11 +98,14 @@
     --graphic-base: 245, 242, 237;
     --graphic-accent: 156, 90, 53;
     --graphic-hi: 74, 36, 16;
-    /* Every stop at least 3.67 on paper (large text). Button stops at least 5.35 with white. */
+    /* Display ramp (--metal): lowest stop cu-3 is 3.67 on paper and 4.10 on white, so metal TEXT is
+     large-only (24px+, or 18.66px+ bold). Buttons use --metal-button instead (see below). */
     --cu-1: #4a2410;
     --cu-2: #9c5a35;
     --cu-3: #b06d45;
     --cu-4: #6b3519;
+    /* Button highlight. White labels on every button stop: lowest is this one, 5.10 (cu-2 5.35). */
+    --cu-btn-hi: #a05d37;
     --glass: none;
   }
 }
@@ -105,7 +113,10 @@
 /* Derived per theme scope, so a nested [data-theme] panel computes its own ramp. */
 :root,
 [data-theme] {
+  /* Display type only (large text, 3:1). */
   --metal: linear-gradient(100deg, var(--cu-1) 0%, var(--cu-2) 24%, var(--cu-3) 40%, var(--cu-1) 47%, var(--cu-2) 68%, var(--cu-4) 84%, var(--cu-1) 100%);
+  /* Buttons (normal-size labels, 4.5:1 at every stop and every hover frame). Same shape, capped highlight. */
+  --metal-button: linear-gradient(100deg, var(--cu-1) 0%, var(--cu-2) 24%, var(--cu-btn-hi) 40%, var(--cu-1) 47%, var(--cu-2) 68%, var(--cu-4) 84%, var(--cu-1) 100%);
   /* shadcn aliases */
   --card-foreground: var(--foreground);
   --popover: var(--card);
@@ -200,7 +211,8 @@
   @media (width >= 64rem) { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
 }
 
-/* Polished copper text. Apply to the words themselves, never to a parent of clipped children. */
+/* Polished copper text. Large text only: 24px+ (or 18.66px+ bold), because the ramp's lowest stop
+   is 3:1-grade in light mode. Apply to the words themselves, never to a parent of clipped children. */
 @utility text-metal {
   background: var(--metal);
   background-size: 220% 100%;
@@ -213,7 +225,7 @@
 
 /* Brushed copper button fill; light slides across on hover. */
 @utility btn-metal {
-  background: var(--metal);
+  background: var(--metal-button);
   background-size: 220% 100%;
   background-position: 70% 0;
   color: var(--primary-foreground);
