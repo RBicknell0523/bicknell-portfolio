@@ -10,6 +10,7 @@
 */
 @import 'tailwindcss';
 @import './motion.css';
+@import './site.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -158,6 +159,9 @@
   /* Type scale (spec 2.3). Hero 40 to 112px, section 32 to 72px, project 24 to 44px. */
   --text-hero: clamp(2.5rem, 7.8vw, 7rem);
   --text-hero--line-height: .86;
+  /* Hero headline set on four short lines: 68px on a 320px phone, 112px on desktop. */
+  --text-hero-stacked: clamp(4.25rem, 5vw + 3.25rem, 7rem);
+  --text-hero-stacked--line-height: .86;
   --text-section: clamp(2rem, 5vw, 4.5rem);
   --text-section--line-height: .9;
   --text-project: clamp(1.5rem, 3vw, 2.75rem);

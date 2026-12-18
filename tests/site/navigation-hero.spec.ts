@@ -1,0 +1,353 @@
+import { expect, test, type Page } from '@playwright/test';
+import { hero } from '../../src/content/hero';
+import { navigation, sections, site } from '../../src/content/site';
+import { contrast, failHydration, heroOpacity, nextStop, PREVIEW, revealAll, rgb, runAxe, seedStorage, tabStops, THEMES, WIDTHS } from '../helpers';
+
+/* Phase 03A: navigation and hero. Requirement numbers are from docs/portfolio-2/phase-03-requirements.md. */
+
+const PHONE = { width: 390, height: 844 };
+const DESKTOP = { width: 1440, height: 900 };
+const menuButton = (page: Page) => page.locator('summary', { hasText: 'Menu' });
+const menuOpen = (page: Page) => page.evaluate(() => document.querySelector('details')!.open);
+const ribbonState = (page: Page) => page.locator('[data-ribbons]').getAttribute('data-ribbons');
+const frames = (page: Page) => page.evaluate(() => Number(document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.dataset.frame ?? 0));
+const hasWebGL = (page: Page) => page.evaluate(() => !!document.createElement('canvas').getContext('webgl'));
+
+test.describe('content', () => {
+  test('approved wording, one h1, no skipped heading levels (S1, S4)', async ({ page }) => {
+    await page.goto(PREVIEW);
+    await expect(page).toHaveTitle(site.title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+      'Driven by curiosity. Built with purpose, precision, intention, and care.',
+    );
+    await expect(page.getByText(hero.intro)).toBeVisible();
+    await expect(page.getByText(hero.identity)).toBeVisible();
+    const levels = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => Number(h.tagName[1])));
+    expect(levels.filter((l) => l === 1)).toHaveLength(1);
+    levels.slice(1).forEach((l, i) => expect(l - levels[i]).toBeLessThanOrEqual(1));
+  });
+
+  test('résumé link works and downloads with a readable file name', async ({ page, request }) => {
+    await page.goto(PREVIEW);
+    const link = page.getByRole('link', { name: hero.secondary.label });
+    await expect(link).toHaveAttribute('download', hero.secondary.fileName);
+    const res = await request.get(hero.secondary.href);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('pdf');
+  });
+
+  test('no console errors', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('accessibility', () => {
+  for (const theme of THEMES) {
+    for (const viewport of [PHONE, DESKTOP]) {
+      test(`axe: no violations (${theme}, ${viewport.width}px) (B3)`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await seedStorage(page, 'localStorage', 'theme', theme);
+        await page.goto(PREVIEW);
+        await revealAll(page);
+        expect(await runAxe(page)).toEqual([]);
+        if (viewport === PHONE) {
+          await menuButton(page).click();
+          expect(await runAxe(page), 'with the menu open').toEqual([]);
+        }
+      });
+
+      test(`every keyboard stop shows a real outline (${theme}, ${viewport.width}px) (B4)`, async ({ page, browserName }) => {
+        await page.setViewportSize(viewport);
+        await seedStorage(page, 'localStorage', 'theme', theme);
+        await page.goto(PREVIEW);
+        const stops = await tabStops(page, 40, browserName);
+        expect(stops.length).toBeGreaterThan(viewport === PHONE ? 4 : 9);
+        for (const s of stops) {
+          expect.soft(s.outlineStyle, s.name).not.toBe('none');
+          expect.soft(s.outlineWidth, s.name).toBeGreaterThanOrEqual(2);
+          expect.soft(contrast(rgb(s.outlineColor), rgb(s.bg)), `${s.name} outline`).toBeGreaterThanOrEqual(3);
+        }
+      });
+    }
+  }
+
+  test('skip link is the first stop and moves focus to the main content (S3)', async ({ page, browserName }) => {
+    await page.goto(PREVIEW);
+    await nextStop(page, 0, browserName);
+    const skip = page.getByRole('link', { name: 'Skip to main content' });
+    await expect(skip).toBeFocused();
+    expect((await skip.boundingBox())!.height).toBeGreaterThan(24); // visible once focused
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toBeFocused();
+  });
+
+  test('targets are at least 24 by 24px, menu included (B7)', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto(PREVIEW);
+    await menuButton(page).click();
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('a[href], button, summary')]
+        .filter((el) => !el.classList.contains('sr-only') && el.checkVisibility())
+        .filter((el) => el.getBoundingClientRect().width < 24 || el.getBoundingClientRect().height < 24)
+        .map((el) => el.textContent),
+    );
+    expect(small).toEqual([]);
+  });
+
+  // 1280x720 at 100%, 150%, 200% and 400% zoom, plus a narrow tall window (B5).
+  for (const [width, height] of [[1280, 720], [853, 480], [640, 360], [320, 180], [800, 900]]) {
+    test(`focus is never hidden under the header (${width}x${height}) (B5)`, async ({ page, browserName }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(PREVIEW);
+      const header = await page.evaluate(() => {
+        const h = document.querySelector('header')!;
+        return getComputedStyle(h).position === 'sticky' ? h.getBoundingClientRect().height : 0;
+      });
+      const inHero = (await tabStops(page, 40, browserName)).filter((s) => /Explore|Download|Pause/.test(s.name));
+      expect(inHero).toHaveLength(3);
+      for (const s of inHero) expect.soft(s.box.top, s.name).toBeGreaterThanOrEqual(header - 0.5);
+    });
+  }
+});
+
+test.describe('navigation', () => {
+  test('desktop links land with their heading visible below the header (S5)', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    await expect(nav.getByRole('link')).toHaveText(navigation.map((n) => n.label));
+    for (const { label, href } of navigation.filter((n) => n.href.startsWith('#'))) {
+      await nav.getByRole('link', { name: label }).click();
+      const id = href.slice(1);
+      await expect(page.locator(`#${id}-h`)).toBeInViewport();
+      const gap = await page.evaluate((h) => document.getElementById(h)!.getBoundingClientRect().top - document.querySelector('header')!.getBoundingClientRect().bottom, `${id}-h`);
+      expect(gap, label).toBeGreaterThanOrEqual(0);
+    }
+    expect(sections.map((s) => `#${s.id}`)).toEqual(expect.arrayContaining(['#projects', '#about', '#contact']));
+  });
+
+  test('phone menu: keyboard open, Escape closes and returns focus (H3)', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    await menuButton(page).focus();
+    await page.keyboard.press('Enter');
+    expect(await menuOpen(page)).toBe(true);
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    await expect(nav.getByRole('link')).toHaveText(navigation.map((n) => n.label));
+    await nav.getByRole('link', { name: 'About' }).focus();
+    await page.keyboard.press('Escape');
+    expect(await menuOpen(page)).toBe(false);
+    await expect(menuButton(page)).toBeFocused();
+  });
+
+  test('phone menu closes after a link, a tap outside, and tabbing past the end (H3)', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+
+    await menuButton(page).click();
+    await nav.getByRole('link', { name: 'Contact' }).click();
+    expect(await menuOpen(page)).toBe(false);
+    await expect(page.locator('#contact-h')).toBeInViewport();
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await menuButton(page).click();
+    await page.mouse.click(195, 800);
+    expect(await menuOpen(page)).toBe(false);
+
+    await menuButton(page).click();
+    await nav.getByRole('button', { name: /^Theme/ }).focus();
+    await page.keyboard.press('Tab');
+    expect(await menuOpen(page)).toBe(false);
+  });
+
+  test('theme switch works from the phone menu without closing it (H4)', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    await menuButton(page).click();
+    await page.getByRole('button', { name: 'Theme: System. Switch to Light' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.getByRole('button', { name: 'Theme: Light. Switch to Dark' })).toBeVisible();
+  });
+
+  test('header surface appears on scroll without changing size (H2)', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    const surface = page.locator('[data-header-surface]');
+    const height = () => page.evaluate(() => document.querySelector('header')!.getBoundingClientRect().height);
+    const before = await height();
+    await expect(surface).toHaveCSS('opacity', '0');
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await expect(surface).toHaveCSS('opacity', '1');
+    expect(await height()).toBe(before);
+  });
+});
+
+test.describe('layout', () => {
+  for (const width of WIDTHS) {
+    test(`hero fits with no sideways scroll at ${width}px (B8)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(PREVIEW);
+      await page.evaluate(() => document.fonts.ready);
+      const r = await page.evaluate(() => {
+        const right = (el: Element) => el.getBoundingClientRect().right;
+        const copy = [...document.querySelectorAll('h1 span, .kw > span, #hero-h ~ p, #hero-h ~ div a')].map(right);
+        return {
+          scroll: document.documentElement.scrollWidth,
+          client: document.documentElement.clientWidth,
+          copyRight: Math.max(...copy),
+          ribbons: document.querySelector('[data-ribbons]')!.getBoundingClientRect().toJSON(),
+        };
+      });
+      expect(r.scroll).toBeLessThanOrEqual(r.client);
+      expect(r.copyRight).toBeLessThanOrEqual(width);
+      // Side by side: text may only touch the first tenth of the ribbons, where the shader has faded out.
+      if (width >= 1024) expect(r.copyRight).toBeLessThanOrEqual(r.ribbons.left + r.ribbons.width * 0.1);
+    });
+  }
+});
+
+test.describe('ribbons and motion', () => {
+  test('ribbons move, freeze when paused, and resume (B9)', async ({ page }) => {
+    await page.goto(PREVIEW);
+    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    const start = await frames(page);
+    await expect.poll(() => frames(page)).toBeGreaterThan(start + 2);
+
+    const pause = page.getByRole('button', { name: 'Pause motion' });
+    await pause.click();
+    await expect(pause).toHaveAttribute('aria-pressed', 'true');
+    const frozen = await frames(page);
+    const word = await page.locator('.kw > [data-active]').textContent();
+    await page.waitForTimeout(3200); // longer than one keyword swap
+    expect(await frames(page)).toBe(frozen);
+    expect(await page.locator('.kw > [data-active]').textContent()).toBe(word);
+
+    await pause.click();
+    await expect.poll(() => frames(page)).toBeGreaterThan(frozen);
+  });
+
+  test('ribbons stop drawing when scrolled out of view', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(PREVIEW);
+    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(400);
+    const away = await frames(page);
+    await page.waitForTimeout(600);
+    expect(await frames(page)).toBe(away);
+  });
+
+  test('reduced motion: one still frame, first word only (B9, M2)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(PREVIEW);
+    if (await hasWebGL(page)) {
+      await expect.poll(() => ribbonState(page)).toBe('ready');
+      await expect.poll(() => frames(page)).toBeGreaterThan(0);
+    }
+    await page.waitForTimeout(300);
+    const still = await frames(page);
+    await page.waitForTimeout(3000);
+    expect(await frames(page)).toBe(still);
+    await expect(page.locator('.kw > [data-active]')).toHaveText('purpose.');
+  });
+
+  test('static glow stays when WebGL is missing (M2)', async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        return type.includes('webgl') ? null : (original as (...a: unknown[]) => RenderingContext | null).call(this, type, ...rest);
+      } as typeof original;
+    });
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(PREVIEW);
+    await expect.poll(() => ribbonState(page)).toBe('fallback');
+    await expect(page.locator('[data-ribbons-glow]')).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-ribbons] canvas')).toHaveCSS('opacity', '0');
+    expect(errors).toEqual([]);
+  });
+
+  test('static glow stays when the shader fails (M2)', async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = WebGLRenderingContext.prototype.shaderSource;
+      WebGLRenderingContext.prototype.shaderSource = function (shader, source) {
+        return original.call(this, shader, `${source}\n#error forced test failure\n`);
+      };
+    });
+    await page.goto(PREVIEW);
+    await expect.poll(() => ribbonState(page)).toBe('fallback');
+    await expect(page.locator('[data-ribbons-glow]')).toHaveCSS('opacity', '1');
+  });
+
+  test('static glow returns if the graphics context is lost, and ribbons recover (M2)', async ({ page }) => {
+    await page.goto(PREVIEW);
+    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    const call = (method: 'loseContext' | 'restoreContext') =>
+      page.evaluate((m) => {
+        const w = window as unknown as { lose?: WEBGL_lose_context };
+        // Kept from before the loss: a lost context no longer hands out extensions.
+        w.lose ??= document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.getContext('webgl')!.getExtension('WEBGL_lose_context')!;
+        w.lose[m]();
+      }, method);
+    await call('loseContext');
+    await expect.poll(() => ribbonState(page)).toBe('fallback');
+    await call('restoreContext');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+  });
+});
+
+test.describe('robustness and speed', () => {
+  test.describe('JavaScript off', () => {
+    test.use({ javaScriptEnabled: false });
+    test('everything is readable, the header is solid, and the menu opens (B1)', async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      await page.goto(PREVIEW);
+      await expect(page.getByText(hero.intro)).toBeVisible();
+      for (const { id } of sections) await expect(page.locator(`#${id}-h`)).toBeVisible();
+      await expect(page.locator('[data-header-surface]')).toHaveCSS('opacity', '1');
+      await menuButton(page).click();
+      await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work' })).toBeVisible();
+    });
+  });
+
+  test('failed hydration: copy visible, header turns solid, menu still opens (B2)', async ({ page }) => {
+    await failHydration(page);
+    await page.setViewportSize(PHONE);
+    await page.goto(PREVIEW);
+    await expect.poll(() => heroOpacity(page), { timeout: 4500 }).toBe(1);
+    await expect(page.locator('[data-header-surface]')).toHaveCSS('opacity', '1');
+    await menuButton(page).click();
+    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work' })).toBeVisible();
+  });
+
+  for (const viewport of [PHONE, DESKTOP]) {
+    test(`largest paint is hero text and nothing shifts (${viewport.width}px) (M2)`, async ({ page, browserName }) => {
+      test.skip(browserName !== 'chromium', 'LCP and layout-shift entries are Chromium-only');
+      await page.setViewportSize(viewport);
+      await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(3200); // includes one keyword swap
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(300);
+      const r = await page.evaluate(
+        () =>
+          new Promise<{ lcp: string; cls: number }>((resolve) => {
+            let lcp = '';
+            let cls = 0;
+            new PerformanceObserver((l) => l.getEntries().forEach((e) => (lcp = (e as unknown as { element?: Element }).element?.tagName ?? ''))).observe({ type: 'largest-contentful-paint', buffered: true });
+            new PerformanceObserver((l) => l.getEntries().forEach((e) => (cls += (e as unknown as { value: number }).value))).observe({ type: 'layout-shift', buffered: true });
+            setTimeout(() => resolve({ lcp, cls }), 200);
+          }),
+      );
+      expect(r.lcp).toMatch(/^(H1|P|SPAN)$/);
+      expect(r.cls).toBeLessThanOrEqual(0.1);
+    });
+  }
+});

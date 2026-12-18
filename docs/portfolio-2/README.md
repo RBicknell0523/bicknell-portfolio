@@ -336,7 +336,7 @@ All of these were built in the prototypes unless marked otherwise. "Verified" me
    - client permission (LL7)
    - public screenshots
 3. **Warriors Blood Coffee:** what was your individual role, and is there a screenshot or live link? The repository sits under a teammate's account.
-4. **Hero copy:** approve "Engineering digital experiences with purpose." and the keywords purpose, precision, creativity and intention?
+4. **Hero copy:** answered 2026-12-18. Robert replaced the draft with "Driven by curiosity. Built with purpose." See [approved-copy.md](approved-copy.md).
 5. **Identity label:** the spec writes it in uppercase with an em dash. The prototypes use "Robert Bicknell, full-stack developer" in sentence case for readability. Which do you prefer?
 6. **Logo:** is there an existing RB vector mark, or should Phase 02 include designing one?
 7. **Headshot:** is the monochrome + copper treatment in Concept A acceptable?

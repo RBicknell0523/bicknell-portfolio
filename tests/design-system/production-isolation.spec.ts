@@ -74,7 +74,7 @@ function expectControlStyleClose(actual: ControlStyle, expected: ControlStyle) {
   if (expected.radius === 'full') expect(actual.radius, `${where} radius`).toBe('full');
   else expect(Math.abs((actual.radius as number) - expected.radius), `${where} radius`).toBeLessThanOrEqual(0.5);
 }
-import { DS } from '../helpers';
+import { DS, PREVIEW } from '../helpers';
 
 /*
   The live homepage must keep its own styles, fonts and behaviour while Phase 02 lives on the
@@ -104,7 +104,7 @@ test.describe('production isolation', () => {
 
   // Mobile LCP: a separate stylesheet costs an extra round trip before anything can paint
   // (experimental.inlineCss in next.config.js, report section 25).
-  for (const path of ['/', '/design-system']) {
+  for (const path of ['/', DS, PREVIEW]) {
     test(`styles arrive inside the page, with no render-blocking stylesheet: ${path}`, async ({ request }) => {
       const html = await (await request.get(path)).text();
       const head = html.slice(0, html.indexOf('</head>'));
@@ -215,18 +215,20 @@ test.describe('production isolation', () => {
     });
   }
 
-  test('design-system route is served when the preview flag is on', async ({ page }) => {
-    const res = await page.goto(DS);
-    expect(res?.status()).toBe(200);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-  });
+  for (const path of [DS, PREVIEW]) {
+    test(`preview route is served but not indexed when the flag is on: ${path}`, async ({ page }) => {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    });
+  }
 });
 
 test.describe('production build without the preview flag @flag-off', () => {
-  test('design-system returns 404 and the homepage still works', async ({ request }) => {
-    expect((await request.get(DS)).status()).toBe(404);
+  test('preview routes return 404 and the homepage still works', async ({ request }) => {
+    for (const path of [DS, PREVIEW]) expect((await request.get(path)).status(), path).toBe(404);
     const home = await request.get('/');
     expect(home.status()).toBe(200);
-    expect(await home.text()).not.toContain('Portfolio 2.0 design system');
+    expect(await home.text()).not.toMatch(/Portfolio 2\.0 design system|Driven by/);
   });
 });

@@ -21,6 +21,7 @@ The web server is `next start` on port 3100 (override with `E2E_PORT`). It reuse
 | Folder | Runs in | Covers |
 |---|---|---|
 | `tests/design-system/` | Chromium, Firefox, WebKit | Theme, motion, progressive enhancement (no JS, failed or late hydration, blocked storage), accessibility (axe, focus outlines, forced colours, zoom), rendered contrast, responsive grid and CLS, isolation of the live homepage |
+| `tests/site/` | Chromium, Firefox, WebKit | The new homepage on `/preview`: navigation, phone menu, hero, copper ribbons and their fallbacks |
 | `tests/api/` | Chromium project only | `/api/contact` over HTTP, **invalid payloads only** (a valid payload would send real mail) |
 | `tests/unit/` | Chromium project only (Node) | `src/lib/contact.ts` with a fake sender and Nodemailer `jsonTransport` (no network) |
 | `tests/helpers.ts` | | Shared widths, storage blocking, hydration failure, colour maths |

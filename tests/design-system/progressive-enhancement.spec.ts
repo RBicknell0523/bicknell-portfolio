@@ -108,7 +108,7 @@ test.describe('JavaScript disabled', () => {
   test('all content is visible and readable', async ({ page }) => {
     await page.goto(DS);
     expect(await heroOpacity(page)).toBe(1);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Engineering digital experiences/i);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Driven by curiosity/i);
     const chars = await page.evaluate(() => document.body.innerText.length);
     expect(chars).toBeGreaterThan(3000);
   });

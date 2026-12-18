@@ -1,6 +1,9 @@
+import path from 'node:path';
 import type { Page } from '@playwright/test';
 
 export const DS = '/design-system';
+/** The Portfolio 2.0 homepage while it is being built (Phase 03). */
+export const PREVIEW = '/preview';
 export const WIDTHS = [320, 390, 639, 640, 641, 768, 1024, 1440, 1920] as const;
 export const THEMES = ['dark', 'light'] as const;
 
@@ -81,3 +84,91 @@ export function contrast(a: number[], b: number[]) {
 }
 
 export const rgb = (s: string) => (s.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+
+const AXE_PATH = path.join(process.cwd(), 'node_modules', 'axe-core', 'axe.min.js');
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+
+export async function runAxe(page: Page) {
+  await page.addScriptTag({ path: AXE_PATH });
+  return page.evaluate(async (tags) => {
+    // @ts-expect-error axe is injected above
+    const res = await window.axe.run(document, { runOnly: { type: 'tag', values: tags } });
+    return res.violations.map((v: { id: string; nodes: { target: string[] }[] }) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`);
+  }, AXE_TAGS);
+}
+
+export async function revealAll(page: Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 500) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1000);
+}
+
+/**
+ * Moves to the next keyboard stop. WebKit's Tab skips links (a Safari default that users can change, and
+ * Playwright can't), so there each visible control is focused directly, in page order, after a real key press
+ * so that :focus-visible applies.
+ */
+export async function nextStop(page: Page, index: number, browserName = '') {
+  if (browserName !== 'webkit') return page.keyboard.press('Tab');
+  if (index === 0) await page.keyboard.press('Shift');
+  await page.evaluate((i) => {
+    const all = [...document.querySelectorAll<HTMLElement>('a[href], button, summary, input, textarea, select')].filter((el) => el.checkVisibility());
+    if (all[i]) all[i].focus();
+    else (document.activeElement as HTMLElement | null)?.blur();
+  }, index);
+}
+
+/** Walks the keyboard stops and returns what each one looks like while focused. Pass browserName to include links in WebKit. */
+export async function tabStops(page: Page, max = 40, browserName = '') {
+  const stops: { name: string; outlineStyle: string; outlineWidth: number; outlineColor: string; outlineTransition: boolean; bg: string; box: { top: number; bottom: number; width: number; height: number } }[] = [];
+  for (let i = 0; i < max; i++) {
+    await nextStop(page, i, browserName);
+    // About one frame: focus indicators must be complete immediately, not fade in (Codex re-review).
+    await page.waitForTimeout(20);
+    const s = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el === document.body) return null;
+      // Normalise any CSS colour (oklab, color-mix, alpha) to opaque rgb via a canvas,
+      // compositing translucent backgrounds over the theme background.
+      const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+      const toRgba = (c: string) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = '#000';
+        ctx.fillStyle = c;
+        ctx.fillRect(0, 0, 1, 1);
+        return [...ctx.getImageData(0, 0, 1, 1).data];
+      };
+      const scope = el.closest('[data-theme]') ?? document.documentElement;
+      const base = toRgba(getComputedStyle(scope).backgroundColor);
+      let bg = base.slice(0, 3);
+      for (let node: Element | null = el.parentElement; node; node = node.parentElement) {
+        const c = toRgba(getComputedStyle(node).backgroundColor);
+        if (c[3] === 0) continue;
+        const a = c[3] / 255;
+        bg = c.slice(0, 3).map((v, i) => v * a + base[i] * (1 - a));
+        break;
+      }
+      const cs = getComputedStyle(el);
+      const oc = toRgba(cs.outlineColor);
+      const r = el.getBoundingClientRect();
+      return {
+        name: `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30)}"`,
+        outlineStyle: cs.outlineStyle,
+        outlineWidth: parseFloat(cs.outlineWidth),
+        outlineColor: `rgb(${oc.slice(0, 3).join(', ')})`,
+        outlineTransition: el.getAnimations().some((a) => (a as CSSTransition).transitionProperty === 'outline-color'),
+        bg: `rgb(${bg.map(Math.round).join(', ')})`,
+        box: { top: r.top, bottom: r.bottom, width: r.width, height: r.height },
+      };
+    });
+    if (!s) break;
+    if (stops.some((x) => x.name === s.name && x.box.top === s.box.top)) break;
+    stops.push(s);
+  }
+  return stops;
+}

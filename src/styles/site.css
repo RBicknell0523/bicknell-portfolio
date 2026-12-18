@@ -1,0 +1,22 @@
+/* Portfolio 2.0 homepage parts that utilities can't express. Imported by design-system.css. */
+
+/*
+  Header surface: clear at the top of the page, solid once scrolled. Solid is the default, so text
+  never runs under a see-through header without JavaScript or after a failed hydration.
+*/
+[data-header-surface] { transition: opacity var(--dur-component) var(--ease-state); }
+@media (scripting: enabled) {
+  html:not(.motion-recovered) [data-at-top] [data-header-surface] { opacity: 0; }
+}
+
+/* Hero background: the static glow shows until the ribbons can draw, and again if they stop. */
+[data-ribbons-glow] {
+  background:
+    radial-gradient(42% 55% at 68% 46%, rgba(var(--graphic-accent), .55), transparent 70%),
+    radial-gradient(30% 30% at 80% 30%, rgba(var(--graphic-hi), .25), transparent 70%);
+  transition: opacity 600ms var(--ease-state);
+}
+[data-ribbons] canvas { opacity: 0; transition: opacity 1350ms var(--ease-arrive); }
+[data-ribbons='ready'] canvas { opacity: 1; }
+[data-ribbons='ready'] [data-ribbons-glow] { opacity: 0; }
+@media (forced-colors: active) { [data-ribbons] { visibility: hidden; } }

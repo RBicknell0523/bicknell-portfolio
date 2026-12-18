@@ -3,9 +3,9 @@ import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { SectionHead } from '@/components/layout/SectionHead';
 import { StickyHeaderOffset } from '@/components/layout/StickyHeaderOffset';
-import { KeywordRotator } from '@/components/motion/KeywordRotator';
 import { MaskLines } from '@/components/motion/MaskLines';
 import { Reveal } from '@/components/motion/Reveal';
+import { HeroHeadline } from '@/components/site/HeroHeadline';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,6 +13,7 @@ import { Label } from '@/components/ui/label';
 import { PauseMotionButton } from '@/components/ui/pause-motion-button';
 import { Textarea } from '@/components/ui/textarea';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { hero } from '@/content/hero';
 import { TokenSwatch } from './TokenSwatch';
 
 const TOKENS = [
@@ -29,10 +30,10 @@ const TOKENS = [
 ];
 
 const TYPE = [
-  { role: 'Hero', spec: 'Big Shoulders, 800, 40 to 112px', className: 'font-display text-hero font-extrabold uppercase', sample: 'Engineering digital experiences' },
-  { role: 'Section title', spec: 'Big Shoulders, 800, 32 to 72px', className: 'font-display text-section font-extrabold uppercase', sample: 'Selected work' },
+  { role: 'Hero', spec: 'Big Shoulders, 800, 40 to 112px', className: 'font-display text-hero font-extrabold uppercase', sample: 'Driven by curiosity.' },
+  { role: 'Section title', spec: 'Big Shoulders, 800, 32 to 72px', className: 'font-display text-section font-extrabold uppercase', sample: 'Ideas into implementation.' },
   { role: 'Project title', spec: 'Big Shoulders, 800, 24 to 44px', className: 'font-display text-project font-extrabold uppercase', sample: 'Warriors Blood Coffee' },
-  { role: 'Body', spec: 'Inter, 400, 16 to 18px', className: 'max-w-[62ch] text-body', sample: 'I design and develop modern web applications that bring together thoughtful interfaces, maintainable architecture, and meaningful functionality.' },
+  { role: 'Body', spec: 'Inter, 400, 16 to 18px', className: 'max-w-[62ch] text-body', sample: hero.intro },
   { role: 'Metadata', spec: 'IBM Plex Mono, 400, 13px', className: 'font-mono text-meta text-muted-foreground', sample: 'Team project, website' },
 ];
 
@@ -93,18 +94,9 @@ export default function DesignSystemPage() {
             <p data-enter className="mb-6 font-mono text-meta text-muted-foreground" style={{ '--d': '220ms' } as React.CSSProperties}>
               Robert Bicknell, full-stack developer
             </p>
-            <h1 id="hero-h" data-enter="rise" className="font-display text-hero font-extrabold uppercase" style={{ '--d': '340ms' } as React.CSSProperties}>
-              {/* One real copy of the text. Only the rotating words are decorative: they repeat the
-                  sr-only list, so they are hidden from screen readers and excluded from selection. */}
-              Engineering{' '}
-              <br />
-              digital experiences{' '}
-              <br />
-              with <span className="sr-only">purpose, precision, creativity and intention.</span>
-              <KeywordRotator words={['purpose.', 'precision.', 'creativity.', 'intention.']} wordClassName="text-metal metal-sheen" />
-            </h1>
+            <HeroHeadline id="hero-h" />
             <p data-enter className="mt-8 max-w-[46ch] text-muted-foreground" style={{ '--d': '700ms' } as React.CSSProperties}>
-              Hero copy is still pending approval. This block only demonstrates type, entrance timing and the keyword treatment.
+              {hero.intro}
             </p>
             <div data-enter className="mt-8 flex flex-wrap gap-3" style={{ '--d': '850ms' } as React.CSSProperties}>
               <Button variant="metal" size="lg">Primary action</Button>
