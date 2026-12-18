@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17
 **Branch:** `redesign/portfolio-2` on GitHub, with every fix from sections 21–23. Both hotfixes (`hotfix/webgl-fallback` `ac0052b`, `hotfix/next-16.5.2` `2f06719`) are **merged into `main` and deployed to production** (PRs 1 and 2, 2026-12-18)
-**Updated:** 2026-12-18, after Codex's second re-review (86.0) and the hotfix merges. **Section 23 is the current status.** Sections 1–22 are kept as the record at the time; outdated lines are marked.
+**Updated:** 2026-12-18, after Codex's third re-review (87.5, of `20601c6`). **Section 24 is the latest pass; section 23 covers production.** Earlier sections are kept as the record at the time; outdated lines are marked.
 **Scope:** authorized remediation items R1–R12. Phase 03 has **not** started.
 **Evidence folder:** `docs/portfolio-2/evidence/phase-02-remediation/`
 **Inputs:** Codex review (67.5) and `phase-02-remediation-assessment.md` (67.5)
@@ -664,7 +664,7 @@ Next steps, all needing Robert's approval:
 | Fragment target still hidden on first load (768px, reduced motion) | P2 | Yes. The field landed at 96px under a 140px header in Chromium and Firefox; Tab + Shift+Tab hid the problem | `StickyHeaderOffset` re-checks the fragment target after each header measurement, and on scroll for 1.5 s after load, until the visitor scrolls, clicks or types. It scrolls by the measured amount, because Firefox's `scrollIntoView` still used the old padding right after the change and Firefox also restores its own fragment position after load | Sticky matrix now includes 768×550 and asserts the landing **before any key press** (5 viewports × 2 motion settings × 3 browsers). Proven red on the old build. Passed 5/5 repeats | **Fixed and verified** |
 | Metal hover test timing-dependent | P2 | Not on Windows; Codex saw it once on Linux WebKit | The test catches the slide on `transitionrun`, pauses it, and seeks fixed points (0 / 60 / 180 / 300 / 350 / 450 / 650 ms) with the Web Animations API; the real-hover check stays | Passed 5/5 repeats in all browsers | **Fixed** |
 | Baseline read before controls rendered (Linux WebKit) | P3 | Not on Windows | Waits for `#contact form` to be visible before reading styles; tolerances unchanged | — | **Fixed. Linux not verified** |
-| Punycode not fully validated | P3 | Yes. `a@site.xn--x-`, `xn-----` and `xn--a` were accepted; `XN--P1AI` was rejected | Any `xn--` label (any case) must pass the WHATWG URL host parser (UTS #46) | 8 new unit cases | **Fixed and verified** |
+| Punycode not fully validated | P3 | Yes. `a@site.xn--x-`, `xn-----` and `xn--a` were accepted; `XN--P1AI` was rejected | Any `xn--` label (any case) must pass the WHATWG URL host parser (UTS #46) | 8 new unit cases | **Fixed on Node 24.14 only.** *(Update: the parser's result depended on the Node version; corrected in section 24.)* |
 | WebGL compile, link and context-loss paths untested | P3 | — | Three real-failure tests on the live homepage: forced `#error` in the shader source, `LINK_STATUS` false, and `WEBGL_lose_context` while rendering | Ran (not skipped) in all three browsers | **Fixed and verified** |
 | Section 21's description of the first Linux run | Doc | Yes | Corrected | — | **Fixed** |
 
@@ -675,7 +675,9 @@ Codex's non-blocking notes (the fallback gradient still animates; the shader's b
 - **Full matrix:** **367 passed, 0 failed, 8 skipped** (the same intentional skips as before), plus 3 flag-off checks. Chromium, Firefox and WebKit on Windows.
 - **Checks:** tsc passes, lint passes, and all 46 contrast checks pass.
 - **Repeat runs:** sticky and hover tests repeated 5 times in all browsers: 195 / 195 passed.
-- **Not verified:** a Linux run. The baseline fix addresses the cause Codex diagnosed (the same wait Codex used in its diagnostic runs, which passed 3/3).
+- **Linux (run by Codex on `20601c6`):** 359 passed, 5 failed, 11 skipped.
+  - Three of the skips were Firefox WebGL tests without WebGL2 in headless mode. Codex reran them on a virtual display and all three passed: effectively 362 passed, 5 failed, 8 intentional skips.
+  - All 5 failures were the punycode cases on Node 24.22.3 (section 24). The baseline, hover and sticky-header tests passed.
 
 ### Rescoring
 
@@ -703,8 +705,7 @@ Notes on the scores:
 
 Next steps, all needing Robert's approval:
 1. **Merge the two approved hotfixes into `main`, one at a time.** Codex recommends `hotfix/webgl-fallback` first; check the combined production build afterwards, then let Vercel deploy. This closes the live crash and the Next.js security item, and should lift Build/security. *(Update 2026-12-18: merged and deployed, see section 23.)*
-2. **Push this pass** for Codex's final Linux check. *(Done: pushed at `20601c6`.)*
-3. **Decide on mobile LCP** (section 20).
+2. **Decide on mobile LCP** (section 20).
 
 ---
 
@@ -768,7 +769,7 @@ Maintainability 9 is still provisional until a Linux run passes.
 |---|---|
 | No unresolved P0 / P1 | **Met.** F05 and the WebGL crash are live |
 | No known unresolved critical production security exposure | **Partly met.** The Next.js exposure is closed. The 4 critical findings on `main` are unassessed (the redesign branch has none) |
-| Automated regression tests | Met on Windows (367 / 0 failed). Linux: pending Codex |
+| Automated regression tests | Met on Windows (379 / 0 failed, section 24). Linux: Codex's 5 failures are fixed; rerun pending |
 | Weighted score ≥ 90 | **Not met: 88.5.** The largest remaining gap is Performance (mobile lab LCP 3.21 s against 2.5 s). Fixing it would lift Performance to 9, about 89.5 |
 | Codex final check | Pending |
 | Robert's Phase 03 approval | Pending |
@@ -779,3 +780,47 @@ Maintainability 9 is still provisional until a Linux run passes.
 2. **The 4 critical findings on `main`:** a short exposure check now, or with the pre-Phase 06 dependency work.
 3. **Contact rate limiting:** a honeypot and time check in the Phase 03 form, or a Vercel Firewall rule at release.
 
+---
+
+## 24. Third re-review addendum (after Codex's 87.5)
+
+**Codex verdict:** 87.5, reviewing `20601c6` (before the hotfix merges in section 23). All section 22 fixes were confirmed except punycode. Two corrections were requested.
+
+### Findings and status
+
+| Finding | Priority | Reproduced | Fix | Guard | Status |
+|---|---|---|---|---|---|
+| Punycode result depends on the Node version | P2 | Yes. The unit suite gave 57/57 on Node 24.14.0 and 52/57 on 24.22.3 | `contact.ts` uses `tr46` 6.0.0 (UTS #46, strict options) instead of the built-in URL parser | The existing unit cases, run on both Node versions. `tests/README.md` says to do this after changing the file | **Fixed and verified** |
+| Malformed URL fragment (`#100%`, `#%E0%A4%A`) crashes the preview | P2 | Yes, in all three browsers | `StickyHeaderOffset` treats a fragment it can't decode as having no target | 4 fragment cases × 3 browsers: encoded id, unknown id, lone `%`, truncated UTF-8. The malformed cases failed on the old build | **Fixed and verified** |
+| Section 22: Linux results and obsolete push step | Doc | Yes | Results added, step removed | — | **Fixed** |
+
+The fragment crash came from this branch's own section 22 fix. It never reached production: `StickyHeaderOffset` is used only by the design-system preview.
+
+### New dependency
+
+| Package | Licence | Why |
+|---|---|---|
+| `tr46` ^6.0.0 | MIT (jsdom project), one dependency (`punycode`) | Same IDNA result on every Node version. Imported only by the contact API route, so it isn't sent to the browser |
+| `@types/tr46` ^5.0.1 (dev) | MIT | Types. The functions and options used are unchanged in version 6 |
+
+Production audit: still 2 findings, 0 critical.
+
+### Verification (Windows)
+
+| Check | Result |
+|---|---|
+| Full matrix, Node 24.14.0 | **379 passed, 0 failed, 8 skipped**, plus 3 flag-off checks |
+| Unit and API tests, server and runner on Node 24.22.3 | 66 / 66 passed |
+| TypeScript, lint, contrast | Pass, 46 / 46 |
+| Linux | Not rerun here |
+
+### Score
+
+| | Codex (3rd) | After this pass |
+|---|---|---|
+| Maintainability (5%) | 8 | 9: both reasons for the deduction are fixed and tested |
+| Build and security (5%) | 7 | 8: both hotfixes are live (section 23), which Codex's review predates |
+| Other seven categories | | Unchanged, same as Codex |
+| **Total** | **87.5** | **88.5** (proposed; Codex expected 88.0 before counting the deployment) |
+
+Still open: the three decisions in section 23. Phase 03 is not approved.
