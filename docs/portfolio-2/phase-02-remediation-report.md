@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17
 **Branch:** `redesign/portfolio-2`, pushed to GitHub with the re-review fixes in section 21. Hotfix branches `hotfix/next-16.5.2` (`2f06719`) and `hotfix/webgl-fallback` (`ac0052b`) are both pushed. Neither is merged into `main` or deployed
-**Updated:** 2026-12-17, after the Codex re-review (84.5, changes required). See **section 21**.
+**Updated:** 2026-12-18, after Codex's second re-review (86.0; both hotfixes approved for merge). See **sections 21 and 22**.
 **Scope:** authorized remediation items R1–R12. Phase 03 has **not** started.
 **Evidence folder:** `docs/portfolio-2/evidence/phase-02-remediation/`
 **Inputs:** Codex review (67.5) and `phase-02-remediation-assessment.md` (67.5)
@@ -532,6 +532,9 @@ Overall = Σ(score / 10 × weight).
 | Screen readers, real devices, real Safari | Engine- or AT-specific issues | Phase 06 test matrix |
 | Firefox/Chromium apostrophe-path workaround | Test runs need `PW_FIREFOX_EXECUTABLE` on this machine | When Playwright's browser builds change |
 | Hero headline motion change | Small change to approved Concept D motion | Robert's visual review (section 10) |
+| WebGL fallback keeps `animate-gradient-bg` | The desktop fallback is the animated mobile gradient, not strictly static (Codex, non-blocking) | Phase 03 hero rebuild, which replaces this component |
+| Shader starts from the width at mount | Resizing mobile → desktop can show an uninitialised canvas; desktop → mobile keeps rendering hidden (pre-existing, Codex non-blocking) | Phase 03 hero rebuild |
+| Contact body buffered before the byte check when Content-Length is absent | Up to the platform's request limit is read into memory (Codex hardening suggestion) | Phase 03 form work, or a Vercel Firewall body-size rule at release (needs approval) |
 
 ---
 
@@ -614,7 +617,7 @@ Overall = Σ(score / 10 × weight).
   - **344 passed, 0 failed, 8 skipped** (the same intentional skips as before), plus 3 flag-off checks.
   - Chromium, Firefox and WebKit.
   - tsc passes, lint passes, and all 46 contrast checks pass.
-- **Not verified:** a Linux run. Codex's Linux run had 297 passed, 6 failed and 8 skipped; the 6 failures were the Windows-only snapshots.
+- **Not verified:** a Linux run. Codex's first Linux run had 297 passed, 6 failed and 8 skipped. Correction (second re-review): three of the six failures were the Windows-only snapshots; the others were the Firefox WebGL crash and the WebKit focus-contrast fade.
 
 ### Rescoring
 
@@ -646,4 +649,59 @@ Next steps, all needing Robert's approval:
 1. Codex re-reviews the pushed `hotfix/webgl-fallback` and `redesign/portfolio-2`.
 2. Merge both hotfixes into `main` so Vercel deploys them. This closes the live P1 crash and the Next.js security item.
 3. Decide on the mobile LCP gap (section 20).
+
+---
+
+## 22. Second re-review addendum (after Codex's 86.0)
+
+**Codex verdict:** 86.0. Both hotfixes were **approved for merge** (`hotfix/webgl-fallback`, `hotfix/next-16.5.2`). Phase 02 needed one more pass. Phase 03 is still not approved.
+
+### Findings and status
+
+| Finding | Priority | Reproduced | Fix | Guard | Status |
+|---|---|---|---|---|---|
+| Fragment target still hidden on first load (768px, reduced motion) | P2 | Yes. The field landed at 96px under a 140px header in Chromium and Firefox; Tab + Shift+Tab hid the problem | `StickyHeaderOffset` re-checks the fragment target after each header measurement, and on scroll for 1.5 s after load, until the visitor scrolls, clicks or types. It scrolls by the measured amount, because Firefox's `scrollIntoView` still used the old padding right after the change and Firefox also restores its own fragment position after load | Sticky matrix now includes 768×550 and asserts the landing **before any key press** (5 viewports × 2 motion settings × 3 browsers). Proven red on the old build. Passed 5/5 repeats | **Fixed and verified** |
+| Metal hover test timing-dependent | P2 | Not on Windows; Codex saw it once on Linux WebKit | The test catches the slide on `transitionrun`, pauses it, and seeks fixed points (0 / 60 / 180 / 300 / 350 / 450 / 650 ms) with the Web Animations API; the real-hover check stays | Passed 5/5 repeats in all browsers | **Fixed** |
+| Baseline read before controls rendered (Linux WebKit) | P3 | Not on Windows | Waits for `#contact form` to be visible before reading styles; tolerances unchanged | — | **Fixed. Linux not verified** |
+| Punycode not fully validated | P3 | Yes. `a@site.xn--x-`, `xn-----` and `xn--a` were accepted; `XN--P1AI` was rejected | Any `xn--` label (any case) must pass the WHATWG URL host parser (UTS #46) | 8 new unit cases | **Fixed and verified** |
+| WebGL compile, link and context-loss paths untested | P3 | — | Three real-failure tests on the live homepage: forced `#error` in the shader source, `LINK_STATUS` false, and `WEBGL_lose_context` while rendering | Ran (not skipped) in all three browsers | **Fixed and verified** |
+| Section 21's description of the first Linux run | Doc | Yes | Corrected | — | **Fixed** |
+
+Codex's non-blocking notes (the fallback gradient still animates; the shader's behaviour on resize; buffering a body with no Content-Length) are registered in section 19 with when to revisit them.
+
+### Verification
+
+- **Full matrix:** **367 passed, 0 failed, 8 skipped** (the same intentional skips as before), plus 3 flag-off checks. Chromium, Firefox and WebKit on Windows.
+- **Checks:** tsc passes, lint passes, and all 46 contrast checks pass.
+- **Repeat runs:** sticky and hover tests repeated 5 times in all browsers: 195 / 195 passed.
+- **Not verified:** a Linux run. The baseline fix addresses the cause Codex diagnosed (the same wait Codex used in its diagnostic runs, which passed 3/3).
+
+### Rescoring
+
+| Category | Weight | Codex (2nd) | **After this pass** | Weighted |
+|---|---|---|---|---|
+| Design-system architecture | 20% | 9 | 9 | 18.0 |
+| Theme implementation | 15% | 9 | 9 | 13.5 |
+| Motion architecture | 15% | 9 | 9 | 13.5 |
+| Accessibility | 15% | 8 | **9** | 13.5 |
+| Responsive design and typography | 10% | 9 | 9 | 9.0 |
+| Performance | 10% | 8 | 8 | 8.0 |
+| Maintainability and code quality | 5% | 8 | **9** | 4.5 |
+| Build, dependencies and security | 5% | 7 | 7 | 3.5 |
+| Production isolation | 5% | 9 | 9 | 4.5 |
+| **Total** | 100% | **86.0** | | **88.0** |
+
+Notes on the scores:
+- **Accessibility 9:** the initial-landing defect is fixed and guarded before any key press.
+- **Maintainability 9 is provisional** until a Linux run passes.
+- **Build/security stays at 7** until the approved hotfixes are merged into `main` and deployed.
+
+### Recommendation
+
+**Phase 02 is ready for a final Codex check. Not ready for Phase 03.**
+
+Next steps, all needing Robert's approval:
+1. **Merge the two approved hotfixes into `main`, one at a time.** Codex recommends `hotfix/webgl-fallback` first; check the combined production build afterwards, then let Vercel deploy. This closes the live crash and the Next.js security item, and should lift Build/security.
+2. **Push this pass** for Codex's final Linux check.
+3. **Decide on mobile LCP** (section 20).
 
