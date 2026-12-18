@@ -14,8 +14,8 @@ type KeywordRotatorProps = {
 
 /**
  * Decorative rotating keyword (spec 4.2 and 5.4).
- * Visual only: the parent must carry the full sentence in an sr-only element, because this
- * renders aria-hidden and never announces changes. Stops when motion is paused or the tab is hidden.
+ * Visual only: the parent must carry the full word list in an sr-only element, because this
+ * renders aria-hidden, is excluded from text selection (it repeats that list) and never announces changes. Stops when motion is paused or the tab is hidden.
  */
 export function KeywordRotator({ words, interval = 2800, wordClassName }: KeywordRotatorProps) {
   const paused = useMotionPaused();
@@ -31,7 +31,7 @@ export function KeywordRotator({ words, interval = 2800, wordClassName }: Keywor
   }, [paused, interval, words.length]);
 
   return (
-    <span className="kw" aria-hidden="true">
+    <span className="kw select-none" aria-hidden="true">
       {words.map((word, i) => (
         <span
           key={word}

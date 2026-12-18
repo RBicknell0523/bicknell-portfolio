@@ -64,7 +64,9 @@ function ThemePanel({ theme }: { theme: 'dark' | 'light' }) {
 export default function DesignSystemPage() {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
+      {/* Sticky only where it costs little height: md and up, and not on short (zoomed) viewports.
+          design-system.css reserves matching scroll padding so focus and anchors land below it. */}
+      <header className="z-10 border-b border-border bg-background/90 backdrop-blur md:[@media(min-height:32rem)]:sticky md:[@media(min-height:32rem)]:top-0">
         <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
           <p className="font-semibold">
             Portfolio 2.0 design system
@@ -85,14 +87,14 @@ export default function DesignSystemPage() {
               Robert Bicknell, full-stack developer
             </p>
             <h1 id="hero-h" data-enter className="font-display text-hero font-extrabold uppercase" style={{ '--d': '340ms' } as React.CSSProperties}>
-              <span className="sr-only">Engineering digital experiences with purpose, precision, creativity and intention.</span>
-              <span aria-hidden="true">
-                Engineering
-                <br />
-                digital experiences
-                <br />
-                with <KeywordRotator words={['purpose.', 'precision.', 'creativity.', 'intention.']} wordClassName="text-metal metal-sheen" />
-              </span>
+              {/* One real copy of the text. Only the rotating words are decorative: they repeat the
+                  sr-only list, so they are hidden from screen readers and excluded from selection. */}
+              Engineering{' '}
+              <br />
+              digital experiences{' '}
+              <br />
+              with <span className="sr-only">purpose, precision, creativity and intention.</span>
+              <KeywordRotator words={['purpose.', 'precision.', 'creativity.', 'intention.']} wordClassName="text-metal metal-sheen" />
             </h1>
             <p data-enter className="mt-8 max-w-[46ch] text-muted-foreground" style={{ '--d': '700ms' } as React.CSSProperties}>
               Hero copy is still pending approval. This block only demonstrates type, entrance timing and the keyword treatment.
