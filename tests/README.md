@@ -25,7 +25,9 @@ The web server is `next start` on port 3100 (override with `E2E_PORT`). It reuse
 | `tests/unit/` | Chromium project only (Node) | `src/lib/contact.ts` with a fake sender and Nodemailer `jsonTransport` (no network) |
 | `tests/helpers.ts` | | Shared widths, storage blocking, hydration failure, colour maths |
 
-Snapshot files (`*-snapshots/`) record the live homepage's control styles per browser. `.gitattributes` keeps them LF so they compare the same on every machine.
+`tests/design-system/fixtures/homepage-controls.json` records the live homepage's control styles once for every browser and OS, compared with small tolerances (see the comment in `production-isolation.spec.ts`).
+
+Results must not depend on the Node version. After changing `src/lib/contact.ts`, run `npm run test:unit` on the oldest and newest Node 24 available: built-in URL parsing changed between 24.14 and 24.22.
 
 ## Browsers
 

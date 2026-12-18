@@ -1,3 +1,5 @@
+import { toASCII } from 'tr46';
+
 /*
   Contact form validation and message building (Phase 02 remediation, R10).
   Kept free of Next.js and Nodemailer imports so it can be tested without sending email.
@@ -11,7 +13,7 @@
     no leading, trailing or doubled dots, at most 64 characters) @ dot-separated domain labels
     (letters, digits, inner hyphens, at most 63 characters each) ending in an alphabetic or
     punycode top-level domain. Any punycode (xn--) label, in any case, must decode to a valid
-    internationalised domain (checked with the platform's IDNA parser, the WHATWG URL host parser).
+    internationalised domain (UTS #46, checked with tr46 so every Node version agrees).
     Quoted local parts and IP-literal domains are not accepted: a documented subset for a
     portfolio contact form (Codex accepted this trade-off in the second re-review).
 */
@@ -29,15 +31,21 @@ const LABEL = '[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?';
 const TLD = '(?:[A-Za-z]{2,63}|[Xx][Nn]--[A-Za-z0-9-]{1,59})';
 const EMAIL = new RegExp(`^(?=[^@]{1,64}@)${ATOM}(?:\\.${ATOM})*@(?:${LABEL}\\.)+${TLD}$`);
 
-/** True when every punycode label decodes to a valid internationalised domain name. */
+/**
+ * True when every punycode label decodes to a valid internationalised domain name.
+ * Uses tr46 rather than new URL() or domainToASCII(): the built-in parsers changed between Node
+ * versions (24.14 rejects "site.xn--a", 24.22 accepts it), so the result depended on the runtime.
+ */
 function validPunycode(domain: string): boolean {
   if (!/(^|\.)xn--/i.test(domain)) return true;
-  try {
-    // The WHATWG host parser applies UTS #46 and rejects undecodable or invalid punycode.
-    return new URL(`http://${domain}/`).hostname === domain.toLowerCase();
-  } catch {
-    return false;
-  }
+  const ascii = toASCII(domain, {
+    checkBidi: true,
+    checkHyphens: true,
+    checkJoiners: true,
+    useSTD3ASCIIRules: true,
+    verifyDNSLength: true,
+  });
+  return ascii === domain.toLowerCase();
 }
 
 function validEmail(email: string): boolean {
