@@ -41,11 +41,9 @@ export function CaseStudy({ project }: { project: Project }) {
           </h1>
           <p className="col-span-4 max-w-[62ch] text-muted-foreground md:col-span-8 lg:col-span-5">{description}</p>
         </div>
-        {image ? (
-          <div className="mt-8 overflow-hidden rounded-md border border-border elevate lg:mt-12">
-            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) 83rem, 100vw" preload className="h-auto w-full" />
-          </div>
-        ) : null}
+        <div className="mt-8 overflow-hidden rounded-md border border-border elevate lg:mt-12">
+          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) 83rem, 100vw" preload className="h-auto w-full" />
+        </div>
 
         <div className="mt-10 grid-site gap-y-10 lg:mt-16">
           <div className="col-span-4 md:col-span-8 lg:col-span-6">
@@ -117,7 +115,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </>
         ) : null}
         {caseStudy.gallery.length ? (
-          <div className="grid gap-8 lg:grid-cols-2">
+          <div className={cn('grid gap-8 lg:grid-cols-2', features && 'mt-12 lg:mt-16')}>
             {caseStudy.gallery.map(({ caption, ...shot }) => (
               <figure key={shot.src}>
                 <div className="overflow-hidden rounded-md border border-border elevate">

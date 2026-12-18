@@ -64,19 +64,17 @@ function FeaturedArticle({ project, layout }: { project: Project; layout: (typeo
       <div className={cn('order-2 col-span-4 md:col-span-8 lg:row-start-1', layout.text)}>
         <ProjectText project={project} featured />
       </div>
-      {image ? (
-        <Reveal variant="clip" className={cn('order-1 col-span-4 md:col-span-8 lg:row-start-1', layout.media)}>
-          <div className="overflow-hidden rounded-md border border-border elevate">
-            <Image data-reveal-inner src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={layout.sizes} className="h-auto w-full" />
-          </div>
-        </Reveal>
-      ) : null}
+      <Reveal variant="clip" className={cn('order-1 col-span-4 md:col-span-8 lg:row-start-1', layout.media)}>
+        <div className="overflow-hidden rounded-md border border-border elevate">
+          <Image data-reveal-inner src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={layout.sizes} className="h-auto w-full" />
+        </div>
+      </Reveal>
     </article>
   );
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const { image, features } = project;
+  const { image } = project;
   return (
     <article
       id={project.id}
@@ -86,20 +84,9 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="order-2 p-5 md:p-8">
         <ProjectText project={project} />
       </div>
-      {image ? (
-        <div className="order-1 border-b border-border">
-          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
-        </div>
-      ) : (
-        // Obsidian in both themes, like the screenshots around it. The details are in the case study.
-        <ul data-theme="dark" aria-label={`${project.title} features`} className="order-1 grid aspect-16/10 grid-cols-2 content-evenly gap-x-6 border-b border-border surface-glass p-5 text-foreground md:p-8">
-          {features?.map(({ name }) => (
-            <li key={name} className="font-display text-project font-extrabold uppercase">
-              {name}
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="order-1 border-b border-border">
+        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
+      </div>
     </article>
   );
 }

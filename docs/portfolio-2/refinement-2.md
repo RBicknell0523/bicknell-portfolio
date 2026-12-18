@@ -42,7 +42,7 @@ No new dependencies.
 | Liquid Mirror Auto Spa | Its public repository and live site. Pictures taken with every form and payment request blocked; nothing was submitted |
 | ERA Solutions LMS | Robert's own pull requests: student Showcase (merged), staff review, finished-lesson access (both open). Pictures are cropped from screenshots Robert attached to them. They show sample students. The design mock-ups in the repository are by a teammate, so they are not used. Robert confirmed on 2026-12-18 that ERA Solutions agreed to the screens being public |
 | Legacy Leaders 7 | Robert's commits |
-| Dark Horde | README, changelog and workflows |
+| Dark Horde | README, changelog and workflows. Pictures: Robert's screenshots, 2026-12-18. Player names are painted over, not blurred, and the roster screen is not used because it is mostly names |
 | Portfolio 2.0 | This repository |
 
 ## Open items
@@ -52,7 +52,7 @@ No new dependencies.
 | All new wording: the Liquid Mirror and LMS descriptions, case studies, philosophy examples, the AI note and the capability examples | Robert reviews this round |
 | "Key decisions" on Liquid Mirror and Portfolio 2.0 describe what was built. Only Robert can confirm they made each call | Robert reviews this round |
 | The LMS uses PostgreSQL. No shown project uses MySQL or MongoDB, which the approved tools list and diagram name | Robert names a project, or adds PostgreSQL |
-| Dark Horde has no picture, so its card shows feature names. Also unconfirmed: whether 2.1.0 is published | Robert sends a screenshot with other players' names hidden |
+| Dark Horde's case study no longer names a version: the screenshots say 2.0.1 and the changelog says 2.1.0 | Robert confirms which version is published |
 | LMS status ("two in review") | When those pull requests merge, and before release |
 | Portfolio 2.0 pictures show the previous version | After the last visual change, before release |
 | Case studies live at `/preview/work/…`, hidden like the homepage preview | Release: set `HOME_PATH` in `src/content/site.ts`, move the route, add the pages to the sitemap |

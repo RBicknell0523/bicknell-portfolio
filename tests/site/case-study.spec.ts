@@ -29,8 +29,12 @@ test.describe('case studies', () => {
         await expect(main.getByText(title, { exact: true })).toBeVisible();
         await expect(main.getByText(text)).toBeVisible();
       }
+      for (const { name, detail } of project.features ?? []) {
+        await expect(main.getByText(name, { exact: true })).toBeVisible();
+        await expect(main.getByText(detail)).toBeVisible();
+      }
       if (caseStudy.note) await expect(main.getByText(caseStudy.note)).toBeVisible();
-      for (const { src, alt } of [...(project.image ? [project.image] : []), ...caseStudy.gallery]) {
+      for (const { src, alt } of [project.image, ...caseStudy.gallery]) {
         expect(existsSync(path.join(process.cwd(), 'public', src)), src).toBe(true);
         const img = main.getByRole('img', { name: alt, exact: true });
         await img.scrollIntoViewIfNeeded();

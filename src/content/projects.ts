@@ -14,8 +14,9 @@ export type Project = {
   /** What Robert did, one item per line. */
   part: readonly string[];
   link?: ProjectLink;
-  /** A real screenshot. Projects without one show their feature names in its place. */
-  image?: ProjectImage;
+  /** A real screenshot. */
+  image: ProjectImage;
+  /** Listed in the case study. */
   features?: readonly { name: string; detail: string }[];
   caseStudy: {
     type: string;
@@ -169,6 +170,7 @@ export const projects: readonly Project[] = [
     description:
       'A World of Warcraft addon project involving Lua development, in-game interface design, feature implementation, and an evolving approach to software maintenance and release management.',
     part: ['Interface design', 'Feature development', 'Testing and release process'],
+    image: screen('dark-horde', 'The Dark Horde guild bank: a list of items with icons and counts, beside the gold total and slots used. The menu on the left lists every screen.'),
     features: [
       { name: 'Guild', detail: 'Roster, member pages and activity' },
       { name: 'The hunt', detail: 'Kill tracking and bounties' },
@@ -181,7 +183,7 @@ export const projects: readonly Project[] = [
       type: 'Game addon for a guild',
       tools: ['Lua', 'GitHub Actions'],
       aiAssisted: true,
-      status: 'Version 2.1.0, still in development',
+      status: 'Still in development',
       detailsTitle: 'What I built',
       details: [
         {
@@ -197,7 +199,11 @@ export const projects: readonly Project[] = [
           text: 'Proposed changes run automated tests. Each release has a changelog, and members see what changed after they update.',
         },
       ],
-      gallery: [],
+      gallery: [
+        { ...screen('dark-horde-crafts', 'The crafts screen: filters above a list of recipes, each with its profession, skill level and a Request button.'), caption: 'Recipes and craft requests' },
+        { ...screen('dark-horde-report', 'The problem report form: where it happened, what went wrong, how often, and a list of everything sent with the report.'), caption: 'Problem report' },
+      ],
+      note: 'Player names are hidden in these screens.',
     },
   },
   {

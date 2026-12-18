@@ -56,20 +56,11 @@ test.describe('selected work', () => {
   test('images are real files that load, with a description, and wait until needed (M3)', async ({ page }) => {
     await page.goto(PREVIEW);
     for (const { image } of projects) {
-      if (!image) continue;
       expect(existsSync(path.join(process.cwd(), 'public', image.src)), image.src).toBe(true);
       const img = page.getByRole('img', { name: image.alt, exact: true });
       await expect(img).toHaveAttribute('loading', 'lazy');
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
-    }
-  });
-
-  test('a project without a screenshot shows its features, never an empty frame', async ({ page }) => {
-    for (const p of projects) expect(Boolean(p.image) || Boolean(p.features?.length), p.title).toBe(true);
-    await page.goto(PREVIEW);
-    for (const p of projects.filter((x) => !x.image)) {
-      await expect(page.getByRole('list', { name: `${p.title} features` }).getByRole('listitem')).toHaveText(p.features!.map((f) => f.name));
     }
   });
 
@@ -82,8 +73,8 @@ test.describe('selected work', () => {
     expect((await box('#era-lms img')).x).toBeGreaterThan((await box('#era-lms-h')).x);
     expect((await box('#dark-horde')).y).toBe((await box('#portfolio-2')).y);
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const { id, image } of projects) {
-      if (image) expect((await box(`#${id} img`)).y, id).toBeLessThan((await box(`#${id}-h`)).y);
+    for (const { id } of projects) {
+      expect((await box(`#${id} img`)).y, id).toBeLessThan((await box(`#${id}-h`)).y);
     }
   });
 });
