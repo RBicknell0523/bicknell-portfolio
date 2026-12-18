@@ -118,7 +118,7 @@ These two components are scheduled for replacement anyway (see the Phase 01 rete
 | Keyword | Rotates about every 2.8s; stops when "Pause motion" is pressed, which also sets `aria-pressed="true"` |
 | Screen readers | Hero has one stable sr-only sentence; 0 `aria-live` regions |
 | Reduced motion | No hidden states, entrance content fully visible, masks at rest, motion paused by default |
-| Contrast | Read live from the stylesheet on the page; every text token passes 4.5:1, and control border and focus pass 3:1, in both themes |
+| Contrast | Read live from the stylesheet on the page; every flat text token passes 4.5:1, and control border and focus pass 3:1, in both themes. **Corrected in remediation (F03):** this check did not cover gradients. The light metal button fell to 4.10:1 on hover; it now uses `--metal-button` (≥ 5.10:1), and `scripts/check-contrast.mjs` plus `tests/design-system/contrast.spec.ts` guard it. See `phase-02-remediation-report.md` |
 | Live homepage | Renders as before (title, hero, dark theme) |
 
 **Bugs found and fixed during checks:**
