@@ -39,3 +39,8 @@ next-env.d.ts
 
 # Playwright CLI session logs
 .playwright-cli/
+
+# Playwright test output
+/test-results/
+/playwright-report/
+/blob-report/

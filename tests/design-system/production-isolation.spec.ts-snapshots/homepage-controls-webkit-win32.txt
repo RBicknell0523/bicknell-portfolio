@@ -1,0 +1,15 @@
+A | Download Resume | rgb(196, 150, 122) | rgba(0, 0, 0, 0) | oklab(0.709489 0.041263 0.054037 / 0.5) | 1px | 6px | 14px | 600 | 8px | 16px | 38px
+BUTTON | Skills | rgb(196, 150, 122) | oklab(0.709489 0.041263 0.054037 / 0.1) | rgb(196, 150, 122) | 1px | 6px | 12px | 600 | 6px | 12px | 30px
+BUTTON | Certifications | rgb(155, 107, 79) | rgba(0, 0, 0, 0) | oklab(0.28605 0.030299 0.036108 / 0.5) | 1px | 6px | 12px | 600 | 6px | 12px | 30px
+BUTTON | Previous project | rgb(155, 107, 79) | rgba(0, 0, 0, 0) | rgb(61, 35, 20) | 1px | 2147483648px | 16px | 400 | 0px | 0px | 36px
+BUTTON | Next project | rgb(155, 107, 79) | rgba(0, 0, 0, 0) | rgb(61, 35, 20) | 1px | 2147483648px | 16px | 400 | 0px | 0px | 36px
+A | GitHub | rgb(155, 107, 79) | rgba(0, 0, 0, 0) | lab(91.622902 -0.159085 -2.26791) | 0px | 0px | 14px | 500 | 0px | 0px | 20px
+A | GitHub | rgb(155, 107, 79) | rgba(0, 0, 0, 0) | lab(91.622902 -0.159085 -2.26791) | 0px | 0px | 14px | 500 | 0px | 0px | 20px
+A | GitHub | rgb(155, 107, 79) | rgba(0, 0, 0, 0) | lab(91.622902 -0.159085 -2.26791) | 0px | 0px | 14px | 500 | 0px | 0px | 20px
+A | GitHub | rgb(155, 107, 79) | rgba(0, 0, 0, 0) | lab(91.622902 -0.159085 -2.26791) | 0px | 0px | 14px | 500 | 0px | 0px | 20px
+A | rbicknell0723@gmail.com | rgb(160, 136, 120) | rgba(0, 0, 0, 0) | lab(91.622902 -0.159085 -2.26791) | 0px | 0px | 14px | 400 | 0px | 0px | 20px
+A | (951) 310-5226 | rgb(160, 136, 120) | rgba(0, 0, 0, 0) | lab(91.622902 -0.159085 -2.26791) | 0px | 0px | 14px | 400 | 0px | 0px | 20px
+INPUT |  | rgb(240, 222, 200) | rgb(28, 16, 8) | rgb(61, 35, 20) | 1px | 6px | 14px | 400 | 8px | 12px | 40px
+INPUT |  | rgb(240, 222, 200) | rgb(28, 16, 8) | rgb(61, 35, 20) | 1px | 6px | 14px | 400 | 8px | 12px | 40px
+TEXTAREA |  | rgb(240, 222, 200) | rgb(28, 16, 8) | rgb(61, 35, 20) | 1px | 6px | 14px | 400 | 8px | 12px | 140px
+BUTTON | Send Message | rgb(28, 16, 8) | rgb(196, 150, 122) | lab(91.622902 -0.159085 -2.26791) | 0px | 6px | 14px | 500 | 8px | 16px | 40px

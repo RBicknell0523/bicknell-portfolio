@@ -1,0 +1,181 @@
+import path from 'node:path';
+import { expect, test, type Page } from '@playwright/test';
+import { contrast, DS, rgb, seedStorage, THEMES } from '../helpers';
+
+const AXE_PATH = path.join(process.cwd(), 'node_modules', 'axe-core', 'axe.min.js');
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+
+async function runAxe(page: Page) {
+  await page.addScriptTag({ path: AXE_PATH });
+  return page.evaluate(async (tags) => {
+    // @ts-expect-error axe is injected above
+    const res = await window.axe.run(document, { runOnly: { type: 'tag', values: tags } });
+    return res.violations.map((v: { id: string; nodes: { target: string[] }[] }) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`);
+  }, AXE_TAGS);
+}
+
+async function revealAll(page: Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 500) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1000);
+}
+
+/** Tabs through the page and returns what each stop looks like while focused. */
+async function tabStops(page: Page, max = 40) {
+  const stops: { name: string; outlineStyle: string; outlineWidth: number; outlineColor: string; bg: string; box: { top: number; bottom: number; width: number; height: number } }[] = [];
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press('Tab');
+    const s = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el === document.body) return null;
+      const cs = getComputedStyle(el);
+      const scope = el.closest('[data-theme]') ?? document.documentElement;
+      let bgEl: Element | null = el.parentElement;
+      let bg = 'rgba(0, 0, 0, 0)';
+      while (bgEl && (bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) {
+        bg = getComputedStyle(bgEl).backgroundColor;
+        bgEl = bgEl.parentElement;
+      }
+      if (bg === 'rgba(0, 0, 0, 0)') bg = getComputedStyle(scope).backgroundColor;
+      const r = el.getBoundingClientRect();
+      return {
+        name: `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30)}"`,
+        outlineStyle: cs.outlineStyle,
+        outlineWidth: parseFloat(cs.outlineWidth),
+        outlineColor: cs.outlineColor,
+        bg,
+        box: { top: r.top, bottom: r.bottom, width: r.width, height: r.height },
+      };
+    });
+    if (!s) break;
+    if (stops.some((x) => x.name === s.name && x.box.top === s.box.top)) break;
+    stops.push(s);
+  }
+  return stops;
+}
+
+test.describe('accessibility', () => {
+  for (const theme of THEMES) {
+    for (const width of [390, 1440]) {
+      test(`axe: no violations (${theme}, ${width}px)`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await seedStorage(page, 'localStorage', 'theme', theme);
+        await page.goto(DS);
+        await revealAll(page);
+        expect(await runAxe(page)).toEqual([]);
+      });
+    }
+
+    test(`every keyboard stop shows a real outline with 3:1 contrast (${theme})`, async ({ page }) => {
+      await seedStorage(page, 'localStorage', 'theme', theme);
+      await page.goto(DS);
+      const stops = await tabStops(page);
+      expect(stops.length).toBeGreaterThan(8);
+      for (const s of stops) {
+        expect.soft(s.outlineStyle, s.name).not.toBe('none');
+        expect.soft(s.outlineWidth, s.name).toBeGreaterThanOrEqual(2);
+        expect.soft(contrast(rgb(s.outlineColor), rgb(s.bg)), `${s.name} outline vs ${s.bg}`).toBeGreaterThanOrEqual(3);
+      }
+    });
+  }
+
+  test('focus stays visible in forced-colors mode', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'forced-colors emulation is Chromium-only in Playwright');
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto(DS);
+    for (const s of await tabStops(page)) {
+      expect.soft(s.outlineStyle, s.name).not.toBe('none');
+      expect.soft(s.outlineWidth, s.name).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  test('pause control: stable name, pressed state, Enter and Space', async ({ page }) => {
+    await page.goto(DS);
+    const button = page.getByRole('button', { name: 'Pause motion' });
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(button).toHaveAccessibleName('Pause motion');
+    await expect(button.locator('[data-motion-state]')).toHaveText('Paused'); // visible state text, not only the icon
+    await page.keyboard.press('Space');
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await expect(button).toHaveAccessibleName('Pause motion');
+    await expect(button.locator('[data-motion-state]')).toHaveText('Playing');
+  });
+
+  test('heading structure: one h1, no skipped levels', async ({ page }) => {
+    await page.goto(DS);
+    const levels = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => Number(h.tagName[1])));
+    expect(levels.filter((l) => l === 1)).toHaveLength(1);
+    for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
+  });
+
+  test('form fields have labels', async ({ page }) => {
+    await page.goto(DS);
+    await expect(page.getByLabel('Name')).toBeVisible();
+    await expect(page.getByLabel('Message')).toBeVisible();
+  });
+
+  test('interactive targets are at least 24 by 24px (WCAG 2.5.8)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(DS);
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+        .map((el) => ({ el: el.outerHTML.slice(0, 60), r: el.getBoundingClientRect() }))
+        .filter(({ r }) => r.width > 0 && (r.width < 24 || r.height < 24))
+        .map(({ el }) => el),
+    );
+    expect(small).toEqual([]);
+  });
+
+  // 2.4.11 focus not obscured: zoom levels on a 1280x720 screen, plus the sm breakpoint edges.
+  const zooms = [
+    { label: '100%', width: 1280, height: 720 },
+    { label: '150%', width: 853, height: 480 },
+    { label: '200%', width: 640, height: 360 },
+    { label: '400%', width: 320, height: 180 },
+    { label: '639px', width: 639, height: 700 },
+    { label: '641px', width: 641, height: 700 },
+  ];
+  for (const z of zooms) {
+    test(`focused controls are never hidden under the sticky header (${z.label})`, async ({ page }) => {
+      await page.setViewportSize({ width: z.width, height: z.height });
+      await page.goto(DS);
+      const stops = await tabStops(page);
+      const header = await page.evaluate(() => {
+        const h = document.querySelector('header');
+        if (!h || getComputedStyle(h).position !== 'sticky') return 0;
+        return h.getBoundingClientRect().bottom;
+      });
+      for (const s of stops.slice(2)) {
+        expect.soft(s.box.top, `${s.name} top vs header bottom ${header}`).toBeGreaterThanOrEqual(header - 0.5);
+      }
+    });
+  }
+
+  test('anchor navigation lands below the sticky header', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(`${DS}#controls`);
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => {
+      const h = document.querySelector('header')!;
+      const sticky = getComputedStyle(h).position === 'sticky';
+      return { headerBottom: sticky ? h.getBoundingClientRect().bottom : 0, targetTop: document.getElementById('controls-h')!.getBoundingClientRect().top };
+    });
+    expect(r.targetTop).toBeGreaterThanOrEqual(r.headerBottom);
+  });
+
+  test('headings copy as single text, with clean accessible names (A6)', async ({ page }) => {
+    await page.goto(DS);
+    const h = page.locator('#controls-h');
+    await expect(h).toHaveAccessibleName('Copper and controls');
+    expect((await h.innerText()).replace(/\s+/g, ' ').trim()).toBe('Copper and controls');
+    expect(await h.evaluate((el) => getComputedStyle(el).userSelect)).not.toBe('none');
+  });
+});
