@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101115">
+<meta name="theme-color" content="#060608">
 <title>Concept D, Editorial Engineering (A with B) · Portfolio 2.0 prototype</title>
 <script>
   (function () { var p = localStorage.getItem('p2-theme') || 'system', d = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -136,6 +136,55 @@
   .text-link:hover { color: var(--primary); }
   .social { display: flex; gap: 1.5rem; margin-top: 2rem; }
 
+  /* ---------- Obsidian and metallic copper (proposed token revision, D only) ---------- */
+  html[data-theme="dark"] {
+    --bg: #060608; --surface: #0e0f12; --elevated: #17181c;
+    --fg: #f3eee7; --muted: #a7a6ab;
+    --primary: #d4925f; --primary-hover: #edb98e; --on-primary: #060608; --focus: #edb98e;
+    --border: #22232a; --border-control: #6e7078;
+    --overlay: rgba(6, 6, 8, .74);
+    --graphic-base: 6, 6, 8; --graphic-accent: 212, 146, 95; --graphic-hi: 247, 217, 188;
+    /* Copper ramp: darkest stop stays at 4.8:1 on bg, so gradient text never drops below AA */
+    --cu-1: #b06a42; --cu-2: #e2a576; --cu-3: #fbe4cd; --cu-4: #c98b5e;
+    /* Obsidian: a faint cool glass reflection on dark surfaces */
+    --glass: linear-gradient(118deg, rgba(170, 180, 210, .05) 0%, transparent 32%, transparent 68%, rgba(170, 180, 210, .035) 100%);
+  }
+  html[data-theme="light"] {
+    --fg: #0e0e11;
+    --primary: #8a4a2a; --primary-hover: #6b3519; --focus: #8a4a2a;
+    --graphic-accent: 156, 90, 53; --graphic-hi: 74, 36, 16;
+    /* Light ramp: every stop is at least 3.7:1 on paper (large text), button stops at least 5.3:1 with white */
+    --cu-1: #4a2410; --cu-2: #9c5a35; --cu-3: #b06d45; --cu-4: #6b3519;
+    --glass: none;
+  }
+  /* Polished-metal ramp: a sharp horizon line (bright stop straight into the dark one) reads as reflection, not a soft gradient */
+  html { --metal: linear-gradient(100deg, var(--cu-1) 0%, var(--cu-2) 24%, var(--cu-3) 40%, var(--cu-1) 47%, var(--cu-2) 68%, var(--cu-4) 84%, var(--cu-1) 100%); }
+
+  /* Keyword: polished copper with a slow light sweep. Applied to the swapping words only, never their parent. */
+  .headline .kw > span { background: var(--metal); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s linear infinite; }
+  @keyframes sheen { from { background-position: 110% 0; } to { background-position: -110% 0; } }
+  .motion-paused .headline .kw > span { animation: none; background-position: 40% 0; }
+
+  /* Primary button: brushed copper, light passes across on hover */
+  .btn-primary, .btn-primary:hover { background: var(--metal); background-size: 220% 100%; background-position: 70% 0; border-color: transparent; color: var(--on-primary); transition: background-position 700ms var(--ease-out), transform var(--dur-micro); }
+  .btn-primary:hover { background-position: 10% 0; }
+  html[data-theme="light"] .btn-primary { --cu-3: #9c5a35; color: #fff; }
+
+  /* Section rules and active markers in copper */
+  .sec-head { border-top: 1px solid; border-image: linear-gradient(90deg, var(--cu-2), var(--cu-1) 30%, var(--border-control) 70%) 1; }
+  .cap button::before, .index td:first-child::before { background: linear-gradient(180deg, var(--cu-3), var(--cu-1)); }
+  .brand svg stop:nth-child(1) { stop-color: var(--cu-3); } .brand svg stop:nth-child(2) { stop-color: var(--cu-1); } .brand svg stop:nth-child(3) { stop-color: var(--cu-2); }
+  .brand svg path { stroke: url(#cu-grad); }
+
+  /* Obsidian glass on the raised sections */
+  .caps { background: var(--glass), var(--surface); }
+  .hero { background: radial-gradient(60% 70% at 72% 50%, color-mix(in srgb, var(--surface) 70%, transparent), transparent 70%); }
+
+  @media (forced-colors: active) {
+    .headline .kw > span { background: none; color: CanvasText; }
+    .btn-primary { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  }
+
   footer { padding: 3rem 0 5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9375rem; }
 
   @media (max-width: 1023px) {
@@ -170,7 +219,7 @@
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="#top" aria-label="Robert Bicknell, home">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 3h28v28H3z M3 17h28 M17 3v28" fill="none" stroke-width="1.25"/><text x="10" y="14.5" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="12">R</text><text x="24" y="28.5" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="12">B</text></svg>
+      <svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="cu-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".55"/><stop offset="1"/></linearGradient></defs><path d="M3 3h28v28H3z M3 17h28 M17 3v28" fill="none" stroke-width="1.5"/><text x="10" y="14.5" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="12">R</text><text x="24" y="28.5" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="12">B</text></svg>
       <span class="brand-name">Robert Bicknell<small>Full-stack developer</small></span>
     </a>
     <nav aria-label="Primary">
@@ -341,8 +390,9 @@
       ' }',
       ' float focus=smoothstep(.0,.55,uv.x)*(1.-smoothstep(.85,1.05,uv.x)*.6)*smoothstep(.02,.25,uv.y)*smoothstep(1.,.75,uv.y);',
       ' col*=focus; spec*=focus;',
-      ' vec3 c=mix(acc,hi,clamp(spec,0.,1.));',
-      ' float a=clamp(col*1.6+spec,0.,1.);',
+      ' float s=clamp(spec*1.5,0.,1.);',
+      ' vec3 c=lt>.5? mix(acc,hi,pow(s,.7)) : mix(acc*.55,mix(acc*1.15,hi,.45),pow(s,.8))+hi*pow(s,6.)*.5;',
+      ' float a=lt>.5? clamp(col*1.1+spec*1.6,0.,1.) : clamp(col*2.+spec*1.3,0.,1.);',
       ' if(lt>.5){a*=.85;}',
       ' gl_FragColor=vec4(c,a);',
       '}'
@@ -363,7 +413,8 @@
       ' f+=.45*exp(-d*d*10.);',
       ' float k=f*14.; float g=abs(fract(k)-.5); float l=smoothstep(.40,.485,g);',
       ' float major=step(.5,fract(floor(k)*.2+.01)); float glow=exp(-d*d*7.);',
-      ' vec3 c=mix(acc,hi,glow*.8); float a=l*(.30+.40*major)*(.45+.75*glow);',
+      ' float sh=pow(.5+.5*sin(uv.x*7.-uv.y*4.+t*.5),8.); vec3 c=mix(acc*(lt>.5?1.:.75),hi,clamp(glow*.8+sh*.7,0.,1.));',
+      ' float a=l*(.30+.40*major)*(.45+.75*glow+.35*sh);',
       ' float vign=smoothstep(0.,.08,uv.y)*smoothstep(1.,.92,uv.y);',
       ' a*=lt>.5? .9: 1.7; gl_FragColor=vec4(c,clamp(a*vign,0.,1.));',
       '}'

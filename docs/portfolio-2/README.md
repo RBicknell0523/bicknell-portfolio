@@ -55,6 +55,33 @@ Then open http://127.0.0.1:4310/. Screenshots of every concept (both themes, 144
 - **Typography deviates from the spec.** Display type changes from Space Grotesk to Big Shoulders Display; Inter and IBM Plex Mono stay. Spec §2.3 says to "evaluate fit before locking", and this is that decision. Big Shoulders is on Google Fonts under the OFL.
 - **Two WebGL canvases on one page.** The hero and Capabilities never share the screen, and each pauses offscreen, so only one renders at a time. The same device-tier fallback (§9) covers both.
 
+**Obsidian and metallic copper pass (Robert's feedback, 2026-12-17):** "emphasize the obsidian and copper… a more metallic copper and deeper black." These token changes apply to D only for now and are proposed as the new tokens if D is approved.
+
+| Token | Spec value | D value | Contrast on bg |
+|---|---|---|---|
+| Dark `--bg` | `#101115` | `#060608` | (base) |
+| Dark `--surface` / `--elevated` | `#1C1E23` / `#272A30` | `#0E0F12` / `#17181C` | (surfaces) |
+| Dark `--fg` | `#F1EDE6` | `#F3EEE7` | 17.54 |
+| Dark `--muted` | `#A5A5AA` | `#A7A6AB` | 8.37 |
+| Dark `--primary` | `#C78B65` | `#D4925F` | 7.79 |
+| Dark `--border-control` | `#73767E` | `#6E7078` | 4.10 (3.88 on surface) |
+| Light `--fg` | `#1D1E22` | `#0E0E11` | 17.26 |
+| Light `--primary` | `#925332` | `#8A4A2A` | 6.08 (white on it 6.79) |
+
+- **Copper ramp:** four stops per theme, used as a gradient. The darkest stop is kept at 4.8:1 on the background, so gradient text never drops below AA. In light mode every stop is at least 3.7:1, enough for large text. On the button, each stop is at least 5.3:1 against the white label.
+- **Where the metal appears:**
+  - The rotating headline keyword: a polished gradient with a slow light sweep, which stops when motion is paused
+  - The primary buttons: light slides across them on hover
+  - The monogram stroke
+  - The section rules
+  - The active-item markers
+- **Obsidian:** a faint cool, glassy reflection on raised surfaces in dark mode, so the black reads as volcanic glass rather than flat black.
+- **Shaders:**
+  - Ribbons: darker bronze bodies with sharp white-hot highlights in dark mode; crisper ink on paper in light mode
+  - Contour lines: a slow metallic glint that travels along them
+- **Fallback:** in Windows high-contrast (forced colors), the gradients switch to system colours.
+- **Restraint:** headings, body text and most UI stay plain. The metal appears only in the places listed above, so it stays special.
+
 **Fixes made while building D** (also applied to the originals where shared):
 - B's copper trace drew a final segment to nothing; it now ends at the database.
 - The About heading's accessible name read "Discipline,carried forward" (missing space) in A and D.
