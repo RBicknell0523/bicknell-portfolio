@@ -10,6 +10,30 @@ async function keywordMoves(page: Page, ms = 3600) {
 }
 
 test.describe('motion preference', () => {
+  test('one shared change listener per media query, however many consumers (F07)', async ({ page }) => {
+    // Count live 'change' listeners per media query string, for every MediaQueryList created.
+    await page.addInitScript(() => {
+      const counts: Record<string, number> = {};
+      (window as unknown as { __mqCounts: Record<string, number> }).__mqCounts = counts;
+      const add = MediaQueryList.prototype.addEventListener;
+      const remove = MediaQueryList.prototype.removeEventListener;
+      MediaQueryList.prototype.addEventListener = function (this: MediaQueryList, type: string, ...rest: unknown[]) {
+        if (type === 'change') counts[this.media] = (counts[this.media] ?? 0) + 1;
+        return (add as (...a: unknown[]) => void).call(this, type, ...rest);
+      } as typeof add;
+      MediaQueryList.prototype.removeEventListener = function (this: MediaQueryList, type: string, ...rest: unknown[]) {
+        if (type === 'change') counts[this.media] = (counts[this.media] ?? 0) - 1;
+        return (remove as (...a: unknown[]) => void).call(this, type, ...rest);
+      } as typeof remove;
+    });
+    await page.goto(DS);
+    await expect(page.locator('html')).toHaveClass(/entered/);
+    const counts = await page.evaluate(() => (window as unknown as { __mqCounts: Record<string, number> }).__mqCounts);
+    // The page has several motion consumers (keyword, sheen, pause control) and theme consumers.
+    expect(counts['(prefers-reduced-motion: reduce)']).toBe(1);
+    expect(counts['(prefers-color-scheme: dark)']).toBe(1);
+  });
+
   test('reduced motion before load: paused, control explains why, keyword still', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(DS);

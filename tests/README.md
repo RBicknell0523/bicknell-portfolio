@@ -46,4 +46,6 @@ $env:PW_FIREFOX_EXECUTABLE = 'C:/Users/Public/playwright-browsers/firefox-1589/f
 ```
 
 When the variable isn't set (CI, other machines), Playwright uses its normal Firefox.
+
+Full Chromium has the same problem outside Playwright's headless shell, which matters for Lighthouse. Copy `chromium-1260` the same way and set `CHROME_PATH=C:/Users/Public/playwright-browsers/chromium-1260/chrome-win64/chrome.exe` before running `scripts/lighthouse-median.mjs`.
 Revisit the workaround when Playwright's Firefox build changes: copy the new build and update the path.

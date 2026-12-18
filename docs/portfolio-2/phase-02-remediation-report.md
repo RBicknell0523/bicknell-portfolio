@@ -1,0 +1,573 @@
+# Portfolio 2.0, Phase 02: Remediation report
+
+**Date:** 2026-12-17
+**Branch:** `redesign/portfolio-2` (local, **not pushed**), plus local hotfix branch `hotfix/next-16.5.2`
+**Scope:** authorized remediation items R1–R12. Phase 03 has **not** started.
+**Evidence folder:** `docs/portfolio-2/evidence/phase-02-remediation/`
+**Inputs:** Codex review (67.5) and `phase-02-remediation-assessment.md` (67.5)
+
+---
+
+## 1. Executive summary
+
+**Result:** every P1 and P2 finding in the Phase 02 foundation is fixed and covered by automated tests in Chromium, Firefox and WebKit. The one exception is F06, the old homepage, which Phase 03 replaces.
+
+**Weighted score:** **88.0 / 100**, up from 67.5. Below the 90 bar. The points held back are:
+- Mobile lab LCP is 3.2 s against a 2.5 s target.
+- The Next.js security patch is not live until it is pushed and merged (needs approval).
+- Contact rate limiting is not in place yet (needs a hosting decision).
+- There are no screen-reader or real-device checks.
+
+**Recommendation:** ready for the independent Codex re-review. **Not yet ready for Phase 03.** Section 20 lists exactly what is left.
+
+What changed, in one line each:
+- **Security:** Next.js 16.2.6 → 16.5.2 on a separate hotfix branch. Production audit 62 → **2** findings, 0 critical.
+- **Reliability:** theme and motion start safely when storage is blocked, JavaScript fails or hydration is late (F01, F02).
+- **Accessibility:** contrast holds in every button state (F03), real focus outlines that survive Windows high contrast (A3), focus never hidden under the header (A4), clean pause control (F04).
+- **Release safety:** `/design-system` returns 404 unless `ENABLE_DESIGN_PREVIEW=1` (F08).
+- **Contact API:** server-side validation, size limits, header-injection blocking, safe errors (R10).
+- **Dependencies:** 67 → 35 direct packages, 1,988 → 753 installed packages.
+- **Tests:** a new Playwright suite. Final run: **300 passed, 0 failed**, plus 3 flag-off checks.
+- **Performance:** found and fixed two LCP problems Lighthouse exposed: a 1.6 MB favicon and the hero waiting on hydration. Mobile Lighthouse Performance went from 74 to **91** (median of 5).
+
+---
+
+## 2. Repository and branch state
+
+| Item | State |
+|---|---|
+| Working branch | `redesign/portfolio-2`, 25 local commits after `709c83f` (the assessment commit on GitHub) |
+| Backup branch | `redesign/portfolio-2-backup` at `709c83f`, made before merging the hotfix |
+| Hotfix branch | `hotfix/next-16.5.2`, one commit (`2f06719`) on top of `origin/main` (`bc9d14e`) |
+| Remote | Nothing pushed since `709c83f`. `origin` has `main` and `redesign/portfolio-2`; no `development` branch |
+| Working tree | Clean after the final commit |
+| Toolchain | Node 24.14.0, npm 11.9.0, Next.js 16.5.2 (Turbopack), React 19.2.1, TypeScript 5.8.2, Tailwind 4.0.16 |
+| Hosting (checked from response headers) | The live site is on Vercel |
+
+### Local commits (oldest first)
+
+| Commit | Item | Summary |
+|---|---|---|
+| `2f06719` | R1 | Security: upgrade Next.js 16.2.6 → 16.5.2 (on `hotfix/next-16.5.2`) |
+| `b42d518` | R1 | Merge the hotfix into `redesign/portfolio-2` |
+| `e79e60c` | R1 | Align `eslint-config-next` with 16.5.2 |
+| `f236ea7` | Test infra | Playwright regression suite, config, runner, snapshots |
+| `ca245dc` | R2 | Theme and motion start-up made fail-safe (F01, F02, F07, A1, A2, A5) |
+| `e3c37ef` | R4 | Pause control: stable name, visible state, system-setting note (F04) |
+| `a69800d` | R3, R8 | Separate button gradient, static contrast guard (F03) |
+| `2673339` | R5 | Real focus outlines in shared UI primitives (A3) |
+| `8ce303a` | R6 | Header sticky only where it fits; single-copy headings (A4, A6) |
+| `748bf14` | R7 | `/design-system` gated behind `ENABLE_DESIGN_PREVIEW` (F08) |
+| `d38c99c` | R10 | Server-side contact validation |
+| `cf61c7e` … `1fb10ab` | R11 | Seven dependency-removal groups (one commit each) |
+| `3221e10` | R11 | Nodemailer 7.0.13 → 10.6.7 |
+| `05d0211` | R12 | Stop tracking `.claude/settings.local.json` (A7) |
+| `48db4e4` | R9 | Phase 03 requirements, test guide, contrast doc fix |
+| `7daa459` | Performance | Hero entrance starts at first paint; headline never hidden |
+| `ed5da29` | Performance | Favicon 1.6 MB → 36 KB |
+| final commit | Evidence | This report, evidence, Lighthouse and screenshot scripts, F07 listener test |
+
+---
+
+## 3. Implementation summary
+
+| Item | What was done |
+|---|---|
+| **R1** Next hotfix | Smallest version that patches every advisory affecting 16.x is **16.5.2**. 16.5.3 only backports non-security fixes. Upgraded on its own branch off `main`. `eslint-config-next` aligned. No `npm audit fix --force` |
+| **R2** Theme and motion | New `safe-storage.ts` (memory first, storage when allowed). The head script runs each step in its own `try` and registers the 3 s failsafe first. One preference model: `paused = osReducedMotion \|\| userPaused`. One shared listener per media query. A no-JS CSS fallback follows the OS colour scheme |
+| **R3** Button contrast | New `--metal-button` gradient with a capped highlight (`--cu-btn-hi`), used only by `btn-metal`. `--metal` stays for display type, limited to large text (24 px+, or 18.66 px+ bold). Docs corrected |
+| **R4** Pause control | Stable name "Pause motion", `aria-pressed`, visible state word ("Playing" / "Paused"), Enter and Space, a note when the OS setting overrides it |
+| **R5** Focus outlines | 8 primitives switched from `outline-none` + box-shadow ring to a 2 px outline with a 2 px offset in the ring colour |
+| **R6** Header and headings | Header sticky only at ≥ 48rem wide **and** ≥ 32rem tall. `scroll-padding-top` from `--sticky-offset`. Masked headings render their text once |
+| **R7** Preview gate | `notFound()` unless `ENABLE_DESIGN_PREVIEW=1` at build time. `.env.example` added (names only) |
+| **R8** Contrast guard | `scripts/check-contrast.mjs` reads the real tokens (46 checks), runs in `npm run lint`. Rendered sampling in `contrast.spec.ts` |
+| **R9** Phase 03 requirements | `phase-03-requirements.md`: WCAG 2.2 AA release blockers with a check for each |
+| **R10** Contact | `src/lib/contact.ts` validation and safe message builder; route limits body size and handles bad JSON. Rate limiting evaluated, not added (section 8) |
+| **R11** Dependencies | 32 unused packages removed in 7 checked groups, then Nodemailer upgraded on its own |
+| **R12** Hygiene | `.claude/settings.local.json` untracked and ignored; local file kept; no history rewrite |
+| Performance (found here) | Favicon downsampled; hero entrance moved to a first-paint CSS animation, with the headline never hidden |
+
+---
+
+## 4. Files changed
+
+Compared with `709c83f`: 47 files, excluding the lockfile. The lockfile shrank by about 15,600 lines because of the removals.
+
+| Area | Files |
+|---|---|
+| Theme and motion | `src/lib/safe-storage.ts` (new), `src/lib/theme-script.ts`, `src/lib/theme.ts`, `src/lib/motion.ts`, `src/app/(preview)/layout.tsx`, `src/components/motion/EntranceController.tsx`, `src/styles/motion.css` |
+| Design tokens | `src/styles/design-system.css` |
+| Preview page | `src/app/(preview)/design-system/page.tsx`, `src/components/motion/MaskLines.tsx`, `src/components/motion/KeywordRotator.tsx` |
+| Shared UI (also used by the live site) | `src/components/ui/{badge,button,checkbox,input,navigation-menu,sheet,tabs,textarea}.tsx` (focus classes only), `pause-motion-button.tsx` |
+| Contact | `src/lib/contact.ts` (new), `src/app/api/contact/route.ts` |
+| Shared asset | `src/app/icon.png` (same image, 352×192, 36 KB) |
+| Config and hygiene | `package.json`, `package-lock.json`, `.gitignore`, `.gitattributes` (new), `.env.example` (new), `playwright.config.ts` (new); `prisma.config.ts` and `.claude/settings.local.json` removed from git |
+| Scripts | `scripts/check-contrast.mjs`, `scripts/e2e.mjs`, `scripts/lighthouse-median.mjs`, `scripts/evidence-screenshots.mjs` (all new) |
+| Tests | `tests/helpers.ts`, `tests/README.md`, `tests/design-system/*.spec.ts` (7 specs), `tests/api/contact-route.spec.ts`, `tests/unit/contact.spec.ts`, 3 snapshot files |
+| Docs | this report, `phase-03-requirements.md` (new), `phase-02.md` (one correction), `evidence/phase-02-remediation/*` |
+
+---
+
+## 5. Dependencies added, upgraded and removed
+
+**Counts:**
+
+| | Before (`709c83f`) | After |
+|---|---|---|
+| Direct dependencies | 50 | 22 |
+| Direct dev dependencies | 17 | 13 |
+| Installed packages (lockfile) | 1,988 | 753 |
+
+**Added (dev only):**
+
+| Package | Version | Licence | Why |
+|---|---|---|---|
+| `@playwright/test` | 1.66.1 | Apache-2.0 | Regression suite (authorized) |
+| `axe-core` | 4.14.1 | MPL-2.0 | Accessibility rules, injected directly. Chosen over `@axe-core/playwright` to avoid an extra wrapper package. MPL-2.0 is file-level copyleft; it is used unmodified as a dev tool, so it has no effect on shipped code |
+
+**Upgraded:**
+
+| Package | From | To | Note |
+|---|---|---|---|
+| `next` | 16.2.6 | 16.5.2 | Security (R1) |
+| `eslint-config-next` | 16.2.6 | 16.5.2 | Kept in step with Next |
+| `nodemailer` | 7.0.11 range (7.0.13 installed) | 10.6.7 | SMTP command-injection advisories. Breaking changes checked: Node ≥ 20 (already the `engines` value), `NoAuth` error renamed (unused), TLS checks on remote fetches (none used) |
+| `@types/nodemailer` | 6.4.x | 8.0.2 | Matches Nodemailer 10 |
+
+**Removed (each group: no imports, dynamic imports, config, scripts or peers):**
+
+| Group | Commit | Packages | Installed packages removed |
+|---|---|---|---|
+| 1 Auth | `cf61c7e` | next-auth, @next-auth/prisma-adapter, bcrypt, @types/bcrypt | 40 |
+| 2 Prisma | `13ab5df` | prisma, @prisma/client, @prisma/adapter-pg, dotenv, plus the dead `prisma.config.ts` (it pointed to a schema that doesn't exist) | 53 |
+| 3 Sanity | `01ee27b` | sanity, next-sanity, @sanity/image-url, @portabletext/react, styled-components | 857 |
+| 4 Services | `2a2dc0d` | openai, stripe, axios | 20 |
+| 5 Markdown | `8b01313` | gray-matter, remark, remark-html, remark-prism, remark-slug, prismjs, @types/prismjs, @types/remark-prism | 199 |
+| 6 UI widgets | `083c608` | react-hot-toast, react-share, react-infinite-scroll-component, fslightbox-react, @types/fslightbox-react | 11 |
+| 7 Validation | `1fb10ab` | zod, @hookform/resolvers, autoprefixer (PostCSS config uses only `@tailwindcss/postcss`) | 6 |
+
+**Deliberately kept:**
+- `react-hook-form`: only `ui/form.tsx` uses it, and nothing imports that file yet. Kept for the Phase 03 contact form. Revisit in Phase 06 cleanup if it's still unused.
+- `postcss`: required by `@tailwindcss/postcss`.
+
+---
+
+## 6. Original findings and resolution status
+
+| Finding | Original severity | Remediation | Regression test | Result | Remaining risk |
+|---|---|---|---|---|---|
+| **F01** Storage failure hides content | P1 | R2: failsafe registered first; each head-script step isolated; safe storage | `progressive-enhancement.spec.ts` (4 storage cases × failed hydration; late hydration), `theme.spec.ts` blocked storage | **Resolved and verified** (3 browsers) | None known |
+| **F02** Pause overridden by OS change | P1 | R2: `paused = osReduced \|\| userPaused`; user choice kept across OS changes and reloads | `motion.spec.ts` "user pause survives the OS setting changing", persistence tests | **Resolved and verified** (3 browsers) | None known |
+| **F03** Light copper button contrast | P1 | R3: `--metal-button` with capped highlight; R8 guard | `contrast.spec.ts` (rest, 6 hover frames, focus, hover+focus, active, both themes); `check-contrast.mjs` | **Resolved and verified**. Light minimum 5.10:1 (was 4.10), dark 4.81:1 | Disabled state is exempt under WCAG 1.4.3; it stays readable at 50% opacity but isn't held to 4.5:1 |
+| **F04** Pause control semantics | P2 | R4 | `accessibility.spec.ts` pause control; `motion.spec.ts` reduced-motion note | **Resolved and verified** | No screen-reader spot check yet |
+| **F05** Dependency vulnerabilities | P2 (P1 for `main`) | R1 hotfix, R11 removals, Nodemailer 10 | Build, lint, tsc and unit tests after every group; audit after every group | **Partially resolved.** Production audit 62 → 2 (0 critical). **The live site still runs 16.2.6** until the hotfix is pushed and merged | Remaining production findings are build-time only (section 15). Live patch needs approval |
+| **F06** Old homepage without JS, axe issues | P2 (pre-existing) | Not patched: Phase 03 replaces the homepage. Acceptance criteria written (R9) | Criteria B1–B10 in `phase-03-requirements.md`; Lighthouse still shows the old page's issues (A11y 91) | **Deferred with justification** | Live homepage stays inaccessible without JS until Phase 03 ships |
+| **F07** Repeated media-query listeners | P3 | R2: one module-level listener per query, attached on the first subscriber and removed with the last | `motion.spec.ts` counts `change` listeners: exactly 1 per query | **Resolved and verified** | None known |
+| **F08** Preview route exposed | P2 | R7 build-time gate | `production-isolation.spec.ts` `@flag-off` (404) and flag-on (200, `noindex`), on two separate builds | **Resolved and verified** | Vercel deployment protection for previews not configured (hosting change, needs approval) |
+
+---
+
+## 7. Additional findings and resolution status
+
+| Finding | Original severity | Remediation | Regression test | Result | Remaining risk |
+|---|---|---|---|---|---|
+| **A1** Blocked storage disables reduced motion | P1 | R2 | `progressive-enhancement.spec.ts` "reduced motion: motion stays paused" × 4 storage cases | **Resolved and verified** | None known |
+| **A2** "Play" under OS reduce shows playing while motion stays off | P1 | R2 + R4: control disabled with an explanation under OS reduce | `motion.spec.ts` reduced motion before load | **Resolved and verified** | None known |
+| **A3** Focus lost in forced colours | P2 | R5 real outlines | `accessibility.spec.ts` forced colours; `production-isolation.spec.ts` homepage field in forced colours | **Resolved and verified** in Chromium emulation | Firefox and WebKit can't emulate forced colours in Playwright; real Windows high-contrast not tried |
+| **A4** Sticky bar covers focus at zoom | P3 | R6 | `accessibility.spec.ts` focus not obscured at 100, 150, 200 and 400%, at 639 and 641 px; `#controls` anchor | **Resolved and verified** | Phase 03 header must repeat this (requirement H1, B5) |
+| **A5** No-JS / blocked storage always dark | P3 | R2 CSS fallback + safe storage | `progressive-enhancement.spec.ts` JS off follows the OS; `theme.spec.ts` blocked storage | **Resolved and verified** | None known |
+| **A6** Masked headings duplicate copied text | P3 | R6: text rendered once | `accessibility.spec.ts` A6 test (accessible name and copied text equal visible text) | **Resolved and verified** | None known |
+| **A7** `.claude/settings.local.json` tracked | P3 | R12 | `git check-ignore` confirms the rule | **Resolved and verified** | Older commits still contain the file. Its keys were checked (permission rules only, no credentials), so no history rewrite |
+
+### New findings during remediation
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| N1 | P2 | `src/app/icon.png` was 1.6 MB, requested at high priority on every page (live site too). It cost ~8 s of simulated mobile LCP | **Resolved and verified** (`ed5da29`) |
+| N2 | P2 | The hero headline, the LCP element, stayed hidden until React hydrated. The spec says not to gate hero content on motion | **Resolved and verified** (`7daa459`); red/green test |
+| N3 | P3 | `npm run lint` is broken on `main`: `next lint` no longer exists in Next 16 | Fixed on `redesign/portfolio-2` (`eslint .`); left on `main` to keep the hotfix minimal |
+| N4 | P3 | Build warns "Edge Runtime is deprecated" (the OG image route) | **Deferred**: Phase 06 cleanup |
+| N5 | P3 | 14 inline Next.js data scripts mean a hash-only CSP can't cover the page | **Deferred**: Phase 06 security (needs a nonce strategy) |
+| N6 | P3 | `integrations.config.tsx` is a dead template file (not imported) | **Deferred**: Phase 06 cleanup |
+| N7 | Env | Firefox and full Chromium can't start from a path containing an apostrophe on this machine | Worked around (copies under `C:\Users\Public\playwright-browsers`); documented in `tests/README.md` |
+
+---
+
+## 8. Security hotfix status
+
+| Item | State |
+|---|---|
+| Branch | `hotfix/next-16.5.2`, commit `2f06719`, based on `origin/main` `bc9d14e` |
+| Change | `next` `^16.2.6` → `^16.5.2`. Lockfile changes are inside Next's own tree: 40 updated (sharp and `@img/*` binaries, `@next/swc-*`, `@next/env`, `@swc/helpers`, `nanoid`, `postcss`, `semver`), 14 added (`@next/safe-image-optimization*`, sharp wasm), 1 removed (Next's nested `postcss`) |
+| Checks on `main` + hotfix | Build passes; tsc passes; lint was already broken on `main` (N3). Homepage, image optimisation (200 image/webp), OG image (200 image/png), shader (WebGL animates), contact (400 on empty and missing fields, no valid payload sent), console clean |
+| Audit | `main` full 80 → 77; production 62 → 59 (critical 5 → 4). `next` no longer listed |
+| Exposure on Vercel today | Image-optimizer, HEAD and distDir advisories apply to self-hosted sites only. The OG SVG advisory needs attacker-controlled SVG input (this image is static). `use cache` and Server Actions aren't used. So exposure is limited, but the live site still runs an affected version |
+| In the redesign branch | Merged locally (`b42d518`). Backup `redesign/portfolio-2-backup` made first |
+| To ship (needs approval) | 1. Push `hotfix/next-16.5.2`. 2. PR into `main` (the repo has no `development` branch), merge, and let Vercel deploy. 3. Merge `main` into `redesign/portfolio-2` again. It merges cleanly because the commit is already there |
+
+### Contact form rate limiting (R10 evaluation)
+
+An in-memory limiter is not added. Vercel runs separate short-lived instances, so a counter in memory doesn't hold across requests.
+
+| Option | Infrastructure | Cost | Fit |
+|---|---|---|---|
+| Honeypot field + minimum time-to-submit | None | None | Good first layer; belongs in the Phase 03 form |
+| Vercel Firewall rate-limit rule on `/api/contact` | Vercel project setting | Plan-dependent (not verified) | Best fit for this host; hosting change, **needs approval** |
+| Hosted store (e.g. Upstash Redis) | New service | Free tier may apply (not verified) | Works anywhere; new infrastructure, **needs approval** |
+| Cloudflare Turnstile / CAPTCHA | Third-party script | Free tier | Adds friction and a third-party script |
+
+**Recommendation:** honeypot plus time check in the Phase 03 form (requirement C6). Add a Vercel Firewall rule before release (Phase 06/07), with Robert's approval.
+
+---
+
+## 9. Theme architecture verification
+
+| Behaviour | Test | Result (Chromium / Firefox / WebKit) |
+|---|---|---|
+| System follows OS dark and light | `theme.spec.ts` | Pass / pass / pass |
+| Explicit dark and light, with matching `theme-color` | `theme.spec.ts` | Pass / pass / pass |
+| Choice persists across reload | `theme.spec.ts` | Pass / pass / pass |
+| 7 rapid clicks end in a consistent state | `theme.spec.ts` | Pass / pass / pass |
+| OS change followed on System, ignored after an explicit choice | `theme.spec.ts` | Pass / pass / pass |
+| Invalid stored value falls back to System | `theme.spec.ts` | Pass / pass / pass |
+| Local, session or both storages blocked | `theme.spec.ts` | Pass / pass / pass |
+| Correct theme on first paint, before React | `theme.spec.ts` | Pass / pass / pass |
+| JavaScript disabled follows the OS | `progressive-enhancement.spec.ts` | Pass / pass / pass |
+| One `prefers-color-scheme` listener | `motion.spec.ts` (F07) | Pass / pass / pass |
+
+**CSP:** the inline theme script's hash is `sha256-ePefFveVO7aOBF/Vd/FyESbufhgMlUpakHNLGux/poI=`, taken from the served HTML of the production build. Any change to `theme-script.ts` changes it. Next also inlines 14 data scripts, so a strict CSP will need nonces (N5).
+
+---
+
+## 10. Motion architecture verification
+
+| Behaviour | Result (all 3 browsers) |
+|---|---|
+| OS reduced motion before load: paused, control disabled with a reason, keyword still | Pass |
+| OS reduce turned on then off with no user choice: motion resumes | Pass |
+| User pause survives the OS setting changing (F02) | Pass |
+| Pause and resume each persist across reload; stored pause applied before React | Pass |
+| Session storage blocked: pause still works | Pass |
+| Keyword rotates, one visible word; stops in a hidden tab | Pass |
+| Metal sheen follows the effective state | Pass |
+| Hero entrance completes without JavaScript chunks, before the 3 s failsafe | Pass |
+| Hero headline fully opaque on every frame from first paint | Pass |
+| Toggling OS reduced motion after the entrance doesn't replay it | Pass |
+| Late hydration (5 s): no hide and no replay | Pass |
+| One `prefers-reduced-motion` listener | Pass |
+
+**Design note for review:** the hero headline now rises 14 px without fading (`data-enter="rise"`). Before, it faded and rose. The eyebrow, intro and buttons keep the fade, and the timing offsets are unchanged. This keeps Concept D's entrance but stops it from hiding the LCP element. Robert should confirm it looks right.
+
+---
+
+## 11. Accessibility results
+
+| Check | Result |
+|---|---|
+| axe-core (WCAG 2.2 A/AA rules), dark and light, 390 and 1440 px | 0 violations, all 3 browsers |
+| Every keyboard stop: real outline ≥ 2 px, ≥ 3:1 against its background | Pass, all 3 browsers |
+| Forced colours: focus outline remains | Pass (Chromium emulation) |
+| Focus not obscured at 100, 150, 200 and 400% zoom; 639 and 641 px | Pass, all 3 browsers |
+| Heading order, form labels, targets ≥ 24 px at 390 px | Pass, all 3 browsers |
+| Pause control name, `aria-pressed`, visible state, Enter and Space | Pass, all 3 browsers |
+| Button contrast in every state (rendered pixels) | Light ≥ 5.10:1, dark ≥ 4.81:1 |
+| Static token contrast (46 checks) | All pass (`evidence/.../contrast-static.txt`) |
+| Lighthouse Accessibility | `/design-system` 100; old homepage 91 (F06) |
+
+**Not verified (no claim made):**
+- Screen readers (NVDA, VoiceOver).
+- Real Windows high-contrast mode.
+- Touch devices.
+
+Automated checks catch a subset of WCAG issues; they are not proof of conformance.
+
+---
+
+## 12. Responsive and cross-browser results
+
+**Widths:** 320, 390, 639, 640, 641, 768, 1024, 1440 and 1920 px, in both themes and all 3 browsers. At each width:
+- No horizontal overflow.
+- No clipped `h1` / `h2`.
+- Grid has 4, 8 or 12 columns at the right breakpoints.
+- Container ≤ 1440 px.
+
+**Other checks:**
+- Reflow at 200% and 400%: pass in all 3 browsers.
+- Keyword swaps add 0 layout shift.
+- Late fonts (2.5 s delay) keep CLS < 0.1 (Chromium only; the layout-shift API is Chromium-only).
+
+**Browsers:**
+- Chromium build 1260 (Chrome for Testing 161).
+- Firefox 162.0.1 (build 1589).
+- WebKit 27.2 (build 2413).
+- All are Playwright builds on Windows 11. No physical phones or real Safari.
+
+**Screenshots** (`evidence/phase-02-remediation/screenshots/`):
+- 390 and 1440 px in both themes.
+- Focused copper controls.
+- Forced colours.
+- The unchanged live homepage.
+
+---
+
+## 13. Performance results
+
+**Lab data only**, from `scripts/lighthouse-median.mjs`:
+- Lighthouse 12.8.2 on Chrome for Testing 161.
+- `next start` production build.
+- Median of 5 runs.
+- Mobile profile: 4× CPU slowdown, 150 ms RTT, 1.6 Mbps.
+
+No field data exists for the new design, because it isn't deployed.
+
+| Page | Preset | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/design-system` | mobile | **91** | 100 | 100 | 50* | **3.21 s** | 0 | 172 ms |
+| `/design-system` | desktop | **100** | 100 | 100 | 50* | 0.62 s | 0 | 20 ms |
+| `/` (old homepage) | mobile | 91 | 91 | 100 | 100 | 3.44 s | 0 | 0 ms |
+| `/` (old homepage) | desktop | 92 | 91 | 100 | 100 | 0.77 s | 0 | 223 ms |
+
+\* SEO 50 is expected: the preview is deliberately `noindex` and has no meta description.
+
+**Before the two performance fixes**, same method:
+
+| Page | Mobile Perf | Mobile LCP | Desktop Perf |
+|---|---|---|---|
+| `/design-system` | 74 | 10.96 s | 92 |
+| `/` | 75 | 11.18 s | 82 |
+
+**Against the targets:**
+
+| Target | Result |
+|---|---|
+| Performance ≥ 90 | **Met**: 91 mobile, 100 desktop |
+| Accessibility 100 | **Met** on `/design-system` |
+| Best Practices ≥ 95 | **Met**: 100 |
+| SEO ≥ 95 | n/a for a `noindex` preview |
+| CLS ≤ 0.1 | **Met**: 0 |
+| LCP ≤ 2.5 s | **Met on desktop** (0.62 s). **Not met on mobile** (3.21 s simulated) |
+
+**Mobile LCP in detail:**
+- In the throttled trace, the real LCP is 0.46 s, the same as first paint.
+- The simulated 3.2 s comes from what loads early on a slow-4G link: the React/Next runtime chunks (about 116 KB) and two variable fonts (about 104 KB).
+- Next levers: subset or trim the Big Shoulders `opsz` axis, and check whether Inter needs every weight. Both touch the approved typography, so they're deferred to the Phase 06 performance pass for a decision.
+
+Raw reports are in `evidence/phase-02-remediation/lighthouse/` (median run per page and preset, plus `summary.json` with every run).
+
+---
+
+## 14. Build, lint and TypeScript results
+
+| Check | Command | Result |
+|---|---|---|
+| Production build (preview on) | `ENABLE_DESIGN_PREVIEW=1 npx next build` | Pass. One warning: Edge runtime deprecated (N4) |
+| Production build (preview off) | `npx next build` | Pass; `/design-system` renders the 404 page |
+| Lint | `npm run lint` (ESLint + contrast check) | Pass |
+| TypeScript | `npx tsc --noEmit` | Pass |
+| These ran after every R11 group | lint, tsc, build, unit tests | All passed each time |
+
+---
+
+## 15. Dependency audit comparison
+
+| Point | Full: total (critical / high / moderate / low) | Production: total (critical / high / moderate / low) |
+|---|---|---|
+| `main` baseline, Next 16.2.6 | 80 (6 / 33 / 37 / 4) | 62 (5 / 27 / 26 / 4) |
+| Hotfix, Next 16.5.2 | 77 (5 / 31 / …) | 59 (4 / 25 / 26 / 4) |
+| Redesign after merge + test tools | 72 (5 / 31 / 32 / 4) | 59 (4 / 25 / 26 / 4) |
+| After group 1 Auth | 70 | 57 (3 critical) |
+| After group 2 Prisma | 66 | 53 |
+| After group 3 Sanity | 33 | 15 (0 critical) |
+| After group 4 Services | 30 | 11 |
+| After group 5 Markdown | 25 | 5 |
+| After groups 6–7 | 25 | 3 |
+| **After Nodemailer 10 (final)** | **24 (2 / 11 / 10 / 1)** | **2 (0 / 1 / 1 / 0)** |
+
+Codex's original counts (75 / 62) differ slightly from the 80 baseline because advisories were published in between; the production figure matched.
+
+**Remaining production findings:**
+
+| Package | Severity | Path | Exposure |
+|---|---|---|---|
+| `source-map-js` | high | `next` → `postcss` | Runs at build time only; not reachable from requests |
+| `baseline-browser-mapping` | moderate | `next` | Build-time only |
+
+**Remaining full-tree criticals (dev only, never shipped):**
+- `cross-spawn`, via `eslint` and the `shadcn` CLI.
+- `proxy-addr`, via `shadcn` → MCP SDK → `express`.
+
+A non-forced `npm audit fix` would update these within their semver ranges. Deferred to keep this lockfile change reviewable. Trigger: the next dependency-maintenance commit, before Phase 06.
+
+Details: `evidence/phase-02-remediation/audit-after.json`.
+
+---
+
+## 16. Production isolation verification
+
+| Check | Result |
+|---|---|
+| Live homepage: title, `h1`, dark class, no design-system token leak, body font unchanged, no console errors | Pass, all 3 browsers |
+| Homepage control styles (colour, background, border, radius, font, padding, height) | Identical to the snapshot taken **before** R5, all 3 browsers |
+| Homepage form fields keep a visible focus outline, including forced colours | Pass |
+| `/design-system` with the flag: 200 and `noindex` | Pass |
+| `/design-system` without the flag: 404, homepage still 200 | Pass, on a separate build |
+
+**Intended changes to the live site** (visible after a merge, not before):
+- Focus indicators on shared controls are now real outlines instead of box-shadow rings. They look the same in normal mode and now also show in high contrast.
+- The favicon file is smaller but looks the same.
+- Contact validation is stricter. Messages over 5,000 characters, or names with line breaks, now get a clear 400 error.
+
+**Preview setup:**
+
+| Environment | Setting |
+|---|---|
+| Local | `ENABLE_DESIGN_PREVIEW=1` in `.env.local`, or in the build command |
+| Vercel Preview deployments | Set `ENABLE_DESIGN_PREVIEW=1` for the Preview environment only, and enable Vercel Deployment Protection. **Hosting change: needs approval** |
+| Vercel Production | Leave unset; the route returns 404 |
+| Phase 06 cleanup | Delete the `(preview)` route group and the flag once Phase 03–05 replace it |
+
+---
+
+## 17. Regression test results
+
+**Final run (on the final commit):**
+- `npm run test:e2e`: **300 passed, 8 skipped, 0 failed, 0 flaky** on the preview build.
+- Flag-off build: **3 passed**.
+- Per-spec and per-browser table: `evidence/phase-02-remediation/test-matrix.md`.
+
+The 8 skips are by design. They need Chromium-only APIs:
+- Forced-colours emulation (2 tests per browser).
+- The layout-shift observer (2 tests per browser).
+
+**Red baseline:** the suite was written first and run against the unfixed code. It failed exactly where the findings said it would (F01–F04, A1–A6). Each fix turned its tests green. The hero-hydration test was also confirmed red on the old code.
+
+**How to reproduce:** see `tests/README.md`.
+- Command: `npm run test:e2e`.
+- On this Windows profile, first set `PW_FIREFOX_EXECUTABLE`.
+- Contact tests never send email: unit tests use a fake sender and `jsonTransport`; HTTP tests only post invalid payloads.
+
+---
+
+## 18. Before-and-after weighted scoring
+
+Overall = Σ(score / 10 × weight).
+
+| Category | Weight | Codex | Claude (assessment) | **After** | Weighted |
+|---|---|---|---|---|---|
+| Design-system architecture | 20% | 8 | 8 | **9** | 18.0 |
+| Theme implementation | 15% | 6 | 6 | **9** | 13.5 |
+| Motion architecture | 15% | 6 | 5 | **9** | 13.5 |
+| Accessibility | 15% | 6 | 6 | **9** | 13.5 |
+| Responsive design and typography | 10% | 7 | 8 | **9** | 9.0 |
+| Performance | 10% | 7 | 7 | **8** | 8.0 |
+| Maintainability and code quality | 5% | 8 | 8 | **9** | 4.5 |
+| Build, dependencies and security | 5% | 5 | 6 | **7** | 3.5 |
+| Production isolation | 5% | 8 | 8 | **9** | 4.5 |
+| **Total** | 100% | **67.5** | **67.5** | | **88.0** |
+
+### Per category
+
+**Design-system architecture (8 → 9)**
+- Evidence: buttons and display type now have separate ramps; the token contrast check fails the build on drift; the preview is gated; axe 0.
+- Deducted: no Phase 03 surface has used the system yet, so reuse at scale is unproven.
+- Not verified: real-content usage.
+
+**Theme (6 → 9)**
+- Evidence: 13 tests per browser covering storage failure, no JS, first paint, OS changes and persistence, plus a single listener.
+- Deducted: no nonce/CSP strategy yet (N5); no real devices.
+- Not verified: CSP under a deployed header.
+
+**Motion (5 → 9)**
+- Evidence: one preference model, 11 tests per browser, hero never gated.
+- Deducted: no screen-reader or real-device checks; the shader fallback path wasn't part of this phase.
+- Not verified: physical devices, WebGL-off runs.
+
+**Accessibility (6 → 9)**
+- Evidence: axe 0 across 2 themes × 2 widths × 3 browsers; outline contrast measured; zoom matrix; rendered button contrast in all states.
+- Deducted: no screen readers; forced colours only emulated in Chromium.
+- Not verified: NVDA / VoiceOver, real high-contrast mode, touch.
+
+**Responsive and typography (8 → 9)**
+- Evidence: 9 widths × 2 themes × 3 browsers; 400% reflow; font-swap CLS.
+- Deducted: no physical phones; WebKit isn't real Safari.
+- Not verified: iOS Safari.
+
+**Performance (7 → 8)**
+- Evidence: Lighthouse medians (91 mobile, 100 desktop), CLS 0, observed LCP 0.46 s.
+- Deducted: **mobile lab LCP 3.21 s misses the 2.5 s target**; no field data; bundle not analysed further.
+- Not verified: field INP, real networks.
+
+**Maintainability (8 → 9)**
+- Evidence: small typed modules; 300 automated checks; tests documented; contrast guard in lint.
+- Deducted: the suite takes about 4 minutes end to end (two builds); Firefox needs a machine-specific workaround.
+- Not verified: CI (none configured; adding it is new infrastructure).
+
+**Build, dependencies and security (6 → 7)**
+- Evidence: Next patched; production audit 62 → 2 with no criticals; 32 packages removed; contact validated; Nodemailer 10.
+- Deducted: **the patch isn't live** until push and merge; no rate limiting; dev-tool criticals remain; `main` lint still broken.
+- Not verified: Vercel build of the new lockfile.
+
+**Production isolation (8 → 9)**
+- Evidence: gate verified on two builds; homepage styles match the pre-change snapshot in 3 browsers.
+- Deducted: Vercel preview protection isn't configured; shared primitives did change (focus only, intended).
+- Not verified: a Vercel Preview deployment.
+
+---
+
+## 19. Remaining risks and deferred items
+
+| Item | Risk | Revisit when |
+|---|---|---|
+| Next 16.5.2 not live | The live site keeps 16.2.6 (limited exposure on Vercel, section 8) | Robert approves pushing and merging the hotfix |
+| Mobile lab LCP 3.21 s | Misses the 2.5 s lab target on slow 4G | Phase 06 performance pass (font subsetting / `opsz` decision) |
+| Contact rate limiting | Form can be spammed | Phase 03 form (honeypot + time check); Vercel Firewall rule at release, with approval |
+| Vercel preview protection | Preview URLs public if the flag is set there | Before the first preview deployment with the flag; needs approval |
+| CSP nonces | No CSP header yet | Phase 06 security |
+| Dev-tool advisories (`npm audit fix`, non-forced) | Dev machine only | Next dependency-maintenance commit, before Phase 06 |
+| Edge runtime warning (OG route) | Future Next removal | Phase 06 cleanup |
+| `integrations.config.tsx`, `ui/form.tsx` + `react-hook-form` | Dead or unused code | Phase 06 cleanup (form.tsx: after Phase 03 decides) |
+| Old homepage (F06) | Inaccessible without JS | Phase 03 delivery |
+| `main` lint script | `npm run lint` fails on `main` | When the redesign branch merges, or a separate small fix if Robert wants it sooner |
+| Screen readers, real devices, real Safari | Engine- or AT-specific issues | Phase 06 test matrix |
+| Firefox/Chromium apostrophe-path workaround | Test runs need `PW_FIREFOX_EXECUTABLE` on this machine | When Playwright's browser builds change |
+| Hero headline motion change | Small change to approved Concept D motion | Robert's visual review (section 10) |
+
+---
+
+## 20. Phase 03 readiness recommendation
+
+**Ready for the Codex re-review. Not yet ready for Phase 03.**
+
+| Approval criterion | Status |
+|---|---|
+| No unresolved P0 | Met |
+| No unresolved P1 | Met in the foundation. F05 is partially resolved: the fix exists but isn't live |
+| P2s resolved or deferred to a named phase | Met (F06 → Phase 03) |
+| Production build | Met |
+| Lint | Met |
+| TypeScript | Met |
+| Automated regression tests pass | Met (300 / 0 failed, plus 3) |
+| Chromium, Firefox and WebKit verification | Met (Playwright builds) |
+| Dark, light and system themes | Met |
+| Reduced motion | Met |
+| Motion pause persistence | Met |
+| Storage failure recovery | Met |
+| JavaScript disabled | Met |
+| Failed hydration recovery | Met |
+| Metal button contrast in all states | Met |
+| Forced-colours focus | Met (Chromium emulation) |
+| Responsive layouts | Met |
+| Zoom and reflow | Met |
+| Production isolation | Met |
+| Preview-route safeguards | Met (build gate); Vercel protection pending approval |
+| Dependency risks documented and addressed | Met |
+| No known unresolved critical production security exposure | **Not met** until the hotfix is live (limited exposure on Vercel) |
+| Performance measurements documented | Met |
+| Weighted score ≥ 90 | **Not met: 88.0** |
+| Independent Codex re-review | **Pending** |
+| Robert's explicit Phase 03 approval | **Pending** |
+
+**Shortest path to approval:**
+1. Robert approves pushing `hotfix/next-16.5.2` and merging it into `main`. That closes the production security item and lifts Build/security.
+2. Codex re-reviews this branch.
+3. Robert decides on the mobile LCP gap: fix it now (font subsetting) or accept it as a Phase 06 exception. Either way it should be an explicit decision, not a silent pass.

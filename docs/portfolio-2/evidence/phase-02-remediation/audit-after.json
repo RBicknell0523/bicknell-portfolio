@@ -1,0 +1,130 @@
+{
+  "full": {
+    "totals": {
+      "info": 0,
+      "low": 1,
+      "moderate": 10,
+      "high": 11,
+      "critical": 2,
+      "total": 24
+    },
+    "packages": {
+      "@babel/core": {
+        "severity": "low",
+        "direct": false
+      },
+      "@hono/node-server": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "@humanfs/node": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "@modelcontextprotocol/sdk": {
+        "severity": "high",
+        "direct": false
+      },
+      "@tailwindcss/typography": {
+        "severity": "moderate",
+        "direct": true
+      },
+      "@ts-morph/common": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "baseline-browser-mapping": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "body-parser": {
+        "severity": "high",
+        "direct": false
+      },
+      "brace-expansion": {
+        "severity": "high",
+        "direct": false
+      },
+      "browserslist": {
+        "severity": "high",
+        "direct": false
+      },
+      "cross-spawn": {
+        "severity": "critical",
+        "direct": false
+      },
+      "fast-uri": {
+        "severity": "high",
+        "direct": false
+      },
+      "hono": {
+        "severity": "high",
+        "direct": false
+      },
+      "ip-address": {
+        "severity": "high",
+        "direct": false
+      },
+      "js-yaml": {
+        "severity": "high",
+        "direct": false
+      },
+      "minimatch": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "postcss-selector-parser": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "proxy-addr": {
+        "severity": "critical",
+        "direct": false
+      },
+      "qs": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "semver": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "shadcn": {
+        "severity": "high",
+        "direct": true
+      },
+      "source-map-js": {
+        "severity": "high",
+        "direct": false
+      },
+      "ts-morph": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "zod": {
+        "severity": "high",
+        "direct": false
+      }
+    }
+  },
+  "production": {
+    "totals": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0,
+      "total": 2
+    },
+    "packages": {
+      "baseline-browser-mapping": {
+        "severity": "moderate",
+        "direct": false
+      },
+      "source-map-js": {
+        "severity": "high",
+        "direct": false
+      }
+    }
+  }
+}
