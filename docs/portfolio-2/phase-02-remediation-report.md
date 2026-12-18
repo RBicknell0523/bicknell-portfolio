@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17
 **Branch:** `redesign/portfolio-2` on GitHub, with every fix from sections 21–23. Both hotfixes (`hotfix/webgl-fallback` `ac0052b`, `hotfix/next-16.5.2` `2f06719`) are **merged into `main` and deployed to production** (PRs 1 and 2, 2026-12-18)
-**Updated:** 2026-12-18, after Codex's third re-review (87.5, of `20601c6`). **Section 24 is the latest pass; section 23 covers production.** Earlier sections are kept as the record at the time; outdated lines are marked.
+**Updated:** 2026-12-18, after Codex's third re-review (87.5, of `20601c6`). **Section 25 covers mobile LCP, section 24 the third re-review, section 23 production.** Earlier sections are kept as the record at the time; outdated lines are marked.
 **Scope:** authorized remediation items R1–R12. Phase 03 has **not** started.
 **Evidence folder:** `docs/portfolio-2/evidence/phase-02-remediation/`
 **Inputs:** Codex review (67.5) and `phase-02-remediation-assessment.md` (67.5)
@@ -351,7 +351,7 @@ No field data exists for the new design, because it isn't deployed.
 **Mobile LCP in detail:**
 - In the throttled trace, the real LCP is 0.46 s, the same as first paint.
 - The simulated 3.2 s comes from what loads early on a slow-4G link: the React/Next runtime chunks (about 116 KB) and two variable fonts (about 104 KB).
-- Next levers: subset or trim the Big Shoulders `opsz` axis, and check whether Inter needs every weight. Both touch the approved typography, so they're deferred to the Phase 06 performance pass for a decision.
+- Next levers: subset or trim the Big Shoulders `opsz` axis, and check whether Inter needs every weight. Both touch the approved typography, so they're deferred to the Phase 06 performance pass for a decision. *(Update: wrong lever. Fonts are a small part; see section 25.)*
 
 Raw reports are in `evidence/phase-02-remediation/lighthouse/` (median run per page and preset, plus `summary.json` with every run).
 
@@ -520,7 +520,9 @@ Overall = Σ(score / 10 × weight).
 | Item | Risk | Revisit when |
 |---|---|---|
 | ~~Next 16.5.2 not live~~ | **Closed:** merged and deployed 2026-12-18 (PR 2) | — |
-| Mobile lab LCP 3.21 s | Misses the 2.5 s lab target on slow 4G | Phase 06 performance pass (font subsetting / `opsz` decision) |
+| Simulated mobile LCP 3.22 s | Still misses 2.5 s in Lighthouse's simulation; 1.06–1.44 s when the slow network is applied (section 25) | Phase 03 hero on a real phone, then field data after launch |
+| `experimental.inlineCss` | Experimental Next.js flag | Every Next.js upgrade (the test in section 25 fails if it stops working) |
+| Final Lighthouse Perf scores with inlined CSS | Not yet measured on an idle machine | Next Lighthouse run, before Phase 03 starts |
 | Critical audit findings on `main` (cross-spawn, next-auth, tar, vite) | Unassessed exposure on the live site's dependency tree | Robert's decision (section 23): a short exposure check now, or the pre-Phase 06 dependency work |
 | Contact rate limiting | Form can be spammed | Phase 03 form (honeypot + time check); Vercel Firewall rule at release, with approval |
 | Vercel preview protection | Preview URLs public if the flag is set there | Before the first preview deployment with the flag; needs approval |
@@ -770,13 +772,13 @@ Maintainability 9 is still provisional until a Linux run passes.
 | No unresolved P0 / P1 | **Met.** F05 and the WebGL crash are live |
 | No known unresolved critical production security exposure | **Partly met.** The Next.js exposure is closed. The 4 critical findings on `main` are unassessed (the redesign branch has none) |
 | Automated regression tests | Met on Windows (379 / 0 failed, section 24). Linux: Codex's 5 failures are fixed; rerun pending |
-| Weighted score ≥ 90 | **Not met: 88.5.** The largest remaining gap is Performance (mobile lab LCP 3.21 s against 2.5 s). Fixing it would lift Performance to 9, about 89.5 |
+| Weighted score ≥ 90 | **Not met: 88.5.** The largest remaining gap is Performance (mobile lab LCP 3.21 s against 2.5 s). *(Update: improved but not closed in the simulation, see section 25.)* |
 | Codex final check | Pending |
 | Robert's Phase 03 approval | Pending |
 
 ### Decisions for Robert
 
-1. **Mobile LCP:** fix it before Phase 03, or accept it as a documented exception until Phase 06.
+1. **Mobile LCP:** ~~fix it before Phase 03, or accept it as a documented exception until Phase 06.~~ Fix approved and done, section 25.
 2. **The 4 critical findings on `main`:** a short exposure check now, or with the pre-Phase 06 dependency work.
 3. **Contact rate limiting:** a honeypot and time check in the Phase 03 form, or a Vercel Firewall rule at release.
 
@@ -824,3 +826,62 @@ Production audit: still 2 findings, 0 critical.
 | **Total** | **87.5** | **88.5** (proposed; Codex expected 88.0 before counting the deployment) |
 
 Still open: the three decisions in section 23. Phase 03 is not approved.
+
+---
+
+## 25. Mobile LCP (2026-12-18, approved by Robert)
+
+**Result:** on a slow phone connection the preview's headline appears about a third sooner. Lighthouse's *simulated* figure did not move, and still misses 2.5 s.
+
+**Change:** `experimental.inlineCss` in `next.config.js`. The CSS now arrives inside the page instead of in a second, render-blocking request.
+
+### Results
+
+| Measurement (mobile, slow 4G, 4× CPU) | Page | Before | After |
+|---|---|---|---|
+| Network model: TCP slow start, HTTP/2, Brotli (median of 9) | `/design-system` | 1.61 s | **1.06 s** |
+| | `/` | 2.32 s | 2.34 s (first paint 1.37 → 1.16 s) |
+| Lighthouse, applied throttling (median of 5) | `/design-system` | 2.25 s | **1.44 s** |
+| | `/` | 2.54 s | **1.86 s** |
+| Lighthouse, simulated (median of 5) | `/design-system` | 3.22 s | 3.22 s |
+| | `/` | 3.45 s | 3.60 s |
+
+The network model is the strictest of the three for this change: Chrome's applied throttling doesn't model connection ramp-up, so it can favour a larger page.
+
+### Why the simulation stays above 2.5 s
+
+| Blocked in a test run | Simulated LCP |
+|---|---|
+| Nothing | 3.21 s |
+| All fonts | 3.05 s |
+| All JavaScript | 2.25 s |
+
+- The simulation counts JavaScript that loads before the first paint on a fast machine, although the headline is server-rendered and doesn't wait for it.
+- Reaching 2.5 s there would mean removing nearly all JavaScript, including React and Next.js.
+- **Correction:** section 13 named fonts as the next lever. Dropping the `opsz` axis and the mono preload gained under 0.1 s with applied throttling, so the approved typography is unchanged.
+
+### Trade-offs
+
+| Item | Detail |
+|---|---|
+| Page weight | HTML with Brotli: `/design-system` 8.8 → 22.5 KB, `/` 11.8 → 29.1 KB. A first visit no longer downloads the stylesheet separately; repeat visits download the CSS again |
+| Scope | The setting covers the whole app, so it also reaches the live homepage when this branch merges |
+| Stability | Experimental in Next.js 16.5.2. One line to undo |
+
+### Verification
+
+- **Full matrix:** 385 passed, 0 failed, 8 skipped, plus 3 flag-off checks. This includes the homepage style baseline.
+- **Guard:** both pages must carry their styles in the page, with no stylesheet link. Failed before the change.
+- **Blocking time,** 15 alternating pairs: `/design-system` 31 → 32 ms, `/` 147 → 139 ms. No real change.
+- **CLS:** 0 on both pages.
+- `scripts/lighthouse-median.mjs` now reports simulated and applied mobile figures side by side.
+
+### Limits
+
+- Lab data from one Windows machine. No real phone and no field data.
+- Another program was using the CPU during the Lighthouse runs, so their Perf and TBT values are not used here. LCP was stable across runs.
+- The preview hero is a specimen. The Phase 03 hero needs its own measurement.
+
+### Score
+
+Performance is left at **8** and the proposed total at **88.5**. Whether the applied results justify 9 (89.5) is for the independent review.

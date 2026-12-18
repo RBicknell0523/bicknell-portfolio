@@ -4,8 +4,15 @@
   Needs a production server already running (default http://127.0.0.1:3200) and CHROME_PATH
   pointing at a Chromium build. Lighthouse itself is fetched with npx (not a project dependency).
 
-  Usage: node scripts/lighthouse-median.mjs [--runs 5] [--base http://127.0.0.1:3200] [--out dir] /design-system /
-  Writes: <out>/summary.json, <out>/summary.md, and the median run's report as <page>-<preset>.json
+  Profiles:
+    mobile          slow 4G and 4x CPU, simulated: loads fast, then estimates (Lighthouse and PageSpeed default)
+    mobile-applied  the same limits actually applied while the page loads
+    desktop         desktop preset, simulated
+  Report both mobile figures: the simulation counts JavaScript the first paint doesn't wait for.
+
+  Usage: node scripts/lighthouse-median.mjs [--runs 5] [--base http://127.0.0.1:3200] [--out dir]
+           [--profiles mobile,mobile-applied,desktop] /design-system /
+  Writes: <out>/summary.json, <out>/summary.md, and the median run's report as <page>-<profile>.json
 */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,6 +27,7 @@ const opt = (name, fallback) => {
 const runs = Number(opt('--runs', '5'));
 const base = opt('--base', 'http://127.0.0.1:3200');
 const out = opt('--out', 'docs/portfolio-2/evidence/lighthouse');
+const profiles = opt('--profiles', 'mobile,mobile-applied,desktop').split(',');
 // Accept 'design-system' or '/design-system' (Git Bash rewrites leading-slash arguments into paths).
 const pages = (argv.length ? argv : ['/design-system', '/']).map((p) => '/' + p.replace(/^\/+/, ''));
 if (!process.env.CHROME_PATH) {
@@ -36,13 +44,14 @@ const slug = (p) => (p === '/' ? 'home' : p.replace(/^\//, '').replace(/\W+/g, '
 const results = [];
 
 for (const page of pages) {
-  for (const preset of ['mobile', 'desktop']) {
+  for (const preset of profiles) {
     const reports = [];
     for (let i = 0; i < runs; i++) {
       const file = join(tmpdir(), `lh-${slug(page)}-${preset}-${i}.json`);
       const args = ['-y', 'lighthouse@12.8.2', base + page, '--quiet', '--output=json', `--output-path=${file}`, // Quoted because npx needs a shell on Windows, which would split the flag list.
         '"--chrome-flags=--headless=new --no-first-run --disable-extensions"'];
       if (preset === 'desktop') args.push('--preset=desktop');
+      if (preset === 'mobile-applied') args.push('--throttling-method=devtools');
       execFileSync('npx', args, { stdio: 'inherit', shell: process.platform === 'win32' });
       const r = JSON.parse(readFileSync(file, 'utf8'));
       rmSync(file);
@@ -87,7 +96,7 @@ const ms = (v) => `${(v / 1000).toFixed(2)} s`;
 const md = [
   `# Lighthouse lab results (median of ${runs} runs)`,
   '',
-  `Server: \`next start\` production build at ${base}. Lab data only (simulated throttling); not field data.`,
+  `Server: \`next start\` production build at ${base}. Lab data only, not field data. \`mobile\` and \`desktop\` use simulated throttling; \`mobile-applied\` really slows the load.`,
   '',
   '| Page | Preset | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT | Perf per run |',
   '|---|---|---|---|---|---|---|---|---|---|',
