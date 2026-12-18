@@ -9,28 +9,36 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 r; uniform float t; uniform float lt; uniform vec3 acc; uniform vec3 hi; uniform vec2 ptr;
+uniform vec2 r; uniform float t; uniform vec3 lo; uniform vec3 acc; uniform vec3 hi; uniform vec2 ptr;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+// Five folded metal strips, drawn back to front. Each one twists along its length: where it turns edge-on
+// it narrows to a fold, and the reflection follows the turn. Strips cover and shade the ones behind.
 void main(){
-  vec2 uv=gl_FragCoord.xy/r; float asp=r.x/r.y; vec2 p=vec2(uv.x*asp,uv.y);
-  vec2 m=(ptr-.5)*.08; float col=0.; float spec=0.;
-  for(int i=0;i<7;i++){ float fi=float(i);
-    float y=.5+.18*sin(p.x*(1.1+fi*.17)+t*(.18+fi*.03)+fi*1.7)+.08*sin(p.x*3.1-t*.21+fi)+(n(vec2(p.x*1.4+fi,t*.08))-.5)*.22+m.y+(fi-3.)*.035;
-    float w=.010+.018*(.5+.5*sin(fi*2.3+t*.2+p.x*1.7));
-    float d=abs(uv.y-y);
-    float band=1.-smoothstep(0.,w*3.5,d);
-    float edge=1.-smoothstep(0.,w*.9,abs(d-w*.6));
-    col+=band*(.10+.05*fi/7.); spec+=edge*(.5+.5*sin(p.x*6.+t*.6+fi))*.35;
+  vec2 uv=gl_FragCoord.xy/r; float x=uv.x*r.x/r.y;
+  vec3 col=vec3(0.); float a=0.;
+  for(int i=0;i<5;i++){ float fi=float(i);
+    float y=.5+(fi-2.)*.055+.17*sin(x*(1.1+fi*.19)+t*(.16+fi*.03)+fi*1.7)+.06*sin(x*2.7-t*.2+fi)+(ptr.y-.5)*(.03+.02*fi);
+    float turn=x*(1.5+fi*.23)+fi*2.1+t*.13;
+    float c=cos(turn);
+    float w=.006+(.022+.009*fi)*abs(c);
+    float v=(uv.y-y)/w;
+    float soft=1.2/(w*r.y);
+    float cover=1.-smoothstep(1.-soft,1.+soft,abs(v));
+    col=mix(col,lo*.45*a,.6*(1.-smoothstep(w,w+.035,abs(uv.y-y))));
+    float bend=turn+v*.75*(c<0.?-1.:1.)+(ptr.x-.5)*.5;
+    float sheen=.5+.5*sin(bend*2.6+fi*1.3);
+    float glint=pow(.5+.5*sin(bend*2.+x*.9+fi),18.);
+    float grain=n(vec2(x*5.+fi*7.,v*9.))-.5;
+    float rim=smoothstep(.78,.96,abs(v))*(.25+.45*sheen);
+    vec3 metal=mix(lo,acc,clamp(sheen*sheen*.95+.08+grain*.16-.2*v*v,0.,1.))*(c<0.?.62:1.);
+    metal=mix(metal,hi,clamp(glint*.95+rim,0.,1.));
+    col=mix(col,metal,cover); a=mix(a,1.,cover);
   }
-  float focus=smoothstep(0.,.55,uv.x)*(1.-smoothstep(.85,1.05,uv.x)*.6)*smoothstep(.02,.25,uv.y)*(1.-smoothstep(.75,1.,uv.y));
-  col*=focus; spec*=focus;
-  float s=clamp(spec*1.5,0.,1.);
-  vec3 c=lt>.5? mix(acc,hi,pow(s,.7)) : mix(acc*.55,mix(acc*1.15,hi,.45),pow(s,.8))+hi*pow(s,6.)*.5;
-  float a=lt>.5? clamp(col*1.1+spec*1.6,0.,1.)*.85 : clamp(col*2.+spec*1.3,0.,1.);
+  float focus=smoothstep(.02,.5,uv.x)*smoothstep(0.,.14,uv.y)*(1.-smoothstep(.86,1.,uv.y));
   // Premultiplied: transparent pixels carry no colour. Some browser and GPU combinations add it anyway,
   // which showed as a solid copper box.
-  gl_FragColor=vec4(min(c,1.)*a,a);
+  gl_FragColor=vec4(min(col,vec3(a)),a)*focus;
 }`;
 
 /** A composed frame, used as the starting point and as the still image when motion is off. */
@@ -54,7 +62,7 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
   const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
   if (!gl) return null;
 
-  let uniforms: Record<'r' | 't' | 'lt' | 'acc' | 'hi' | 'ptr', WebGLUniformLocation | null>;
+  let uniforms: Record<'r' | 't' | 'lo' | 'acc' | 'hi' | 'ptr', WebGLUniformLocation | null>;
   let buildFrame = 0;
   const build = (done: (ok: boolean) => void) => {
     cancelAnimationFrame(buildFrame);
@@ -88,20 +96,20 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const at = (name: string) => gl.getUniformLocation(program, name);
-    uniforms = { r: at('r'), t: at('t'), lt: at('lt'), acc: at('acc'), hi: at('hi'), ptr: at('ptr') };
+    uniforms = { r: at('r'), t: at('t'), lo: at('lo'), acc: at('acc'), hi: at('hi'), ptr: at('ptr') };
     return true;
   };
 
   const root = document.documentElement;
   const small = matchMedia('(max-width: 63.99rem)').matches;
   const frameMs = 1000 / (small ? 20 : 30);
-  const scale = Math.min(window.devicePixelRatio || 1, 1.5) * (small ? 0.5 : 0.7);
+  const scale = Math.min(window.devicePixelRatio || 1, 1.5) * (small ? 0.6 : 0.85);
 
-  let colors = { acc: [0, 0, 0], hi: [0, 0, 0], light: false };
+  let colors = { lo: [0, 0, 0], acc: [0, 0, 0], hi: [0, 0, 0] };
   const readColors = () => {
     const css = getComputedStyle(root);
     const rgb = (token: string) => css.getPropertyValue(token).split(',').map((v) => parseFloat(v) / 255);
-    colors = { acc: rgb('--graphic-accent'), hi: rgb('--graphic-hi'), light: root.dataset.theme === 'light' };
+    colors = { lo: rgb('--graphic-lo'), acc: rgb('--graphic-accent'), hi: rgb('--graphic-hi') };
   };
 
   let built = false;
@@ -113,7 +121,7 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uniforms.r, canvas.width, canvas.height);
     gl.uniform1f(uniforms.t, seconds);
-    gl.uniform1f(uniforms.lt, colors.light ? 1 : 0);
+    gl.uniform3fv(uniforms.lo, colors.lo);
     gl.uniform3fv(uniforms.acc, colors.acc);
     gl.uniform3fv(uniforms.hi, colors.hi);
     gl.uniform2f(uniforms.ptr, pointer[0], pointer[1]);

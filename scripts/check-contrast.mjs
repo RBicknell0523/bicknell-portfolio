@@ -141,12 +141,12 @@ function checkGradient(theme, label, token, against, min) {
 
 for (const theme of Object.keys(themes)) {
   const c = (t) => color(theme, t);
-  const surfaces = { background: c('--background'), card: c('--card'), muted: c('--muted') };
+  const surfaces = { background: c('--background'), card: c('--card'), muted: c('--muted'), sunk: c('--sunk') };
   for (const [name, bg] of Object.entries(surfaces)) {
     check(theme, `text on ${name}`, c('--foreground'), bg, 4.5);
     check(theme, `secondary text on ${name}`, c('--muted-foreground'), bg, 4.5);
   }
-  for (const name of ['background', 'card']) {
+  for (const name of ['background', 'card', 'sunk']) {
     const bg = surfaces[name];
     check(theme, `copper text on ${name}`, c('--primary'), bg, 4.5);
     check(theme, `copper hover text on ${name}`, c('--primary-hover'), bg, 4.5);

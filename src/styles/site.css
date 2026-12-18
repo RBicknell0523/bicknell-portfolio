@@ -16,6 +16,11 @@
     radial-gradient(30% 30% at 80% 30%, rgba(var(--graphic-hi), .25), transparent 70%);
   transition: opacity 600ms var(--ease-state);
 }
+/* Warm light behind the ribbons only, so it never lowers the contrast of the text. */
+[data-hero] { background-image: radial-gradient(80% 7rem at 75% calc(100% - 6.5rem), var(--hero-wash), transparent); }
+@media (width >= 64rem) {
+  [data-hero] { background-image: radial-gradient(54% 48% at 82% 50%, var(--hero-wash), transparent); }
+}
 [data-ribbons] canvas { opacity: 0; transition: opacity 1350ms var(--ease-arrive); }
 [data-ribbons='ready'] canvas { opacity: 1; }
 [data-ribbons='ready'] [data-ribbons-glow] { opacity: 0; }

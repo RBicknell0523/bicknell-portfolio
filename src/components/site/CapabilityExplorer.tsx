@@ -3,37 +3,39 @@
 import { useState } from 'react';
 import { Reveal } from '@/components/motion/Reveal';
 import { capabilities, diagramLabels, type DiagramNode } from '@/content/capabilities';
+import { featuredProjects } from '@/content/projects';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 
-const BOX = { width: 140, height: 60 };
+const BOX = { width: 160, height: 66 };
+const projectTitle = (id: string) => featuredProjects.find((project) => project.id === id)?.title;
 const POSITIONS: Record<DiagramNode, { x: number; y: number }> = {
   browser: { x: 0, y: 0 },
-  ui: { x: 0, y: 110 },
-  api: { x: 0, y: 220 },
-  database: { x: 0, y: 330 },
-  deploy: { x: 210, y: 110 },
-  repository: { x: 210, y: 330 },
+  ui: { x: 0, y: 112 },
+  api: { x: 0, y: 224 },
+  database: { x: 0, y: 336 },
+  deploy: { x: 234, y: 112 },
+  repository: { x: 234, y: 336 },
 };
-const REQUEST_PATH = 'M70 60V110M70 170V220M70 280V330';
-const RELEASE_PATH = 'M280 330V170M210 140H140';
+const REQUEST_PATH = 'M80 66V112M80 178V224M80 290V336';
+const RELEASE_PATH = 'M314 336V178M234 145H160';
 const WIRE_LABELS = [
-  { text: 'request', x: 80, y: 89 },
-  { text: 'fetch', x: 80, y: 199 },
-  { text: 'query', x: 80, y: 309 },
-  { text: 'push', x: 290, y: 254 },
-  { text: 'deploy', x: 153, y: 131 },
+  { text: 'request', x: 90, y: 94 },
+  { text: 'fetch', x: 90, y: 206 },
+  { text: 'query', x: 90, y: 318 },
+  { text: 'push', x: 324, y: 262 },
+  { text: 'deploy', x: 172, y: 136 },
 ];
 
 function Diagram({ highlighted }: { highlighted: readonly DiagramNode[] }) {
   return (
-    <svg viewBox="-1 -1 352 392" role="img" aria-labelledby="capability-diagram-t" aria-describedby="capability-diagram-d" className="h-auto w-full">
+    <svg viewBox="-1 -1 396 404" role="img" aria-labelledby="capability-diagram-t" aria-describedby="capability-diagram-d" className="h-auto w-full">
       <title id="capability-diagram-t">{capabilities.diagramTitle}</title>
       <desc id="capability-diagram-d">{capabilities.diagramDescription}</desc>
       <path d={`${REQUEST_PATH}${RELEASE_PATH}`} className="fill-none stroke-input" />
       <path data-trace d={REQUEST_PATH} pathLength={1} className="fill-none stroke-primary stroke-2" />
       {WIRE_LABELS.map(({ text, x, y }) => (
-        <text key={text} x={x} y={y} className="fill-muted-foreground font-mono text-[12px]">
+        <text key={text} x={x} y={y} className="fill-muted-foreground font-mono text-[14px]">
           {text}
         </text>
       ))}
@@ -43,11 +45,11 @@ function Diagram({ highlighted }: { highlighted: readonly DiagramNode[] }) {
         return (
           <g key={id} data-node={id} data-on={on || undefined}>
             {/* Highlighting needs the list beside the diagram, so it only shows from 1024px. */}
-            <rect x={x} y={y} {...BOX} rx={6} className={cn('fill-background stroke-input', on && 'lg:stroke-primary lg:stroke-2')} />
-            <text x={x + 12} y={y + 27} className="fill-foreground text-[15px] font-semibold">
+            <rect x={x} y={y} {...BOX} rx={6} className={cn('fill-background stroke-input', colorTransition, on && 'lg:fill-[color-mix(in_srgb,var(--primary)_16%,var(--background))] lg:stroke-primary lg:stroke-2')} />
+            <text x={x + 12} y={y + 29} className="fill-foreground text-[16px] font-semibold">
               {diagramLabels[id].name}
             </text>
-            <text x={x + 12} y={y + 46} className="fill-muted-foreground font-mono text-[12px]">
+            <text x={x + 12} y={y + 50} className="fill-muted-foreground font-mono text-[14px]">
               {diagramLabels[id].detail}
             </text>
           </g>
@@ -100,11 +102,26 @@ export function CapabilityExplorer() {
                 <li key={tool}>{tool}</li>
               ))}
             </ul>
+            <h4 className="mt-4 text-sm font-semibold text-primary">{capabilities.examplesTitle}</h4>
+            <ul aria-label={`${area.name} examples`} className="text-sm">
+              {area.examples.map(({ project, detail }) => (
+                <li key={project} className="lg:flex lg:items-baseline lg:gap-x-3">
+                  {/* Above the row button's click area. */}
+                  <a
+                    href={`#${project}`}
+                    className={cn('relative z-10 inline-flex min-h-11 items-center font-medium underline underline-offset-4 hover:text-primary lg:min-h-8', colorTransition)}
+                  >
+                    {projectTitle(project)}
+                  </a>
+                  <span className="-mt-2 block pb-2 text-muted-foreground lg:mt-0 lg:pb-0">{detail}</span>
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
 
-      <figure className="col-span-4 w-full max-w-md md:col-span-6 lg:sticky lg:top-[calc(var(--sticky-offset,5rem)+2rem)] lg:col-span-5 lg:col-start-8">
+      <figure className="col-span-4 w-full max-w-md md:col-span-6 lg:max-w-none lg:sticky lg:top-[calc(var(--sticky-offset,5rem)+2rem)] lg:col-span-5 lg:col-start-8">
         <p className="mb-6 hidden text-sm text-muted-foreground lg:block">{capabilities.hint}</p>
         <Reveal variant="trace">
           <Diagram highlighted={covers} />

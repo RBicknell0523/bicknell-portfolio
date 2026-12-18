@@ -21,29 +21,36 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function ProjectMedia({ project }: { project: FeaturedProject }) {
+function ProjectMedia({ project, sizes }: { project: FeaturedProject; sizes: string }) {
   if (project.image) {
     return (
-      <Reveal variant="clip">
-        <div className="overflow-hidden rounded-md border border-border">
-          <Image
-            data-reveal-inner
-            src={project.image.src}
-            alt={project.image.alt}
-            width={1600}
-            height={1000}
-            sizes="(min-width: 90rem) 52rem, (min-width: 64rem) 57vw, 100vw"
-            className="h-auto w-full"
-          />
-        </div>
-      </Reveal>
+      <>
+        <Reveal variant="clip">
+          <div className="overflow-hidden rounded-md border border-border elevate">
+            <Image data-reveal-inner src={project.image.src} alt={project.image.alt} width={1600} height={1000} sizes={sizes} className="h-auto w-full" />
+          </div>
+        </Reveal>
+        {project.details ? (
+          <div className="mt-4 grid grid-cols-2 gap-4 lg:mt-6 lg:gap-6">
+            {project.details.map(({ src, alt, caption }) => (
+              <figure key={src}>
+                <div className="overflow-hidden rounded-sm border border-border elevate">
+                  <Image src={src} alt={alt} width={1600} height={1000} sizes="(min-width: 64rem) 30vw, 50vw" className="h-auto w-full" />
+                </div>
+                <figcaption className="mt-2 text-sm text-muted-foreground">{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
+      </>
     );
   }
+  // Obsidian in both themes, like the screenshots around it.
   return (
-    <dl className="grid h-full gap-x-8 rounded-md border border-border surface-glass p-5 sm:grid-cols-2 md:p-8">
+    <dl data-theme="dark" className="grid h-full gap-x-8 rounded-md border border-border surface-glass p-5 text-foreground elevate sm:grid-cols-2 md:p-8">
       {project.features?.map(({ name, detail }) => (
-        <div key={name} className="border-b border-border py-4 last:border-b-0 sm:nth-last-[-n+2]:border-b-0">
-          <dt className="font-display text-2xl font-extrabold uppercase">{name}</dt>
+        <div key={name} className="border-b border-border py-5 last:border-b-0 sm:nth-last-[-n+2]:border-b-0">
+          <dt className="font-display text-project font-extrabold uppercase">{name}</dt>
           <dd className="mt-1 text-muted-foreground">{detail}</dd>
         </div>
       ))}
@@ -51,27 +58,39 @@ function ProjectMedia({ project }: { project: FeaturedProject }) {
   );
 }
 
-function FeaturedArticle({ project }: { project: FeaturedProject }) {
+/* Where the picture and the text sit from 1024px. Written out in full so Tailwind finds every class. */
+const LAYOUTS = {
+  lead: { text: 'lg:col-span-4 lg:col-start-9', media: 'lg:col-span-8 lg:col-start-1', sizes: '(min-width: 90rem) 56rem, (min-width: 64rem) 64vw, 100vw' },
+  right: { text: 'lg:col-span-5 lg:col-start-1', media: 'lg:col-span-7 lg:col-start-6', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
+  left: { text: 'lg:col-span-5 lg:col-start-8', media: 'lg:col-span-7 lg:col-start-1', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
+} as const;
+const ORDER = ['lead', 'right', 'left'] as const;
+
+function FeaturedArticle({ project, layout }: { project: FeaturedProject; layout: keyof typeof LAYOUTS }) {
   const headingId = `${project.id}-h`;
+  const { text, media, sizes } = LAYOUTS[layout];
   return (
-    <article id={project.id} aria-labelledby={headingId} className="grid-site items-start gap-y-6">
-      {/* Text comes first for reading order and phones; the image sits on the left from 1024px. */}
-      <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-8 lg:row-start-1">
+    <article id={project.id} aria-labelledby={headingId} className="grid-site items-start gap-y-8">
+      {/* Text comes first for reading order and phones; LAYOUTS places both from 1024px. */}
+      <div className={cn('col-span-4 md:col-span-8 lg:row-start-1', text)}>
         <h3 id={headingId} className="font-display text-project font-extrabold uppercase">
           {project.title}
         </h3>
         <p className="mt-3 max-w-[62ch] text-muted-foreground">{project.description}</p>
-        <dl className="mt-5 border-t border-border">
+        {project.part ? (
+          <>
+            <h4 className="mt-6 text-sm font-semibold text-primary">My part</h4>
+            <ul className="mt-1 text-lg leading-snug font-medium">
+              {project.part.map((item) => (
+                <li key={item} className="py-1">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        <dl className="mt-6 border-t border-border">
           <Fact label="Type">{project.type}</Fact>
-          {project.part ? (
-            <Fact label="My part">
-              <ul>
-                {project.part.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Fact>
-          ) : null}
           <Fact label="Built with">
             <ul className="flex flex-wrap gap-x-4">
               {project.tools.map((tool) => (
@@ -93,8 +112,8 @@ function FeaturedArticle({ project }: { project: FeaturedProject }) {
           </Button>
         ) : null}
       </div>
-      <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:h-full">
-        <ProjectMedia project={project} />
+      <div className={cn('col-span-4 md:col-span-8 lg:row-start-1 lg:h-full', media)}>
+        <ProjectMedia project={project} sizes={sizes} />
       </div>
     </article>
   );
@@ -106,8 +125,8 @@ export function SelectedWork({ id, lines }: { id: string; lines: string[] }) {
     <Section id={id} labelledBy={`${id}-h`}>
       <SectionHead id={`${id}-h`} lines={lines} intro={work.intro} />
       <div className="space-y-20 lg:space-y-28">
-        {featuredProjects.map((project) => (
-          <FeaturedArticle key={project.id} project={project} />
+        {featuredProjects.map((project, i) => (
+          <FeaturedArticle key={project.id} project={project} layout={ORDER[i % ORDER.length]} />
         ))}
       </div>
 

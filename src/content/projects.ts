@@ -19,6 +19,8 @@ export type FeaturedProject = {
   /** A real screenshot, 1600 by 1000. Projects without one show their feature list in its place. */
   image?: { src: string; alt: string };
   features?: readonly { name: string; detail: string }[];
+  /** Real close-ups of parts Robert worked on, 1600 by 1000. */
+  details?: readonly { src: string; alt: string; caption: string }[];
 };
 
 export type ArchiveProject = {
@@ -52,6 +54,18 @@ export const featuredProjects: readonly FeaturedProject[] = [
       src: '/images/projects/legacy-leaders-7.webp',
       alt: 'Legacy Leaders 7 homepage: the headline "Build a future that lasts" beside a portrait of the two founders, on black and purple.',
     },
+    details: [
+      {
+        src: '/images/projects/legacy-leaders-7-process.webp',
+        alt: 'The Legacy Leaders 7 process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house.',
+        caption: 'Process section',
+      },
+      {
+        src: '/images/projects/legacy-leaders-7-story.webp',
+        alt: 'The Legacy Leaders 7 story section: the founders\' story on the left and their portraits and biographies on the right.',
+        caption: 'Story section',
+      },
+    ],
   },
   {
     id: 'dark-horde',
@@ -77,15 +91,27 @@ export const featuredProjects: readonly FeaturedProject[] = [
     title: 'Portfolio 2.0',
     description:
       'A personal portfolio redesign exploring the intersection of frontend architecture, cinematic interaction design, reusable design systems, and accessibility.',
-    type: 'Personal website',
+    type: 'Personal website, solo project',
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Playwright'],
     aiAssisted: true,
     status: 'In development',
     link: { label: 'View the code', href: 'https://github.com/RBicknell0523/bicknell-portfolio' },
     image: {
       src: '/images/projects/portfolio-2.webp',
-      alt: 'The Portfolio 2.0 design system: its dark and light colour palettes side by side, with measured contrast values.',
+      alt: 'The Portfolio 2.0 homepage in its dark theme: the headline "Driven by curiosity. Built with purpose." beside folded copper ribbons.',
     },
+    details: [
+      {
+        src: '/images/projects/portfolio-2-light.webp',
+        alt: 'The same homepage in its light theme: dark lettering on warm paper, with deeper copper.',
+        caption: 'Light theme',
+      },
+      {
+        src: '/images/projects/portfolio-2-capabilities.webp',
+        alt: 'The capabilities section: four skill areas beside a diagram of a web application.',
+        caption: 'Interactive capabilities diagram',
+      },
+    ],
   },
 ];
 

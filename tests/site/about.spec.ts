@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { about } from '../../src/content/about';
+import { roles } from '../../src/content/experience';
 import { PREVIEW } from '../helpers';
 
 /* Phase 03C: About. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
@@ -11,6 +12,15 @@ test.describe('about', () => {
     for (const text of [about.lead, ...about.paragraphs, about.closing]) {
       await expect(section.getByText(text, { exact: true })).toBeVisible();
     }
+  });
+
+  test('current role matches the experience section and links to it', async ({ page }) => {
+    await page.goto(PREVIEW);
+    const section = page.locator('#about');
+    for (const text of [roles[0].title, roles[0].organization, roles[0].program!, roles[0].dates]) {
+      await expect(section.getByText(text, { exact: true })).toBeVisible();
+    }
+    await expect(section.getByRole('link', { name: 'See my experience' })).toHaveAttribute('href', '#experience');
   });
 
   test('portrait loads only when needed, with a description (M3)', async ({ page }) => {

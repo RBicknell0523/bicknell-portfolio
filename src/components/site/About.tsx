@@ -3,8 +3,19 @@ import { Section } from '@/components/layout/Section';
 import { MaskLines } from '@/components/motion/MaskLines';
 import { Reveal } from '@/components/motion/Reveal';
 import { about } from '@/content/about';
+import { roles } from '@/content/experience';
+import { colorTransition } from '@/lib/transitions';
+import { cn } from '@/lib/utils';
 
-/** About (Concept D): monochrome portrait left, heading and story right. Phones read heading, portrait, story. */
+const current = roles[0];
+const currentFacts = [
+  { label: 'Current role', value: current.title },
+  { label: 'Organization', value: current.organization },
+  { label: 'Program', value: current.program },
+  { label: 'Dates', value: current.dates },
+];
+
+/** About (Concept D): monochrome portrait left, heading and story right, current role across the foot. Phones read heading, portrait, story, role. */
 export function About({ id, lines }: { id: string; lines: string[] }) {
   return (
     <Section id={id} labelledBy={`${id}-h`}>
@@ -18,7 +29,7 @@ export function About({ id, lines }: { id: string; lines: string[] }) {
           <MaskLines lines={lines} />
         </Reveal>
         <Reveal variant="clip" className="col-span-4 md:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <div data-portrait className="relative aspect-4/5 overflow-hidden rounded-md bg-muted">
+          <div data-portrait className="relative aspect-4/5 overflow-hidden rounded-md bg-muted elevate">
             <Image
               data-reveal-inner
               src={about.portrait.src}
@@ -37,6 +48,22 @@ export function About({ id, lines }: { id: string; lines: string[] }) {
           ))}
           <p className="mt-8 border-t border-border pt-6 font-medium text-foreground">{about.closing}</p>
         </div>
+      </div>
+      <div className="mt-12 border-y border-input py-6 lg:mt-16 lg:flex lg:items-end lg:justify-between lg:gap-10">
+        <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:flex lg:gap-x-14">
+          {currentFacts.map(({ label, value }) => (
+            <div key={label}>
+              <dt className="text-sm text-muted-foreground">{label}</dt>
+              <dd className="mt-1 font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a
+          href="#experience"
+          className={cn('mt-4 inline-flex min-h-11 shrink-0 items-center font-medium underline underline-offset-4 hover:text-primary lg:mt-0 lg:min-h-8', colorTransition)}
+        >
+          See my experience
+        </a>
       </div>
     </Section>
   );

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { capabilities, diagramLabels } from '../../src/content/capabilities';
+import { featuredProjects } from '../../src/content/projects';
 import { PREVIEW } from '../helpers';
 
 /* Phase 03D: capabilities. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
@@ -46,6 +47,26 @@ test.describe('capabilities', () => {
       expect(await highlighted(page)).toEqual([...area.covers].sort());
       await expect(section.locator('[aria-live]')).toHaveText(`${area.name}: ${area.covers.map((id) => diagramLabels[id].name).join(' and ')}`);
     }
+  });
+
+  test('every area links to real project examples, without changing the selection', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(PREVIEW);
+    const section = page.locator('#capabilities');
+    for (const area of capabilities.areas) {
+      const items = section.getByRole('list', { name: `${area.name} examples` }).getByRole('listitem');
+      await expect(items).toHaveCount(area.examples.length);
+      for (const [i, { project, detail }] of area.examples.entries()) {
+        const link = items.nth(i).getByRole('link', { name: featuredProjects.find((p) => p.id === project)!.title });
+        await expect(link).toHaveAttribute('href', `#${project}`);
+        await expect(page.locator(`article#${project}`)).toHaveCount(1);
+        await expect(items.nth(i)).toContainText(detail);
+      }
+    }
+    // The last area is not selected: its link must win over the row-wide button.
+    await section.getByRole('list', { name: `${capabilities.areas[3].name} examples` }).getByRole('link').first().click();
+    await expect(page).toHaveURL(/#dark-horde$/);
+    await expect(section.getByRole('button', { name: capabilities.areas[0].name })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('phones get plain headings, with no buttons that seem to do nothing', async ({ page }) => {

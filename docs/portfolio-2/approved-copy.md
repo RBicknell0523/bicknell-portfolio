@@ -25,7 +25,7 @@
 
 ## About
 
-**A different path. A shared purpose.**
+**Discipline, carried forward.** (Robert's refinement brief, 2026-12-18. It replaces "A different path. A shared purpose.")
 
 I'm Robert Bicknell, a full-stack developer, former U.S. Army noncommissioned officer, and web development instructor.
 

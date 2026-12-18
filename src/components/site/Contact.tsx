@@ -1,18 +1,22 @@
 import { Section } from '@/components/layout/Section';
-import { SectionHead } from '@/components/layout/SectionHead';
+import { MaskLines } from '@/components/motion/MaskLines';
+import { Reveal } from '@/components/motion/Reveal';
 import { contact } from '@/content/contact';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { ContactForm } from './ContactForm';
 
-/** Contact: ways to reach Robert on the left, the form on the right. */
+/** Contact: heading and ways to reach Robert on the left, the form beside them on the right. */
 export function Contact({ id, lines }: { id: string; lines: string[] }) {
   return (
     <Section id={id} labelledBy={`${id}-h`}>
-      <SectionHead id={`${id}-h`} lines={lines} intro={contact.intro} />
       <div className="grid-site items-start gap-y-12">
         <div className="col-span-4 md:col-span-8 lg:col-span-5">
-          <p className="max-w-[46ch] text-muted-foreground">{contact.invitation}</p>
+          <Reveal as="h2" id={`${id}-h`} variant="mask" className="font-display text-section font-extrabold uppercase">
+            <MaskLines lines={lines} />
+          </Reveal>
+          <p className="mt-6 max-w-[46ch]">{contact.intro}</p>
+          <p className="mt-4 max-w-[46ch] text-muted-foreground">{contact.invitation}</p>
           <h3 className="mt-10 font-display text-2xl font-extrabold uppercase">{contact.linksTitle}</h3>
           <dl className="mt-4 border-t border-border">
             {contact.links.map(({ label, text, href, newTab }) => (

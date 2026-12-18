@@ -29,7 +29,7 @@ export function PauseMotionButton({ className }: { className?: string }) {
           'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium',
           colorTransition,
           'duration-[var(--dur-micro)]',
-          paused ? 'border-primary bg-muted text-foreground' : 'border-input',
+          paused ? 'border-primary bg-muted text-foreground' : 'border-input bg-background',
           osReduced ? 'cursor-not-allowed' : 'hover:border-primary hover:text-primary',
         )}
       >

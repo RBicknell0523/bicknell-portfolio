@@ -6,8 +6,8 @@ type SectionProps = {
   id?: string;
   /** id of the section's heading, for aria-labelledby. */
   labelledBy?: string;
-  /** base: page background. surface: raised. glass: raised with the obsidian reflection. */
-  tone?: 'base' | 'surface' | 'glass';
+  /** base: page background. surface: raised. glass: raised with a reflection. sunk: recessed. obsidian: dark in both themes. */
+  tone?: 'base' | 'surface' | 'glass' | 'sunk' | 'obsidian';
   className?: string;
   children: ReactNode;
 };
@@ -18,10 +18,13 @@ export function Section({ id, labelledBy, tone = 'base', className, children }: 
     <section
       id={id}
       aria-labelledby={labelledBy}
+      data-theme={tone === 'obsidian' ? 'dark' : undefined}
       className={cn(
         'relative py-section',
         tone === 'surface' && 'bg-card',
         tone === 'glass' && 'surface-glass',
+        tone === 'sunk' && 'bg-sunk',
+        tone === 'obsidian' && 'surface-glass text-foreground',
         className,
       )}
     >

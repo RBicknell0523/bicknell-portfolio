@@ -41,11 +41,11 @@ test.describe('selected work', () => {
   });
 
   test('images are real files that load, with a description, and wait until needed (M3)', async ({ page }) => {
-    const withImages = featuredProjects.filter((p) => p.image);
-    for (const { image } of withImages) expect(existsSync(path.join(process.cwd(), 'public', image!.src)), image!.src).toBe(true);
+    const images = featuredProjects.flatMap((p) => [...(p.image ? [p.image] : []), ...(p.details ?? [])]);
+    for (const { src } of images) expect(existsSync(path.join(process.cwd(), 'public', src)), src).toBe(true);
     await page.goto(PREVIEW);
-    for (const { image } of withImages) {
-      const img = page.getByRole('img', { name: image!.alt });
+    for (const { alt } of images) {
+      const img = page.getByRole('img', { name: alt, exact: true });
       await expect(img).toHaveAttribute('loading', 'lazy');
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
@@ -66,6 +66,8 @@ test.describe('selected work', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(PREVIEW);
     expect((await box('#legacy-leaders-7 img')).x).toBeLessThan((await box('#legacy-leaders-7-h')).x);
+    // The second project swaps sides, so the list doesn't repeat one layout.
+    expect((await box('#dark-horde dl[data-theme]')).x).toBeGreaterThan((await box('#dark-horde-h')).x);
     await page.setViewportSize({ width: 390, height: 844 });
     expect((await box('#legacy-leaders-7 img')).y).toBeGreaterThan((await box('#legacy-leaders-7-h')).y);
   });

@@ -211,6 +211,27 @@ test.describe('layout', () => {
   }
 });
 
+test.describe('first screen', () => {
+  for (const viewport of [PHONE, DESKTOP]) {
+    test(`headline, intro and both buttons fit the first screen (${viewport.width}px)`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(PREVIEW);
+      await page.evaluate(() => document.fonts.ready);
+      const buttons = await page.locator('[data-hero] a').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom));
+      expect(buttons).toHaveLength(2);
+      expect(Math.max(...buttons)).toBeLessThan(viewport.height);
+    });
+  }
+
+  test('the philosophy band stays obsidian in light mode', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto(PREVIEW);
+    const color = (selector: string) => page.locator(selector).evaluate((el) => getComputedStyle(el).color);
+    expect(await color('#philosophy')).toBe('rgb(243, 238, 231)');
+    expect(await color('#contact')).toBe('rgb(14, 14, 17)');
+  });
+});
+
 test.describe('ribbons and motion', () => {
   test('ribbons move, freeze when paused, and resume (B9)', async ({ page }) => {
     await page.goto(PREVIEW);

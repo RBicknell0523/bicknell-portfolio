@@ -4,11 +4,11 @@ import { SectionHead } from '@/components/layout/SectionHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { philosophy } from '@/content/philosophy';
 
-/** Development philosophy: five steps joined by a copper path. Across from 1024px, downwards below that. */
+/** Development philosophy: an obsidian band in both themes, with five steps joined by a copper path. Across from 1024px, downwards below that. */
 export function Philosophy({ id, lines }: { id: string; lines: string[] }) {
   const { intro, steps } = philosophy;
   return (
-    <Section id={id} labelledBy={`${id}-h`} tone="glass">
+    <Section id={id} labelledBy={`${id}-h`} tone="obsidian">
       <SectionHead id={`${id}-h`} lines={lines} intro={intro} />
       {/* role="list": Safari stops announcing a list once its numbers are styled away. */}
       <Reveal as="ol" variant="trace" role="list" className="lg:grid lg:grid-cols-5">
