@@ -102,6 +102,17 @@ test.describe('production isolation', () => {
     expect(errors).toEqual([]);
   });
 
+  // Mobile LCP: a separate stylesheet costs an extra round trip before anything can paint
+  // (experimental.inlineCss in next.config.js, report section 25).
+  for (const path of ['/', '/design-system']) {
+    test(`styles arrive inside the page, with no render-blocking stylesheet: ${path}`, async ({ request }) => {
+      const html = await (await request.get(path)).text();
+      const head = html.slice(0, html.indexOf('</head>'));
+      expect(head).not.toMatch(/<link[^>]+rel="stylesheet"/);
+      expect(head).toMatch(/<style[^>]*>[^<]{1000,}/);
+    });
+  }
+
   test('live homepage controls look the same as before remediation', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
