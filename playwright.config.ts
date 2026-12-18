@@ -24,11 +24,11 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: 'retain-on-failure',
   },
-  // Node-only unit tests run once, in the chromium project.
+  // Node-only unit tests and HTTP API tests run once, in the chromium project.
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'], launchOptions: { executablePath: firefoxPath } }, testIgnore: /unit\// },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: /unit\// },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], launchOptions: { executablePath: firefoxPath } }, testIgnore: /(unit|api)\// },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: /(unit|api)\// },
   ],
   webServer: {
     command: `npx next start -p ${PORT}`,

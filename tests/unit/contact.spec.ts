@@ -1,0 +1,115 @@
+import { expect, test } from '@playwright/test';
+import nodemailer from 'nodemailer';
+import { buildContactMail, CONTACT_ERRORS, CONTACT_LIMITS, handleContact, validateContact, type ContactMail } from '../../src/lib/contact';
+
+/*
+  Node-only tests for contact validation (R10). No network: sends go to a fake sender or to
+  Nodemailer's jsonTransport, which builds the message without connecting to any server.
+*/
+const valid = { name: 'Jordan A. Rivera', email: 'jordan@example.com', message: 'Hello\nI would like to talk about a project.' };
+const MAILBOX = 'owner@example.com';
+
+test.describe('contact validation', () => {
+  test('accepts a valid message and trims fields', () => {
+    const r = validateContact({ name: '  Jordan  ', email: ' jordan@example.com ', message: ' Hi ' });
+    expect(r).toEqual({ ok: true, value: { name: 'Jordan', email: 'jordan@example.com', message: 'Hi' } });
+  });
+
+  for (const [label, body] of [
+    ['null body', null],
+    ['array body', [valid]],
+    ['string body', 'hello'],
+    ['number name', { ...valid, name: 42 }],
+    ['object email', { ...valid, email: { a: 1 } }],
+    ['array message', { ...valid, message: ['a'] }],
+  ] as const) {
+    test(`rejects ${label} as invalid`, () => expect(validateContact(body)).toEqual({ ok: false, error: CONTACT_ERRORS.invalid }));
+  }
+
+  for (const field of ['name', 'email', 'message'] as const) {
+    test(`requires ${field}`, () => {
+      expect(validateContact({ ...valid, [field]: '   ' })).toEqual({ ok: false, error: CONTACT_ERRORS.required });
+      const missing: Record<string, string> = { ...valid };
+      delete missing[field];
+      expect(validateContact(missing)).toEqual({ ok: false, error: CONTACT_ERRORS.required });
+    });
+
+    test(`enforces the ${field} length limit`, () => {
+      const limit = CONTACT_LIMITS[field];
+      const atLimit = field === 'email' ? 'a'.repeat(limit - '@example.com'.length) + '@example.com' : 'a'.repeat(limit);
+      expect(validateContact({ ...valid, [field]: atLimit }).ok).toBe(true);
+      expect(validateContact({ ...valid, [field]: atLimit + 'a' })).toEqual({ ok: false, error: CONTACT_ERRORS.tooLong });
+    });
+  }
+
+  for (const bad of ['jordan', 'jordan@', '@example.com', 'jordan@example', 'jo rdan@example.com', 'a<b>@example.com', '"x"@example.com', 'jordan@example.c']) {
+    test(`rejects email "${bad}"`, () => expect(validateContact({ ...valid, email: bad })).toEqual({ ok: false, error: CONTACT_ERRORS.email }));
+  }
+
+  for (const [field, value] of [
+    ['name', 'Jordan\r\nBcc: victim@example.com'],
+    ['name', 'Jordan\nX'],
+    ['email', 'jordan@example.com\nBcc: victim@example.com'],
+    ['email', 'jordan@example.com\u0000'],
+    ['message', 'Hi\u0007'],
+  ] as const) {
+    test(`rejects control characters in ${field} (${JSON.stringify(value).slice(0, 24)})`, () =>
+      expect(validateContact({ ...valid, [field]: value })).toEqual({ ok: false, error: CONTACT_ERRORS.characters }));
+  }
+
+  test('allows line breaks and tabs in the message', () => expect(validateContact({ ...valid, message: 'a\r\nb\tc' }).ok).toBe(true));
+});
+
+test.describe('contact message', () => {
+  test('escapes HTML and keeps user input out of From', () => {
+    const mail = buildContactMail({ name: '<b>Jo</b> & "x"', email: 'jo@example.com', message: '<script>alert(1)</script>' }, MAILBOX);
+    expect(mail.html).not.toContain('<script>');
+    expect(mail.html).toContain('&lt;script&gt;');
+    expect(mail.html).toContain('&lt;b&gt;Jo&lt;/b&gt; &amp; &quot;x&quot;');
+    expect(mail.from).toEqual({ name: 'Portfolio Contact', address: MAILBOX });
+    expect(mail.to).toBe(MAILBOX);
+  });
+
+  test('builds safe headers through Nodemailer without sending (jsonTransport)', async () => {
+    const transport = nodemailer.createTransport({ jsonTransport: true });
+    const mail = buildContactMail({ ...valid, name: 'Jordan Rivera' }, MAILBOX);
+    const info = await transport.sendMail(mail);
+    const msg = JSON.parse(info.message as unknown as string);
+    expect(msg.subject).toBe('Portfolio message from Jordan Rivera');
+    expect(msg.replyTo).toEqual([{ address: 'jordan@example.com', name: '' }]);
+    expect(msg.to).toEqual([{ address: MAILBOX, name: '' }]);
+    expect(info.envelope).toEqual({ from: MAILBOX, to: [MAILBOX] });
+  });
+});
+
+test.describe('contact handler', () => {
+  test('sends one email for valid input and returns 200', async () => {
+    const sent: ContactMail[] = [];
+    const r = await handleContact(valid, MAILBOX, async (m) => sent.push(m));
+    expect(r).toEqual({ status: 200, body: { success: true } });
+    expect(sent).toHaveLength(1);
+    expect(sent[0].replyTo).toBe(valid.email);
+  });
+
+  test('returns 400 and sends nothing for invalid input', async () => {
+    let calls = 0;
+    const r = await handleContact({ ...valid, email: 'nope' }, MAILBOX, async () => calls++);
+    expect(r.status).toBe(400);
+    expect(calls).toBe(0);
+  });
+
+  test('hides transport errors behind a generic 500', async () => {
+    const r = await handleContact(valid, MAILBOX, async () => {
+      throw Object.assign(new Error('535 auth failed for owner@example.com with secret'), { code: 'EAUTH' });
+    });
+    expect(r).toEqual({ status: 500, body: { error: CONTACT_ERRORS.failed } });
+    expect(JSON.stringify(r)).not.toContain('auth failed');
+  });
+
+  test('returns a generic 500 when the mailbox is not configured', async () => {
+    let calls = 0;
+    const r = await handleContact(valid, undefined, async () => calls++);
+    expect(r).toEqual({ status: 500, body: { error: CONTACT_ERRORS.failed } });
+    expect(calls).toBe(0);
+  });
+});

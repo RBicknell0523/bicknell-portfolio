@@ -12,7 +12,7 @@
     "lint": "eslint . && node scripts/check-contrast.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "test:e2e": "node scripts/e2e.mjs",
-    "test:unit": "playwright test tests/unit --project=chromium"
+    "test:unit": "playwright test tests/unit --project=chromium --no-deps"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
