@@ -42,7 +42,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <p className="col-span-4 max-w-[62ch] text-muted-foreground md:col-span-8 lg:col-span-5">{description}</p>
         </div>
         <div className="mt-8 overflow-hidden rounded-md border border-border elevate lg:mt-12">
-          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) 83rem, 100vw" preload className="h-auto w-full" />
+          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) calc(83rem + (100vw - 90rem) * 0.45), 100vw" preload className="h-auto w-full" />
         </div>
 
         <div className="mt-10 grid-site gap-y-10 lg:mt-16">
@@ -119,7 +119,7 @@ export function CaseStudy({ project }: { project: Project }) {
             {caseStudy.gallery.map(({ caption, ...shot }) => (
               <figure key={shot.src}>
                 <div className="overflow-hidden rounded-md border border-border elevate">
-                  <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
+                  <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 90rem) calc(41rem + (100vw - 90rem) * 0.22), (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
                 </div>
                 <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
               </figure>

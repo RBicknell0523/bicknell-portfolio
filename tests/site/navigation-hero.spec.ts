@@ -7,6 +7,7 @@ import { contrast, failHydration, heroOpacity, nextStop, PREVIEW, revealAll, rgb
 
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
+const LARGE = { width: 2560, height: 1300 };
 const menuButton = (page: Page) => page.locator('summary', { hasText: 'Menu' });
 const menuOpen = (page: Page) => page.evaluate(() => document.querySelector('details')!.open);
 const ribbonState = (page: Page) => page.locator('[data-ribbons]').getAttribute('data-ribbons');
@@ -208,7 +209,7 @@ test.describe('layout', () => {
       expect(r.copyRight).toBeLessThanOrEqual(width);
       // The ribbons are the hero's environment: full height, behind the text, 75 to 85% of a desktop screen.
       expect(r.ribbons.height).toBe(r.hero.height);
-      expect(r.ribbons.right).toBeGreaterThanOrEqual(r.client);
+      expect(Math.round(r.ribbons.right)).toBeGreaterThanOrEqual(r.client);
       expect(r.ribbons.left).toBeLessThan(r.copyRight);
       if (width >= 1024) {
         expect(r.ribbons.width / r.client).toBeGreaterThanOrEqual(0.75);
@@ -218,8 +219,26 @@ test.describe('layout', () => {
   }
 });
 
+// Robert's 2560px monitor showed a laptop-sized column with wide empty margins.
+test('large screens scale the whole page up, laptops stay as they were', async ({ page }) => {
+  const measure = async (viewport: typeof DESKTOP) => {
+    await page.setViewportSize(viewport);
+    await page.goto(PREVIEW);
+    await page.evaluate(() => document.fonts.ready);
+    return page.evaluate(() => {
+      const size = (s: string) => parseFloat(getComputedStyle(document.querySelector(s)!).fontSize);
+      return { root: size('html'), intro: size('[data-clearing]'), h1: size('h1'), h2: size('#projects-h'), share: document.querySelector('h1')!.getBoundingClientRect().width / innerWidth };
+    });
+  };
+  const laptop = await measure(DESKTOP);
+  const large = await measure(LARGE);
+  expect(laptop.root).toBe(16);
+  expect(large.share).toBeGreaterThan(0.7);
+  for (const key of ['intro', 'h1', 'h2'] as const) expect(large[key] / laptop[key], key).toBeGreaterThan(1.3);
+});
+
 test.describe('first screen', () => {
-  for (const viewport of [PHONE, DESKTOP]) {
+  for (const viewport of [PHONE, DESKTOP, { width: 1920, height: 950 }, LARGE]) {
     test(`headline, intro and both buttons fit the first screen (${viewport.width}px)`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto(PREVIEW);
@@ -367,11 +386,13 @@ test.describe('ribbons and motion', () => {
 // The ribbons run behind the text and never stop changing, so contrast is measured on the drawn pixels:
 // the worst pixel behind each text, at moments spread over several minutes, with the pointer in different places.
 test.describe('text stays readable over the ribbons', () => {
+  // One after another: test browsers draw the ribbons without a graphics card, and six at once starve each other.
+  test.describe.configure({ mode: 'default' });
   for (const theme of THEMES) {
-    for (const viewport of [PHONE, DESKTOP]) {
+    for (const viewport of [PHONE, DESKTOP, LARGE]) {
       test(`worst contrast behind hero text (${theme}, ${viewport.width}px)`, async ({ page, browserName }) => {
         test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
-        test.setTimeout(120_000);
+        test.setTimeout(240_000);
         await page.addInitScript(() => {
           const gl = WebGLRenderingContext.prototype;
           const { getUniformLocation, uniform1f } = gl;

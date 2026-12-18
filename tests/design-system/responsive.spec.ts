@@ -20,13 +20,14 @@ test.describe('responsive layout', () => {
             overflowX: doc.scrollWidth > doc.clientWidth,
             badHeadings: headings.filter((h) => h.left < -1 || h.right > doc.clientWidth + 1 || h.overflow),
             columns: grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0,
-            containerWidth: container ? container.getBoundingClientRect().width : 0,
+            // In rem: 90rem is 1440px, and more on large screens, where the whole page scales up.
+            containerRem: container ? container.getBoundingClientRect().width / parseFloat(getComputedStyle(doc).fontSize) : 0,
           };
         });
         expect(r.overflowX).toBe(false);
         expect(r.badHeadings).toEqual([]);
         expect(r.columns).toBe(width >= 1024 ? 12 : width >= 768 ? 8 : 4);
-        expect(r.containerWidth).toBeLessThanOrEqual(1440);
+        expect(r.containerRem).toBeLessThanOrEqual(90.01);
       });
     }
   }

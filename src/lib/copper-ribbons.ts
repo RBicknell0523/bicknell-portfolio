@@ -64,7 +64,7 @@ void main(){
   strip(col,a,p,.7,.10,.15,1.45,4.3,.17,1.45);
   strip(col,a,p,1.,-.04,.12,1.75,.4,.21,1.25);
   float shown=mix(
-    smoothstep(0.,.56,uv.x-.2*(1.-smoothstep(.1,.5,uv.y)))*smoothstep(0.,.16,uv.y)*(1.-.75*smoothstep(.84,1.,uv.y)),
+    smoothstep(.04,.62,uv.x-.2*(1.-smoothstep(.1,.5,uv.y)))*smoothstep(0.,.16,uv.y)*(1.-.75*smoothstep(.84,1.,uv.y)),
     smoothstep(0.,.10,uv.y)*(1.-smoothstep(.2,.48,uv.y-.24*uv.x)),
     phone);
   // Premultiplied: transparent pixels carry no colour. Some browser and GPU combinations add it anyway,

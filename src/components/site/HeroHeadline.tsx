@@ -14,7 +14,7 @@ export function HeroHeadline({ id }: { id: string }) {
       style={{ '--d': '340ms' } as CSSProperties}
     >
       {hero.headline.lines.map((line) => (
-        <span key={line}>
+        <span key={line} className="whitespace-nowrap">
           {line} <br />
         </span>
       ))}

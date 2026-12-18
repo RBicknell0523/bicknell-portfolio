@@ -51,9 +51,9 @@ function ProjectText({ project, featured }: { project: Project; featured?: boole
 
 /* Where the picture and the text sit from 1024px. Written out in full so Tailwind finds every class. */
 const LAYOUTS = [
-  { text: 'lg:col-span-4 lg:col-start-9', media: 'lg:col-span-8 lg:col-start-1', sizes: '(min-width: 90rem) 56rem, (min-width: 64rem) 64vw, 100vw' },
-  { text: 'lg:col-span-5 lg:col-start-1', media: 'lg:col-span-7 lg:col-start-6', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
-  { text: 'lg:col-span-5 lg:col-start-8', media: 'lg:col-span-7 lg:col-start-1', sizes: '(min-width: 90rem) 49rem, (min-width: 64rem) 56vw, 100vw' },
+  { text: 'lg:col-span-4 lg:col-start-9', media: 'lg:col-span-8 lg:col-start-1', sizes: '(min-width: 90rem) calc(56rem + (100vw - 90rem) * 0.30), (min-width: 64rem) 64vw, 100vw' },
+  { text: 'lg:col-span-5 lg:col-start-1', media: 'lg:col-span-7 lg:col-start-6', sizes: '(min-width: 90rem) calc(49rem + (100vw - 90rem) * 0.26), (min-width: 64rem) 56vw, 100vw' },
+  { text: 'lg:col-span-5 lg:col-start-8', media: 'lg:col-span-7 lg:col-start-1', sizes: '(min-width: 90rem) calc(49rem + (100vw - 90rem) * 0.26), (min-width: 64rem) 56vw, 100vw' },
 ] as const;
 
 function FeaturedArticle({ project, layout }: { project: Project; layout: (typeof LAYOUTS)[number] }) {
@@ -85,7 +85,7 @@ function ProjectCard({ project }: { project: Project }) {
         <ProjectText project={project} />
       </div>
       <div className="order-1 border-b border-border">
-        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
+        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) calc(41rem + (100vw - 90rem) * 0.22), (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
       </div>
     </article>
   );

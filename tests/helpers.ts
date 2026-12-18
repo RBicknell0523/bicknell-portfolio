@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 export const DS = '/design-system';
 /** The Portfolio 2.0 homepage while it is being built (Phase 03). */
 export const PREVIEW = '/preview';
-export const WIDTHS = [320, 390, 639, 640, 641, 768, 1024, 1440, 1920] as const;
+export const WIDTHS = [320, 390, 639, 640, 641, 768, 1024, 1440, 1920, 2560] as const;
 export const THEMES = ['dark', 'light'] as const;
 
 type StorageKind = 'localStorage' | 'sessionStorage';

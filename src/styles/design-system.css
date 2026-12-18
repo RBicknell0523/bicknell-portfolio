@@ -206,6 +206,12 @@
   @media (width >= 48rem) and (height >= 32rem) {
     :root { --sticky-offset: 6rem; }
   }
+  /* Large screens: past the 90rem page width the base size grows with the window, so the whole page scales up
+     together instead of staying a laptop-sized column. Window height limits it, to keep the hero on one screen.
+     Never below 100%, so a larger browser font size still counts. Image sizes in components/site follow the .0054. */
+  @media (width >= 90rem) {
+    html { font-size: max(100%, min(100% + (100vw - 90rem) * .0054, 1.85svh, 150%)); }
+  }
   html {
     background: var(--background);
     color: var(--foreground);

@@ -36,7 +36,7 @@ export function About({ id, lines }: { id: string; lines: string[] }) {
               alt={about.portrait.alt}
               width={about.portrait.width}
               height={about.portrait.height}
-              sizes="(min-width: 90rem) 36rem, (min-width: 64rem) 41vw, (min-width: 48rem) 62vw, 100vw"
+              sizes="(min-width: 90rem) calc(36rem + (100vw - 90rem) * 0.19), (min-width: 64rem) 41vw, (min-width: 48rem) 62vw, 100vw"
               className="size-full object-cover object-[50%_15%]"
             />
           </div>
