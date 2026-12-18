@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Section } from '@/components/layout/Section';
 import { SectionHead } from '@/components/layout/SectionHead';
+import { About } from '@/components/site/About';
 import { Hero } from '@/components/site/Hero';
 import { SelectedWork } from '@/components/site/SelectedWork';
 import { SiteHeader, SkipLink } from '@/components/site/SiteHeader';
@@ -25,6 +26,8 @@ export default function HomePreviewPage() {
         {sections.map(({ id, lines }, i) =>
           id === 'projects' ? (
             <SelectedWork key={id} id={id} lines={[...lines]} />
+          ) : id === 'about' ? (
+            <About key={id} id={id} lines={[...lines]} />
           ) : (
             <Section key={id} id={id} labelledBy={`${id}-h`} tone={i % 2 ? 'glass' : 'base'}>
               <SectionHead id={`${id}-h`} lines={[...lines]} />

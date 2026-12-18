@@ -20,3 +20,7 @@
 [data-ribbons='ready'] canvas { opacity: 1; }
 [data-ribbons='ready'] [data-ribbons-glow] { opacity: 0; }
 @media (forced-colors: active) { [data-ribbons] { visibility: hidden; } }
+
+/* About portrait: monochrome with a copper wash (Concept D). */
+[data-portrait] img { filter: grayscale(1) contrast(1.05) brightness(.95); }
+[data-portrait]::after { content: ''; position: absolute; inset: 0; background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }

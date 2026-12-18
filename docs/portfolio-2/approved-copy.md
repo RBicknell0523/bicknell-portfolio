@@ -2,7 +2,7 @@
 
 **Source:** Robert, 2026-12-18. This replaces all earlier draft copy, including "Engineering digital experiences with purpose."
 **Rule:** use this wording as written. Don't rewrite it to fill space. Each section moves into `src/content/` when that section is built.
-**In code now:** hero, selected work, navigation, page title and description, section headings (`src/content/`).
+**In code now:** hero, selected work, about, navigation, page title and description, section headings (`src/content/`).
 
 ## Voice
 
@@ -127,7 +127,7 @@ Connect with me.
 
 - Title: Robert Bicknell | Full-Stack Developer & U.S. Army Veteran
 - Description: Robert Bicknell is a full-stack developer and U.S. Army veteran combining leadership experience, technical instruction, and modern web development. Explore his projects, technical capabilities, and professional journey.
-- Biography: Full-stack developer, U.S. Army veteran, and former web development instructor with a background in team leadership, technical education, and collaborative problem-solving. Focused on building responsive interfaces, maintainable applications, and thoughtfully designed digital experiences.
+- Biography: Full-stack developer, U.S. Army veteran, and web development instructor with a background in team leadership, technical education, and collaborative problem-solving. Focused on building responsive interfaces, maintainable applications, and thoughtfully designed digital experiences.
 
 ## Facts to confirm before publishing
 
@@ -138,7 +138,7 @@ Compared on 2026-12-18 with `public/resume.pdf` and the live site. None of these
 | Army service length | Résumé text and live site say seven years. Sept 2019 – Jan 2026 is about six years four months | Exact dates or length |
 | ERA Solutions dates | New wording: May – August 2026. Résumé: "Jun 2026" | Correct dates, and whether the role has ended |
 | ERA Solutions instruction | 50+ students, 5 classes and HTML/CSS teaching are **not** in the repository's résumé, which describes promotion and recruitment | Confirm the figures, then update the résumé |
-| Instructor status | About says "web development instructor", biography says "former" | Current or former |
+| Instructor status | Answered: current (Robert, 2026-12-18). The biography no longer says "former" | Nothing for About. If teaching was through ERA Solutions, its August 2026 end date needs checking |
 | ERA Academy | Live site says in progress. Résumé: Feb – Jul 2026 | Completed or not |
 | "Certified" | Titles read from the certificates on 2026-12-18. Certifications: Certified MySQL Backend Developer, Certified ReactJS Framework Developer, COITB Professional Python Developer. Certificates of completion (courses): HTML & CSS Design Course, Professional JavaScript Course | Approve listing the two groups separately, with these titles |
 | Python | Answered: the certificate is dated July 2026. The live site still says pending, and the draft above calls it coursework | Approve listing it as a certification |

@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+import { about } from '../../src/content/about';
+import { PREVIEW } from '../helpers';
+
+/* Phase 03C: About. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
+
+test.describe('about', () => {
+  test('shows all the approved wording', async ({ page }) => {
+    await page.goto(PREVIEW);
+    const section = page.locator('#about');
+    for (const text of [about.lead, ...about.paragraphs, about.closing]) {
+      await expect(section.getByText(text, { exact: true })).toBeVisible();
+    }
+    await expect(section.getByText(/hasn't been built yet/)).toHaveCount(0);
+  });
+
+  test('portrait loads only when needed, with a description (M3)', async ({ page }) => {
+    await page.goto(PREVIEW);
+    const portrait = page.getByRole('img', { name: about.portrait.alt });
+    await expect(portrait).toHaveAttribute('loading', 'lazy');
+    await portrait.scrollIntoViewIfNeeded();
+    await expect.poll(() => portrait.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+  });
+
+  test('portrait sits beside the story on desktop, and between heading and story on phones', async ({ page }) => {
+    const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(PREVIEW);
+    const beside = await box('#about [data-portrait]');
+    expect(beside.x + beside.width).toBeLessThan((await box('#about-h')).x);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const portrait = await box('#about [data-portrait]');
+    expect(portrait.y).toBeGreaterThan((await box('#about-h')).y);
+    expect((await box('#about p')).y).toBeGreaterThanOrEqual(portrait.y + portrait.height);
+  });
+});
