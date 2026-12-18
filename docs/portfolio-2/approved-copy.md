@@ -140,9 +140,9 @@ Compared on 2026-12-18 with `public/resume.pdf` and the live site. None of these
 | ERA Solutions instruction | 50+ students, 5 classes and HTML/CSS teaching are **not** in the repository's résumé, which describes promotion and recruitment | Confirm the figures, then update the résumé |
 | Instructor status | About says "web development instructor", biography says "former" | Current or former |
 | ERA Academy | Live site says in progress. Résumé: Feb – Jul 2026 | Completed or not |
-| "Certified" | Live site text and description say "certified full stack developer" | Exact credential titles |
-| Python | Live site lists it as pending | Current status |
-| Legacy Leaders 7 | Collaborative client work | Permission, individual contribution |
-| Dark Horde | Addon work and CI/CD planning | Built versus planned features |
+| "Certified" | Titles read from the certificates on 2026-12-18. Certifications: Certified MySQL Backend Developer, Certified ReactJS Framework Developer, COITB Professional Python Developer. Certificates of completion (courses): HTML & CSS Design Course, Professional JavaScript Course | Approve listing the two groups separately, with these titles |
+| Python | Answered: the certificate is dated July 2026. The live site still says pending, and the draft above calls it coursework | Approve listing it as a certification |
+| Legacy Leaders 7 | Permission to show it: **confirmed by Robert, 2026-12-18**. Contribution, from the commit history: the original redesign concept, then Our Story, process, footer, Voices, heading animation, accessibility, SEO and speed work on the shared site, built with two teammates | Which name to show: a branch renames the site to Legacy Leaders 007 |
+| Dark Horde | Built, from the code and changelog: roster, marks and shop, kill tracking, crafting, bank, raids and calendar, officer tools, record sharing between members, automated checks and release workflows. Robert wrote nearly all commits. The source repository is private | Whether version 2.1.0 is published, and whether it may be shown |
 | Availability | Live site says open to opportunities | Still accurate? |
 | `public/resume.pdf` | The hero and navigation link to it, so it has to agree with the site | Updated file before release |
