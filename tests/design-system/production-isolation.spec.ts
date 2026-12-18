@@ -1,4 +1,79 @@
-import { expect, test } from '@playwright/test';
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { expect, test, type Page } from '@playwright/test';
+
+/*
+  Platform-independent style baseline for the live homepage controls (Codex re-review P3).
+  Browsers serialise the same colour differently (oklab vs rgb) and round slightly differently
+  per OS, so values are normalised in the page (colours to RGBA via canvas, pill radii to
+  "full") and compared with small tolerances: +-2/255 per channel, +-0.02 alpha, +-0.5px.
+  Rewrite the baseline only on purpose: UPDATE_CONTROL_BASELINE=1 npx playwright test -g "look the same" --project=chromium
+*/
+const CONTROL_BASELINE = path.join(process.cwd(), 'tests', 'design-system', 'fixtures', 'homepage-controls.json');
+type Rgba = [number, number, number, number];
+type ControlStyle = {
+  tag: string;
+  label: string;
+  color: Rgba;
+  background: Rgba;
+  border: Rgba;
+  borderWidth: number;
+  radius: number | 'full';
+  fontSize: number;
+  fontWeight: number;
+  paddingTop: number;
+  paddingLeft: number;
+  height: number;
+};
+
+async function readControlStyles(page: Page): Promise<ControlStyle[]> {
+  return page.evaluate(() => {
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    const rgba = (c: string): [number, number, number, number] => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = '#000';
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      return a === 0 ? [0, 0, 0, 0] : [r, g, b, Math.round((a / 255) * 100) / 100];
+    };
+    const px = (v: string) => parseFloat(v) || 0;
+    return [...document.querySelectorAll<HTMLElement>('main button, main input, main textarea, main a[class*="inline-flex"]')].map((el) => {
+      const cs = getComputedStyle(el);
+      const radius = px(cs.borderTopLeftRadius);
+      return {
+        tag: el.tagName,
+        label: (el.getAttribute('aria-label') ?? el.textContent ?? el.getAttribute('name') ?? '').trim().slice(0, 24),
+        color: rgba(cs.color),
+        background: rgba(cs.backgroundColor),
+        border: rgba(cs.borderTopColor),
+        borderWidth: px(cs.borderTopWidth),
+        radius: radius >= 9999 ? 'full' : radius,
+        fontSize: px(cs.fontSize),
+        fontWeight: Number(cs.fontWeight),
+        paddingTop: px(cs.paddingTop),
+        paddingLeft: px(cs.paddingLeft),
+        height: px(cs.height),
+      };
+    });
+  });
+}
+
+function expectControlStyleClose(actual: ControlStyle, expected: ControlStyle) {
+  const where = `${expected.tag} "${expected.label}"`;
+  for (const key of ['color', 'background', 'border'] as const) {
+    actual[key].forEach((v, i) => {
+      const tolerance = i === 3 ? 0.02 : 2;
+      expect(Math.abs(v - expected[key][i]), `${where} ${key}[${i}] ${v} vs ${expected[key][i]}`).toBeLessThanOrEqual(tolerance);
+    });
+  }
+  for (const key of ['borderWidth', 'fontSize', 'paddingTop', 'paddingLeft', 'height'] as const) {
+    expect(Math.abs(actual[key] - expected[key]), `${where} ${key}`).toBeLessThanOrEqual(0.5);
+  }
+  expect(actual.fontWeight, `${where} fontWeight`).toBe(expected.fontWeight);
+  if (expected.radius === 'full') expect(actual.radius, `${where} radius`).toBe('full');
+  else expect(Math.abs((actual.radius as number) - expected.radius), `${where} radius`).toBeLessThanOrEqual(0.5);
+}
 import { DS } from '../helpers';
 
 /*
@@ -30,13 +105,37 @@ test.describe('production isolation', () => {
   test('live homepage controls look the same as before remediation', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
-    const styles = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('main button, main input, main textarea, main a[class*="inline-flex"]')].map((el) => {
-        const cs = getComputedStyle(el);
-        return [el.tagName, (el.getAttribute('aria-label') ?? el.textContent ?? el.getAttribute('name') ?? '').trim().slice(0, 24), cs.color, cs.backgroundColor, cs.borderTopColor, cs.borderTopWidth, cs.borderRadius, cs.fontSize, cs.fontWeight, cs.paddingTop, cs.paddingLeft, cs.height].join(' | ');
-      }),
-    );
-    expect(styles.join('\n') + '\n').toMatchSnapshot('homepage-controls.txt');
+    const styles = await readControlStyles(page);
+    if (process.env.UPDATE_CONTROL_BASELINE === '1') {
+      writeFileSync(CONTROL_BASELINE, JSON.stringify(styles, null, 2) + '\n');
+      test.skip(true, 'baseline rewritten');
+    }
+    const baseline: ControlStyle[] = JSON.parse(readFileSync(CONTROL_BASELINE, 'utf8'));
+    expect(styles.map((s) => `${s.tag} ${s.label}`)).toEqual(baseline.map((s) => `${s.tag} ${s.label}`));
+    styles.forEach((s, i) => expectControlStyleClose(s, baseline[i]));
+  });
+
+  test('live homepage still renders when WebGL is unavailable (Codex re-review P1)', async ({ page }) => {
+    // Same effect as WebGL disabled or a blocklisted GPU, in every browser engine.
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        if (/^(webgl2?|experimental-webgl)$/.test(type)) return null;
+        return (original as (...a: unknown[]) => RenderingContext | null).call(this, type, ...rest);
+      } as typeof original;
+    });
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('#contact form')).toBeVisible();
+    const bg = await page.evaluate(() => {
+      const canvas = document.querySelector('#hero canvas')!;
+      return { canvas: getComputedStyle(canvas).display, gradient: getComputedStyle(canvas.nextElementSibling!).display };
+    });
+    expect(bg).toEqual({ canvas: 'none', gradient: 'block' });
+    expect(errors).toEqual([]);
   });
 
   for (const forced of [false, true]) {
