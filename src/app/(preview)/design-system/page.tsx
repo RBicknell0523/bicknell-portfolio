@@ -90,7 +90,7 @@ export default function DesignSystemPage() {
             <p data-enter className="mb-6 font-mono text-meta text-muted-foreground" style={{ '--d': '220ms' } as React.CSSProperties}>
               Robert Bicknell, full-stack developer
             </p>
-            <h1 id="hero-h" data-enter className="font-display text-hero font-extrabold uppercase" style={{ '--d': '340ms' } as React.CSSProperties}>
+            <h1 id="hero-h" data-enter="rise" className="font-display text-hero font-extrabold uppercase" style={{ '--d': '340ms' } as React.CSSProperties}>
               {/* One real copy of the text. Only the rotating words are decorative: they repeat the
                   sr-only list, so they are hidden from screen readers and excluded from selection. */}
               Engineering{' '}

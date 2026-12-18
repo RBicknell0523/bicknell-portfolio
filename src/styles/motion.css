@@ -15,13 +15,18 @@
   --ease-state: cubic-bezier(.65, 0, .35, 1);   /* state changes */
 }
 
-/* Entrance choreography: set --d per element (spec 5.1 offsets). */
-.motion-ok [data-enter] { opacity: 0; transform: translateY(14px); }
-.motion-ok.entered [data-enter] {
-  opacity: 1;
-  transform: none;
-  transition: opacity 500ms var(--ease-arrive) var(--d, 0ms), transform 500ms var(--ease-arrive) var(--d, 0ms);
-}
+/*
+  Entrance choreography: set --d per element (spec 5.1 offsets).
+  A CSS animation that starts at first paint, so the hero (the LCP element) never waits for
+  JavaScript to hydrate. It applies only until html.entered, which EntranceController adds once
+  these animations finish: re-adding motion-ok later (OS reduced motion toggled) cannot replay it.
+*/
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+/* data-enter="rise": movement only, fully opaque from first paint. Use it on the LCP element
+   (the hero headline) so it is never hidden by an animation (spec 9: hero not gated on motion). */
+@keyframes enter-rise { from { transform: translateY(14px); } }
+.motion-ok:not(.entered) [data-enter] { animation: enter 500ms var(--ease-arrive) var(--d, 0ms) both; }
+.motion-ok:not(.entered) [data-enter='rise'] { animation-name: enter-rise; }
 
 /* Masked line reveal */
 .mask-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }

@@ -55,6 +55,51 @@ test.describe('initialisation failures', () => {
     await expect(page.locator('html')).toHaveClass(/entered/);
     await expect.poll(() => heroOpacity(page)).toBe(1);
   });
+
+  test('hero entrance runs without JavaScript chunks, before the 3s failsafe (LCP not gated on hydration)', async ({ page }) => {
+    await failHydration(page);
+    await page.goto(DS);
+    // The entrance is a CSS animation armed by the head script: it must finish while the
+    // failsafe has not fired yet, i.e. motion-ok is still set and nothing hydrated.
+    await expect.poll(() => heroOpacity(page), { timeout: 2500 }).toBe(1);
+    const s = await htmlState(page);
+    expect(s.motionOk).toBe(true);
+    expect(s.entered).toBe(false);
+  });
+
+  test('hero headline (the LCP element) is fully opaque from first paint', async ({ page }) => {
+    // Record the headline's opacity on every frame from the first one until the entrance ends.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __h1Opacity: number[] };
+      w.__h1Opacity = [];
+      const tick = () => {
+        const h = document.getElementById('hero-h');
+        if (h) w.__h1Opacity.push(Number(getComputedStyle(h).opacity));
+        if (!document.documentElement.classList.contains('entered')) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.goto(DS);
+    await expect(page.locator('html')).toHaveClass(/entered/);
+    const samples = await page.evaluate(() => (window as unknown as { __h1Opacity: number[] }).__h1Opacity);
+    expect(samples.length).toBeGreaterThan(3);
+    expect(Math.min(...samples)).toBe(1);
+  });
+
+  test('toggling OS reduced motion after the entrance does not replay it', async ({ page }) => {
+    await page.goto(DS);
+    await expect(page.locator('html')).toHaveClass(/entered/);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('html')).not.toHaveClass(/motion-ok/);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(page.locator('html')).toHaveClass(/motion-ok/);
+    let lowest = 1;
+    for (let i = 0; i < 8; i++) {
+      lowest = Math.min(lowest, await heroOpacity(page));
+      await page.waitForTimeout(60);
+    }
+    expect(lowest).toBe(1);
+  });
 });
 
 test.describe('JavaScript disabled', () => {
