@@ -4,6 +4,12 @@
 */
 export const CONTACT_LIMITS = { name: 100, email: 254, message: 5000 } as const;
 
+/**
+ * Hidden spam field (C6). People never see it; simple spam bots fill in every field they find.
+ * The name must look ordinary to a bot and must not be one that browsers autofill.
+ */
+export const SPAM_FIELD = 'subject';
+
 export type ContactInput = { name: string; email: string; message: string };
 export type ContactField = keyof ContactInput;
 

@@ -1,5 +1,5 @@
 import { toASCII } from 'tr46';
-import { CONTACT_ERRORS, CONTACT_LIMITS, type ContactInput } from './contact-rules';
+import { CONTACT_ERRORS, CONTACT_LIMITS, SPAM_FIELD, type ContactInput } from './contact-rules';
 
 export { CONTACT_ERRORS, CONTACT_LIMITS, type ContactInput };
 
@@ -100,10 +100,22 @@ export function buildContactMail(input: ContactInput, mailbox: string): ContactM
   };
 }
 
+/** True when the hidden spam field was filled in. Forms without the field (the current live site) pass. */
+function looksLikeSpam(body: unknown): boolean {
+  if (typeof body !== 'object' || body === null) return false;
+  const value = (body as Record<string, unknown>)[SPAM_FIELD];
+  return value !== undefined && value !== '';
+}
+
 export type ContactResponse = { status: number; body: { success: true } | { error: string } };
 
 /** Validates, then sends with the injected sender. Never exposes internal error details. */
 export async function handleContact(body: unknown, mailbox: string | undefined, send: (mail: ContactMail) => Promise<unknown>): Promise<ContactResponse> {
+  // Answers with an error, never a false "sent": if a browser filled the field for a real person, they find out.
+  if (looksLikeSpam(body)) {
+    console.warn('Contact: rejected, hidden field was filled in');
+    return { status: 400, body: { error: CONTACT_ERRORS.invalid } };
+  }
   const result = validateContact(body);
   if (!result.ok) return { status: 400, body: { error: result.error } };
   if (!mailbox) {

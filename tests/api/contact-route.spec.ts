@@ -68,6 +68,13 @@ test.describe('contact route', () => {
     expect(res.status()).toBe(400);
   });
 
+  test('a filled spam field is rejected before anything else (C6)', async ({ request }) => {
+    // The email is invalid too, so nothing could be sent even if the spam check failed.
+    const res = await post(request, JSON.stringify({ ...ok, email: 'not-an-email', subject: 'Cheap offers' }));
+    expect(res.status()).toBe(400);
+    expect(await res.json()).toEqual({ error: 'Invalid request.' });
+  });
+
   test('invalid email returns 400', async ({ request }) => {
     const res = await post(request, JSON.stringify({ ...ok, email: 'not-an-email' }));
     expect(res.status()).toBe(400);

@@ -117,7 +117,7 @@ export async function nextStop(page: Page, index: number, browserName = '') {
   if (browserName !== 'webkit') return page.keyboard.press('Tab');
   if (index === 0) await page.keyboard.press('Shift');
   await page.evaluate((i) => {
-    const all = [...document.querySelectorAll<HTMLElement>('a[href], button, summary, input, textarea, select')].filter((el) => el.checkVisibility());
+    const all = [...document.querySelectorAll<HTMLElement>('a[href], button, summary, input, textarea, select')].filter((el) => el.checkVisibility() && el.tabIndex >= 0);
     if (all[i]) all[i].focus();
     else (document.activeElement as HTMLElement | null)?.blur();
   }, index);

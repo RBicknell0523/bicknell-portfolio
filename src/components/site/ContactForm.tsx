@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { contact } from '@/content/contact';
-import { checkContactFields, CONTACT_ERRORS, FIELD_ERRORS, type ContactField, type ContactInput } from '@/lib/contact-rules';
+import { checkContactFields, CONTACT_ERRORS, FIELD_ERRORS, SPAM_FIELD, type ContactField, type ContactInput } from '@/lib/contact-rules';
 
 type Errors = Partial<Record<ContactField, string>>;
 type Status = 'idle' | 'sending' | 'sent';
@@ -45,7 +45,8 @@ export function ContactForm() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (sending.current) return;
-    const data = new FormData(event.currentTarget);
+    const element = event.currentTarget;
+    const data = new FormData(element);
     const input = Object.fromEntries(FIELDS.map((field) => [field, String(data.get(field) ?? '')])) as ContactInput;
     const found = checkContactFields(input);
     setProblem('');
@@ -58,10 +59,13 @@ export function ContactForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(input),
+        body: JSON.stringify({ ...input, [SPAM_FIELD]: String(data.get(SPAM_FIELD) ?? '') }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (response.ok) return setStatus('sent');
+      // Emptied so that a real person whose browser filled it can simply try again.
+      const spamField = element.elements.namedItem(SPAM_FIELD);
+      if (spamField instanceof HTMLInputElement) spamField.value = '';
       const error: unknown = response.status === 400 ? (await response.json().catch(() => null))?.error : null;
       setStatus('idle');
       if (error === CONTACT_ERRORS.email) showErrors({ email: FIELD_ERRORS.email.format });
@@ -136,6 +140,11 @@ export function ContactForm() {
               <Label htmlFor="contact-message">{words.message}</Label>
               <Textarea rows={6} {...fieldProps('message')} />
               {fieldError('message')}
+            </div>
+            {/* Spam trap: off screen, skipped by the keyboard and by screen readers. */}
+            <div aria-hidden="true" className="sr-only">
+              <label htmlFor="contact-extra">{words.trap}</label>
+              <input id="contact-extra" type="text" name={SPAM_FIELD} tabIndex={-1} autoComplete="off" />
             </div>
             <div role="alert">{problem ? <p className="text-sm font-medium text-destructive">{problem}</p> : null}</div>
             {/* aria-disabled while sending: a disabled button would drop keyboard focus. */}

@@ -21,6 +21,8 @@ export const contact = {
     name: 'Your name',
     email: 'Your email',
     message: 'Message',
+    /** Only seen if the page's styles fail to load. */
+    trap: 'Leave this field empty',
     submit: 'Send message',
     sending: 'Sending…',
     sentTitle: 'Message sent',

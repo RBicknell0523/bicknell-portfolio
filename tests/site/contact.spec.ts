@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { contact } from '../../src/content/contact';
 import { navigation } from '../../src/content/site';
-import { CONTACT_ERRORS, CONTACT_LIMITS, FIELD_ERRORS } from '../../src/lib/contact-rules';
-import { failHydration, PREVIEW, runAxe, seedStorage, THEMES } from '../helpers';
+import { CONTACT_ERRORS, CONTACT_LIMITS, FIELD_ERRORS, SPAM_FIELD } from '../../src/lib/contact-rules';
+import { failHydration, nextStop, PREVIEW, runAxe, seedStorage, THEMES } from '../helpers';
 
 /*
   Phase 03F: contact form and footer (C1 to C5).
@@ -89,7 +89,7 @@ test.describe('contact form', () => {
     finish();
     await expect(page.getByRole('heading', { name: words.sentTitle })).toBeFocused();
     expect(sent).toHaveLength(1);
-    expect({ ...sent[0], message: sent[0].message.replace(/\r\n/g, '\n') }).toEqual(valid);
+    expect({ ...sent[0], message: sent[0].message.replace(/\r\n/g, '\n') }).toEqual({ ...valid, [SPAM_FIELD]: '' });
     await page.getByRole('button', { name: words.again }).click();
     await expect(field(page, 'name')).toBeFocused();
     await expect(field(page, 'message')).toHaveValue('');
@@ -112,6 +112,31 @@ test.describe('contact form', () => {
       expect(endpoint.sent).toHaveLength(2);
     });
   }
+
+  test('spam field: nobody can see, reach or hear it, and it is sent along (C6)', async ({ page, browserName }) => {
+    const endpoint = await mockEndpoint(page, { status: 400, body: { error: CONTACT_ERRORS.invalid } });
+    await page.goto(PREVIEW);
+    const trap = page.locator(`#contact input[name="${SPAM_FIELD}"]`);
+    const size = (await trap.locator('..').boundingBox())!;
+    expect(size.width * size.height).toBeLessThanOrEqual(1);
+    await expect(form(page).getByRole('textbox')).toHaveCount(3);
+    if (browserName !== 'webkit') {
+      await field(page, 'message').focus();
+      await nextStop(page, 0);
+      await expect(submit(page)).toBeFocused();
+    }
+
+    // As if a browser had filled it for a real person: they are told, and the next try works.
+    await fill(page);
+    await trap.evaluate((el: HTMLInputElement) => (el.value = 'filled in'));
+    await submit(page).click();
+    await expect(page.locator('#contact').getByRole('alert')).toHaveText(words.failed);
+    expect(endpoint.sent[0][SPAM_FIELD]).toBe('filled in');
+    endpoint.setReply({ status: 200, body: { success: true } });
+    await submit(page).click();
+    await expect(page.getByRole('heading', { name: words.sentTitle })).toBeVisible();
+    expect(endpoint.sent[1][SPAM_FIELD]).toBe('');
+  });
 
   test("an email only the server rejects shows its error beside the field (C3)", async ({ page }) => {
     await mockEndpoint(page, { status: 400, body: { error: CONTACT_ERRORS.email } });

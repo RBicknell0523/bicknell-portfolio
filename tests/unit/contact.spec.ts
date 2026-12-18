@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import nodemailer from 'nodemailer';
 import { buildContactMail, CONTACT_ERRORS, CONTACT_LIMITS, handleContact, validateContact, type ContactMail } from '../../src/lib/contact';
-import { checkContactFields, FIELD_ERRORS } from '../../src/lib/contact-rules';
+import { checkContactFields, FIELD_ERRORS, SPAM_FIELD } from '../../src/lib/contact-rules';
 
 /*
   Node-only tests for contact validation (R10). No network: sends go to a fake sender or to
@@ -110,6 +110,18 @@ test.describe('contact handler', () => {
     const r = await handleContact({ ...valid, email: 'nope' }, MAILBOX, async () => calls++);
     expect(r.status).toBe(400);
     expect(calls).toBe(0);
+  });
+
+  test('hidden spam field: filled in means an error and no email, empty means it is sent (C6)', async () => {
+    let calls = 0;
+    const send = async () => calls++;
+    for (const filled of ['Cheap offers', ' ', 1, ['x']]) {
+      const r = await handleContact({ ...valid, [SPAM_FIELD]: filled }, MAILBOX, send);
+      expect(r).toEqual({ status: 400, body: { error: CONTACT_ERRORS.invalid } });
+    }
+    expect(calls).toBe(0);
+    expect((await handleContact({ ...valid, [SPAM_FIELD]: '' }, MAILBOX, send)).status).toBe(200);
+    expect(calls).toBe(1);
   });
 
   test('hides transport errors behind a generic 500', async () => {

@@ -18,13 +18,14 @@
 - Errors appear beside each field, say how to fix it, and focus moves to the first one.
 - While sending, a second click does nothing.
 - If sending fails, everything typed stays in place. After 30 seconds without an answer, it says it couldn't confirm the message was sent.
+- Spam protection, first layer: a hidden field that people never see. If it arrives filled in, the server sends no email and returns an error, so a real person is never told a lost message was sent. It stops simple bots that fill in every field, not targeted abuse.
 - The button works only once the page's JavaScript is running. The email address is always shown beside the form.
 
 ## Results (2026-12-18, Windows)
 
 | Check | Result |
 |---|---|
-| Full browser matrix | 610 passed, 12 intentional skips, 3 failed. The 3 were one outdated test in each browser; after correcting it, its whole file passed in all three |
+| Full browser matrix, including the spam field | 618 passed, 0 failed, 12 intentional skips |
 | Build without the preview flag returns 404 | 3 passed |
 | Lint, contrast, types, build | Pass |
 | Real email delivery from this form | **Not tested.** Every browser test replaces the email route with a stand-in |
@@ -34,7 +35,8 @@
 
 | Item | Revisit when |
 |---|---|
-| Spam protection (C6): Vercel Firewall rate rule, a honeypot field or a hosted store | Before release. Needs Robert's decision |
+| Spam protection, second layer (C6): a limit on repeat messages, with a Vercel Firewall rule. The hidden field was approved by Robert on 2026-12-18 | Before release. Needs Robert's approval |
+| The current live form doesn't have the hidden field | Release replaces that form |
 | One real test message to Robert's inbox | Before release, with Robert's approval |
 | Phone number is on the live site but left out here | Robert reviews this section |
 | Form labels, messages and the footer are new words, not part of the approved copy | Robert reviews this section |
