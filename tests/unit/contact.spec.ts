@@ -44,7 +44,7 @@ test.describe('contact validation', () => {
     });
   }
 
-  for (const good of ["o'brien@example.com", 'first.last+tag@sub.example.co.uk', 'x_y-z@example.io', 'jo@xn--bcher-kva.example', 'JO@EXAMPLE.COM']) {
+  for (const good of ["o'brien@example.com", 'first.last+tag@sub.example.co.uk', 'x_y-z@example.io', 'jo@xn--bcher-kva.example', 'JO@EXAMPLE.COM', 'a@site.XN--P1AI', 'a@site.xn--p1ai', 'a@XN--BCHER-KVA.example']) {
     test(`accepts email "${good}"`, () => expect(validateContact({ ...valid, email: good }).ok).toBe(true));
   }
 
@@ -53,6 +53,8 @@ test.describe('contact validation', () => {
     // Codex re-review cases: consecutive, leading or trailing dots and invalid domain punctuation.
     'jo@example..com', 'jo@.example.com', 'jo@example.com.', 'jo..x@example.com', '.jo@example.com', 'jo.@example.com',
     'jo@-example.com', 'jo@example-.com', 'jo@exa_mple.com', 'jo@exa!mple.com', `${'a'.repeat(65)}@example.com`,
+    // Second re-review: invalid punycode and trailing hyphens.
+    'a@site.xn--x-', 'a@site.xn-----', 'a@site.xn--a', 'a@xn--a.example', 'a@site.XN--X-',
   ]) {
     test(`rejects email "${bad}"`, () => expect(validateContact({ ...valid, email: bad })).toEqual({ ok: false, error: CONTACT_ERRORS.email }));
   }

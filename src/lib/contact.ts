@@ -10,7 +10,10 @@
   - Email: RFC 5321 dot-atom local part (letters, digits and ! # $ % & ' * + / = ? ^ _ ` { | } ~ -,
     no leading, trailing or doubled dots, at most 64 characters) @ dot-separated domain labels
     (letters, digits, inner hyphens, at most 63 characters each) ending in an alphabetic or
-    punycode top-level domain. Quoted local parts and IP-literal domains are not accepted.
+    punycode top-level domain. Any punycode (xn--) label, in any case, must decode to a valid
+    internationalised domain (checked with the platform's IDNA parser, the WHATWG URL host parser).
+    Quoted local parts and IP-literal domains are not accepted: a documented subset for a
+    portfolio contact form (Codex accepted this trade-off in the second re-review).
 */
 export const CONTACT_LIMITS = { name: 100, email: 254, message: 5000 } as const;
 /** Largest request body accepted, in bytes of the raw body (5,000 four-byte characters plus JSON fit). */
@@ -23,8 +26,23 @@ const HEADER_UNSAFE = /[\u0000-\u001f\u007f]/;
 const MESSAGE_UNSAFE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 const ATOM = "[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+";
 const LABEL = '[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?';
-const TLD = '(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{1,59})';
+const TLD = '(?:[A-Za-z]{2,63}|[Xx][Nn]--[A-Za-z0-9-]{1,59})';
 const EMAIL = new RegExp(`^(?=[^@]{1,64}@)${ATOM}(?:\\.${ATOM})*@(?:${LABEL}\\.)+${TLD}$`);
+
+/** True when every punycode label decodes to a valid internationalised domain name. */
+function validPunycode(domain: string): boolean {
+  if (!/(^|\.)xn--/i.test(domain)) return true;
+  try {
+    // The WHATWG host parser applies UTS #46 and rejects undecodable or invalid punycode.
+    return new URL(`http://${domain}/`).hostname === domain.toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+function validEmail(email: string): boolean {
+  return EMAIL.test(email) && validPunycode(email.slice(email.lastIndexOf('@') + 1));
+}
 
 export const CONTACT_ERRORS = {
   invalid: 'Invalid request.',
@@ -50,7 +68,7 @@ export function validateContact(body: unknown): ContactValidation {
   if (HEADER_UNSAFE.test(value.name) || HEADER_UNSAFE.test(value.email) || MESSAGE_UNSAFE.test(value.message)) {
     return { ok: false, error: CONTACT_ERRORS.characters };
   }
-  if (!EMAIL.test(value.email)) return { ok: false, error: CONTACT_ERRORS.email };
+  if (!validEmail(value.email)) return { ok: false, error: CONTACT_ERRORS.email };
   return { ok: true, value };
 }
 
