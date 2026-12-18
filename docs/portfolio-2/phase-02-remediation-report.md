@@ -1,8 +1,8 @@
 # Portfolio 2.0, Phase 02: Remediation report
 
 **Date:** 2026-12-17
-**Branch:** `redesign/portfolio-2`, pushed to GitHub with the re-review fixes in section 21. Hotfix branches `hotfix/next-16.5.2` (`2f06719`) and `hotfix/webgl-fallback` (`ac0052b`) are both pushed. Neither is merged into `main` or deployed
-**Updated:** 2026-12-18, after Codex's second re-review (86.0; both hotfixes approved for merge). See **sections 21 and 22**.
+**Branch:** `redesign/portfolio-2` on GitHub, with every fix from sections 21–23. Both hotfixes (`hotfix/webgl-fallback` `ac0052b`, `hotfix/next-16.5.2` `2f06719`) are **merged into `main` and deployed to production** (PRs 1 and 2, 2026-12-18)
+**Updated:** 2026-12-18, after Codex's second re-review (86.0) and the hotfix merges. **Section 23 is the current status.** Sections 1–22 are kept as the record at the time; outdated lines are marked.
 **Scope:** authorized remediation items R1–R12. Phase 03 has **not** started.
 **Evidence folder:** `docs/portfolio-2/evidence/phase-02-remediation/`
 **Inputs:** Codex review (67.5) and `phase-02-remediation-assessment.md` (67.5)
@@ -15,7 +15,7 @@
 
 **Weighted score:** **88.0 / 100**, up from 67.5. Below the 90 bar. The points held back are:
 - Mobile lab LCP is 3.2 s against a 2.5 s target.
-- The Next.js security patch is not live until it is pushed and merged (needs approval).
+- The Next.js security patch is not live until it is pushed and merged (needs approval). *(Update 2026-12-18: merged and deployed, see section 23.)*
 - Contact rate limiting is not in place yet (needs a hosting decision).
 - There are no screen-reader or real-device checks.
 
@@ -204,7 +204,7 @@ Compared with `709c83f`: 47 files, excluding the lockfile. The lockfile shrank b
 | Audit | `main` full 80 → 77; production 62 → 59 (critical 5 → 4). `next` no longer listed |
 | Exposure on Vercel today | Image-optimizer, HEAD and distDir advisories apply to self-hosted sites only. The OG SVG advisory needs attacker-controlled SVG input (this image is static). `use cache` and Server Actions aren't used. So exposure is limited, but the live site still runs an affected version |
 | In the redesign branch | Merged locally (`b42d518`). Backup `redesign/portfolio-2-backup` made first |
-| To ship (needs approval) | 1. Push `hotfix/next-16.5.2`. 2. PR into `main` (the repo has no `development` branch), merge, and let Vercel deploy. 3. Merge `main` into `redesign/portfolio-2` again. It merges cleanly because the commit is already there |
+| To ship (needs approval) | 1. Push `hotfix/next-16.5.2`. 2. PR into `main` (the repo has no `development` branch), merge, and let Vercel deploy. 3. Merge `main` into `redesign/portfolio-2` again. It merges cleanly because the commit is already there. *(Update 2026-12-18: merged and deployed, see section 23.)* |
 
 ### Contact form rate limiting (R10 evaluation)
 
@@ -505,7 +505,7 @@ Overall = Σ(score / 10 × weight).
 
 **Build, dependencies and security (6 → 7)**
 - Evidence: Next patched; production audit 62 → 2 with no criticals; 32 packages removed; contact validated; Nodemailer 10.
-- Deducted: **the patch isn't live** until push and merge; no rate limiting; dev-tool criticals remain; `main` lint still broken.
+- Deducted: **the patch isn't live** until push and merge; no rate limiting; dev-tool criticals remain; `main` lint still broken. *(Update 2026-12-18: merged and deployed, see section 23.)*
 - Not verified: Vercel build of the new lockfile.
 
 **Production isolation (8 → 9)**
@@ -519,8 +519,9 @@ Overall = Σ(score / 10 × weight).
 
 | Item | Risk | Revisit when |
 |---|---|---|
-| Next 16.5.2 not live | The live site keeps 16.2.6 (limited exposure on Vercel, section 8) | Robert approves pushing and merging the hotfix |
+| ~~Next 16.5.2 not live~~ | **Closed:** merged and deployed 2026-12-18 (PR 2) | — |
 | Mobile lab LCP 3.21 s | Misses the 2.5 s lab target on slow 4G | Phase 06 performance pass (font subsetting / `opsz` decision) |
+| Critical audit findings on `main` (cross-spawn, next-auth, tar, vite) | Unassessed exposure on the live site's dependency tree | Robert's decision (section 23): a short exposure check now, or the pre-Phase 06 dependency work |
 | Contact rate limiting | Form can be spammed | Phase 03 form (honeypot + time check); Vercel Firewall rule at release, with approval |
 | Vercel preview protection | Preview URLs public if the flag is set there | Before the first preview deployment with the flag; needs approval |
 | CSP nonces | No CSP header yet | Phase 06 security |
@@ -545,7 +546,7 @@ Overall = Σ(score / 10 × weight).
 | Approval criterion | Status |
 |---|---|
 | No unresolved P0 | Met |
-| No unresolved P1 | Met in the foundation. F05 is partially resolved: the fix exists but isn't live |
+| No unresolved P1 | Met in the foundation. F05 is partially resolved: the fix exists but isn't live. *(Update 2026-12-18: merged and deployed, see section 23.)* |
 | P2s resolved or deferred to a named phase | Met (F06 → Phase 03) |
 | Production build | Met |
 | Lint | Met |
@@ -565,7 +566,7 @@ Overall = Σ(score / 10 × weight).
 | Production isolation | Met |
 | Preview-route safeguards | Met (build gate); Vercel protection pending approval |
 | Dependency risks documented and addressed | Met |
-| No known unresolved critical production security exposure | **Not met** until the hotfix is live (limited exposure on Vercel) |
+| No known unresolved critical production security exposure | **Not met** until the hotfix is live (limited exposure on Vercel). *(Update 2026-12-18: merged and deployed, see section 23.)* |
 | Performance measurements documented | Met |
 | Weighted score ≥ 90 | **Not met: 88.0** |
 | Independent Codex re-review | **Pending** |
@@ -588,7 +589,7 @@ Overall = Σ(score / 10 × weight).
 
 | Finding | Severity | Reproduced | Fix | Guard | Status |
 |---|---|---|---|---|---|
-| Live homepage crashes without WebGL2 | P1 | Yes. Chromium with WebGL off shows "This page couldn't load" (`createShader` on null) | `hotfix/webgl-fallback` (`ac0052b`, off `main`): the shader hook falls back to the existing static gradient when WebGL2 is missing, shaders fail, or the context is lost | `production-isolation.spec`: homepage with WebGL blocked shows h1, contact form and gradient, with no page errors (3 browsers) | **Fixed and pushed. Not live** until merged into `main` (needs approval) |
+| Live homepage crashes without WebGL2 | P1 | Yes. Chromium with WebGL off shows "This page couldn't load" (`createShader` on null) | `hotfix/webgl-fallback` (`ac0052b`, off `main`): the shader hook falls back to the existing static gradient when WebGL2 is missing, shaders fail, or the context is lost | `production-isolation.spec`: homepage with WebGL blocked shows h1, contact form and gradient, with no page errors (3 browsers) | **Fixed and pushed. Not live** until merged into `main` (needs approval). *(Update 2026-12-18: merged and deployed, see section 23.)* |
 | Metal button hover slide overridden | P2 | Yes. `transition-colors` replaced the 700ms slide; the fill jumped (Chromium, WebKit) | New `src/lib/transitions.ts` (colour-only list). Metal variant has no transition utility, so `btn-metal`'s slide wins | `contrast.spec` asserts the slide is running mid-hover before sampling frames | **Fixed and verified** |
 | Header covers focus at 768px with reduced motion | P2 | Yes. Header 140px against 96px scroll padding; Name field behind it | `StickyHeaderOffset` sets the scroll padding to the measured header height + 16px (6rem stays as the no-JS default) | New matrix: 768 / 900 / 1024 / 1440px, both motion settings, fragment + Shift+Tab sequence and every tab stop | **Fixed and verified** |
 | Focus outline colour fades in (WebKit contrast) | P2 | Yes. `outline-color` was part of every colour transition | Removed from all six primitives (button, badge, nav trigger, tabs, theme toggle, pause control) via the shared list | Outlines measured one frame after focus, and must have no `outline-color` transition | **Fixed and verified** |
@@ -638,7 +639,7 @@ The three categories Codex lowered are back to 9: the reasons for each deduction
 
 Notes on the scores:
 - **Maintainability 9 is provisional.** It depends on the baseline passing on Linux, which hasn't been checked.
-- **Build/security stays at 7.** Neither hotfix is live yet: both are pushed but not merged into `main`.
+- **Build/security stays at 7.** Neither hotfix is live yet: both are pushed but not merged into `main`. *(Update 2026-12-18: merged and deployed, see section 23.)*
 - **Still below 90.** The remaining gaps are unchanged from section 20: mobile lab LCP, the two hotfixes not being live, rate limiting, and no screen-reader or real-device checks.
 
 ### Recommendation
@@ -694,14 +695,87 @@ Codex's non-blocking notes (the fallback gradient still animates; the shader's b
 Notes on the scores:
 - **Accessibility 9:** the initial-landing defect is fixed and guarded before any key press.
 - **Maintainability 9 is provisional** until a Linux run passes.
-- **Build/security stays at 7** until the approved hotfixes are merged into `main` and deployed.
+- **Build/security stays at 7** until the approved hotfixes are merged into `main` and deployed. *(Update 2026-12-18: merged and deployed, see section 23.)*
 
 ### Recommendation
 
 **Phase 02 is ready for a final Codex check. Not ready for Phase 03.**
 
 Next steps, all needing Robert's approval:
-1. **Merge the two approved hotfixes into `main`, one at a time.** Codex recommends `hotfix/webgl-fallback` first; check the combined production build afterwards, then let Vercel deploy. This closes the live crash and the Next.js security item, and should lift Build/security.
-2. **Push this pass** for Codex's final Linux check.
+1. **Merge the two approved hotfixes into `main`, one at a time.** Codex recommends `hotfix/webgl-fallback` first; check the combined production build afterwards, then let Vercel deploy. This closes the live crash and the Next.js security item, and should lift Build/security. *(Update 2026-12-18: merged and deployed, see section 23.)*
+2. **Push this pass** for Codex's final Linux check. *(Done: pushed at `20601c6`.)*
 3. **Decide on mobile LCP** (section 20).
+
+---
+
+## 23. Current status (2026-12-18, after the hotfix merges)
+
+### Production
+
+Both hotfixes Codex approved are live on robert-bicknell.com.
+
+| Step | Result |
+|---|---|
+| PR 1: `hotfix/webgl-fallback` → `main` | Merged first (`6d0e766`) |
+| PR 2: `hotfix/next-16.5.2` → `main` | Merged after its Vercel preview build passed (`a215322`). This was the first Vercel build of the new lockfile |
+| Pre-merge check | `main` + WebGL fix, then `main` + both, each built and smoke-tested locally. `main` on GitHub has the same file tree as the verified build (`238c8ce`) |
+| Vercel production deploy of `a215322` | Succeeded |
+
+Live-site smoke test after the deploy:
+
+| Check | Result |
+|---|---|
+| WebGL off, Chromium and Firefox | Full page, static gradient, no page errors (previously the "This page couldn't load" crash) |
+| WebGL on | Shader runs |
+| OG image, image optimisation | 200 image/png |
+| Contact API, empty payload | 400 (no valid payload sent) |
+| `/design-system` | 404 |
+
+### Redesign branch
+
+- `main` was merged into `redesign/portfolio-2` (`708ab3a`). It brought in the two PR merge commits only: the file tree is unchanged, because both hotfixes were already in this branch.
+- Backup: `redesign/portfolio-2-backup` was moved to `20601c6` first.
+
+### Security after the merge
+
+| Audit | Result |
+|---|---|
+| Live site (`main`), production dependencies | 59 findings; `next` no longer listed. 4 critical: cross-spawn, next-auth, tar, vite. These need a separate exposure check (whether each is used at runtime). Registered in section 19 |
+| Redesign branch, production dependencies | 2 findings, 0 critical (unchanged) |
+
+### Rescoring
+
+Only Build/security changes. The Next.js patch, deducted in sections 18, 21 and 22 for not being live, is now deployed; so is the WebGL fix. The remaining deductions are: no rate limiting, the 4 critical findings on `main` not yet assessed, and `main`'s broken lint script.
+
+| Category | Weight | Section 22 | **Now** | Weighted |
+|---|---|---|---|---|
+| Design-system architecture | 20% | 9 | 9 | 18.0 |
+| Theme implementation | 15% | 9 | 9 | 13.5 |
+| Motion architecture | 15% | 9 | 9 | 13.5 |
+| Accessibility | 15% | 9 | 9 | 13.5 |
+| Responsive design and typography | 10% | 9 | 9 | 9.0 |
+| Performance | 10% | 8 | 8 | 8.0 |
+| Maintainability and code quality | 5% | 9 | 9 | 4.5 |
+| Build, dependencies and security | 5% | 7 | **8** | 4.0 |
+| Production isolation | 5% | 9 | 9 | 4.5 |
+| **Total** | 100% | 88.0 | | **88.5** |
+
+Maintainability 9 is still provisional until a Linux run passes.
+
+### Phase 03 readiness
+
+| Criterion | Status |
+|---|---|
+| No unresolved P0 / P1 | **Met.** F05 and the WebGL crash are live |
+| No known unresolved critical production security exposure | **Partly met.** The Next.js exposure is closed. The 4 critical findings on `main` are unassessed (the redesign branch has none) |
+| Automated regression tests | Met on Windows (367 / 0 failed). Linux: pending Codex |
+| Weighted score ≥ 90 | **Not met: 88.5.** The largest remaining gap is Performance (mobile lab LCP 3.21 s against 2.5 s). Fixing it would lift Performance to 9, about 89.5 |
+| Codex final check | Pending |
+| Robert's Phase 03 approval | Pending |
+
+### Decisions for Robert
+
+1. **Mobile LCP:** fix it before Phase 03, or accept it as a documented exception until Phase 06.
+2. **The 4 critical findings on `main`:** a short exposure check now, or with the pre-Phase 06 dependency work.
+3. **Contact rate limiting:** a honeypot and time check in the Phase 03 form, or a Vercel Firewall rule at release.
 
