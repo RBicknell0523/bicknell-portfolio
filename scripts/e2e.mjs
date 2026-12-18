@@ -24,5 +24,6 @@ run('npx', ['playwright', 'test', '--grep-invert', '@flag-off', ...args]);
 
 if (!skipBuild) {
   run('npx', ['next', 'build'], { ENABLE_DESIGN_PREVIEW: '' });
-  run('npx', ['playwright', 'test', '--grep', '@flag-off', ...args.filter((a) => !a.endsWith('.spec.ts'))]);
+  // Path filters belong to step 1; the flag-off step always runs every @flag-off spec.
+  run('npx', ['playwright', 'test', '--grep', '@flag-off', ...args.filter((a) => a.startsWith('-'))]);
 }

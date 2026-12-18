@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { SectionHead } from '@/components/layout/SectionHead';
@@ -62,6 +63,9 @@ function ThemePanel({ theme }: { theme: 'dark' | 'light' }) {
 }
 
 export default function DesignSystemPage() {
+  // Release safeguard (R7): the preview exists only in builds made with ENABLE_DESIGN_PREVIEW=1
+  // (local and preview deployments). Production builds render a static 404 for this route.
+  if (process.env.ENABLE_DESIGN_PREVIEW !== '1') notFound();
   return (
     <>
       {/* Sticky only where it costs little height: md and up, and not on short (zoomed) viewports.
