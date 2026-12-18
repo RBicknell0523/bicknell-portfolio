@@ -36,7 +36,7 @@ What changed, in one line each:
 
 | Item | State |
 |---|---|
-| Working branch | `redesign/portfolio-2`, 25 local commits after `709c83f` (the assessment commit on GitHub) |
+| Working branch | `redesign/portfolio-2`, 24 local commits after `709c83f` (the assessment commit on GitHub), including the merge and the hotfix commit |
 | Backup branch | `redesign/portfolio-2-backup` at `709c83f`, made before merging the hotfix |
 | Hotfix branch | `hotfix/next-16.5.2`, one commit (`2f06719`) on top of `origin/main` (`bc9d14e`) |
 | Remote | Nothing pushed since `709c83f`. `origin` has `main` and `redesign/portfolio-2`; no `development` branch |
@@ -65,7 +65,7 @@ What changed, in one line each:
 | `48db4e4` | R9 | Phase 03 requirements, test guide, contrast doc fix |
 | `7daa459` | Performance | Hero entrance starts at first paint; headline never hidden |
 | `ed5da29` | Performance | Favicon 1.6 MB → 36 KB |
-| final commit | Evidence | This report, evidence, Lighthouse and screenshot scripts, F07 listener test |
+| `0dab1f3` | Evidence | This report, evidence, Lighthouse and screenshot scripts, F07 listener test |
 
 ---
 
