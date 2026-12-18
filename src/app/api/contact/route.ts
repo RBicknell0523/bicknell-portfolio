@@ -13,9 +13,10 @@ export async function POST(req: NextRequest) {
 
   let body: unknown;
   try {
-    const raw = await req.text();
-    if (raw.length > MAX_BODY_BYTES) return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 413 });
-    body = JSON.parse(raw);
+    // Measure the raw bytes (not string length) so multibyte text counts correctly.
+    const raw = await req.arrayBuffer();
+    if (raw.byteLength > MAX_BODY_BYTES) return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 413 });
+    body = JSON.parse(new TextDecoder().decode(raw));
   } catch {
     return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 400 });
   }

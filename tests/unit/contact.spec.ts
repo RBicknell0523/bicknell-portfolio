@@ -36,13 +36,24 @@ test.describe('contact validation', () => {
 
     test(`enforces the ${field} length limit`, () => {
       const limit = CONTACT_LIMITS[field];
-      const atLimit = field === 'email' ? 'a'.repeat(limit - '@example.com'.length) + '@example.com' : 'a'.repeat(limit);
+      // A structurally valid 254-character address: 64-character local part, 63-character labels.
+      const longEmail = `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(57)}.com`;
+      const atLimit = field === 'email' ? longEmail : 'a'.repeat(limit);
       expect(validateContact({ ...valid, [field]: atLimit }).ok).toBe(true);
       expect(validateContact({ ...valid, [field]: atLimit + 'a' })).toEqual({ ok: false, error: CONTACT_ERRORS.tooLong });
     });
   }
 
-  for (const bad of ['jordan', 'jordan@', '@example.com', 'jordan@example', 'jo rdan@example.com', 'a<b>@example.com', '"x"@example.com', 'jordan@example.c']) {
+  for (const good of ["o'brien@example.com", 'first.last+tag@sub.example.co.uk', 'x_y-z@example.io', 'jo@xn--bcher-kva.example', 'JO@EXAMPLE.COM']) {
+    test(`accepts email "${good}"`, () => expect(validateContact({ ...valid, email: good }).ok).toBe(true));
+  }
+
+  for (const bad of [
+    'jordan', 'jordan@', '@example.com', 'jordan@example', 'jo rdan@example.com', 'a<b>@example.com', '"x"@example.com', 'jordan@example.c',
+    // Codex re-review cases: consecutive, leading or trailing dots and invalid domain punctuation.
+    'jo@example..com', 'jo@.example.com', 'jo@example.com.', 'jo..x@example.com', '.jo@example.com', 'jo.@example.com',
+    'jo@-example.com', 'jo@example-.com', 'jo@exa_mple.com', 'jo@exa!mple.com', `${'a'.repeat(65)}@example.com`,
+  ]) {
     test(`rejects email "${bad}"`, () => expect(validateContact({ ...valid, email: bad })).toEqual({ ok: false, error: CONTACT_ERRORS.email }));
   }
 

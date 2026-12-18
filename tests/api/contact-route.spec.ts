@@ -44,6 +44,25 @@ test.describe('contact route', () => {
     expect(res.status()).toBe(413);
   });
 
+  test('body limit counts bytes, not characters, even without Content-Length', async ({ baseURL }) => {
+    // 17,000 two-byte characters: about 17 KB of characters but 34 KB of UTF-8, over the 32 KB limit.
+    // Sent as a stream so there is no Content-Length header and the route must measure the body.
+    const payload = new TextEncoder().encode(JSON.stringify({ ...ok, message: '\u00e9'.repeat(17_000) }));
+    const body = new ReadableStream({
+      start(controller) {
+        for (let i = 0; i < payload.length; i += 8192) controller.enqueue(payload.slice(i, i + 8192));
+        controller.close();
+      },
+    });
+    const res = await fetch(`${baseURL}/api/contact`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body,
+      duplex: 'half',
+    } as RequestInit & { duplex: 'half' });
+    expect(res.status).toBe(413);
+  });
+
   test('header injection in name returns 400', async ({ request }) => {
     const res = await post(request, JSON.stringify({ ...ok, name: 'Jordan\r\nBcc: victim@example.com' }));
     expect(res.status()).toBe(400);

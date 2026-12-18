@@ -7,20 +7,24 @@
   - Limits: name 100, email 254 (RFC 5321 path limit), message 5,000 characters.
   - No line breaks or other control characters in name or email, since both reach mail
     headers (subject and reply-to). The message may contain line breaks and tabs.
-  - Email must look like local@domain.tld (no spaces, angle brackets or quotes).
+  - Email: RFC 5321 dot-atom local part (letters, digits and ! # $ % & ' * + / = ? ^ _ ` { | } ~ -,
+    no leading, trailing or doubled dots, at most 64 characters) @ dot-separated domain labels
+    (letters, digits, inner hyphens, at most 63 characters each) ending in an alphabetic or
+    punycode top-level domain. Quoted local parts and IP-literal domains are not accepted.
 */
 export const CONTACT_LIMITS = { name: 100, email: 254, message: 5000 } as const;
-/** Largest request body accepted before parsing (generous for 5,000 characters of UTF-8 plus JSON). */
+/** Largest request body accepted, in bytes of the raw body (5,000 four-byte characters plus JSON fit). */
 export const MAX_BODY_BYTES = 32 * 1024;
 
 export type ContactInput = { name: string; email: string; message: string };
 export type ContactValidation = { ok: true; value: ContactInput } | { ok: false; error: string };
 
-// eslint-disable-next-line no-control-regex
 const HEADER_UNSAFE = /[\u0000-\u001f\u007f]/;
-// eslint-disable-next-line no-control-regex
 const MESSAGE_UNSAFE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
-const EMAIL = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"'.]{2,}$/;
+const ATOM = "[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+";
+const LABEL = '[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?';
+const TLD = '(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{1,59})';
+const EMAIL = new RegExp(`^(?=[^@]{1,64}@)${ATOM}(?:\\.${ATOM})*@(?:${LABEL}\\.)+${TLD}$`);
 
 export const CONTACT_ERRORS = {
   invalid: 'Invalid request.',
