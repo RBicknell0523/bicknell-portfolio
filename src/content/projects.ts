@@ -12,6 +12,8 @@ export type FeaturedProject = {
   /** What Robert did, one item per line. Leave out on solo projects. */
   part?: readonly string[];
   tools: readonly string[];
+  /** Shows work.aiNote. True when the project's commits credit an AI co-author. */
+  aiAssisted: boolean;
   status: string;
   link?: ProjectLink;
   /** A real screenshot, 1600 by 1000. Projects without one show their feature list in its place. */
@@ -31,6 +33,7 @@ export const work = {
   intro:
     'A selection of projects that reflect my development journey, technical interests, and approach to solving problems. Each represents an opportunity to explore new ideas, refine my skills, and create something with a defined purpose.',
   archiveTitle: 'Earlier projects',
+  aiNote: 'Built with AI-assisted development',
 } as const;
 
 export const featuredProjects: readonly FeaturedProject[] = [
@@ -42,6 +45,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     type: 'Client website, team of three',
     part: ['Original redesign concept', 'Story, process, footer and video sections', 'Accessibility, SEO and speed fixes'],
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    aiAssisted: true,
     status: 'Online, still in development',
     link: { label: 'Visit the site', href: 'https://legacy-leaders-7.vercel.app' },
     image: {
@@ -57,6 +61,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     type: 'Game addon for a guild',
     part: ['Interface design', 'Feature development', 'Testing and release process'],
     tools: ['Lua', 'GitHub Actions'],
+    aiAssisted: true,
     status: 'Version 2.1.0, still in development',
     features: [
       { name: 'Guild', detail: 'Roster, member pages and activity' },
@@ -74,6 +79,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
       'A personal portfolio redesign exploring the intersection of frontend architecture, cinematic interaction design, reusable design systems, and accessibility.',
     type: 'Personal website',
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Playwright'],
+    aiAssisted: true,
     status: 'In development',
     link: { label: 'View the code', href: 'https://github.com/RBicknell0523/bicknell-portfolio' },
     image: {

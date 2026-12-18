@@ -79,6 +79,7 @@ function FeaturedArticle({ project }: { project: FeaturedProject }) {
               ))}
             </ul>
           </Fact>
+          {project.aiAssisted ? <Fact label="Process">{work.aiNote}</Fact> : null}
           <Fact label="Status">{project.status}</Fact>
         </dl>
         {project.link ? (

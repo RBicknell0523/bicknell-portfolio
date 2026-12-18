@@ -17,6 +17,7 @@ test.describe('selected work', () => {
       for (const fact of [project.type, project.status, ...(project.part ?? []), ...project.tools]) {
         await expect(article.getByText(fact, { exact: true }), `${project.title}: ${fact}`).toBeVisible();
       }
+      await expect(article.getByText(work.aiNote)).toHaveCount(project.aiAssisted ? 1 : 0);
       await expect(article.getByRole('link')).toHaveCount(project.link ? 1 : 0);
     }
     for (const project of archiveProjects) {
