@@ -1,21 +1,29 @@
 import { useSyncExternalStore } from 'react';
 
+import { readStorage, writeStorage } from './safe-storage';
 import { THEME_KEY } from './theme-script';
 
 export type ThemePref = 'system' | 'light' | 'dark';
 const ORDER: ThemePref[] = ['system', 'light', 'dark'];
 
+const QUERY = '(prefers-color-scheme: dark)';
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
+let media: MediaQueryList | null = null;
 
+const valid = (p: string | null | undefined): p is 'light' | 'dark' => p === 'light' || p === 'dark';
+
+/** The active preference: what the head script applied, else storage, else System. */
 export function readPref(): ThemePref {
-  const p = document.documentElement.dataset.themePref;
-  return p === 'light' || p === 'dark' ? p : 'system';
+  const applied = document.documentElement.dataset.themePref;
+  if (applied === 'system' || valid(applied)) return applied;
+  const stored = readStorage('localStorage', THEME_KEY);
+  return valid(stored) ? stored : 'system';
 }
 
 function apply(pref: ThemePref) {
   const root = document.documentElement;
-  const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const dark = pref === 'dark' || (pref === 'system' && matchMedia(QUERY).matches);
   root.dataset.theme = dark ? 'dark' : 'light';
   root.dataset.themePref = pref;
   syncThemeColor();
@@ -31,11 +39,7 @@ export function syncThemeColor() {
 }
 
 export function setThemePref(pref: ThemePref) {
-  try {
-    localStorage.setItem(THEME_KEY, pref);
-  } catch {
-    /* storage blocked: the choice still applies for this page view */
-  }
+  writeStorage('localStorage', THEME_KEY, pref);
   apply(pref);
   notify();
 }
@@ -44,19 +48,29 @@ export function nextThemePref(pref: ThemePref): ThemePref {
   return ORDER[(ORDER.indexOf(pref) + 1) % ORDER.length];
 }
 
+function onSystemChange() {
+  if (readPref() === 'system') {
+    apply('system');
+    notify();
+  }
+}
+
+// One media-query listener for every consumer, attached with the first and removed with the last.
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const mq = matchMedia('(prefers-color-scheme: dark)');
-  const onSystem = () => {
-    if (readPref() === 'system') {
-      apply('system');
-      notify();
-    }
-  };
-  mq.addEventListener('change', onSystem);
+  if (!media) {
+    media = matchMedia(QUERY);
+    media.addEventListener('change', onSystemChange);
+    // The OS theme may have changed between the head script and hydration: reconcile once.
+    const want = media.matches ? 'dark' : 'light';
+    if (readPref() === 'system' && document.documentElement.dataset.theme !== want) onSystemChange();
+  }
   return () => {
     listeners.delete(listener);
-    mq.removeEventListener('change', onSystem);
+    if (listeners.size === 0 && media) {
+      media.removeEventListener('change', onSystemChange);
+      media = null;
+    }
   };
 }
 

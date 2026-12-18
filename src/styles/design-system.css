@@ -13,6 +13,8 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/* Dark is also the default before (or without) the head script. */
+:root,
 [data-theme='dark'] {
   color-scheme: dark;
   --background: #060608;          /* obsidian */
@@ -67,7 +69,41 @@
   --glass: none;
 }
 
+/*
+  No JavaScript (or the head script never ran) on a light OS. Must match the light block above
+  exactly: scripts/check-contrast.mjs fails the build if they drift.
+*/
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --background: #f5f2ed;          /* paper */
+    --card: #ffffff;
+    --muted: #eae5de;
+    --foreground: #0e0e11;          /* obsidian ink, 17.26 */
+    --muted-foreground: #62605d;    /* 5.61 */
+    --primary: #8a4a2a;             /* 6.08 */
+    --primary-hover: #6b3519;
+    --primary-foreground: #ffffff;  /* 6.79 on copper */
+    --border: #ded8cf;
+    --input: #857e75;               /* 3.59 (4.01 on card) */
+    --ring: #8a4a2a;
+    --status: #3f6f60;              /* 5.15 */
+    --destructive: #b3261e;         /* 5.85 */
+    --overlay: rgb(245 242 237 / .78);
+    --graphic-base: 245, 242, 237;
+    --graphic-accent: 156, 90, 53;
+    --graphic-hi: 74, 36, 16;
+    /* Every stop at least 3.67 on paper (large text). Button stops at least 5.35 with white. */
+    --cu-1: #4a2410;
+    --cu-2: #9c5a35;
+    --cu-3: #b06d45;
+    --cu-4: #6b3519;
+    --glass: none;
+  }
+}
+
 /* Derived per theme scope, so a nested [data-theme] panel computes its own ramp. */
+:root,
 [data-theme] {
   --metal: linear-gradient(100deg, var(--cu-1) 0%, var(--cu-2) 24%, var(--cu-3) 40%, var(--cu-1) 47%, var(--cu-2) 68%, var(--cu-4) 84%, var(--cu-1) 100%);
   /* shadcn aliases */
@@ -130,6 +166,12 @@
 }
 
 @layer base {
+  /* Sticky headers reserve this much space for focus scrolling and #anchors (WCAG 2.4.11).
+     The preview header is sticky only at md+ with at least 32rem of height. */
+  html { scroll-padding-top: var(--sticky-offset, 0px); }
+  @media (width >= 48rem) and (height >= 32rem) {
+    :root { --sticky-offset: 6rem; }
+  }
   html {
     background: var(--background);
     color: var(--foreground);

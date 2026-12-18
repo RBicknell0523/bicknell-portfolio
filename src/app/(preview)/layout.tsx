@@ -29,11 +29,10 @@ export const viewport: Viewport = {
 
 export default function PreviewLayout({ children }: { children: React.ReactNode }) {
   return (
-    // The head script sets data-theme and motion classes before paint, so the server value
-    // can differ from the client one on <html> only.
+    // No server data-theme: the head script sets it before paint, and without JavaScript the
+    // CSS follows prefers-color-scheme. Only <html> attributes differ between server and client.
     <html
       lang="en"
-      data-theme="dark"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
