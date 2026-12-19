@@ -3,7 +3,7 @@
 2026-12-18. Robert's brief: the ribbons were too small and sat in a right-hand column. They should be a
 full-bleed, cinematic environment. Headline, type, navigation, copy and buttons stay as they were.
 
-Not approved yet. No other section changes until Robert has seen this.
+Robert approved the phone version on 2026-12-18 ("Hero looks great on mobile").
 
 ## What changed
 
@@ -74,6 +74,6 @@ recordings and storyboards in `recording/`. The blue dot in the recording stands
 
 | Item | When |
 |---|---|
-| Robert approves the hero | Before work on other sections |
+| Robert approves the desktop hero | Before release |
 | Portfolio 2.0 project pictures still show the old hero | After the last visual change |
 | Frame rate on a real phone | Before release |

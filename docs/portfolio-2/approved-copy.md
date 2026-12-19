@@ -80,7 +80,7 @@ My technical work spans frontend development, backend development, and databases
 | Area | Description | Tools |
 |---|---|---|
 | Frontend Development | Creating responsive, component-driven interfaces with an emphasis on usability, visual consistency, and maintainability. | React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML/CSS |
-| Backend & Databases | Building application logic, RESTful APIs, and database features that connect interfaces with meaningful functionality. | Node.js, MySQL, MongoDB, REST APIs |
+| Backend & Databases | Building application logic, RESTful APIs, and database features that connect interfaces with meaningful functionality. | Node.js, PostgreSQL, MySQL, MongoDB, REST APIs |
 | UI/UX & Design Systems | Translating ideas into cohesive digital experiences through responsive layouts, reusable components, typography, and intentional interaction design. | shadcn/ui, Design Tokens, Responsive Design, Accessibility |
 | Development Practices | Emphasizing organized code, version control, documentation, iterative improvement, and collaborative problem-solving. | Git, GitHub, Testing, Code Review, Deployment |
 
@@ -149,6 +149,6 @@ Compared on 2026-12-18 with `public/resume.pdf` and the live site. None of these
 | "Certified" | Titles read from the certificates on 2026-12-18. Certifications: Certified MySQL Backend Developer, Certified ReactJS Framework Developer, COITB Professional Python Developer. Certificates of completion (courses): HTML & CSS Design Course, Professional JavaScript Course | Approve listing the two groups separately, with these titles |
 | Python | Answered: the certificate is dated July 2026. The live site still says pending, and the draft above calls it coursework | Approve listing it as a certification |
 | Legacy Leaders 7 | Permission to show it: **confirmed by Robert, 2026-12-18**. Contribution, from the commit history: the original redesign concept, then Our Story, process, footer, Voices, heading animation, accessibility, SEO and speed work on the shared site, built with two teammates | Which name to show: a branch renames the site to Legacy Leaders 007 |
-| Dark Horde | Built, from the code and changelog: roster, marks and shop, kill tracking, crafting, bank, raids and calendar, officer tools, record sharing between members, automated checks and release workflows. Robert authored nearly all commits, with Claude listed as co-author. The source repository is private | Whether version 2.1.0 is published, and whether it may be shown |
+| Dark Horde | Built, from the code and changelog: roster, marks and shop, kill tracking, crafting, bank, raids and calendar, officer tools, record sharing between members, automated checks and release workflows. Robert authored nearly all commits, with Claude listed as co-author. The source repository is private | Nothing. Robert confirmed on 2026-12-18 that version 2.1.0 is published, and sent the screenshots to show |
 | Availability | Live site says open to opportunities | Still accurate? |
 | `public/resume.pdf` | The hero and navigation link to it, so it has to agree with the site | Updated file before release |

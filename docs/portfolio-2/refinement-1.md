@@ -41,7 +41,7 @@ No new dependencies. Reduced motion still shows one still frame.
 | Item | Revisit when |
 |---|---|
 | Dark Horde still has no picture. None exists in its repository, and one was not made up | Robert sends a screenshot with other players' names hidden |
-| Backend & Databases has no database example. No featured project is confirmed to use MySQL or MongoDB | Robert names a real project |
+| Done: PostgreSQL added to Backend & Databases on 2026-12-18. The ERA Solutions LMS is its example | Closed |
 | "Where I used it" lines, "My part", captions, "See my experience" and the role labels are new or moved wording | Robert reviews this round |
 | Portfolio 2.0 pictures show this version of the design | After the last visual change, before release |
 | The browser tab icon (`src/app/icon.png`) still has the old design because the live site uses it | Release |

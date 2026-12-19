@@ -51,8 +51,8 @@ No new dependencies.
 |---|---|
 | All new wording: the Liquid Mirror and LMS descriptions, case studies, philosophy examples, the AI note and the capability examples | Robert reviews this round |
 | "Key decisions" on Liquid Mirror and Portfolio 2.0 describe what was built. Only Robert can confirm they made each call | Robert reviews this round |
-| The LMS uses PostgreSQL. No shown project uses MySQL or MongoDB, which the approved tools list and diagram name | Robert names a project, or adds PostgreSQL |
-| Dark Horde's case study no longer names a version: the screenshots say 2.0.1 and the changelog says 2.1.0 | Robert confirms which version is published |
+| The live site's skills list and share image do not name PostgreSQL. The new pages do (Robert, 2026-12-18) | Release: the new homepage replaces that list. Update `src/app/(site)/opengraph-image.tsx` then |
+| Dark Horde's case study says version 2.1.0, which Robert confirmed as published on 2026-12-18. The screenshots were taken in 2.0.1 | Before release: check the version is still current |
 | LMS status ("two in review") | When those pull requests merge, and before release |
 | Portfolio 2.0 pictures show the previous version | After the last visual change, before release |
 | Case studies live at `/preview/work/…`, hidden like the homepage preview | Release: set `HOME_PATH` in `src/content/site.ts`, move the route, add the pages to the sitemap |

@@ -10,7 +10,7 @@ export const diagramLabels: Record<DiagramNode, { name: string; detail: string }
   browser: { name: 'Browser', detail: 'HTML, CSS' },
   ui: { name: 'Next.js UI', detail: 'React' },
   api: { name: 'API route', detail: 'Node.js, REST' },
-  database: { name: 'Database', detail: 'MySQL, MongoDB' },
+  database: { name: 'Database', detail: 'SQL, NoSQL' },
   repository: { name: 'Git repository', detail: 'GitHub' },
   deploy: { name: 'Build and deploy', detail: 'Testing' },
 };
@@ -42,7 +42,7 @@ export const capabilities = {
     {
       name: 'Backend & Databases',
       description: 'Building application logic, RESTful APIs, and database features that connect interfaces with meaningful functionality.',
-      tools: ['Node.js', 'MySQL', 'MongoDB', 'REST APIs'],
+      tools: ['Node.js', 'PostgreSQL', 'MySQL', 'MongoDB', 'REST APIs'],
       covers: ['api', 'database'],
       examples: [
         { project: 'liquid-mirror', detail: 'Square checkout and inquiry APIs' },

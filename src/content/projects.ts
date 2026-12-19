@@ -183,7 +183,7 @@ export const projects: readonly Project[] = [
       type: 'Game addon for a guild',
       tools: ['Lua', 'GitHub Actions'],
       aiAssisted: true,
-      status: 'Still in development',
+      status: 'Version 2.1.0, still in development',
       detailsTitle: 'What I built',
       details: [
         {
