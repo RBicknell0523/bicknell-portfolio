@@ -39,6 +39,7 @@
 
 | Item | Revisit when |
 |---|---|
+| Robert finds the copper diagram too busy and its waves off (2026-12-19). Two calmer versions are in `concepts/capabilities-2/` | Robert picks one; then rebuild this section |
 | The diagram's labels, hint and note are new words, not part of the approved copy | Robert reviews this section |
 | Case study picture "Capabilities diagram" shows the first version | After the last visual change, before release |
 | Full test run in three browsers, and speed. Only this section's and the whole-page checks ran for the redesign | Before release |
