@@ -3,6 +3,14 @@
 **Status:** built on `redesign/portfolio-2`, waiting for Robert's review. Not on the live site.
 **See it:** `/preview#experience`, only in builds made with `ENABLE_DESIGN_PREVIEW=1`.
 
+## Design update, 2026-12-19
+
+Built from the mockup Robert approved (`concepts/about-experience-contact/`). The wording is unchanged. Where this differs from the notes below, this is current.
+
+- ERA Solutions, the Army and Education are three stops on one copper line, which fills as the page scrolls.
+- It uses CSS only. Browsers without scroll animations, and reduced motion, show the finished line.
+- **Open:** a real-phone check, before release.
+
 ## What was built
 
 | Part | Where |

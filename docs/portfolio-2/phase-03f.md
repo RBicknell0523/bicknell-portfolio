@@ -3,6 +3,13 @@
 **Status:** built on `redesign/portfolio-2`, waiting for Robert's review. Not on the live site.
 **See it:** `/preview#contact`, only in builds made with `ENABLE_DESIGN_PREVIEW=1`.
 
+## Design update, 2026-12-19
+
+Built from the mockup Robert approved (`concepts/about-experience-contact/`). The wording is unchanged. Where this differs from the notes below, this is current.
+
+- The hero's copper returns behind the form, and lifts into place as it scrolls in (`src/styles/site.css`).
+- The form works as before. Only its frame, button width and message box height changed.
+
 ## What was built
 
 | Part | Where |

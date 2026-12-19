@@ -16,6 +16,15 @@ const parts = (page: Page) => {
     text: section.locator('[data-area]'),
   };
 };
+/** Opens the page as a normal visit. If it takes over 3 seconds to start, it deliberately shows the plain list; a busy test computer can cause that, so try again. */
+const open = (page: Page) =>
+  expect(async () => {
+    await page.goto(PREVIEW);
+    await page.waitForFunction(() => document.documentElement.matches('.entered, .motion-recovered'));
+    const slow = await page.evaluate(() => document.documentElement.classList.contains('motion-recovered'));
+    if (slow) console.log('SLOW START: plain list shown, trying again');
+    expect(slow).toBe(false);
+  }).toPass();
 /** Where the scroll is in the story: 0 to 3 on the steps. */
 const place = (page: Page) =>
   page.locator('[data-story]').evaluate((track) => {
@@ -37,7 +46,7 @@ const toStart = async (page: Page) => {
 test.describe('capabilities', () => {
   test('one scroll moves one step, both ways, and the page can be left at either end', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto(PREVIEW);
+    await open(page);
     await toStart(page);
     await page.mouse.move(700, 450);
     for (const [wheel, step] of [[100, 1], [100, 2], [100, 3], [-100, 2], [-100, 1], [-100, 0]]) {
@@ -55,7 +64,7 @@ test.describe('capabilities', () => {
   for (const viewport of [DESKTOP, PHONE]) {
     test(`the button and the step marks move the story (${viewport.width}px)`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      await page.goto(PREVIEW);
+      await open(page);
       const { section, steps, thing, text } = parts(page);
       await expect(section.getByText(capabilities.intro)).toBeVisible();
       await expect(section.getByRole('heading', { level: 3 })).toHaveText(areas.map((a) => a.name));
@@ -78,11 +87,24 @@ test.describe('capabilities', () => {
     });
   }
 
+  test('a press still arrives when its scroll is interrupted', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await open(page);
+    await parts(page).steps.last().evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    await parts(page).steps.last().click();
+    await expectStep(page, 3);
+    await parts(page).thing.click();
+    // Stops the smooth scroll part-way, as a busy computer does.
+    await expect.poll(() => place(page), { intervals: [10] }).toBeLessThan(2.8);
+    await page.evaluate(() => window.scrollTo({ top: window.scrollY, behavior: 'instant' }));
+    await expectStep(page, 0);
+  });
+
   test('every step fits on the screen and nothing overlaps', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const viewport of [{ width: 2560, height: 1300 }, { width: 1920, height: 950 }, DESKTOP, { width: 1280, height: 640 }, { width: 1024, height: 768 }, { width: 820, height: 1100 }, PHONE, { width: 360, height: 640 }, { width: 320, height: 568 }]) {
       await page.setViewportSize(viewport);
-      await page.goto(PREVIEW);
+      await open(page);
       for (let i = 0; i < areas.length; i++) {
         const { steps, section } = parts(page);
         // Retried, because the first click can land before the page is ready.
@@ -113,7 +135,7 @@ test.describe('capabilities', () => {
   test('with reduced motion nothing moves by itself', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(PREVIEW);
+    await open(page);
     await toStart(page);
     await page.mouse.move(700, 450);
     await page.mouse.wheel(0, 200);

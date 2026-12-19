@@ -43,6 +43,23 @@ test.describe('experience', () => {
     }
   });
 
+  test('the copper line fills as the page scrolls, and is complete with reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const filled = () => page.locator('[data-path-line]').evaluate((el) => new DOMMatrix(getComputedStyle(el, '::after').transform).d);
+    const scrollTo = (share: number) =>
+      page.locator('[data-path]').evaluate((el, share) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + el.clientHeight * share - innerHeight * 0.57, behavior: 'instant' }), share);
+    await page.goto(PREVIEW);
+    if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {
+      for (const share of [0.2, 0.7]) {
+        await scrollTo(share);
+        await expect.poll(filled).toBeCloseTo(share, 1);
+      }
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await scrollTo(0);
+    await expect.poll(filled).toBe(1);
+  });
+
   test('outdated claims stay off the page', async ({ page }) => {
     await page.goto(PREVIEW);
     const text = await page.getByRole('main').innerText();

@@ -31,15 +31,18 @@ test.describe('about', () => {
     await expect.poll(() => portrait.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
   });
 
-  test('portrait sits beside the story on desktop, and between heading and story on phones', async ({ page }) => {
+  test('portrait sits beside the story on desktop, and above the heading on phones, without covering words', async ({ page }) => {
     const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(PREVIEW);
     const beside = await box('#about [data-portrait]');
-    expect(beside.x + beside.width).toBeLessThan((await box('#about-h')).x);
+    // It has faded out by its last 2%.
+    expect(beside.x + beside.width * 0.98).toBeLessThanOrEqual((await box('#about-h')).x + 2);
+    expect(beside.height).toBeGreaterThanOrEqual(900);
     await page.setViewportSize({ width: 390, height: 844 });
     const portrait = await box('#about [data-portrait]');
-    expect(portrait.y).toBeGreaterThan((await box('#about-h')).y);
+    // Only the heading overlaps the faded foot of the picture.
+    expect((await box('#about-h')).y).toBeGreaterThan(portrait.y + portrait.height * 0.8);
     expect((await box('#about p')).y).toBeGreaterThanOrEqual(portrait.y + portrait.height);
   });
 });

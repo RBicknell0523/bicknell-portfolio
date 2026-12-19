@@ -95,7 +95,7 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <div className="rounded-md border border-border surface-glass p-5 md:p-8">
+    <div data-contact-card className="rounded-lg border bg-card p-[clamp(1.5rem,3vw,2.5rem)]">
       <p role="status" className="sr-only">
         {status === 'sending' ? words.sending : ''}
       </p>
@@ -138,7 +138,7 @@ export function ContactForm() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="contact-message">{words.message}</Label>
-              <Textarea rows={6} {...fieldProps('message')} />
+              <Textarea rows={4} {...fieldProps('message')} />
               {fieldError('message')}
             </div>
             {/* Spam trap: off screen, skipped by the keyboard and by screen readers. */}
@@ -148,7 +148,7 @@ export function ContactForm() {
             </div>
             <div role="alert">{problem ? <p className="text-sm font-medium text-destructive">{problem}</p> : null}</div>
             {/* aria-disabled while sending: a disabled button would drop keyboard focus. */}
-            <Button type="submit" variant="metal" size="lg" disabled={!ready} aria-disabled={status === 'sending' || undefined} className="w-full sm:w-auto">
+            <Button type="submit" variant="metal" size="lg" disabled={!ready} aria-disabled={status === 'sending' || undefined} className="w-full">
               {status === 'sending' ? words.sending : words.submit}
             </Button>
           </form>

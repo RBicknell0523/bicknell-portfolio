@@ -99,6 +99,89 @@
 @keyframes scene-drift { from { translate: 0 var(--drift-from); } to { translate: 0 var(--drift-to); } }
 @keyframes scene-settle { from { scale: 1.08; } }
 
-/* About portrait: monochrome with a copper wash (Concept D). */
-[data-portrait] img { filter: grayscale(1) contrast(1.05) brightness(.95); }
-[data-portrait]::after { content: ''; position: absolute; inset: 0; background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }
+/* The Projects section's still picture of the hero ribbon, as a background for Capabilities and Contact. */
+:is([data-capabilities], [data-contact]) { --copper: url('/images/ribbons/ribbon-dark-1.webp'); }
+[data-theme='light'] :is([data-capabilities], [data-contact]) { --copper: url('/images/ribbons/ribbon-light-1.webp'); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) :is([data-capabilities], [data-contact]) { --copper: url('/images/ribbons/ribbon-light-1.webp'); }
+}
+
+/* About portrait: monochrome with a copper wash (Concept D). It fades into the page: downwards on phones, right and down on desktop. */
+[data-portrait] { --fade: linear-gradient(transparent, #000 12% 62%, transparent); -webkit-mask: var(--fade); mask: var(--fade); }
+[data-portrait] img { filter: grayscale(1) contrast(1.05) brightness(.95); transform-origin: 50% 30%; }
+[data-portrait]::before, [data-portrait]::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+[data-portrait]::before { background: var(--background); opacity: 0; }
+[data-portrait]::after { background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }
+
+/* Experience: one copper line through three stops. --x is where it runs. */
+[data-path] { --x: .4375rem; position: relative; }
+[data-path-line] { position: absolute; inset: .75rem auto 0 var(--x); width: 2px; margin-left: -1px; background: var(--border); }
+[data-path-line]::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--cu-2), var(--cu-1)); transform-origin: 0 0; }
+[data-stop] { position: relative; padding: 0 0 4rem 2.25rem; }
+[data-stop]:last-child { padding-bottom: 0; }
+[data-stop]::before {
+  content: '';
+  position: absolute;
+  top: .3125rem;
+  left: calc(var(--x) - .4375rem);
+  width: .875rem;
+  height: .875rem;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 .4rem color-mix(in srgb, var(--primary) 24%, transparent);
+}
+@media (forced-colors: active) { [data-stop]::before { background: CanvasText; } }
+[data-stop-dates] { order: -1; margin-bottom: .75rem; color: var(--primary); }
+[data-figure] { color: var(--primary); }
+
+/* Contact */
+[data-contact-copper] {
+  --fade: linear-gradient(transparent, #000 45%);
+  position: absolute;
+  z-index: -1;
+  inset: 30% 0 0;
+  background: var(--copper) 50% 60% / cover;
+  -webkit-mask: var(--fade);
+  mask: var(--fade);
+}
+[data-contact-card] { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); box-shadow: 0 2rem 5rem -1rem rgb(0 0 0 / .7); }
+[data-theme='light'] [data-contact-card] { box-shadow: 0 2rem 5rem -1rem rgb(74 36 16 / .45); }
+@media (forced-colors: active) { [data-contact-copper] { display: none; } }
+
+@media (width >= 64rem) {
+  [data-portrait] { --fade: linear-gradient(90deg, #000 48%, transparent 98%), linear-gradient(transparent, #000 14% 58%, transparent 84%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  [data-path] { --x: 17.5rem; }
+  [data-figure] { font-size: min(6.6vw, 6rem); }
+  [data-stop] { padding: 0 0 clamp(5rem, 14svh, 9rem) 21rem; }
+  [data-stop-dates] { position: absolute; top: 0; left: 0; margin: 0; white-space: nowrap; }
+  [data-stop] h3[id] { margin-top: -.35rem; }
+  [data-contact-copper] {
+    --fade: linear-gradient(90deg, transparent 24%, #000 62%), linear-gradient(transparent, #000 25%);
+    inset: 0 0 0 26%;
+    background-position: 60% 50%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* Scrolling brings the portrait out of the page colour, fills the line, and lifts the copper into place.
+   Where this isn't supported, or motion is off, everything is simply in its finished state. */
+@supports (animation-timeline: view()) {
+  [data-portrait] { view-timeline: --portrait block; }
+  .motion-ok:not(.motion-paused) [data-portrait] img { animation: scene-settle linear both; animation-timeline: --portrait; animation-range: entry 10% entry 100%; }
+  .motion-ok:not(.motion-paused) [data-portrait]::before { animation: portrait-arrive linear both; animation-timeline: --portrait; animation-range: entry 10% entry 100%; }
+  /* A thin band just below the middle of the window: the copper always reaches down to it. */
+  [data-path] { view-timeline: --path block; view-timeline-inset: 57% 42%; }
+  [data-stop] { view-timeline: --stop block; view-timeline-inset: 57% 42%; }
+  .motion-ok:not(.motion-paused) [data-path-line]::after { animation: line-fill linear both; animation-timeline: --path; animation-range: cover; }
+  .motion-ok:not(.motion-paused) [data-stop]::before { animation: stop-dot linear both; animation-timeline: --stop; animation-range: cover 0% cover 8%; }
+  .motion-ok:not(.motion-paused) :is([data-stop-dates], [data-figure]) { animation: stop-words linear both; animation-timeline: --stop; animation-range: cover 0% cover 12%; }
+  [data-contact] { view-timeline: --contact block; }
+  .motion-ok:not(.motion-paused) [data-contact-copper] { animation: copper-return linear both; animation-timeline: --contact; animation-range: entry 10% entry 100%; }
+}
+@keyframes portrait-arrive { from { opacity: .7; } }
+@keyframes line-fill { from { transform: scaleY(0); } }
+@keyframes stop-dot { from { border-color: var(--input); background-color: var(--background); box-shadow: 0 0 0 0 transparent; } }
+@keyframes stop-words { from { color: var(--foreground); } }
+@keyframes copper-return { from { translate: 0 8rem; opacity: .2; } }

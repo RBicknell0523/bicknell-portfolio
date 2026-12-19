@@ -3,6 +3,14 @@
 **Status:** built on `redesign/portfolio-2`, waiting for Robert's review. Not on the live site.
 **See it:** `/preview#about`, only in builds made with `ENABLE_DESIGN_PREVIEW=1`.
 
+## Design update, 2026-12-19
+
+Built from the mockup Robert approved (`concepts/about-experience-contact/`). The wording is unchanged. Where this differs from the notes below, this is current.
+
+- The portrait fills the left side on desktop, or the top on phones, and fades into the page.
+- It comes out of the page color as it scrolls in (`src/styles/site.css`).
+- **Open:** the portrait file is 1086 px wide and gets enlarged on large screens. Check sharpness on a real large screen before release; a larger original would fix it.
+
 ## What was built
 
 | Part | Where |

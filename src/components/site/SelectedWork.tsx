@@ -151,7 +151,7 @@ function ProjectCard({ project, className }: { project: Project; className?: str
     <article id={project.id} aria-labelledby={`${project.id}-h`} className={cn('flex flex-col gap-5', className)}>
       {/* The heading is first in the code for screen readers; the picture shows first. */}
       <div className="order-2">
-        <h3 id={`${project.id}-h`} className="font-display text-section font-extrabold uppercase">
+        <h3 id={`${project.id}-h`} className="font-display text-tile font-extrabold uppercase">
           {project.title}
         </h3>
         <p className="mt-3 mb-5 max-w-[62ch] text-muted-foreground">{project.description}</p>

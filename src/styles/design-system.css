@@ -177,8 +177,16 @@
      window height (--hero-size below) so the buttons stay on the first screen. */
   --text-hero-stacked: var(--hero-size);
   --text-hero-stacked--line-height: .86;
-  --text-section: clamp(2rem, 5vw, 4.5rem);
-  --text-section--line-height: .9;
+  --text-section: clamp(2.4rem, 6.2vw, 5.75rem);
+  --text-section--line-height: 1;   /* room for a comma above the next line */
+  --text-tile: clamp(2rem, 5vw, 4.5rem);
+  --text-tile--line-height: .95;
+  --text-stop: clamp(2.25rem, 5vw, 4.25rem);
+  --text-stop--line-height: .92;
+  --text-figure: clamp(2.125rem, 11.5vw, 3.25rem);
+  --text-figure--line-height: .95;
+  --text-lead: clamp(1.1875rem, 1.05rem + .5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
   --text-project: clamp(1.5rem, 3vw, 2.75rem);
   --text-project--line-height: .95;
   /* Title of a large project. Always smaller than the hero headline. */

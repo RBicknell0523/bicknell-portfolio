@@ -19,6 +19,8 @@
 - With reduced motion or paused motion, each step simply appears and nothing carries on by itself.
 - Without JavaScript, or on a screen shorter than 34rem (a phone on its side), the four areas are a plain list.
 - Nothing runs while the picture is still, and no library was added.
+- If a press's scroll is interrupted, it carries on to the step it was going to. Scrolling by hand always wins.
+- If the page takes over 3 seconds to start, the plain list shows for that visit. Check how often that happens on a real phone, with the speed work before release.
 
 ## Decisions
 

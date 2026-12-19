@@ -2,13 +2,8 @@
   Capabilities: a scroll story. Imported by design-system.css.
   lib/capability-story.ts sets the variables: --s0 to --s3 (each step arriving, 0 to 1), the signal (--wire, --down,
   --row, --up), the release checks (--c0 to --c2), --press, the mouse tilt (--tx, --ty), and each text's --o and --y.
-  The copper is the Projects section's still picture of the hero ribbon.
+  --copper is in site.css.
 */
-[data-capabilities] { --copper: url('/images/ribbons/ribbon-dark-1.webp'); }
-[data-theme='light'] [data-capabilities] { --copper: url('/images/ribbons/ribbon-light-1.webp'); }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) [data-capabilities] { --copper: url('/images/ribbons/ribbon-light-1.webp'); }
-}
 [data-area] h3 { margin-bottom: .9rem; font-size: clamp(2.4rem, 11vw, 3.25rem); line-height: 1; }
 [data-area] p { max-width: 32rem; }
 [data-area] ul { margin-top: 1rem; }

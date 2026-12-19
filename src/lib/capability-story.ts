@@ -102,8 +102,15 @@ export function followStory({ track, stage, steps, still, onStep, onSent }: Opti
     frame = requestAnimationFrame(tick);
   };
 
-  const go = (next: number) =>
+  /** The step a press is on its way to. A slow computer can pause that scroll for long enough to look finished. */
+  let heading: number | null = null;
+  const go = (next: number) => {
+    heading = still ? null : next;
     window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + next * stepSize(), behavior: still ? 'instant' : 'smooth' });
+  };
+  const letGo = () => {
+    heading = null;
+  };
 
   let last = window.scrollY;
   let forward = true;
@@ -112,6 +119,8 @@ export function followStory({ track, stage, steps, still, onStep, onSent }: Opti
   const settle = () => {
     if (still || touching || !active()) return;
     const p = place();
+    if (heading !== null && Math.abs(p - heading) >= 0.02) return go(heading);
+    heading = null;
     if (p <= 0 || p >= end || Math.abs(p - Math.round(p)) < 0.02) return;
     go(forward ? Math.ceil(p) : Math.floor(p));
   };
@@ -128,6 +137,7 @@ export function followStory({ track, stage, steps, still, onStep, onSent }: Opti
   };
   const onTouchStart = () => {
     touching = true;
+    letGo();
   };
   const onTouchEnd = () => {
     touching = false;
@@ -151,6 +161,10 @@ export function followStory({ track, stage, steps, still, onStep, onSent }: Opti
       last = window.scrollY;
       window.addEventListener('scroll', onScroll, options);
       window.addEventListener('touchstart', onTouchStart, options);
+      // Someone scrolling by hand always wins.
+      window.addEventListener('wheel', letGo, options);
+      window.addEventListener('keydown', letGo, options);
+      window.addEventListener('pointerdown', letGo, options);
       window.addEventListener('touchend', onTouchEnd, options);
       window.addEventListener('touchcancel', onTouchEnd, options);
       stage.addEventListener('pointermove', onPointerMove, options);
