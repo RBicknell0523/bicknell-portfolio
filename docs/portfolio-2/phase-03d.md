@@ -40,5 +40,6 @@ The mockups in `concepts/capabilities*/index.html` still open. Their build files
 
 | Item | Revisit when |
 |---|---|
+| Robert (2026-12-19): the built version "still feels really busy". A scroll story is mocked up in `concepts/capabilities-4/`. It leaves out the "Where I used it" links, and "Tested", "Reviewed", "Live" are new words | Robert chooses. If approved, it replaces this section |
 | Case study picture "Capabilities diagram" shows the first version | After the last visual change, before release: new picture, alt text and caption in `projects.ts` |
 | Full test run in three browsers, and speed. Only this section's and the whole-page checks ran | Before release |
