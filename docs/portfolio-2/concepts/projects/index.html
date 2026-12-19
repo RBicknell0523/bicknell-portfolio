@@ -1,0 +1,180 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Projects mockup</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>[data-theme='dark']{  color-scheme: dark;
+  --background: #060608;          /* obsidian */
+  --card: #0e0f12;                /* surface */
+  --muted: #17181c;               /* elevated */
+  --sunk: #0b0a0b;                /* recessed, warm */
+  --foreground: #f3eee7;          /* 17.54 */
+  --muted-foreground: #a7a6ab;    /* 8.37 */
+  --primary: #d4925f;             /* copper, 7.79 */
+  --primary-hover: #edb98e;
+  --primary-foreground: #060608;  /* 7.79 on copper */
+  --border: #22232a;              /* decorative only, 1.29 */
+  --input: #6e7078;               /* control border, 4.10 (3.88 on card) */
+  --ring: #edb98e;
+  --status: #6fa593;              /* verdigris, 7.21 */
+  --destructive: #f08a76;         /* 8.29 */
+  --overlay: rgb(6 6 8 / .74);
+  --graphic-base: 6, 6, 8;
+  --graphic-accent: 212, 146, 95;
+  --graphic-hi: 255, 226, 198;
+  --graphic-lo: 52, 22, 12;
+  --hero-wash: rgb(176 106 66 / .12);
+  --elevation: inset 0 1px 0 rgb(255 255 255 / .05);
+  /* Copper ramp. Darkest stop is 4.81 on background, so gradient text stays AA. */
+  --cu-1: #b06a42;
+  --cu-2: #e2a576;
+  --cu-3: #fbe4cd;
+  --cu-4: #c98b5e;
+  /* Button highlight. Dark labels (#060608) on every button stop: lowest is cu-1, 4.81. */
+  --cu-btn-hi: #fbe4cd;
+  --glass: linear-gradient(118deg, rgb(170 180 210 / .05) 0%, transparent 32%, transparent 68%, rgb(170 180 210 / .035) 100%);}[data-theme='light']{  color-scheme: light;
+  --background: #f5f2ed;          /* paper */
+  --card: #ffffff;
+  --muted: #eae5de;
+  --sunk: #ebe3d9;                /* recessed, warm */
+  --foreground: #0e0e11;          /* obsidian ink, 17.26 */
+  --muted-foreground: #62605d;    /* 5.61 */
+  --primary: #8a4a2a;             /* 6.08 */
+  --primary-hover: #6b3519;
+  --primary-foreground: #ffffff;  /* 6.79 on copper */
+  --border: #ded8cf;
+  --input: #857e75;               /* 3.59 (4.01 on card) */
+  --ring: #8a4a2a;
+  --status: #3f6f60;              /* 5.15 */
+  --destructive: #b3261e;         /* 5.85 */
+  --overlay: rgb(245 242 237 / .78);
+  --graphic-base: 245, 242, 237;
+  --graphic-accent: 178, 102, 60;
+  --graphic-hi: 255, 222, 194;
+  --graphic-lo: 84, 38, 18;
+  --hero-wash: rgb(196 150 116 / .42);
+  --elevation: 0 1px 2px rgb(74 36 16 / .08), 0 24px 48px -24px rgb(74 36 16 / .32);
+  /* Display ramp (--metal): lowest stop cu-3 is 3.67 on paper and 4.10 on white, so metal TEXT is
+     large-only (24px+, or 18.66px+ bold). Buttons use --metal-button instead (see below). */
+  --cu-1: #4a2410;
+  --cu-2: #9c5a35;
+  --cu-3: #b06d45;
+  --cu-4: #6b3519;
+  /* Button highlight. White labels on every button stop: lowest is this one, 5.10 (cu-2 5.35). */
+  --cu-btn-hi: #a05d37;
+  --glass: linear-gradient(118deg, rgb(156 90 53 / .08) 0%, transparent 36%, transparent 66%, rgb(156 90 53 / .05) 100%);}:root{--metal-button:linear-gradient(100deg,var(--cu-1) 0%,var(--cu-2) 24%,var(--cu-btn-hi) 40%,var(--cu-1) 47%,var(--cu-2) 68%,var(--cu-4) 84%,var(--cu-1) 100%);
+--gutter:clamp(1.25rem,4vw,3.5rem);--edge:max(var(--gutter),calc((100vw - 90rem)/2 + var(--gutter)));--display:'Big Shoulders','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}ul{list-style:none}
+@media(width>=90rem){html{font-size:max(100%,min(100% + (100vw - 90rem)*.0054,1.85svh,150%))}}
+body{background:var(--background);color:var(--foreground);font:400 clamp(1rem,.93rem + .25vw,1.125rem)/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+h2,h3,.earlier h4{font-family:var(--display);font-weight:800;text-transform:uppercase;font-variation-settings:'opsz' 72}
+.bar{position:fixed;z-index:9;right:1rem;bottom:1rem;display:flex;gap:1rem;align-items:center;padding:.5rem .5rem .5rem 1rem;border:1px solid var(--input);border-radius:10px;background:var(--card);font-size:.8125rem}
+.bar button{font:500 .8125rem Inter;min-height:2.75rem;padding:0 1rem;border-radius:8px;border:1px solid var(--input);background:none;color:inherit;cursor:pointer}
+.head{margin:clamp(4rem,9vw,9rem) var(--edge) 0;padding-top:1rem;border-top:1px solid;border-image:linear-gradient(90deg,var(--cu-2),var(--cu-1) 30%,var(--input) 70%) 1;display:grid;gap:1.5rem}
+h2{font-size:clamp(2rem,5vw,4.5rem);line-height:.9}.head p,.text p,.card p{color:var(--muted-foreground)}
+
+/* One project, one scene: a lit screen in front of the hero's copper. */
+.scene{position:relative;padding-top:clamp(4rem,8vw,8rem);isolation:isolate}
+.scene h3{font-size:clamp(3rem,14vw,4.5rem);line-height:.86;margin:0 var(--edge) 1.5rem;text-wrap:balance}
+/* Ends with the pictures and fades at both ends, so it never runs behind the text below. */
+.ribbon{--fade:linear-gradient(transparent,#000 9rem,#000 calc(100% - 9rem),transparent);position:absolute;z-index:-1;inset:35% 0 -1.5rem;overflow:clip;pointer-events:none;-webkit-mask:var(--fade);mask:var(--fade)}
+.ribbon i{position:absolute;right:0;height:130%;aspect-ratio:16/9;top:-15%;background:var(--d) 100% 50%/cover}
+[data-theme=light] .ribbon i{background-image:var(--l)}
+.flip .ribbon{transform:scaleX(-1)}
+.stage{position:relative}
+.main,.front{overflow:hidden;background:var(--card)}
+.main{border-block:1px solid var(--border)}
+.main img{aspect-ratio:1/1;object-fit:cover}
+.front{position:relative;width:62%;margin:-22% var(--gutter) 0 auto;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 45%,var(--border));box-shadow:0 2rem 4rem -1rem rgb(0 0 0/.75)}
+[data-theme=light] .front{box-shadow:0 2rem 4rem -1rem rgb(74 36 16/.5)}
+.liquid-mirror .front,.era-lms .front{width:min(44%,17rem);margin-top:-16%}.liquid-mirror .front img{aspect-ratio:424/1000;object-fit:cover;object-position:100% 0}
+.era-lms .main img{object-position:0 0}
+.era-lms .front{margin-left:var(--gutter)}
+/* The "Show me on the public Showcase" panel: x 163 to 423, y 276 to 627 of the 1040x650 screen. */
+.era-lms .front{aspect-ratio:260/351}.era-lms .front img{width:400%;max-width:none;margin:-106.15% 0 0 -62.7%}
+.legacy-leaders-7 .main img{object-position:100% 0;aspect-ratio:3/4}
+.text{display:grid;gap:1.5rem;margin:2rem var(--edge) 0}
+.part h4{font-size:.875rem;font-weight:600;color:var(--primary)}.part li{font-weight:500;line-height:1.375;padding-block:.25rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 2rem;border:1px solid var(--input);border-radius:10px;color:inherit;text-decoration:none;font-size:.875rem;font-weight:500}
+.metal{background:var(--metal-button) 70% 0/220% 100%;color:var(--primary-foreground);border-color:transparent;transition:background-position .7s}.metal:hover{background-position:10% 0}
+.link{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;color:inherit;font-weight:500;text-underline-offset:4px}.link:hover{color:var(--primary)}
+.pair{display:grid;gap:4rem 1.5rem;margin:clamp(6rem,11vw,11rem) var(--edge) 0}
+.pic{overflow:hidden;border-radius:10px;border:1px solid var(--border);box-shadow:var(--elevation)}
+.card h3{font-size:clamp(2.5rem,5vw,4.5rem);line-height:.9;margin:1.5rem 0 .75rem}.card .part{margin:1.25rem 0}
+.note{margin:3rem var(--edge) 0;font-size:.875rem;color:var(--muted-foreground)}
+.earlier{margin:clamp(5rem,8vw,8rem) var(--edge) clamp(4rem,9vw,9rem)}.earlier h3{font-size:clamp(1.5rem,3vw,2.75rem);line-height:.95;padding-bottom:1rem;border-bottom:1px solid var(--input)}
+.earlier li{display:grid;gap:.75rem 1.5rem;padding-block:1.5rem;border-bottom:1px solid var(--border)}.earlier h4{font-size:1.5rem;line-height:1.2}.earlier p,.earlier span{color:var(--muted-foreground)}.earlier div{font-size:.875rem}.earlier b{display:block;font-weight:500}.earlier .link{font-size:.875rem}
+@media(max-width:639px){.btn{width:100%}}
+
+@media(width>=48rem){
+.head{grid-template-columns:7fr 5fr;align-items:end}
+.main img,.legacy-leaders-7 .main img{aspect-ratio:16/10}.front{width:46%}
+.text{grid-template-columns:1fr 1fr}
+.pair{grid-template-columns:1fr 1fr}
+}
+@media(width>=64rem){
+.scene{padding-top:clamp(7rem,11vw,12rem)}
+.scene h3{font-size:6.6vw;margin-bottom:2rem;white-space:nowrap}
+.ribbon{inset:-9vw 0 -5.5rem}.ribbon i{width:100%;height:auto;top:0}
+/* The screen runs off one side of the window; the copper enters from the other. */
+.main{width:74vw;border-radius:0 12px 12px 0;border:1px solid var(--border);border-left:0}
+.front{position:absolute;margin:0;right:var(--edge);bottom:-3.5rem;width:34vw}
+.liquid-mirror .front,.era-lms .front{width:17.5vw;margin:0}
+.liquid-mirror .front{right:6.4vw}.era-lms .front{width:20vw}
+.legacy-leaders-7 .front{width:27vw;right:3.9vw}
+.text{grid-template-columns:5fr 4fr 3fr;gap:2rem;margin:6rem var(--edge) 0;align-items:start}
+.actions{flex-direction:column;align-items:flex-start}
+.flip h3,.flip .text{margin-left:26vw}
+.flip .text{grid-template-columns:4fr 4fr 3fr}
+.flip .main{margin-left:auto;border-radius:12px 0 0 12px;border-left:1px solid var(--border);border-right:0}
+.flip .front{right:auto;left:7.3vw;margin:0}
+.pair .card:nth-child(2){margin-top:9rem}.card .actions{flex-direction:row}
+.earlier li{grid-template-columns:3fr 5fr 2fr 2fr}.earlier .link{justify-self:end;min-height:2rem;align-self:start}
+}
+/* Depth: the copper, the screen and the front screen move at different speeds as you scroll. */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.scene{view-timeline:--s}
+.ribbon i{animation:drift linear both;animation-timeline:--s;--from:7rem;--to:-7rem}
+.front{animation:drift linear both;animation-timeline:--s;--from:5rem;--to:-3rem}
+.main img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+}}
+@keyframes drift{from{translate:0 var(--from)}to{translate:0 var(--to)}}
+@keyframes settle{from{scale:1.08}to{scale:1}}
+</style></head><body>
+<div class="bar"><span>Projects mockup</span><button type="button" onclick="const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'">Switch light or dark</button></div>
+<section><header class="head"><h2>Ideas into<br>implementation.</h2><p>A selection of client, team, and independent projects that reflect my technical skills and approach to solving problems. Each was built with a defined purpose.</p></header>
+
+<article class="scene liquid-mirror ">
+  <h3>Liquid Mirror Auto Spa</h3>
+  <div class="stage">
+    <div class="ribbon" aria-hidden="true"><i style="--d:url(ribbon-dark-1.webp);--l:url(ribbon-light-1.webp)"></i></div>
+    <div class="main"><img src="../../../../public/images/projects/liquid-mirror.webp" alt="Liquid Mirror Auto Spa homepage: the headline &quot;Mirror finish. Every time.&quot; on black, above a chrome and blue wave." width="1600" height="1000" ></div>
+    <div class="front"><img src="../../../../public/images/projects/liquid-mirror-booking.webp" alt="The booking cart open beside the services: vehicle size, one chosen service, the total, and a button to choose a date and time." width="1600" height="1000" ></div>
+  </div>
+  <div class="text"><p>A website for a veteran-owned auto detailing business. Customers compare services, pick a time, and book in one place.</p><div class="part"><h4>My part</h4><ul><li>Design and full build</li><li>Booking cart with date and time picker</li><li>Deposit checkout with Square</li></ul></div><div class="actions"><a class="btn metal" href="#">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="link" href="#">Visit the site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+</article>
+<article class="scene era-lms flip">
+  <h3>ERA Solutions LMS</h3>
+  <div class="stage">
+    <div class="ribbon" aria-hidden="true"><i style="--d:url(ribbon-dark-2.webp);--l:url(ribbon-light-2.webp)"></i></div>
+    <div class="main"><img src="../../../../public/images/projects/era-lms-review.webp" alt="The staff review queue in the learning management system: a sample student project with Approve, Send back with a note and Hide." width="1040" height="650" ></div>
+    <div class="front"><img src="../../../../public/images/projects/era-lms-showcase.webp" alt="A sample student profile: a switch for the public Showcase, what visitors see, and a list of projects." width="1040" height="650" ></div>
+  </div>
+  <div class="text"><p>A learning management system for ERA Solutions. I work on its next version with the development team.</p><div class="part"><h4>My part</h4><ul><li>Student Showcase for sharing projects</li><li>Staff screens for reviewing them</li><li>Lesson access after a course ends</li></ul></div><div class="actions"><a class="btn metal" href="#">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+</article>
+<article class="scene legacy-leaders-7 ">
+  <h3>Legacy Leaders 7</h3>
+  <div class="stage">
+    <div class="ribbon" aria-hidden="true"><i style="--d:url(ribbon-dark-0.webp);--l:url(ribbon-light-0.webp)"></i></div>
+    <div class="main"><img src="../../../../public/images/projects/legacy-leaders-7.webp" alt="Legacy Leaders 7 homepage: the headline &quot;Build a future that lasts&quot; beside a portrait of the two founders, on black and purple." width="1600" height="1000" ></div>
+    <div class="front"><img src="../../../../public/images/projects/legacy-leaders-7-process.webp" alt="The process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house." width="1600" height="1000" ></div>
+  </div>
+  <div class="text"><p>A collaborative client website redesign focused on translating stakeholder requirements into a cohesive, responsive digital experience using modern frontend technologies.</p><div class="part"><h4>My part</h4><ul><li>Original redesign concept</li><li>Story, process, footer and video sections</li><li>Accessibility, SEO and speed fixes</li></ul></div><div class="actions"><a class="btn metal" href="#">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="link" href="#">Visit the site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+</article>
+<div class="pair">
+<article class="card"><div class="pic"><img src="../../../../public/images/projects/dark-horde.webp" alt="The Dark Horde guild bank: a list of items with icons and counts, beside the gold total and slots used. The menu on the left lists every screen." width="1600" height="1000" ></div>
+<h3>Dark Horde</h3><p>A World of Warcraft addon built in Lua for a guild, combining in-game interface design, feature development, automated testing, and a structured release process.</p><div class="part"><h4>My part</h4><ul><li>Interface design</li><li>Feature development</li><li>Testing and release process</li></ul></div><div class="actions"><a class="btn " href="#">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></article>
+<article class="card"><div class="pic"><img src="portfolio-2-new.webp" alt="" width="1600" height="1000"></div>
+<h3>Portfolio 2.0</h3><p>A personal portfolio redesign exploring the intersection of frontend architecture, cinematic interaction design, reusable design systems, and accessibility.</p><div class="part"><h4>My part</h4><ul><li>Creative direction and content</li><li>Design system for two themes</li><li>Browser and accessibility testing</li></ul></div><div class="actions"><a class="btn " href="#">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></article></div>
+<p class="note">I use AI-assisted development on these projects. Each case study shows my part in the work.</p>
+<div class="earlier"><h3>Earlier projects</h3><ul><li><h4>Warriors Blood Coffee</h4><p>A collaborative React project exploring component-driven development and responsive interface design through a coffee brand website.</p><div><b>Team project</b><span>React, JavaScript, Vite, CSS</span></div><a class="link" href="#">View the code <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><h4>The Beans Place</h4><p>A website for a fictional café, focused on responsive layouts, visual presentation, and JavaScript-driven interactions.</p><div><b>Solo project</b><span>HTML, CSS, JavaScript, Vite</span></div><a class="link" href="#">View the code <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><h4>Barber Shop Website</h4><p>A responsive small-business website built with HTML, CSS, and JavaScript, with a service-oriented interface.</p><div><b>Solo project</b><span>HTML, CSS, JavaScript</span></div><a class="link" href="#">View the code <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><h4>Salon Site</h4><p>An iterative development project exploring more dynamic frontend behavior and JavaScript-driven user interactions.</p><div><b>Solo project</b><span>HTML, CSS, JavaScript</span></div><a class="link" href="#">View the code <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul></div>
+</section></body></html>
