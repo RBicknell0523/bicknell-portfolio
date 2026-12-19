@@ -48,10 +48,6 @@
 [data-reveal='fade'] { transition: opacity var(--dur-section) var(--ease-arrive), transform var(--dur-section) var(--ease-arrive); }
 .motion-ok [data-reveal='fade']:not([data-revealed]) { opacity: 0; transform: translateY(18px); }
 
-/* Line drawing: needs pathLength="1" on the path. */
-[data-reveal='trace'] [data-trace] { stroke-dasharray: 1; transition: stroke-dashoffset 1600ms var(--ease-state); }
-.motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace] { stroke-dashoffset: 1; }
-
 /* Straight segments drawn one after another: --i is the segment's place in the sequence. */
 [data-reveal='trace'] [data-trace-line] { transform-origin: 0 0; transition: transform 320ms linear calc(var(--i) * 320ms); }
 .motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace-line] { transform: scaleY(0); }

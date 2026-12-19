@@ -1,6 +1,6 @@
 # Portfolio 2.0, Phase 03D: capabilities
 
-**Status:** built on `redesign/portfolio-2`, waiting for Robert's review. Not on the live site.
+**Status:** redesigned on 2026-12-19 from the mockup Robert approved (`concepts/capabilities/`). Not on the live site.
 **See it:** `/preview#capabilities`, only in builds made with `ENABLE_DESIGN_PREVIEW=1`.
 
 ## What was built
@@ -9,19 +9,24 @@
 |---|---|
 | Approved wording, plus the diagram's labels | `src/content/capabilities.ts` |
 | Section | `src/components/site/Capabilities.tsx`, `CapabilityExplorer.tsx` |
-| Line-drawing reveal (`trace`) | `src/components/motion/Reveal.tsx`, `src/styles/motion.css` |
+| Layout, copper and light | `src/styles/capabilities.css` |
+| Copper pictures | `public/images/ribbons/diagram-*.webp`, drawn by `concepts/capabilities/render-ribbons.mjs` |
 | Tests | `tests/site/capabilities.spec.ts` |
 
-- From 1024px, selecting an area highlights its parts of the diagram, and a line of text names them.
-- Below 1024px the diagram sits under the list, so a selection would happen out of sight. The areas are plain headings there.
+- A copper ribbon runs through the diagram. Selecting an area lights the copper at the parts it covers.
+- Only the selected area shows its description and examples. From 1024px all four always show their tools.
+- The section fits on one screen (Robert: "they should each fit inside of the viewport"). A test checks six window sizes,
+  and that no words touch. On phones the area buttons, diagram and details fit together, with the heading just above.
+- Without JavaScript, every area's details show.
+- The words between the stops ("request", "fetch") are left out on phones, where they crowded the names.
 
 ## Changes from Concept D
 
-- The diagram runs downwards instead of across. The wide version shrank to about 7px text on phones.
+- The diagram runs across on desktop and downwards on phones.
 - The diagram's deploy line now ends at the interface. In the concept it ended in empty space.
-- The contour lines are still, and sit in the bottom right corner, clear of the text.
+- The contour lines are gone. The copper ribbon replaces them.
 
-## Results (2026-12-18, Windows)
+## Results of the first version (2026-12-18, Windows)
 
 | Check | Result |
 |---|---|
@@ -35,4 +40,5 @@
 | Item | Revisit when |
 |---|---|
 | The diagram's labels, hint and note are new words, not part of the approved copy | Robert reviews this section |
-| Moving contour lines that react to the pointer (Concept D) | Phase 05, with the shared WebGL helper, after the Lighthouse target is met |
+| Case study picture "Capabilities diagram" shows the first version | After the last visual change, before release |
+| Full test run in three browsers, and speed. Only this section's and the whole-page checks ran for the redesign | Before release |

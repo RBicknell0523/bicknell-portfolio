@@ -24,9 +24,6 @@ export const capabilities = {
     'The browser sends a request to a Next.js interface, which calls an API route, which queries a database. Code moves from a Git repository through build and deploy to the running application.',
   diagramNote: 'An illustration, not a specific project.',
   examplesTitle: 'Where I used it',
-  /** On each row of the list, from 1024px. */
-  show: 'Show in diagram',
-  shown: 'In the diagram',
   // Examples come from each project's code, history and pull requests.
   areas: [
     {

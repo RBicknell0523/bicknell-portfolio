@@ -1,15 +1,17 @@
-import { Section } from '@/components/layout/Section';
+import { Container } from '@/components/layout/Container';
 import { SectionHead } from '@/components/layout/SectionHead';
 import { capabilities } from '@/content/capabilities';
 import { CapabilityExplorer } from './CapabilityExplorer';
 
-/** Capabilities (Concept D): four areas beside a diagram, over faint contour lines. */
+/** Capabilities: a copper diagram of a web app across the window, with four areas that light up their parts. Layout in capabilities.css. */
 export function Capabilities({ id, lines }: { id: string; lines: string[] }) {
   return (
-    <Section id={id} labelledBy={`${id}-h`} tone="glass" className="isolate overflow-clip">
-      <div data-contours aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" />
-      <SectionHead id={`${id}-h`} lines={lines} intro={capabilities.intro} />
+    <section id={id} aria-labelledby={`${id}-h`} data-capabilities className="surface-glass relative overflow-clip">
+      <Container>
+        <SectionHead id={`${id}-h`} lines={lines} intro={capabilities.intro} />
+        <p className="mt-7 text-sm font-medium lg:mt-2">{capabilities.hint}</p>
+      </Container>
       <CapabilityExplorer />
-    </Section>
+    </section>
   );
 }
