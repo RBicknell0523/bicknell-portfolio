@@ -73,6 +73,8 @@ Python is coursework or an area of development unless the certification has been
 
 ## Technical capabilities
 
+On the page, UI/UX & Design Systems comes first (Robert, 2026-12-19). The wording is unchanged.
+
 **The tools behind the work.**
 
 My technical work spans frontend development, backend development, and databases. I approach technology as a means of solving problems, selecting tools based on the requirements of a project rather than simply following trends.
