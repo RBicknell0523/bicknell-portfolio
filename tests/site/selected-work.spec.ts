@@ -86,6 +86,20 @@ test.describe('selected work', () => {
     }
   });
 
+  test('each large project fits on one screen, below the header', async ({ page }) => {
+    for (const viewport of [{ width: 2560, height: 1300 }, { width: 1920, height: 950 }, { width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 820, height: 1100 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(PREVIEW);
+      for (const { id } of featuredProjects) {
+        const used = await page.locator(`#${id}`).evaluate((el) => {
+          const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          return header + el.getBoundingClientRect().bottom - el.querySelector('h3')!.getBoundingClientRect().top;
+        });
+        expect(used, `${id} at ${viewport.width} x ${viewport.height}`).toBeLessThanOrEqual(viewport.height);
+      }
+    }
+  });
+
   test('only the copper picture for the current theme is shown', async ({ page }) => {
     for (const theme of ['dark', 'light'] as const) {
       await page.emulateMedia({ colorScheme: theme });

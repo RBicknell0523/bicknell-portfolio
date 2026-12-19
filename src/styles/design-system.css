@@ -200,7 +200,7 @@
 @layer base {
   :root { --hero-size: clamp(4.1rem, 21.4vw, 6.5rem); --scene-size: clamp(3rem, 14vw, 4.5rem); }
   @media (width >= 64rem) {
-    :root { --hero-size: max(4.25rem, min(6vw + 2.6rem, 8.5rem, 14.5svh)); --scene-size: 6.6vw; }
+    :root { --hero-size: max(4.25rem, min(6vw + 2.6rem, 8.5rem, 14.5svh)); --scene-size: min(6.6vw, 11svh); }
   }
   /* Sticky headers reserve this much space for focus scrolling and #anchors (WCAG 2.4.11).
      The preview header is sticky only at md+ with at least 32rem of height. 6rem is the no-JS

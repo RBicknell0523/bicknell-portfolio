@@ -50,33 +50,33 @@ function Actions({ project, featured }: { project: Project; featured?: boolean }
 
 /*
   How each scene is set. flip: the screen runs off the right edge instead of the left.
-  main: the crop on phones, so the screen stays readable. front: size and place of the second screen.
-  From 1024px, places are shares of the window, so the two screens overlap the same way at every size.
+  main: the part of the screen that stays in view when it is cropped. front: size and place of the second screen.
+  From 1024px, sizes follow --scene-h and --scene-w (site.css), so every project fits on one screen.
 */
 const SCENES = [
   {
     ribbon: 1,
     flip: false,
-    main: 'object-center',
-    sizes: '(min-width: 64rem) 74vw, (min-width: 48rem) 100vw, 160vw',
-    front: 'ml-auto w-[min(44%,17rem)] -mt-[16%] lg:right-[6.4%] lg:w-[17.5%]',
-    frontSizes: '(min-width: 64rem) 18vw, 17rem',
+    main: 'aspect-[4/3] object-top',
+    sizes: '(min-width: 64rem) 74vw, (min-width: 48rem) 100vw, 120vw',
+    front: 'right-gutter w-[27%] md:w-[22%] lg:right-auto lg:left-[calc(var(--scene-w)+2%)] lg:h-[88%]',
+    frontSizes: '(min-width: 64rem) 16vw, 27vw',
   },
   {
     ribbon: 2,
     flip: true,
-    main: 'object-left-top',
-    sizes: '(min-width: 64rem) 74vw, (min-width: 48rem) 100vw, 160vw',
-    front: 'w-[min(44%,17rem)] -mt-[16%] lg:left-[7.3%] lg:w-[20%]',
-    frontSizes: '(min-width: 64rem) 20vw, 17rem',
+    main: 'aspect-[4/3] object-left-top',
+    sizes: '(min-width: 64rem) 74vw, (min-width: 48rem) 100vw, 120vw',
+    front: 'left-gutter w-[36%] md:w-[26%] lg:right-[calc(var(--scene-w)-1.5%)] lg:left-auto lg:h-[70%]',
+    frontSizes: '(min-width: 64rem) 20vw, 36vw',
   },
   {
     ribbon: 0,
     flip: false,
-    main: 'object-right-top max-md:aspect-[3/4]',
-    sizes: '(min-width: 64rem) 74vw, (min-width: 48rem) 100vw, 215vw',
-    front: 'ml-auto w-[62%] -mt-[22%] md:w-[46%] lg:right-[3.9%] lg:w-[27%]',
-    frontSizes: '(min-width: 64rem) 27vw, (min-width: 48rem) 46vw, 62vw',
+    main: 'aspect-[16/10] object-top',
+    sizes: '(min-width: 64rem) 74vw, 100vw',
+    front: 'right-gutter w-[44%] md:w-[38%] lg:right-auto lg:left-[calc(var(--scene-w)-5%)] lg:h-[42%]',
+    frontSizes: '(min-width: 64rem) 28vw, 44vw',
   },
 ] as const;
 
@@ -96,18 +96,18 @@ function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCE
   const { image, front } = project;
   const { flip } = scene;
   return (
-    <article id={project.id} aria-labelledby={`${project.id}-h`} data-scene className="relative isolate pt-16 lg:pt-[clamp(7rem,11vw,12rem)]">
+    <article id={project.id} aria-labelledby={`${project.id}-h`} data-scene className="relative isolate pt-16 lg:pt-[clamp(5rem,8vw,8rem)]">
       <h3
         id={`${project.id}-h`}
-        className={cn('page-edges mb-6 font-display text-scene font-extrabold text-balance uppercase lg:mb-8 lg:whitespace-nowrap', flip && 'lg:ml-[26%]')}
+        className={cn('page-edges mb-4 font-display text-scene font-extrabold text-balance uppercase lg:mb-5 lg:whitespace-nowrap', flip && 'lg:ml-(--scene-inset)')}
       >
         {project.title}
       </h3>
-      <div className="relative">
+      <div className="relative max-lg:pb-12">
         <SceneRibbon ribbon={scene.ribbon} flip={flip} />
         <div
           className={cn(
-            'overflow-hidden border-y border-border bg-card lg:w-[74%] lg:border',
+            'overflow-hidden border-y border-border bg-card lg:h-(--scene-h) lg:w-(--scene-w) lg:border',
             flip ? 'lg:ml-auto lg:rounded-l-lg lg:border-r-0' : 'lg:rounded-r-lg lg:border-l-0',
           )}
         >
@@ -118,21 +118,23 @@ function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCE
             width={image.width}
             height={image.height}
             sizes={scene.sizes}
-            className={cn('aspect-square h-auto w-full object-cover md:aspect-[16/10]', scene.main)}
+            className={cn('h-auto w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full', scene.main)}
           />
         </div>
         {front ? (
-          <div className="px-gutter lg:px-0">
-            <div data-scene-front className={cn('relative overflow-hidden rounded-md border bg-card lg:absolute lg:-bottom-14 lg:m-0', scene.front)}>
-              <Image src={front.src} alt={front.alt} width={front.width} height={front.height} sizes={scene.frontSizes} className="h-auto w-full" />
-            </div>
+          <div
+            data-scene-front
+            style={{ aspectRatio: `${front.width} / ${front.height}` }}
+            className={cn('absolute bottom-0 overflow-hidden rounded-md border bg-card lg:-bottom-6 lg:w-auto', scene.front)}
+          >
+            <Image src={front.src} alt={front.alt} width={front.width} height={front.height} sizes={scene.frontSizes} className="size-full" />
           </div>
         ) : null}
       </div>
       <div
         className={cn(
-          'page-edges mt-8 grid gap-6 md:grid-cols-2 lg:mt-24 lg:gap-8',
-          flip ? 'lg:ml-[26%] lg:grid-cols-[4fr_4fr_3fr]' : 'lg:grid-cols-[5fr_4fr_3fr]',
+          'page-edges mt-8 grid gap-4 md:grid-cols-2 md:gap-6 lg:mt-12 lg:gap-8',
+          flip ? 'lg:ml-(--scene-inset) lg:grid-cols-[7fr_10fr_6fr]' : 'lg:grid-cols-[5fr_4fr_3fr]',
         )}
       >
         <p className="max-w-[62ch] text-muted-foreground">{project.description}</p>

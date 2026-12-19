@@ -49,7 +49,7 @@
   It shows the still picture that matches the theme; the light one also covers a light system without JavaScript.
 */
 [data-scene-ribbon] {
-  --fade: linear-gradient(transparent, #000 9rem calc(100% - 9rem), transparent);
+  --fade: linear-gradient(transparent, #000 3rem calc(100% - 3rem), transparent);
   position: absolute;
   z-index: -1;
   inset: 35% 0 -1.5rem;
@@ -68,7 +68,15 @@
 [data-scene-front] { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / .75); }
 [data-theme='light'] [data-scene-front] { box-shadow: 0 2rem 4rem -1rem rgb(74 36 16 / .5); }
 @media (width >= 64rem) {
-  [data-scene-ribbon] { inset: -9vw 0 -5.5rem; }
+  /* One screen per project: the picture takes the height left by the header, title and text row (14rem with gaps).
+     Never more than 42vw, so in tall, narrow windows the front screen stays on the page. */
+  [data-scene] {
+    --scene-h: clamp(18rem, calc(100svh - var(--sticky-offset, 6rem) - var(--scene-size) * .86 - 14rem), 42vw);
+    --scene-w: min(74%, calc(var(--scene-h) * 1.85));
+    /* Right-hand pictures: title and text start where the picture does, unless the text needs more room. */
+    --scene-inset: max(var(--spacing-gutter), min(100% - var(--scene-w), 100% - 56rem - max(var(--spacing-gutter), (100% - 90rem) / 2 + var(--spacing-gutter))));
+  }
+  [data-scene-ribbon] { --fade: linear-gradient(transparent, #000 9rem calc(100% - 9rem), transparent); inset: -9vw 0 -2.5rem; }
   [data-scene-ribbon] img { top: 0; width: 100%; height: auto; }
 }
 @media (forced-colors: active) { [data-scene-ribbon] { display: none; } }
@@ -80,8 +88,8 @@
     animation-timeline: --scene;
   }
   [data-scene-ribbon] img { --drift-from: 7rem; --drift-to: -7rem; }
-  /* Starts less than 2rem low: the gap above the text is 2rem on phones and 2.5rem beside the front screen on desktop. */
-  [data-scene-front] { --drift-from: 1.75rem; --drift-to: -4rem; }
+  /* Starts 1rem low: less than the gap between the front screen and the text (2rem on phones, 1.5rem on desktop). */
+  [data-scene-front] { --drift-from: 1rem; --drift-to: -2.5rem; }
   .motion-ok:not(.motion-paused) [data-scene-main] {
     animation: scene-settle linear both;
     animation-timeline: view();

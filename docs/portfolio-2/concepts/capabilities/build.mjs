@@ -57,12 +57,12 @@ const LAYOUTS = {
     light: [165, 420],
   },
   tall: {
-    aspect: 0.62,
-    nodes: { browser: [150, 90], ui: [150, 345], api: [150, 600], database: [150, 855], deploy: [800, 480], repository: [800, 735] },
+    aspect: 0.88,
+    nodes: { browser: [150, 90], ui: [150, 345], api: [150, 600], database: [150, 855], deploy: [800, 345], repository: [800, 640] },
     main: [[150, -165], [150, 90], [150, 345], [150, 600], [150, 855]],
-    release: [[800, 735], [800, 480], [150, 345]],
+    release: [[800, 640], [800, 345], [150, 345]],
     width: 105, releaseWidth: 85, bow: 10, releaseBow: -14, across: 0,
-    wires: { request: [330, 217], fetch: [330, 472], query: [330, 727], push: [670, 655], deploy: [640, 340] },
+    wires: { request: [330, 217], fetch: [330, 472], query: [330, 727], push: [680, 560], deploy: [560, 250] },
     light: [330, 175],
   },
 };
@@ -74,22 +74,22 @@ function diagram(name) {
 <mask id="lit-${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">${Object.entries(l.nodes).map(([id, [x, y]]) => `<ellipse data-n="${id}" cx="${x}" cy="${y}" rx="${l.light[0]}" ry="${l.light[1]}" fill="url(#pool-${name})"/>`).join('')}</mask></defs>
 <use href="#cu-${name}" class="rest"/><g mask="url(#lit-${name})"><use href="#cu-${name}"/></g></svg>
 ${Object.entries(l.wires).map(([t, [x, y]]) => `<span class="wire" style="left:${x / 10}%;top:${y / 10}%">${t}</span>`).join('')}
-${Object.entries(l.nodes).map(([id, [x, y]]) => `<div class="node ${['deploy', 'repository'].includes(id) ? 'low' : ''}" data-n="${id}" style="left:${x / 10}%;top:${y / 10}%"><i></i><p><b>${L[id].name}</b><span>${L[id].detail}</span></p></div>`).join('')}${name === 'wide' ? '<div class="now"><span data-parts></span><p data-now></p><small>' + c.hint + '<br>' + c.diagramNote + '</small></div>' : ''}</div>`;
+${Object.entries(l.nodes).map(([id, [x, y]]) => `<div class="node ${['deploy', 'repository'].includes(id) ? 'low' : ''}" data-n="${id}" style="left:${x / 10}%;top:${y / 10}%"><i></i><p><b>${L[id].name}</b><span>${L[id].detail}</span></p></div>`).join('')}</div>`;
 }
 const title = (id) => projects.find((p) => p.id === id).title;
-const areas = c.areas.map((a, i) => `<li data-area="${i}"><h3><span>${a.name}</span><button type="button" data-pick="${i}">${a.name}</button></h3><p>${a.description}</p>
-<ul class="tools">${a.tools.map((t) => `<li>${t}</li>`).join('')}</ul><h4>${c.examplesTitle}</h4><ul class="ex">${a.examples.map((e) => `<li><a href="#">${title(e.project)}</a><span>${e.detail}</span></li>`).join('')}</ul></li>`).join('');
+const tools = (a) => `<ul class="tools">${a.tools.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+const areas = c.areas.map((a, i) => `<li data-area="${i}"><h3><button type="button" data-pick="${i}">${a.name}</button></h3>${tools(a)}</li>`).join('');
+const panels = c.areas.map((a, i) => `<div class="panel" data-panel="${i}"><h3>${a.name}</h3><p>${a.description}</p>${tools(a)}<h4>${c.examplesTitle}</h4><ul class="ex">${a.examples.map((e) => `<li><a href="#">${title(e.project)}</a><span>${e.detail}</span></li>`).join('')}</ul></div>`).join('');
 const page = `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Capabilities mockup</title>
 <style>[data-theme='dark']{${dark}}[data-theme='light']{${light}}${read('mockup.css')}</style></head><body>
 <div class="bar"><span>Capabilities mockup</span><button type="button" onclick="const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'">Switch light or dark</button></div>
 <section><header class="head"><h2>The tools<br>behind the work.</h2><p>${c.intro}</p></header>
 <p class="hint">${c.hint}</p>
 <div class="picks">${c.areas.map((a, i) => `<button type="button" data-pick="${i}">${a.name}</button>`).join('')}</div>
-${diagram('wide')}${diagram('tall')}
-<p class="note">${c.diagramNote}</p>
-<ul class="areas">${areas}</ul></section>
-<script>const names=${JSON.stringify(c.areas.map((a) => [a.name, a.covers.map((n) => L[n].name).join('\n')]))};const covers=${JSON.stringify(c.areas.map((a) => a.covers))};
-const pick=(i)=>{document.querySelector('[data-now]').textContent=names[i][1];document.querySelector('[data-parts]').textContent=names[i][0];document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick==i));document.querySelectorAll('[data-area]').forEach(a=>a.toggleAttribute('data-on',a.dataset.area==i));document.querySelectorAll('[data-n]').forEach(n=>n.toggleAttribute('data-on',covers[i].includes(n.dataset.n)))};
+<div class="stage">${diagram('wide')}${diagram('tall')}<div class="panels">${panels}</div></div>
+<ul class="areas">${areas}</ul><p class="note">${c.diagramNote}</p></section>
+<script>const covers=${JSON.stringify(c.areas.map((a) => a.covers))};
+const pick=(i)=>{document.querySelectorAll('[data-panel]').forEach(a=>a.toggleAttribute('data-on',a.dataset.panel==i));document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick==i));document.querySelectorAll('[data-area]').forEach(a=>a.toggleAttribute('data-on',a.dataset.area==i));document.querySelectorAll('[data-n]').forEach(n=>n.toggleAttribute('data-on',covers[i].includes(n.dataset.n)))};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pick]')||(!e.target.closest('a')&&e.target.closest('[data-area]'));if(t)pick(+(t.dataset.pick??t.dataset.area))});pick(0)</script></body></html>`;
 // One self-contained file: the fonts are packed in, so it opens anywhere without a server.
 writeFileSync(new URL('index.html', here), page.replace(/url\(([^)]+\.woff2)\)/g, (_, p) => `url(data:font/woff2;base64,${read(p).toString('base64')})`));
