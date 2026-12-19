@@ -24,7 +24,8 @@ test.describe('case studies', () => {
       await expect(main.getByRole('heading', { level: 1, name: project.title })).toBeVisible();
       await expect(main.getByText(project.description)).toBeVisible();
       for (const text of [...project.part, caseStudy.type, caseStudy.status, ...caseStudy.tools]) await expect(main.getByText(text, { exact: true }).first(), text).toBeVisible();
-      await expect(main.getByText(work.aiLabel)).toHaveCount(caseStudy.aiAssisted ? 1 : 0);
+      await expect(main.getByRole('listitem').filter({ hasText: work.aiLabel })).toHaveCount(caseStudy.aiAssisted ? 1 : 0);
+      await expect(main.getByText('Process', { exact: true })).toHaveCount(0);
       for (const { title, text } of caseStudy.details) {
         await expect(main.getByText(title, { exact: true })).toBeVisible();
         await expect(main.getByText(text)).toBeVisible();

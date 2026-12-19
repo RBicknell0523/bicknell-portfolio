@@ -23,7 +23,7 @@ export type Project = {
   caseStudy: {
     type: string;
     tools: readonly string[];
-    /** Shows work.aiLabel. True when the project's commits credit an AI co-author. */
+    /** Adds work.aiLabel to the end of "Built with". True when the project's commits credit an AI co-author. */
     aiAssisted: boolean;
     status: string;
     /** "Key decisions" on solo projects; "What I built" on team projects and lists of features. */
@@ -50,7 +50,7 @@ export const work = {
     'A selection of client, team, and independent projects that reflect my technical skills and approach to solving problems. Each was built with a defined purpose.',
   partTitle: 'My part',
   archiveTitle: 'Earlier projects',
-  /** Said once for the whole section. Each case study then has a short "Process" fact. */
+  /** Said once for the whole section. Each case study then lists aiLabel under "Built with". */
   aiNote: 'I use AI-assisted development on these projects. Each case study shows my part in the work.',
   aiLabel: 'AI-assisted development',
 } as const;

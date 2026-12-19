@@ -73,12 +73,11 @@ export function CaseStudy({ project }: { project: Project }) {
             <Fact label="Type">{caseStudy.type}</Fact>
             <Fact label="Built with">
               <ul className="flex flex-wrap gap-x-4">
-                {caseStudy.tools.map((tool) => (
+                {[...caseStudy.tools, ...(caseStudy.aiAssisted ? [work.aiLabel] : [])].map((tool) => (
                   <li key={tool}>{tool}</li>
                 ))}
               </ul>
             </Fact>
-            {caseStudy.aiAssisted ? <Fact label="Process">{work.aiLabel}</Fact> : null}
             <Fact label="Status">{caseStudy.status}</Fact>
           </dl>
         </div>

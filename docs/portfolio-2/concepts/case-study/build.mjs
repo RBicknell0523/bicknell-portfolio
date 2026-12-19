@@ -25,7 +25,7 @@ const steps = [
   ["Pay on Square's own page", text("Payment on Square's own page"), 'confirm'],
 ];
 const days = '<div class="days" role="group" aria-label="Kind of day"><button type="button" data-d="weekday">Weekday</button><button type="button" data-d="weekend">Weekend</button></div><p class="hours" aria-live="polite"></p>';
-const facts = [['Type', c.type], ['Built with', `<ul>${li(c.tools)}</ul>`], ['Process', work.aiLabel], ['Status', c.status]];
+const facts = [['Type', c.type], ['Built with', `<ul>${li([...c.tools, work.aiLabel])}</ul>`], ['Status', c.status]];
 const page = `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Liquid Mirror case study mockup</title>
 <style>@font-face{font-family:'Big Shoulders';font-weight:100 900;src:${font('big-shoulders')}}@font-face{font-family:Inter;font-weight:100 900;src:${font('inter')}}
 [data-theme='dark']{${theme('dark')}}[data-theme='light']{${theme('light')}}${read('mockup.css')}</style></head><body>
