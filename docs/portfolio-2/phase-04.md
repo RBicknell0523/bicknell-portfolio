@@ -16,6 +16,10 @@ Built 2026-12-19 from the mockup Robert approved (`concepts/case-study/`).
 - Content: `walkthrough` in `src/content/projects.ts`. Any project can have one. Code: `Walkthrough.tsx` and `site.css`.
 - Pictures were taken 2026-12-19 from the public site with every form and payment request blocked.
 
+## Confirmed by Robert
+
+- The ERA Solutions LMS work is part of their job at ERA Solutions (2026-12-19). The case study can say so.
+
 ## Open, before release
 
 - Robert checks the new wording: the two headings, the step titles, steps 1 and 2, and the opening hours.
