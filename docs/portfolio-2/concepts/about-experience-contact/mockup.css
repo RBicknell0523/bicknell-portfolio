@@ -1,0 +1,61 @@
+:root{--gutter:clamp(1.25rem,4vw,3.5rem);--edge:max(var(--gutter),calc((100% - 90rem)/2 + var(--gutter)))}
+[data-theme]{--metal-button:linear-gradient(100deg,var(--cu-1) 0%,var(--cu-2) 24%,var(--cu-btn-hi) 40%,var(--cu-1) 47%,var(--cu-2) 68%,var(--cu-4) 84%,var(--cu-1) 100%)}
+*{box-sizing:border-box;margin:0;padding:0}ul{list-style:none}button,input,textarea{font:inherit;color:inherit}html{scroll-behavior:smooth}
+@media(width>=90rem){html{font-size:max(100%,min(100% + (100vw - 90rem)*.0054,1.85svh,150%))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--background);color:var(--foreground);font:400 1rem/1.6 Inter,system-ui,sans-serif}
+h2,h3,h4{font-family:'Big Shoulders','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;font-variation-settings:'opsz' 72;line-height:.92}
+h2{font-size:clamp(2.75rem,6.2vw,5.75rem);line-height:1}
+.soft,dt{color:var(--muted-foreground)}a{color:inherit;font-weight:500;text-underline-offset:.25em}a:hover{color:var(--primary)}:focus-visible{outline:2px solid var(--ring);outline-offset:4px}
+section{position:relative;overflow:clip;padding-inline:var(--edge)}
+.mode{position:fixed;z-index:9;right:1rem;bottom:1rem;min-height:2.75rem;padding:0 1rem;border:1px solid var(--input);border-radius:10px;background:var(--card);font-size:.8125rem;font-weight:500;cursor:pointer}
+.between{display:grid;place-items:center;height:30svh;border-block:1px solid var(--border);background:var(--card);color:var(--muted-foreground)}
+
+/* About: the portrait steps out of the dark, and melts into the page instead of sitting in a box. */
+.about{padding-block:0 3rem}
+.photo{position:relative;margin-inline:calc(var(--gutter)*-1);height:min(112vw,74svh);overflow:hidden;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.08) brightness(calc(.3 + var(--p,1)*.62));scale:calc(1.1 - var(--p,1)*.1);transform-origin:50% 30%}
+.photo::after{content:'';position:absolute;inset:0;background:rgb(var(--graphic-accent));mix-blend-mode:soft-light;opacity:.6}
+[data-theme=light] .photo img{filter:grayscale(1) contrast(1.02) brightness(calc(1.5 - var(--p,1)*.5))}
+.story{position:relative;margin-top:-3.5rem}.story h2{margin-bottom:1.5rem}.lead{font-size:1.1875rem;line-height:1.5;font-weight:500}.story .soft{margin-top:1rem}
+.closing{margin-top:1.75rem;padding-left:1.25rem;border-left:2px solid var(--primary);font-weight:500}
+.now{position:relative;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid;border-image:linear-gradient(90deg,var(--cu-2),var(--cu-1) 30%,var(--input) 70%) 1}
+.now dl{display:grid;gap:1rem 3.5rem}.now dt{font-size:.875rem}.now dd{font-weight:500}.now a{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.75rem}
+
+/* Experience: one copper line through three stops. */
+.exp{padding-block:clamp(4rem,9vw,8rem)}
+.path{position:relative;margin-top:clamp(2.5rem,6vw,5rem);--x:.4375rem}
+.line{position:absolute;left:var(--x);top:.75rem;bottom:0;width:2px;margin-left:-1px;background:var(--border)}.line b{position:absolute;inset:0;background:linear-gradient(var(--cu-2),var(--cu-1));transform-origin:0 0;transform:scaleY(var(--fill,1))}
+.stop{position:relative;padding:0 0 4rem 2.25rem}.stop:last-child{padding-bottom:0}
+.dot{position:absolute;left:var(--x);top:.3125rem;width:.875rem;height:.875rem;margin-left:-.4375rem;border:2px solid var(--input);border-radius:50%;background:var(--background);transition:.5s}
+.on .dot{border-color:var(--primary);background:var(--primary);box-shadow:0 0 0 .4rem color-mix(in srgb,var(--primary) 24%,transparent)}
+.when{margin-bottom:.75rem;color:var(--muted-foreground);font-weight:500;transition:.5s}.on .when{color:var(--primary)}
+.stop h3{font-size:clamp(2.25rem,5vw,4.25rem);margin-bottom:.75rem}.title{font-size:1.125rem;font-weight:500}.body{margin-top:1rem;max-width:38rem}
+.focus{display:flex;flex-wrap:wrap;gap:.125rem 1.25rem;margin-top:1rem;font-weight:500}
+.figures{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;margin-top:1.75rem}.figures div{display:flex;flex-direction:column-reverse;justify-content:flex-end;max-width:11rem}
+.figures dt{margin-top:.5rem;font-size:.9375rem;line-height:1.35}.figures dd{font:800 clamp(3.25rem,6.6vw,6rem)/.95 'Big Shoulders',sans-serif;transition:color .8s}.on .figures dd{color:var(--primary)}
+.certs{display:grid;gap:1.75rem;margin-top:2rem}h4{font-size:1.375rem;margin-bottom:.5rem}.certs li{padding:.5rem 0;border-top:1px solid var(--border)}
+
+/* Contact: the hero's copper comes back once more, under the last thing you read. */
+.contact{display:grid;gap:3rem;padding-block:clamp(4rem,9vw,8rem);isolation:isolate}
+.copper{position:absolute;z-index:-1;inset:30% 0 0;background:var(--ribbon) 50% 60%/cover;translate:0 calc((1 - var(--p,1))*8rem);opacity:calc(.2 + var(--p,1)*.8);-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
+.say h2{margin-bottom:1.5rem}.say .soft{margin-top:.75rem;max-width:32rem}.say .lead{max-width:30rem}.say h3{margin:2.25rem 0 .5rem;font-size:1.5rem}
+.say dl{max-width:30rem}.say dl div{display:grid;grid-template-columns:5.5rem 1fr;align-items:center}.say dl a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap:anywhere}
+form{padding:clamp(1.5rem,3vw,2.5rem);border:1px solid color-mix(in srgb,var(--primary) 40%,var(--border));border-radius:1rem;background:var(--card);box-shadow:0 2rem 5rem -1rem rgb(0 0 0/.7)}[data-theme=light] form{box-shadow:0 2rem 5rem -1rem rgb(74 36 16/.45)}
+form h3{font-size:1.75rem;margin-bottom:.25rem}label{display:block;margin-top:1.25rem;font-weight:500}
+input,textarea{display:block;width:100%;min-height:3rem;margin-top:.375rem;padding:.625rem .875rem;border:1px solid var(--input);border-radius:10px;background:var(--background);resize:vertical}
+form button{width:100%;min-height:3.25rem;margin-top:1.5rem;border:0;border-radius:10px;background:var(--metal-button);color:var(--primary-foreground);font-weight:600;cursor:pointer}
+
+@media(width>=40rem){.now dl{grid-template-columns:1fr 1fr}}
+@media(width>=64rem){
+.about{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;min-height:100svh;align-content:end;padding-block:7rem 3rem}
+.photo{position:absolute;margin:0;left:0;top:0;bottom:0;height:auto;width:52%;-webkit-mask:linear-gradient(90deg,#000 48%,transparent 98%),linear-gradient(#000 58%,transparent 84%);mask:linear-gradient(90deg,#000 48%,transparent 98%),linear-gradient(#000 58%,transparent 84%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.photo img{object-position:50% 10%}
+.story{grid-column:7/-1;margin:0}.lead{font-size:1.375rem}
+.now{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;margin-top:3.5rem}.now dl{display:flex}.now a{margin:0;min-height:1.75rem}
+.path{--x:17.5rem}.stop{padding:0 0 clamp(5rem,14svh,9rem) 21rem}.when{position:absolute;left:0;top:0;margin:0;white-space:nowrap}
+.stop h3{margin-top:-.35rem}.what{display:grid;grid-template-columns:7fr 4fr;gap:4rem;align-items:start}
+.figures{flex-direction:column;margin:0}.figures div{max-width:none}.certs{margin:0}
+.contact{grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:center;min-height:100svh}.say{grid-column:1/7}form{grid-column:8/-1}
+.copper{inset:0 0 0 26%;background-position:60% 50%;-webkit-mask:linear-gradient(90deg,transparent 24%,#000 62%),linear-gradient(transparent,#000 25%);mask:linear-gradient(90deg,transparent 24%,#000 62%),linear-gradient(transparent,#000 25%);-webkit-mask-composite:source-in;mask-composite:intersect}
+}
