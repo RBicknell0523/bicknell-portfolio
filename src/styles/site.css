@@ -185,3 +185,47 @@
 @keyframes stop-dot { from { border-color: var(--input); background-color: var(--background); box-shadow: 0 0 0 0 transparent; } }
 @keyframes stop-words { from { color: var(--foreground); } }
 @keyframes copper-return { from { translate: 0 8rem; opacity: .2; } }
+
+/*
+  Case study walkthrough. Each step carries its own phone; where there is room and JavaScript runs,
+  one phone stays beside the steps instead.
+*/
+[data-phone] {
+  width: min(17rem, 74vw);
+  margin: 2rem auto 0;
+  padding: 3px;
+  border-radius: 2.25rem;
+  background: linear-gradient(150deg, var(--cu-2), var(--cu-4) 22%, var(--cu-btn-hi) 38%, var(--cu-4) 52%, var(--cu-2) 78%, var(--cu-4));
+  box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / .7);
+}
+[data-theme='light'] [data-phone] { box-shadow: 0 2rem 4rem -1rem rgb(74 36 16 / .5); }
+[data-phone] > div { overflow: hidden; border-radius: calc(2.25rem - 3px); background: #08090b; }
+[data-phone] img { width: 100%; height: auto; }
+[data-walk-grid] { margin-top: 2.5rem; }
+[data-walk-grid] li:not(:last-child) { padding-bottom: 4.5rem; }
+[data-walk-stage] { display: none; }
+@media (width >= 64rem) and (height >= 32rem) and (scripting: enabled) {
+  html:not(.motion-recovered) {
+    [data-walk-grid] { --walk-h: calc(100svh - var(--sticky-offset, 0px)); display: grid; grid-template-columns: 5fr 6fr; gap: 7rem; }
+    [data-walk-grid] li { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--walk-h); padding: 0; }
+    [data-walk-grid] li [data-phone] { display: none; }
+    [data-walk-stage] { position: sticky; top: var(--sticky-offset, 0px); display: grid; place-items: center; height: var(--walk-h); }
+    [data-walk-stage]::before { content: ''; position: absolute; inset: 4% -14%; background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 30%, transparent), transparent); }
+    [data-walk-stage] [data-phone] { position: relative; width: auto; height: min(94%, 46rem); margin: 0; aspect-ratio: .466; border-radius: 2.5rem; }
+    [data-walk-stage] [data-phone] > div { position: relative; height: 100%; border-radius: calc(2.5rem - 3px); }
+    [data-walk-stage] img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; translate: 0 2.5rem; transition: opacity 450ms var(--ease-state), translate 600ms var(--ease-arrive), visibility 450ms; }
+    [data-walk-stage] img[data-past] { translate: 0 -2.5rem; }
+    [data-walk-stage] img[data-on] { opacity: 1; visibility: visible; translate: 0 0; }
+    &:is(.motion-paused, :not(.motion-ok)) [data-walk-stage] img { transition: none; translate: none; }
+  }
+}
+@media (forced-colors: active) { [data-phone] { border: 1px solid; } [data-walk-stage]::before { display: none; } }
+/* Opening pictures: the first scroll brings the screen up to full size and the phone up over its edge. */
+@supports (animation-timeline: scroll()) {
+  @media (width >= 64rem) {
+    .motion-ok:not(.motion-paused) :is([data-case-main], [data-case-phone]) { animation: case-open linear both; animation-timeline: scroll(root); animation-range: 0 45svh; }
+    [data-case-main] { --open-scale: .94; transform-origin: 50% 0; }
+    [data-case-phone] { --open-drop: 6rem; }
+  }
+}
+@keyframes case-open { from { scale: var(--open-scale, 1); translate: 0 var(--open-drop, 0); } }

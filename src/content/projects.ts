@@ -7,6 +7,18 @@ export type ProjectLink = { label: string; href: string };
 export type ProjectImage = { src: string; alt: string; width: number; height: number };
 export type ProjectId = 'liquid-mirror' | 'era-lms' | 'legacy-leaders-7' | 'dark-horde' | 'portfolio-2';
 
+/** A process shown step by step on phone screens. Steps with several screens get a switch between them. */
+export type Walkthrough = {
+  title: string;
+  steps: readonly {
+    title: string;
+    text: string;
+    /** Names the switch for screen readers. Needed with more than one screen. */
+    switchLabel?: string;
+    screens: readonly { label?: string; note?: string; image: ProjectImage }[];
+  }[];
+};
+
 export type Project = {
   id: ProjectId;
   title: string;
@@ -26,8 +38,11 @@ export type Project = {
     /** Adds work.aiLabel to the end of "Built with". True when the project's commits credit an AI co-author. */
     aiAssisted: boolean;
     status: string;
-    /** "Key decisions" on solo projects; "What I built" on team projects and lists of features. */
-    detailsTitle: 'Key decisions' | 'What I built';
+    /** The same page on a phone, shown in front of the main picture. */
+    phone?: ProjectImage;
+    walkthrough?: Walkthrough;
+    /** "Key decisions" on solo projects; "What I built" on team projects and lists of features; its own title after a walkthrough. */
+    detailsTitle: string;
     details: readonly { title: string; text: string }[];
     gallery: readonly (ProjectImage & { caption: string })[];
     /** Credits or limits the reader should know. */
@@ -57,6 +72,8 @@ export const work = {
 
 const screen = (file: string, alt: string, width = 1600, height = 1000): ProjectImage => ({ src: `/images/projects/${file}.webp`, alt, width, height });
 
+const phone = (name: string, alt: string) => screen(`liquid-mirror-phone-${name}`, alt, 780, 1688);
+
 /** In page order: the first three are large, the rest are cards. */
 export const projects: readonly Project[] = [
   {
@@ -65,23 +82,45 @@ export const projects: readonly Project[] = [
     description: 'A website for a veteran-owned auto detailing business. Customers compare services, pick a time, and book in one place.',
     part: ['Design and full build', 'Booking cart with date and time picker', 'Deposit checkout with Square'],
     link: { label: 'Visit the site', href: 'https://www.liquidmirrorautospa.com' },
-    image: screen('liquid-mirror', 'Liquid Mirror Auto Spa homepage: the headline "Mirror finish. Every time." on black, above a chrome and blue wave.'),
+    image: screen('liquid-mirror', 'Liquid Mirror Auto Spa homepage: the headline "Mirror finish. Every time." on black, above a chrome and blue wave.', 2400, 1500),
     front: screen('liquid-mirror-booking-panel', 'The booking cart: vehicle size, one chosen service, the total, and a button to choose a date and time.', 424, 1000),
     caseStudy: {
       type: 'Business website, solo project',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Square', 'Vitest'],
       aiAssisted: true,
       status: 'Online',
-      detailsTitle: 'Key decisions',
+      phone: phone('home', 'The same homepage on a phone.'),
+      walkthrough: {
+        title: 'One booking, start to finish',
+        steps: [
+          {
+            title: 'Pick a service',
+            text: 'Each service says what it includes, with a price for every vehicle size.',
+            screens: [{ image: phone('service', 'The Signature Wash details: what it includes, and a price for each of three vehicle sizes.') }],
+          },
+          {
+            title: 'See the total',
+            text: 'The cart adds everything up for that vehicle. It shows the deposit before the customer picks a time.',
+            screens: [{ image: phone('cart', 'The booking cart: Sedan chosen, one Signature Wash, a $90 total, and a note about the $15 deposit.') }],
+          },
+          {
+            title: 'Choose a time',
+            text: 'The calendar only offers times the business works.',
+            switchLabel: 'Kind of day',
+            screens: [
+              { label: 'Weekday', note: 'Evenings: 5:00 PM and 6:00 PM', image: phone('weekday', 'The calendar with a Wednesday chosen. Two times are offered: 5:00 PM and 6:00 PM.') },
+              { label: 'Weekend', note: 'Full days: 8:00 AM to 4:00 PM', image: phone('weekend', 'The calendar with a Saturday chosen. Nine times are offered, from 8:00 AM to 4:00 PM.') },
+            ],
+          },
+          {
+            title: "Pay on Square's own page",
+            text: 'The server creates a payment link for the deposit and sends the customer to Square. Card details never pass through the site, and the access key never reaches the browser.',
+            screens: [{ image: phone('confirm', 'The calendar with Saturday at 10:00 AM chosen, and the Confirm Booking button ready.') }],
+          },
+        ],
+      },
+      detailsTitle: 'Behind the booking',
       details: [
-        {
-          title: 'One booking cart',
-          text: 'Services, vehicle size, date and time are chosen in one place. The calendar only offers times the business works: evenings on weekdays, full days on weekends.',
-        },
-        {
-          title: "Payment on Square's own page",
-          text: 'The server creates a payment link for the deposit and sends the customer to Square. Card details never pass through the site, and the access key never reaches the browser.',
-        },
         {
           title: 'Inquiries in a spreadsheet',
           text: 'The contact form adds each inquiry to a Google Sheet. Its address stays on the server.',
@@ -91,10 +130,7 @@ export const projects: readonly Project[] = [
           text: 'Automated tests cover the services, booking cart, calendar, contact form and checkout.',
         },
       ],
-      gallery: [
-        { ...screen('liquid-mirror-services', 'The services section: exterior, interior and add-on tabs above three priced service cards.'), caption: 'Services and prices' },
-        { ...screen('liquid-mirror-booking', 'The booking cart open beside the services: vehicle size, one chosen service, the total, and a button to choose a date and time.'), caption: 'Booking cart' },
-      ],
+      gallery: [],
       links: [{ label: 'View the code', href: 'https://github.com/RBicknell0523/liquid-mirror-auto-spa' }],
     },
   },

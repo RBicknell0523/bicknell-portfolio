@@ -179,6 +179,8 @@
   --text-hero-stacked--line-height: .86;
   --text-section: clamp(2.4rem, 6.2vw, 5.75rem);
   --text-section--line-height: 1;   /* room for a comma above the next line */
+  --text-case: clamp(3.25rem, 9.4vw, 9rem);
+  --text-case--line-height: .92;
   --text-tile: clamp(2rem, 5vw, 4.5rem);
   --text-tile--line-height: .95;
   --text-stop: clamp(2.25rem, 5vw, 4.25rem);

@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { projects, work } from '../../src/content/projects';
 import { caseStudyPath, navigation } from '../../src/content/site';
 import { PREVIEW, runAxe, seedStorage, THEMES } from '../helpers';
@@ -35,7 +35,7 @@ test.describe('case studies', () => {
         await expect(main.getByText(detail)).toBeVisible();
       }
       if (caseStudy.note) await expect(main.getByText(caseStudy.note)).toBeVisible();
-      for (const { src, alt } of [project.image, ...caseStudy.gallery]) {
+      for (const { src, alt } of [project.image, ...(caseStudy.phone ? [caseStudy.phone] : []), ...caseStudy.gallery]) {
         expect(existsSync(path.join(process.cwd(), 'public', src)), src).toBe(true);
         const img = main.getByRole('img', { name: alt, exact: true });
         await img.scrollIntoViewIfNeeded();
@@ -60,6 +60,54 @@ test.describe('case studies', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     });
   }
+
+  const study = projects.find(({ caseStudy }) => caseStudy.walkthrough)!;
+  const steps = study.caseStudy.walkthrough!.steps;
+  const walk = (page: Page) => page.getByRole('region', { name: study.caseStudy.walkthrough!.title });
+
+  test('walkthrough, desktop: one phone stays in view and follows the steps', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(caseStudyPath(study.id));
+    for (const { title, text, screens } of [...steps, ...steps.slice(0, -1).reverse()]) {
+      const step = walk(page).getByRole('listitem').filter({ hasText: title });
+      await step.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await expect(step.getByText(text)).toBeInViewport({ ratio: 1 });
+      const img = walk(page).getByRole('img', { name: screens[0].image.alt });
+      await expect(img, title).toBeVisible();
+      await expect(walk(page).getByRole('img'), 'only one screen once the fade ends').toHaveCount(1);
+      await expect(img).toBeInViewport({ ratio: 0.99 });
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+    }
+  });
+
+  for (const viewport of [PHONE, DESKTOP]) {
+    test(`walkthrough: the switch changes the screen by keyboard (${viewport.width}px)`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(caseStudyPath(study.id));
+      const { title, switchLabel, screens } = steps.find((s) => s.screens.length > 1)!;
+      const step = walk(page).getByRole('listitem').filter({ hasText: title });
+      await step.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const group = step.getByRole('group', { name: switchLabel });
+      await expect(async () => {
+        await group.getByRole('button', { name: screens[1].label }).press('Enter');
+        await expect(group.getByRole('button', { name: screens[1].label })).toHaveAttribute('aria-pressed', 'true', { timeout: 500 });
+      }).toPass();
+      await expect(step.getByText(screens[1].note!)).toBeVisible();
+      await expect(walk(page).getByRole('img', { name: screens[1].image.alt })).toBeVisible();
+      await expect(walk(page).getByRole('img', { name: screens[0].image.alt })).toHaveCount(0);
+    });
+  }
+
+  test('walkthrough: each step has its own picture on phones and without JavaScript', async ({ page, browser }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto(caseStudyPath(study.id));
+    await expect(walk(page).getByRole('img')).toHaveCount(steps.length);
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: DESKTOP });
+    const plain = await context.newPage();
+    await plain.goto(new URL(caseStudyPath(study.id), page.url()).href);
+    await expect(walk(plain).getByRole('img')).toHaveCount(steps.length);
+    await context.close();
+  });
 
   test('header and footer links lead back to the homepage sections', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
