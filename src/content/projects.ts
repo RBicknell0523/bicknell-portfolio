@@ -16,6 +16,8 @@ export type Project = {
   link?: ProjectLink;
   /** A real screenshot. */
   image: ProjectImage;
+  /** Large projects only: a second real screen, shown in front of the first. */
+  front?: ProjectImage;
   /** Listed in the case study. */
   features?: readonly { name: string; detail: string }[];
   caseStudy: {
@@ -64,6 +66,7 @@ export const projects: readonly Project[] = [
     part: ['Design and full build', 'Booking cart with date and time picker', 'Deposit checkout with Square'],
     link: { label: 'Visit the site', href: 'https://www.liquidmirrorautospa.com' },
     image: screen('liquid-mirror', 'Liquid Mirror Auto Spa homepage: the headline "Mirror finish. Every time." on black, above a chrome and blue wave.'),
+    front: screen('liquid-mirror-booking-panel', 'The booking cart: vehicle size, one chosen service, the total, and a button to choose a date and time.', 424, 1000),
     caseStudy: {
       type: 'Business website, solo project',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Square', 'Vitest'],
@@ -101,6 +104,7 @@ export const projects: readonly Project[] = [
     description: 'A learning management system for ERA Solutions. I work on its next version with the development team.',
     part: ['Student Showcase for sharing projects', 'Staff screens for reviewing them', 'Lesson access after a course ends'],
     image: screen('era-lms-review', 'The staff review queue in the learning management system: a sample student project with Approve, Send back with a note and Hide.', 1040, 650),
+    front: screen('era-lms-public-panel', "The student's public Showcase switch, with a list of what visitors see and what they never see.", 260, 351),
     caseStudy: {
       type: 'Team project at ERA Solutions',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
@@ -137,6 +141,7 @@ export const projects: readonly Project[] = [
     part: ['Original redesign concept', 'Story, process, footer and video sections', 'Accessibility, SEO and speed fixes'],
     link: { label: 'Visit the site', href: 'https://legacy-leaders-7.vercel.app' },
     image: screen('legacy-leaders-7', 'Legacy Leaders 7 homepage: the headline "Build a future that lasts" beside a portrait of the two founders, on black and purple.'),
+    front: screen('legacy-leaders-7-process', 'The process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house.'),
     caseStudy: {
       type: 'Client website, team of three',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
@@ -213,7 +218,7 @@ export const projects: readonly Project[] = [
     description:
       'A personal portfolio redesign exploring the intersection of frontend architecture, cinematic interaction design, reusable design systems, and accessibility.',
     part: ['Creative direction and content', 'Design system for two themes', 'Browser and accessibility testing'],
-    image: screen('portfolio-2', 'The Portfolio 2.0 homepage in its dark theme: the headline "Driven by curiosity. Built with purpose." beside folded copper ribbons.'),
+    image: screen('portfolio-2', 'The Portfolio 2.0 homepage in its dark theme: a large headline, "Driven by curiosity", with wide copper ribbons sweeping behind it.'),
     caseStudy: {
       type: 'Personal website, solo project',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Playwright'],

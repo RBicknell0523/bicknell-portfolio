@@ -75,5 +75,5 @@ recordings and storyboards in `recording/`. The blue dot in the recording stands
 | Item | When |
 |---|---|
 | Robert approves the desktop hero | Before release |
-| Portfolio 2.0 project pictures still show the old hero | After the last visual change |
+| Portfolio 2.0 project pictures show the new hero since 2026-12-18. Check them again | After the last visual change |
 | Frame rate on a real phone | Before release |

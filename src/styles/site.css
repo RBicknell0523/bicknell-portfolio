@@ -44,6 +44,53 @@
 [data-ribbons='ready'] [data-ribbons-glow] { opacity: 0; }
 @media (forced-colors: active) { [data-ribbons] { visibility: hidden; } }
 
+/*
+  Large projects. The copper ends with the pictures and fades at both ends, so it never runs behind the text below.
+  It shows the still picture that matches the theme; the light one also covers a light system without JavaScript.
+*/
+[data-scene-ribbon] {
+  --fade: linear-gradient(transparent, #000 9rem calc(100% - 9rem), transparent);
+  position: absolute;
+  z-index: -1;
+  inset: 35% 0 -1.5rem;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask: var(--fade);
+  mask: var(--fade);
+}
+[data-scene-ribbon] img { position: absolute; top: -15%; right: 0; height: 130%; width: auto; max-width: none; }
+[data-ribbon-theme='light'], [data-theme='light'] [data-ribbon-theme='dark'] { display: none; }
+[data-theme='light'] [data-ribbon-theme='light'] { display: block; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) [data-ribbon-theme='dark'] { display: none; }
+  :root:not([data-theme]) [data-ribbon-theme='light'] { display: block; }
+}
+[data-scene-front] { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / .75); }
+[data-theme='light'] [data-scene-front] { box-shadow: 0 2rem 4rem -1rem rgb(74 36 16 / .5); }
+@media (width >= 64rem) {
+  [data-scene-ribbon] { inset: -9vw 0 -5.5rem; }
+  [data-scene-ribbon] img { top: 0; width: 100%; height: auto; }
+}
+@media (forced-colors: active) { [data-scene-ribbon] { display: none; } }
+/* Depth: the copper, the screen and the front screen move at different speeds while scrolling. Still where unsupported. */
+@supports (animation-timeline: view()) {
+  [data-scene] { view-timeline-name: --scene; }
+  .motion-ok:not(.motion-paused) :is([data-scene-ribbon] img, [data-scene-front]) {
+    animation: scene-drift linear both;
+    animation-timeline: --scene;
+  }
+  [data-scene-ribbon] img { --drift-from: 7rem; --drift-to: -7rem; }
+  /* Starts less than 2rem low: the gap above the text is 2rem on phones and 2.5rem beside the front screen on desktop. */
+  [data-scene-front] { --drift-from: 1.75rem; --drift-to: -4rem; }
+  .motion-ok:not(.motion-paused) [data-scene-main] {
+    animation: scene-settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes scene-drift { from { translate: 0 var(--drift-from); } to { translate: 0 var(--drift-to); } }
+@keyframes scene-settle { from { scale: 1.08; } }
+
 /* About portrait: monochrome with a copper wash (Concept D). */
 [data-portrait] img { filter: grayscale(1) contrast(1.05) brightness(.95); }
 [data-portrait]::after { content: ''; position: absolute; inset: 0; background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }

@@ -180,6 +180,9 @@
   --text-section--line-height: .9;
   --text-project: clamp(1.5rem, 3vw, 2.75rem);
   --text-project--line-height: .95;
+  /* Title of a large project. Always smaller than the hero headline. */
+  --text-scene: var(--scene-size);
+  --text-scene--line-height: .86;
   --text-body: clamp(1rem, .93rem + .25vw, 1.125rem);
   --text-body--line-height: 1.6;
   --text-meta: .8125rem;
@@ -195,9 +198,9 @@
 }
 
 @layer base {
-  :root { --hero-size: clamp(4.1rem, 21.4vw, 6.5rem); }
+  :root { --hero-size: clamp(4.1rem, 21.4vw, 6.5rem); --scene-size: clamp(3rem, 14vw, 4.5rem); }
   @media (width >= 64rem) {
-    :root { --hero-size: max(4.25rem, min(6vw + 2.6rem, 8.5rem, 14.5svh)); }
+    :root { --hero-size: max(4.25rem, min(6vw + 2.6rem, 8.5rem, 14.5svh)); --scene-size: 6.6vw; }
   }
   /* Sticky headers reserve this much space for focus scrolling and #anchors (WCAG 2.4.11).
      The preview header is sticky only at md+ with at least 32rem of height. 6rem is the no-JS
@@ -238,6 +241,11 @@
   column-gap: 1rem;
   @media (width >= 48rem) { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 1.25rem; }
   @media (width >= 64rem) { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
+}
+
+/* Same side margins as Container, for content in a full-width block. */
+@utility page-edges {
+  margin-inline: max(var(--spacing-gutter), calc((100% - 90rem) / 2 + var(--spacing-gutter)));
 }
 
 /* Polished copper text. Large text only: 24px+ (or 18.66px+ bold), because the ramp's lowest stop

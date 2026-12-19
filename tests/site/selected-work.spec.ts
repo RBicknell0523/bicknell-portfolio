@@ -55,7 +55,7 @@ test.describe('selected work', () => {
 
   test('images are real files that load, with a description, and wait until needed (M3)', async ({ page }) => {
     await page.goto(PREVIEW);
-    for (const { image } of projects) {
+    for (const image of projects.flatMap((p) => (p.front ? [p.image, p.front] : [p.image]))) {
       expect(existsSync(path.join(process.cwd(), 'public', image.src)), image.src).toBe(true);
       const img = page.getByRole('img', { name: image.alt, exact: true });
       await expect(img).toHaveAttribute('loading', 'lazy');
@@ -64,17 +64,34 @@ test.describe('selected work', () => {
     }
   });
 
-  test('picture sits beside the text on desktop and above it on phones', async ({ page }) => {
+  test('large projects run off alternating edges; the title comes first and nothing covers the text', async ({ page }) => {
     const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(PREVIEW);
-    expect((await box('#liquid-mirror img')).x).toBeLessThan((await box('#liquid-mirror-h')).x);
-    // The second project swaps sides, so the list doesn't repeat one layout.
-    expect((await box('#era-lms img')).x).toBeGreaterThan((await box('#era-lms-h')).x);
-    expect((await box('#dark-horde')).y).toBe((await box('#portfolio-2')).y);
-    await page.setViewportSize({ width: 390, height: 844 });
-    for (const { id } of projects) {
-      expect((await box(`#${id} img`)).y, id).toBeLessThan((await box(`#${id}-h`)).y);
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 2560, height: 1300 }, { width: 820, height: 1100 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(PREVIEW);
+      const right = await page.evaluate(() => document.documentElement.clientWidth);
+      for (const [i, { id }] of featuredProjects.entries()) {
+        await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+        const [title, main, text] = [await box(`#${id}-h`), await box(`#${id} [data-scene-main]`), await box(`#${id} h4`)];
+        expect(title.y + title.height, id).toBeLessThanOrEqual(main.y + 60);
+        if (i % 2) expect(main.x + main.width, id).toBeGreaterThanOrEqual(right - 2);
+        else expect(main.x, id).toBeLessThanOrEqual(2);
+        // At the end of its drift the front screen must still clear the text.
+        await page.locator(`#${id} h4`).evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+        const front = await box(`#${id} [data-scene-front]`);
+        const textNow = await box(`#${id} h4`);
+        expect(front.y + front.height, `${id} at ${viewport.width}`).toBeLessThan(textNow.y);
+        expect(text.width).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('only the copper picture for the current theme is shown', async ({ page }) => {
+    for (const theme of ['dark', 'light'] as const) {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(PREVIEW);
+      await expect(page.locator(`[data-ribbon-theme='${theme}']`).first()).toHaveCSS('display', 'block');
+      await expect(page.locator(`[data-ribbon-theme='${theme === 'dark' ? 'light' : 'dark'}']`).first()).toHaveCSS('display', 'none');
     }
   });
 });
