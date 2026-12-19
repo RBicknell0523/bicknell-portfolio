@@ -29,8 +29,7 @@ const card = (p) => `
 <article class="card"><div class="pic">${p.id === 'portfolio-2' ? `<img src="portfolio-2-new.webp" alt="" width="1600" height="1000">` : img(p.image)}</div>
 <h3>${p.title}</h3><p>${esc(p.description)}</p>${parts(p)}${actions(p)}</article>`;
 const row = (p) => `<li><h4>${p.title}</h4><p>${esc(p.description)}</p><div><b>${p.type}</b><span>${p.tools.join(', ')}</span></div><a class="link" href="#">View the code ${out}</a></li>`;
-writeFileSync(new URL('index.html', here), `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Projects mockup</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+const page = `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Projects mockup</title>
 <style>[data-theme='dark']{${dark}}[data-theme='light']{${light}}${css}</style></head><body>
 <div class="bar"><span>Projects mockup</span><button type="button" onclick="const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'">Switch light or dark</button></div>
 <section><header class="head"><h2>Ideas into<br>implementation.</h2><p>${esc(work.intro)}</p></header>
@@ -38,4 +37,11 @@ ${projects.slice(0, 3).map(scene).join('')}
 <div class="pair">${projects.slice(3).map(card).join('')}</div>
 <p class="note">${esc(work.aiNote)}</p>
 <div class="earlier"><h3>${work.archiveTitle}</h3><ul>${archiveProjects.map(row).join('')}</ul></div>
-</section></body></html>`);
+</section></body></html>`;
+// One self-contained file: every picture and font is packed in, so it opens anywhere without a server.
+const MIME = { webp: 'image/webp', woff2: 'font/woff2' };
+const data = (path) => `data:${MIME[path.split('.').pop()]};base64,${readFileSync(new URL(path, here)).toString('base64')}`;
+writeFileSync(
+  new URL('index.html', here),
+  page.replace(/src="([^"]+\.webp)"/g, (_, path) => `src="${data(path)}"`).replace(/url\(([\w-]+\.(?:webp|woff2))\)/g, (_, path) => `url(${data(path)})`),
+);
