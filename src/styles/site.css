@@ -220,12 +220,22 @@
   }
 }
 @media (forced-colors: active) { [data-phone] { border: 1px solid; } [data-walk-stage]::before { display: none; } }
-/* Opening pictures: the first scroll brings the screen up to full size and the phone up over its edge. */
-@supports (animation-timeline: scroll()) {
-  @media (width >= 64rem) {
-    .motion-ok:not(.motion-paused) :is([data-case-main], [data-case-phone]) { animation: case-open linear both; animation-timeline: scroll(root); animation-range: 0 45svh; }
-    [data-case-main] { --open-scale: .94; transform-origin: 50% 0; }
-    [data-case-phone] { --open-drop: 6rem; }
-  }
+/*
+  Case study opening: a small window that grows with the scroll (CaseOpening.tsx sets --grow). At full size the whole
+  picture fits under the header. It is drawn full size and scaled down, so it is always sharp and nothing below moves.
+*/
+[data-case-show] {
+  --show-w: min(100vw - 2 * var(--spacing-gutter), 90rem - 2 * var(--spacing-gutter), (100svh - var(--sticky-offset, 0px) - 1.5rem) * var(--ratio));
 }
-@keyframes case-open { from { scale: var(--open-scale, 1); translate: 0 var(--open-drop, 0); } }
+[data-case-pin] { position: relative; width: min(100%, max(var(--show-w), 18rem)); margin-inline: auto; }
+[data-case-show] [data-case-phone] { animation: none; }
+.motion-ok:not(.motion-paused) {
+  [data-case-show] { --from: .6; --hold: 32svh; }
+  /* Room for the picture to stay put. Padding would not count for position: sticky. */
+  [data-case-show]::after { content: ''; display: block; height: var(--hold); }
+  /* Stays in the middle of the space under the header while it grows. */
+  [data-case-pin] { position: sticky; top: max(var(--sticky-offset, 0px), (100svh + var(--sticky-offset, 0px) - var(--show-w) / var(--ratio)) / 2); }
+  [data-case-main] { transform-origin: 50% 0; scale: calc(var(--from) + (1 - var(--from)) * var(--grow, 0)); }
+  [data-case-phone] { --up: clamp(0, (var(--grow, 0) - .7) / .3, 1); opacity: var(--up); translate: 0 calc((1 - var(--up)) * 5rem); }
+  @media (width >= 64rem) { [data-case-show] { --from: .4; --hold: 45svh; } }
+}

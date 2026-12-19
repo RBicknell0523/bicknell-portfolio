@@ -8,6 +8,7 @@ import { projects, work, type Project } from '@/content/projects';
 import { caseStudyPath, HOME_PATH } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
+import { CaseOpening } from './CaseOpening';
 import { NewTab } from './NewTab';
 import { Walkthrough } from './Walkthrough';
 
@@ -26,8 +27,6 @@ export function CaseStudy({ project }: { project: Project }) {
   const { title, description, part, link, image, features, caseStudy } = project;
   const { phone, walkthrough, gallery, note } = caseStudy;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  /** Smaller pictures stay inside the page edges, so they are not enlarged further. */
-  const wide = image.width >= 1600;
   const links = [...(link ? [link] : []), ...(caseStudy.links ?? [])];
   return (
     <article aria-labelledby="case-h">
@@ -60,16 +59,7 @@ export function CaseStudy({ project }: { project: Project }) {
             ) : null}
           </div>
         </div>
-        <div data-case-show className={cn('relative mt-10 lg:mt-12', wide && 'lg:-mx-gutter')}>
-          <div data-case-main={wide || undefined} className="overflow-hidden rounded-md border border-border elevate">
-            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) calc(90rem + (100vw - 90rem) * 0.49), 100vw" preload className="h-auto w-full" />
-          </div>
-          {phone ? (
-            <div data-scene-front data-case-phone className="absolute right-0 -bottom-10 w-[27%] overflow-hidden rounded-xl border lg:right-[calc(var(--spacing-gutter)*2)] lg:-bottom-16 lg:w-[17%] lg:rounded-3xl">
-              <Image src={phone.src} alt={phone.alt} width={phone.width} height={phone.height} sizes="(min-width: 64rem) 17vw, 27vw" className="h-auto w-full" />
-            </div>
-          ) : null}
-        </div>
+        <CaseOpening image={image} phone={phone} />
 
         <div className={cn('grid gap-x-28 gap-y-10 pb-section lg:grid-cols-[6fr_5fr]', phone ? 'pt-24 lg:pt-36' : 'pt-12 lg:pt-20')}>
           <div>

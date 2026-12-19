@@ -61,6 +61,35 @@ test.describe('case studies', () => {
     });
   }
 
+  for (const viewport of [PHONE, DESKTOP]) {
+    test(`the opening picture grows from a small window to full size (${viewport.width}px)`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(caseStudyPath(projects[0].id));
+      const picture = page.locator('[data-case-main]');
+      const full = await page.locator('[data-case-pin]').evaluate((el) => el.clientWidth);
+      const share = () => picture.evaluate((el, w) => el.getBoundingClientRect().width / w, full);
+      expect(await share()).toBeLessThan(0.65);
+      const shares = [await share()];
+      const height = await page.locator('[data-case-show]').evaluate((el) => el.getBoundingClientRect().bottom + scrollY);
+      for (let y = 100; y < height && shares.at(-1)! < 0.999; y += 60) {
+        await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
+        await page.waitForTimeout(40);
+        shares.push(await share());
+      }
+      expect(shares.at(-1)).toBeGreaterThan(0.999);
+      shares.slice(1).forEach((s, i) => expect(s).toBeGreaterThanOrEqual(shares[i] - 0.001));
+      await expect(picture, 'whole picture on screen at full size').toBeInViewport({ ratio: 0.99 });
+    });
+  }
+
+  test('with reduced motion the opening picture is full size from the start', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(caseStudyPath(projects[0].id));
+    const widths = await page.evaluate(() => ['[data-case-main]', '[data-case-pin]'].map((s) => document.querySelector(s)!.getBoundingClientRect().width));
+    expect(widths[0]).toBeCloseTo(widths[1], 0);
+    await expect(page.locator('[data-case-phone]')).toHaveCSS('opacity', '1');
+  });
+
   const study = projects.find(({ caseStudy }) => caseStudy.walkthrough)!;
   const steps = study.caseStudy.walkthrough!.steps;
   const walk = (page: Page) => page.getByRole('region', { name: study.caseStudy.walkthrough!.title });

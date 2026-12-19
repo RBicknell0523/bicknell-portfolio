@@ -4,7 +4,7 @@ Built 2026-12-19 from the mockup Robert approved (`concepts/case-study/`).
 
 ## All five pages
 
-- A large title, then the main picture. On desktop it grows slightly with the first scroll.
+- A large title, then the main picture. It starts as a small window and grows to full size with the first scroll (`CaseOpening.tsx`, Robert's request, 2026-12-19). With reduced motion or no JavaScript it is full size from the start.
 - My part, next to the short facts. "AI-assisted development" is the last item in "Built with".
 - The details in two columns, then the next project as a large link.
 
