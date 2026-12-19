@@ -1,6 +1,7 @@
 # Portfolio 2.0: approved wording
 
 **Source:** Robert, 2026-12-18. This replaces all earlier draft copy, including "Engineering digital experiences with purpose."
+**Revised:** 13 targeted edits approved by Robert, 2026-12-18. They remove wording that framed development as a new start, and describe finished work as finished. This file holds the current text; git has the earlier one.
 **Rule:** use this wording as written. Don't rewrite it to fill space. Each section moves into `src/content/` when that section is built.
 **In code now:** hero, selected work, capabilities, about, experience, development philosophy, contact, navigation, page title and description, section headings (`src/content/`).
 
@@ -29,11 +30,11 @@
 
 I'm Robert Bicknell, a full-stack developer, former U.S. Army noncommissioned officer, and web development instructor.
 
-Before pursuing software development, I built my career around leading teams, developing others, and solving problems in demanding environments. Those experiences taught me the importance of clear communication, accountability, adaptability, and attention to detail.
+I've built my career around leading teams, developing others, and solving problems in demanding environments. Those experiences taught me the importance of clear communication, accountability, adaptability, and attention to detail.
 
-My transition into technology gave me a new way to apply those principles. What draws me to software development is the combination of creativity and structured problem-solving—the ability to take an idea, understand its purpose, and turn it into something functional.
+I bring those same principles to software development. What draws me to the work is the combination of creativity and structured problem-solving—the ability to take an idea, understand its purpose, and turn it into something functional.
 
-I enjoy working across the development process, from designing intuitive interfaces to exploring the architecture and logic that support them. I'm continually expanding my technical knowledge, refining my approach, and challenging myself through new projects.
+I work across the development process, from designing intuitive interfaces to building the logic that supports them. I take responsibility for the decisions behind my work and improve it through testing, code review, and feedback.
 
 I believe good development begins with understanding the problem, not simply writing the code.
 
@@ -46,7 +47,7 @@ Apprentice Developer, in a U.S. Department of Labor apprenticeship. Technical In
 - 100+ students instructed
 - 12 classes instructed
 
-Deliver HTML and CSS instruction, develop educational materials, and support Soldiers pursuing technical training and professional certification. Serve as a liaison between military leadership, prospective students, and ERA Academy stakeholders.
+Deliver HTML and CSS instruction, develop educational materials, and support Soldiers pursuing technical training and professional certification. Serve as a liaison between military leadership, prospective students, and ERA Academy stakeholders. Contribute features to the ERA Solutions learning management system with the development team, using pull requests and code review.
 
 ### United States Army, September 2019 – January 2026
 
@@ -59,7 +60,7 @@ Led medical and operational teams in demanding environments, balancing personnel
 
 ### Education: ERA Academy, Full-Stack Web Development, February 2026 – July 2026. All courses completed
 
-Pursued full-stack web development training encompassing frontend and backend development, database design, API integration, and responsive web applications. Applied these concepts through coursework, practical development projects, and technical assessments.
+Completed full-stack web development training encompassing frontend and backend development, database design, API integration, and responsive web applications. Applied these concepts through coursework, practical development projects, and technical assessments.
 
 ### Certifications (confirm exact titles first)
 
@@ -74,12 +75,12 @@ Python is coursework or an area of development unless the certification has been
 
 **The tools behind the work.**
 
-My technical foundation spans frontend development, backend concepts, and database management. I approach technology as a means of solving problems, selecting tools based on the requirements of a project rather than simply following trends.
+My technical work spans frontend development, backend development, and databases. I approach technology as a means of solving problems, selecting tools based on the requirements of a project rather than simply following trends.
 
 | Area | Description | Tools |
 |---|---|---|
 | Frontend Development | Creating responsive, component-driven interfaces with an emphasis on usability, visual consistency, and maintainability. | React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML/CSS |
-| Backend & Databases | Working with application logic, RESTful APIs, and databases to connect interfaces with meaningful functionality. | Node.js, MySQL, MongoDB, REST APIs |
+| Backend & Databases | Building application logic, RESTful APIs, and database features that connect interfaces with meaningful functionality. | Node.js, MySQL, MongoDB, REST APIs |
 | UI/UX & Design Systems | Translating ideas into cohesive digital experiences through responsive layouts, reusable components, typography, and intentional interaction design. | shadcn/ui, Design Tokens, Responsive Design, Accessibility |
 | Development Practices | Emphasizing organized code, version control, documentation, iterative improvement, and collaborative problem-solving. | Git, GitHub, Testing, Code Review, Deployment |
 
@@ -87,18 +88,18 @@ My technical foundation spans frontend development, backend concepts, and databa
 
 **Ideas into implementation.**
 
-A selection of projects that reflect my development journey, technical interests, and approach to solving problems. Each represents an opportunity to explore new ideas, refine my skills, and create something with a defined purpose.
+A selection of client, team, and independent projects that reflect my technical skills and approach to solving problems. Each was built with a defined purpose.
 
 Feature the first three once status, contributions and permissions are confirmed. The rest form an archive.
 
 | Project | Description |
 |---|---|
-| Dark Horde | A World of Warcraft addon project involving Lua development, in-game interface design, feature implementation, and an evolving approach to software maintenance and release management. |
+| Dark Horde | A World of Warcraft addon built in Lua for a guild, combining in-game interface design, feature development, automated testing, and a structured release process. |
 | Legacy Leaders 7 | A collaborative client website redesign focused on translating stakeholder requirements into a cohesive, responsive digital experience using modern frontend technologies. |
 | Portfolio 2.0 | A personal portfolio redesign exploring the intersection of frontend architecture, cinematic interaction design, reusable design systems, and accessibility. |
 | Warriors Blood Coffee | A collaborative React project exploring component-driven development and responsive interface design through a coffee brand website. |
-| The Beans Place | A foundational web development project focused on responsive layouts, visual presentation, and JavaScript-driven interactions for a fictional café. |
-| Barber Shop Website | A responsive small-business website exploring the fundamentals of HTML, CSS, JavaScript, and service-oriented interface design. |
+| The Beans Place | A website for a fictional café, focused on responsive layouts, visual presentation, and JavaScript-driven interactions. |
+| Barber Shop Website | A responsive small-business website built with HTML, CSS, and JavaScript, with a service-oriented interface. |
 | Salon Site | An iterative development project exploring more dynamic frontend behavior and JavaScript-driven user interactions. |
 
 ## Development philosophy
@@ -117,7 +118,7 @@ I approach development with the same principles that shaped my leadership experi
 
 **Let's start a conversation.**
 
-I value opportunities to collaborate, exchange ideas, solve challenging problems, and continue growing as a developer.
+I value opportunities to collaborate, exchange ideas, and solve challenging problems.
 
 Whether you'd like to discuss a development opportunity, a potential project, or something you've seen in my work, I'd enjoy hearing from you.
 
@@ -126,7 +127,7 @@ Connect with me.
 ## SEO and short biography
 
 - Title: Robert Bicknell | Full-Stack Developer & U.S. Army Veteran
-- Description: Robert Bicknell is a full-stack developer and U.S. Army veteran combining leadership experience, technical instruction, and modern web development. Explore his projects, technical capabilities, and professional journey.
+- Description: Robert Bicknell is a full-stack developer and U.S. Army veteran combining leadership experience, technical instruction, and modern web development. Explore his projects, technical capabilities, and professional experience.
 - Biography: Full-stack developer, U.S. Army veteran, and web development instructor with a background in team leadership, technical education, and collaborative problem-solving. Focused on building responsive interfaces, maintainable applications, and thoughtfully designed digital experiences.
 
 ## Not approved yet

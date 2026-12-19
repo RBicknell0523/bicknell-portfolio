@@ -6,7 +6,7 @@ export const site = {
   name: 'Robert Bicknell',
   title: 'Robert Bicknell | Full-Stack Developer & U.S. Army Veteran',
   description:
-    'Robert Bicknell is a full-stack developer and U.S. Army veteran combining leadership experience, technical instruction, and modern web development. Explore his projects, technical capabilities, and professional journey.',
+    'Robert Bicknell is a full-stack developer and U.S. Army veteran combining leadership experience, technical instruction, and modern web development. Explore his projects, technical capabilities, and professional experience.',
 } as const;
 
 export const RESUME_URL = '/resume.pdf';

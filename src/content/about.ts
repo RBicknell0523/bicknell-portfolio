@@ -5,9 +5,9 @@
 export const about = {
   lead: "I'm Robert Bicknell, a full-stack developer, former U.S. Army noncommissioned officer, and web development instructor.",
   paragraphs: [
-    'Before pursuing software development, I built my career around leading teams, developing others, and solving problems in demanding environments. Those experiences taught me the importance of clear communication, accountability, adaptability, and attention to detail.',
-    'My transition into technology gave me a new way to apply those principles. What draws me to software development is the combination of creativity and structured problem-solving—the ability to take an idea, understand its purpose, and turn it into something functional.',
-    "I enjoy working across the development process, from designing intuitive interfaces to exploring the architecture and logic that support them. I'm continually expanding my technical knowledge, refining my approach, and challenging myself through new projects.",
+    "I've built my career around leading teams, developing others, and solving problems in demanding environments. Those experiences taught me the importance of clear communication, accountability, adaptability, and attention to detail.",
+    'I bring those same principles to software development. What draws me to the work is the combination of creativity and structured problem-solving—the ability to take an idea, understand its purpose, and turn it into something functional.',
+    "I work across the development process, from designing intuitive interfaces to building the logic that supports them. I take responsibility for the decisions behind my work and improve it through testing, code review, and feedback.",
   ],
   closing: 'I believe good development begins with understanding the problem, not simply writing the code.',
   portrait: { src: '/images/about/avatar.png', alt: 'Portrait of Robert Bicknell in a dark suit and tie', width: 1086, height: 1448 },

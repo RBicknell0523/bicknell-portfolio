@@ -6,7 +6,7 @@
 export const CONTACT_EMAIL = 'rbicknell0723@gmail.com';
 
 export const contact = {
-  intro: 'I value opportunities to collaborate, exchange ideas, solve challenging problems, and continue growing as a developer.',
+  intro: 'I value opportunities to collaborate, exchange ideas, and solve challenging problems.',
   invitation:
     "Whether you'd like to discuss a development opportunity, a potential project, or something you've seen in my work, I'd enjoy hearing from you.",
   linksTitle: 'Connect with me.',

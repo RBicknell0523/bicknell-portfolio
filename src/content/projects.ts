@@ -45,7 +45,7 @@ export type ArchiveProject = {
 export const work = {
   // Approved.
   intro:
-    'A selection of projects that reflect my development journey, technical interests, and approach to solving problems. Each represents an opportunity to explore new ideas, refine my skills, and create something with a defined purpose.',
+    'A selection of client, team, and independent projects that reflect my technical skills and approach to solving problems. Each was built with a defined purpose.',
   partTitle: 'My part',
   archiveTitle: 'Earlier projects',
   /** Said once for the whole section. Each case study then has a short "Process" fact. */
@@ -168,7 +168,7 @@ export const projects: readonly Project[] = [
     title: 'Dark Horde',
     // Approved.
     description:
-      'A World of Warcraft addon project involving Lua development, in-game interface design, feature implementation, and an evolving approach to software maintenance and release management.',
+      'A World of Warcraft addon built in Lua for a guild, combining in-game interface design, feature development, automated testing, and a structured release process.',
     part: ['Interface design', 'Feature development', 'Testing and release process'],
     image: screen('dark-horde', 'The Dark Horde guild bank: a list of items with icons and counts, beside the gold total and slots used. The menu on the left lists every screen.'),
     features: [
@@ -263,7 +263,7 @@ export const archiveProjects: readonly ArchiveProject[] = [
   {
     title: 'The Beans Place',
     description:
-      'A foundational web development project focused on responsive layouts, visual presentation, and JavaScript-driven interactions for a fictional café.',
+      'A website for a fictional café, focused on responsive layouts, visual presentation, and JavaScript-driven interactions.',
     type: 'Solo project',
     tools: ['HTML', 'CSS', 'JavaScript', 'Vite'],
     href: 'https://github.com/RBicknell0523/Coffee-Website-Bicknell',
@@ -271,7 +271,7 @@ export const archiveProjects: readonly ArchiveProject[] = [
   {
     title: 'Barber Shop Website',
     description:
-      'A responsive small-business website exploring the fundamentals of HTML, CSS, JavaScript, and service-oriented interface design.',
+      'A responsive small-business website built with HTML, CSS, and JavaScript, with a service-oriented interface.',
     type: 'Solo project',
     tools: ['HTML', 'CSS', 'JavaScript'],
     href: 'https://github.com/RBicknell0523/Salon-Site-Bicknell',

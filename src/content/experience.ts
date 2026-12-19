@@ -28,7 +28,7 @@ export const roles: readonly Role[] = [
       { value: '12', label: 'Classes instructed' },
     ],
     description:
-      'Deliver HTML and CSS instruction, develop educational materials, and support Soldiers pursuing technical training and professional certification. Serve as a liaison between military leadership, prospective students, and ERA Academy stakeholders.',
+      'Deliver HTML and CSS instruction, develop educational materials, and support Soldiers pursuing technical training and professional certification. Serve as a liaison between military leadership, prospective students, and ERA Academy stakeholders. Contribute features to the ERA Solutions learning management system with the development team, using pull requests and code review.',
   },
   {
     id: 'us-army',
@@ -52,7 +52,7 @@ export const education = {
   dates: 'February 2026 – July 2026',
   status: 'All courses completed',
   description:
-    'Pursued full-stack web development training encompassing frontend and backend development, database design, API integration, and responsive web applications. Applied these concepts through coursework, practical development projects, and technical assessments.',
+    'Completed full-stack web development training encompassing frontend and backend development, database design, API integration, and responsive web applications. Applied these concepts through coursework, practical development projects, and technical assessments.',
 } as const;
 
 /** Exact titles from the certificates. Certifications and course completions stay separate. */

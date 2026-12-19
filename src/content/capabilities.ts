@@ -17,7 +17,7 @@ export const diagramLabels: Record<DiagramNode, { name: string; detail: string }
 
 export const capabilities = {
   intro:
-    'My technical foundation spans frontend development, backend concepts, and database management. I approach technology as a means of solving problems, selecting tools based on the requirements of a project rather than simply following trends.',
+    'My technical work spans frontend development, backend development, and databases. I approach technology as a means of solving problems, selecting tools based on the requirements of a project rather than simply following trends.',
   hint: 'Select an area to see the parts of a web app it covers.',
   diagramTitle: 'How a typical web application fits together',
   diagramDescription:
@@ -41,7 +41,7 @@ export const capabilities = {
     },
     {
       name: 'Backend & Databases',
-      description: 'Working with application logic, RESTful APIs, and databases to connect interfaces with meaningful functionality.',
+      description: 'Building application logic, RESTful APIs, and database features that connect interfaces with meaningful functionality.',
       tools: ['Node.js', 'MySQL', 'MongoDB', 'REST APIs'],
       covers: ['api', 'database'],
       examples: [
