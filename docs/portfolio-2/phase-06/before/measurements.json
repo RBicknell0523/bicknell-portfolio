@@ -1,0 +1,3247 @@
+{
+ "results": [
+  {
+   "id": "legacy-leaders-7",
+   "size": "320x568",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5773,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "320x568",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7513,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "320x568",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8307,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "320x568",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 17193,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<24: button[data-thing=true] \"Book now Book now , go to the first step\" 66x17",
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "320x568",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8016,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "320x568",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7108,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "320x568",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 17193,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<24: button[data-thing=true] \"Book now Book now , go to the first step\" 66x17",
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "320x568",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8307,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "320x568",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7513,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "320x568",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5773,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "320x568",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7108,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "320x568",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8016,
+   "header": 14,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "360x740",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8244,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "360x740",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 17104,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "360x740",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7597,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "360x740",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5508,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "360x740",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7782,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "360x740",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6906,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "360x740",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8244,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "360x740",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5508,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "360x740",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7597,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "360x740",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 17104,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "360x740",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7782,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "360x740",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6906,
+   "header": 11,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "375x667",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8253,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "375x667",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7458,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "375x667",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5449,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "375x667",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 16683,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<24: button[data-thing=true] \"Book now Book now , go to the first step\" 89x24",
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "375x667",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7732,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "375x667",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6897,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "375x667",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8253,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "375x667",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7458,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "375x667",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5449,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "375x667",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 16683,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<24: button[data-thing=true] \"Book now Book now , go to the first step\" 89x24",
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "375x667",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7732,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "375x667",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6897,
+   "header": 12,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "390x844",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8242,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "390x844",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7323,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "390x844",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5423,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "390x844",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 17182,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "390x844",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7721,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "390x844",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6943,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "390x844",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 17182,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "390x844",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8242,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "390x844",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7323,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "390x844",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5423,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "390x844",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7721,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "390x844",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6943,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "414x896",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8144,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "414x896",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 17430,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "414x896",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7223,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "414x896",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5339,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "414x896",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7574,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "414x896",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6946,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "414x896",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8144,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "414x896",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5339,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "414x896",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7223,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "414x896",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 17430,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "414x896",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7574,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "414x896",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6946,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "430x932",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8112,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "430x932",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7219,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "430x932",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 17519,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "430x932",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5279,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "430x932",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7476,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "430x932",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6975,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "430x932",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8112,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "430x932",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7219,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "430x932",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5279,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "430x932",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 17519,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "430x932",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7476,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "430x932",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6975,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "667x375",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7492,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "667x375",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 4877,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "667x375",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6816,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "667x375",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 14838,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "667x375",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7550,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "667x375",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7142,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "667x375",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7492,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "667x375",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 4877,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "667x375",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 14838,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "667x375",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6816,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "667x375",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7550,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "667x375",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7142,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "844x390",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7661,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "844x390",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6963,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "844x390",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 13618,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "844x390",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 4993,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "844x390",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8158,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "844x390",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7824,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "844x390",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7661,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "844x390",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6963,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "844x390",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 13618,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "844x390",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 4993,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "844x390",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8158,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "844x390",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7824,
+   "header": 21,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "768x1024",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7773,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "768x1024",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7093,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "768x1024",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 16329,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "768x1024",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5374,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "768x1024",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8163,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "768x1024",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7886,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "768x1024",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 16329,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "768x1024",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7773,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "768x1024",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7093,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "768x1024",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5374,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "768x1024",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8163,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "768x1024",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7886,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "820x1180",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7948,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "820x1180",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7255,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "820x1180",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 17129,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "820x1180",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5490,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "820x1180",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8481,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "820x1180",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8246,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "820x1180",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7948,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "820x1180",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7255,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "820x1180",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5490,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "820x1180",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 17129,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: button[aria-label=UI/UX & Design Syste] 24x44",
+    "<44: button[aria-label=Frontend Development] 24x44",
+    "<44: button[aria-label=Backend & Databases] 24x44",
+    "<44: button[aria-label=Development Practice] 24x44",
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "820x1180",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8481,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "820x1180",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8246,
+   "header": 7,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [
+    "<44: a \"Work\" 35x44",
+    "<44: a \"About\" 40x44"
+   ],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1024x768",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7128,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1024x768",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6492,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1024x768",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5486,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1024x768",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 12918,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1024x768",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7938,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1024x768",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8578,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1024x768",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 12918,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1024x768",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6492,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1024x768",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7128,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1024x768",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5486,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1024x768",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7938,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1024x768",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8578,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1024x1366",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 16210,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1024x1366",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 9789,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1024x1366",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8628,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1024x1366",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5768,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1024x1366",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 10599,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1024x1366",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 9499,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1024x1366",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 9789,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1024x1366",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 16210,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1024x1366",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8628,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1024x1366",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5768,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1024x1366",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 10599,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1024x1366",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 9499,
+   "header": 6,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1280x600",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6245,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1280x600",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5784,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1280x600",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 11914,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1280x600",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5204,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1280x600",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7136,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1280x600",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7660,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1280x600",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6245,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1280x600",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5784,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1280x600",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5204,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1280x600",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 11914,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1280x600",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7136,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1280x600",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7660,
+   "header": 13,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1280x800",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7335,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1280x800",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6830,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1280x800",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 13178,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1280x800",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 5694,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1280x800",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8226,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1280x800",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 9102,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1280x800",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7335,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1280x800",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6830,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1280x800",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 13178,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1280x800",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 5694,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1280x800",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8226,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1280x800",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 9102,
+   "header": 10,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1440x900",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8077,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1440x900",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7523,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1440x900",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 13952,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1440x900",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 6181,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1440x900",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 8975,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1440x900",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 10060,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1440x900",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 13952,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1440x900",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8077,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1440x900",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7523,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1440x900",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 6181,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1440x900",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 8975,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1440x900",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 10060,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1920x1080",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 9785,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1920x1080",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 16705,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1920x1080",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 9088,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1920x1080",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 7473,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1920x1080",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 10851,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1920x1080",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 12187,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "1920x1080",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 9785,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "1920x1080",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 9088,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "1920x1080",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 7473,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "1920x1080",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 16705,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "1920x1080",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 10851,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "1920x1080",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 12187,
+   "header": 9,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "2560x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 12344,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "2560x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 21253,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "2560x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 11357,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "2560x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 9079,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "2560x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 13608,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "2560x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 15522,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "2560x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 21253,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "2560x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 12344,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "2560x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 11357,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "2560x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 9079,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "2560x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 13608,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "2560x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 15522,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "3440x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 12878,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "3440x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 11928,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "3440x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 22017,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "3440x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 9740,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "3440x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 14254,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "3440x1440",
+   "theme": "dark",
+   "overflowX": 0,
+   "height": 16103,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "liquid-mirror",
+   "size": "3440x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 12878,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "era-lms",
+   "size": "3440x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 11928,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "legacy-leaders-7",
+   "size": "3440x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 9740,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "home",
+   "size": "3440x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 22017,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "dark-horde",
+   "size": "3440x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 14254,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  },
+  {
+   "id": "portfolio-2",
+   "size": "3440x1440",
+   "theme": "light",
+   "overflowX": 0,
+   "height": 16103,
+   "header": 8,
+   "offscreen": [],
+   "offscreenCount": 0,
+   "small": [],
+   "tiny": [],
+   "clipped": []
+  }
+ ],
+ "errors": [
+  "home 320x568 dark: Processed image is too large for the WebP format",
+  "home 320x568 light: Processed image is too large for the WebP format",
+  "home 390x844 dark: Processed image is too large for the WebP format",
+  "home 390x844 light: Processed image is too large for the WebP format",
+  "home 768x1024 dark: Processed image is too large for the WebP format"
+ ]
+}
