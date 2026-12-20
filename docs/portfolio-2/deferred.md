@@ -46,7 +46,7 @@
 
 | Item | Note |
 |---|---|
-| Moving between projects and case studies | Built: [phase-05.md](phase-05.md), closeout in [refinement-5.md](refinement-5.md). Closed when the final review approves it |
+| Moving between projects and case studies | **Closed 2026-12-20** ([phase-05.md](phase-05.md), [refinement-5.md](refinement-5.md)) |
 | Pages restored by Back in real Firefox and Safari | Playwright's browsers never restore from the cache. Check by hand: Phase 06 on a phone, Phase 07 on Safari ([refinement-5.md](refinement-5.md#13-still-open)) |
 | Restore tests | Run only where Google Chrome is installed. Elsewhere they are skipped, with the reason |
 | Safari, returning to the homepage | The old text disappears at once instead of fading. Safari's engine does not draw it. Look again when Playwright's WebKit is updated |
@@ -63,7 +63,7 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Test | What is known | Closed when |
 |---|---|---|
-| Capabilities: a press still arrives when its scroll is interrupted | Was a real bug, not chance. Cause found and fixed in Phase 04, then 42 of 42 repeats passed | An independent run confirms it |
+| Capabilities: a press still arrives when its scroll is interrupted | Firefox only, about 1 in 40 runs, two different outcomes, cause unknown. Never in Chromium or WebKit. **Accepted by Robert on 2026-12-20, not fixed** ([refinement-5.md](refinement-5.md#16-closeout-run-after-the-review-of-cec942c)) | Looked at again only if a visitor could notice it |
 | Pause control: ribbons move, then freeze | The test pressed while the page was still scrolling. Fixed in refinement 3, and it has passed in every complete run since | An independent run confirms it |
 | Navigation: the section being read is marked | Failed once in Firefox during a complete run on 2026-12-19: nothing was marked at Projects. 44 repeats passed and the cause is unknown. Not seen again in Phase 05's complete runs | The cause is found, or Phase 07's complete runs stay clean |
 
@@ -91,7 +91,7 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20: 907 passed, 46 skipped, 1 timeout while the computer was busy ([refinement-5.md](refinement-5.md#12-checks)). Again on an idle computer, and after the last change |
+| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 on a quiet computer: 907 passed, 46 skipped, 1 accepted Firefox failure ([refinement-5.md](refinement-5.md#16-closeout-run-after-the-review-of-cec942c)). Again after the last change |
 | Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
 | Browser tab icon | `src/app/icon.png` is still the old design, because the live site uses it |
 | Link preview picture | Add PostgreSQL in `src/app/(site)/opengraph-image.tsx` |

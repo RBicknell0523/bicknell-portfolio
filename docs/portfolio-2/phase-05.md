@@ -1,6 +1,6 @@
 # Phase 05: cinematic motion
 
-**Date:** 2026-12-20. **Status:** reviewed at 9.5/10. Technical closeout done in [refinement-5.md](refinement-5.md), waiting for the final review. Not approved.
+**Date:** 2026-12-20. **Status:** **closed 2026-12-20.** Reviewed at 9.5/10; closeout run in [refinement-5.md](refinement-5.md#16-closeout-run-after-the-review-of-cec942c).
 **Started from:** the "Phase 5: Cinematic Motion & Interactive Experience" brief, at commit `f790456`.
 **Recordings and pictures:** [`phase-05/`](phase-05/)
 

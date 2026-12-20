@@ -1,6 +1,6 @@
 # Refinement 5: Phase 05 technical closeout
 
-**Date:** 2026-12-20. **Status:** ready for the final independent review. Not approved.
+**Date:** 2026-12-20. **Status:** reviewed at 9.5/10 and approved, on condition of a complete run on a quiet computer. That run is done (section 16). **Phase 05 is closed.**
 **Started from:** the "Portfolio 2.0 — Phase 5 Technical Closeout" brief. Reviewed commit `3ed870c` (9.5/10). Baseline `f790456`.
 **Branch:** `redesign/portfolio-2`, after the copper commits `493c203` and `7bde026`.
 
@@ -185,3 +185,33 @@ The 46 skipped are mostly the restore tests in Firefox and WebKit (16), plus che
 ## 15. Recommendation
 
 Phase 05 is ready for its final independent review. Close it if the reviewer agrees, after one complete run on an idle computer. The hand checks in real Firefox and Safari move to Phases 06 and 07, which need a phone and a Mac.
+
+## 16. Closeout run (after the review of `cec942c`)
+
+Run on a quiet computer: the game and its launcher closed, processor 16 to 36% before starting.
+
+| Check | Result |
+|---|---|
+| Types and lint, including contrast | Clean |
+| Production build with the preview flag | Passes |
+| Complete run, Chromium, Firefox and WebKit | **907 passed, 46 skipped, 1 failed** |
+| Focus-under-header tests (15) | All passed, in 4 to 22 s of their 45 s. The earlier timeouts do not occur on a quiet computer |
+| Built without the preview flag | 1 passed: preview pages return 404, the live homepage works |
+
+**The one failure.** "Capabilities: a press still arrives when its scroll is interrupted", in Firefox only. The test stops a smooth scroll part-way, as a busy computer can.
+
+| Repeat | Result |
+|---|---|
+| Firefox, 40 times | 39 passed, 1 failed |
+| Chromium and WebKit, 10 times each | 20 passed |
+
+The two failures seen did not look the same:
+
+- In the complete run, the story arrived at step 1, but its text was still hidden after 7 seconds.
+- In the repeat, the story never scrolled back to step 1.
+
+The cause was not found. A real visitor who scrolls, taps or presses a key takes over at once, so this needs a scroll that stops by itself, in Firefox. If it happens, the next scroll puts it right.
+
+**Accepted by Robert** on 2026-12-20, not fixed: "As long as it's functioning relatively reliable we should be good". It stays in the deferred list, with no test weakened or skipped.
+
+Phase 05 is closed with this run. Phase 06 starts from here.
