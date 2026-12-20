@@ -208,7 +208,7 @@
   html:not(.motion-recovered) {
     [data-walk-grid] { --walk-h: calc(100svh - var(--sticky-offset, 0px)); display: grid; grid-template-columns: 5fr 6fr; gap: 7rem; }
     [data-walk-grid] li { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--walk-h); padding: 0; }
-    [data-walk-grid] li [data-phone] { display: none; }
+    [data-walk-grid] [data-step-shot] { display: none; }
     [data-walk-stage] { position: sticky; top: var(--sticky-offset, 0px); display: grid; place-items: center; height: var(--walk-h); }
     [data-walk-stage]::before { content: ''; position: absolute; inset: 4% -14%; background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 30%, transparent), transparent); }
     [data-walk-stage] [data-phone] { position: relative; width: auto; height: min(94%, 46rem); margin: 0; aspect-ratio: .466; border-radius: 2.5rem; }
@@ -216,10 +216,69 @@
     [data-walk-stage] img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; translate: 0 2.5rem; transition: opacity 450ms var(--ease-state), translate 600ms var(--ease-arrive), visibility 450ms; }
     [data-walk-stage] img[data-past] { translate: 0 -2.5rem; }
     [data-walk-stage] img[data-on] { opacity: 1; visibility: visible; translate: 0 0; }
-    &:is(.motion-paused, :not(.motion-ok)) [data-walk-stage] img { transition: none; translate: none; }
+    /* A wide picture instead of a phone. */
+    [data-wide] { grid-template-columns: 7fr 4fr; gap: 4rem; }
+    [data-wide] h3 { font-size: clamp(2.5rem, 4vw, 4rem); }
+    [data-walk-stage] [data-camera] { position: relative; width: 100%; }
+    [data-walk-stage] [data-camera] img { translate: none; transition: opacity 500ms var(--ease-state), visibility 500ms, transform 1100ms cubic-bezier(.65, 0, .25, 1); }
+    /* Two phones: the one at the back is smaller and darker. */
+    [data-duo] [data-phone][data-phone] { position: absolute; height: min(86%, 42rem); transition: transform 700ms var(--ease-arrive), filter 500ms; }
+    [data-duo] [data-phone]:first-child { left: -1rem; transform: translateY(-5%) scale(.86); }
+    [data-duo] [data-phone]:last-child { right: -2rem; transform: translateY(7%) scale(.86); }
+    [data-duo] [data-phone]:not([data-front]) { filter: brightness(.45); }
+    [data-duo] [data-phone][data-front] { z-index: 1; transform: none; }
+    &:is(.motion-paused, :not(.motion-ok)) [data-walk-stage] :is(img, [data-phone]) { transition: none; translate: none; }
   }
 }
 @media (forced-colors: active) { [data-phone] { border: 1px solid; } [data-walk-stage]::before { display: none; } }
+[data-camera] { overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border)); border-radius: var(--radius-lg, .75rem); background: #08090b; }
+[data-camera] img { width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; }
+
+/* One phone with a switch. */
+@media (width >= 64rem) and (height >= 32rem) {
+  [data-states] [data-phone] { width: auto; height: min(78svh, 42rem); margin-top: 0; aspect-ratio: .474; }
+  [data-states] [data-phone] > div { height: 100%; }
+  [data-states] [data-phone] img { height: 100%; object-fit: cover; object-position: 50% 0; }
+}
+
+/* Two pictures and a line between them. --at is where the line is. The range input covers the frame and is not drawn. */
+[data-compare], [data-compare-ends] { width: min(100%, max(18rem, (100svh - var(--sticky-offset, 0px) - 6rem) * 1.6)); margin-inline: auto; }
+[data-compare] { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border)); border-radius: var(--radius-lg, .75rem); }
+[data-compare] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-compare] img[data-over] { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+[data-compare] input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+[data-compare]:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 4px; }
+[data-compare-line] { position: absolute; z-index: 1; inset: 0 auto 0 var(--at); width: 2px; margin-left: -1px; background: var(--cu-2); pointer-events: none; }
+[data-compare-line] > span { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 3rem; height: 3rem; translate: -50% -50%; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .6); }
+
+/* Numbered steps on a line: down on phones, across on desktop. --from-scale is the empty line. */
+[data-line] { position: relative; }
+[data-line]::before, [data-line]::after { content: ''; position: absolute; inset: 0 auto 0 1.25rem; width: 2px; margin-left: -1px; background: var(--border); }
+[data-line]::after { background: linear-gradient(var(--cu-2), var(--cu-1)); transform-origin: 0 0; --from-scale: 1 0; }
+[data-line] li { z-index: 1; }
+@media (width >= 64rem) {
+  [data-line]::before, [data-line]::after { inset: 1.25rem 0 auto; width: auto; height: 2px; margin: -1px 0 0; }
+  [data-line]::after { background: linear-gradient(90deg, var(--cu-2), var(--cu-1)); --from-scale: 0 1; }
+}
+@supports (animation-timeline: view()) {
+  [data-line] { view-timeline: --line block; }
+  .motion-ok:not(.motion-paused) [data-line]::after { animation: line-grow linear both; animation-timeline: --line; animation-range: entry 40% cover 60%; }
+}
+@keyframes line-grow { from { scale: var(--from-scale); } }
+
+/* Cards that slide over each other. Each stops a little lower, so the edges of the earlier ones show. */
+[data-deck] { --rest: 7rem; margin-bottom: calc(-1 * var(--rest)); }
+[data-deck] li { position: sticky; top: calc(var(--sticky-offset, 0px) + .75rem + var(--i) * .75rem); }
+[data-deck] li + li { margin-top: 2rem; }
+/* Keeps the taller cards in place until the last one has arrived. The margin above takes the room back. */
+[data-deck]::after { content: ''; display: block; height: var(--rest); }
+[data-deck] li > div { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: 0 -1rem 3rem rgb(0 0 0 / .45); }
+[data-theme='light'] [data-deck] li > div { box-shadow: 0 -1rem 3rem rgb(74 36 16 / .2); }
+@media (width >= 64rem) {
+  [data-deck] { --rest: 3rem; width: min(100%, max(28rem, (100svh - var(--sticky-offset, 0px) - 10rem) * 1.6)); margin-inline: auto; }
+  [data-deck] li + li { margin-top: 12svh; }
+}
+
 /*
   Case study opening: a small window that grows with the scroll (CaseOpening.tsx sets --grow). At full size the whole
   picture fits under the header. It is drawn full size and scaled down, so it is always sharp and nothing below moves.

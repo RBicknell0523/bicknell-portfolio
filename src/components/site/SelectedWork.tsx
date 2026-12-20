@@ -8,6 +8,7 @@ import { caseStudyPath } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { NewTab } from './NewTab';
+import { Shot } from './Shot';
 
 const textLink = cn('inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4 hover:text-primary', colorTransition);
 
@@ -111,12 +112,9 @@ function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCE
             flip ? 'lg:ml-auto lg:rounded-l-lg lg:border-r-0' : 'lg:rounded-r-lg lg:border-l-0',
           )}
         >
-          <Image
+          <Shot
             data-scene-main
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
+            image={image}
             sizes={scene.sizes}
             className={cn('h-auto w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full', scene.main)}
           />
@@ -127,7 +125,7 @@ function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCE
             style={{ aspectRatio: `${front.width} / ${front.height}` }}
             className={cn('absolute bottom-0 overflow-hidden rounded-md border bg-card lg:-bottom-6 lg:w-auto', scene.front)}
           >
-            <Image src={front.src} alt={front.alt} width={front.width} height={front.height} sizes={scene.frontSizes} className="size-full" />
+            <Shot image={front} sizes={scene.frontSizes} className="size-full" />
           </div>
         ) : null}
       </div>

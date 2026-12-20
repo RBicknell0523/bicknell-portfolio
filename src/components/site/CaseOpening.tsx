@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { ProjectImage } from '@/content/projects';
 import { useMotionPaused } from '@/lib/motion';
+import { Shot } from './Shot';
 
 /**
  * The main picture of a case study. It starts as a small window and grows with the first scroll, staying on screen
@@ -48,11 +48,11 @@ export function CaseOpening({ image, phone }: { image: ProjectImage; phone?: Pro
     <div ref={track} data-case-show className="mt-10 lg:mt-12" style={{ '--ratio': image.width / image.height } as CSSProperties}>
       <div ref={pin} data-case-pin>
         <div data-case-main className="overflow-hidden rounded-md border border-border elevate">
-          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) calc(83rem + (100vw - 90rem) * 0.45), 100vw" preload className="h-auto w-full" />
+          <Shot image={image} sizes="(min-width: 90rem) calc(83rem + (100vw - 90rem) * 0.45), 100vw" preload className="h-auto w-full" />
         </div>
         {phone ? (
           <div data-scene-front data-case-phone className="absolute right-0 -bottom-10 w-[27%] overflow-hidden rounded-xl border lg:right-[6%] lg:-bottom-16 lg:w-[18%] lg:rounded-3xl">
-            <Image src={phone.src} alt={phone.alt} width={phone.width} height={phone.height} sizes="(min-width: 64rem) 17vw, 27vw" className="h-auto w-full" />
+            <Shot image={phone} sizes="(min-width: 64rem) 17vw, 27vw" className="h-auto w-full" />
           </div>
         ) : null}
       </div>

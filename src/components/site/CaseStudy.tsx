@@ -1,16 +1,14 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
-import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/button';
 import { projects, work, type Project } from '@/content/projects';
 import { caseStudyPath, HOME_PATH } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { CaseOpening } from './CaseOpening';
+import { CaseSections } from './CaseSections';
 import { NewTab } from './NewTab';
-import { Walkthrough } from './Walkthrough';
 
 /** One labelled fact: label left, value right. */
 function Fact({ label, children }: { label: string; children: ReactNode }) {
@@ -22,10 +20,10 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** A project's own page: what it is, what Robert did, an optional walkthrough, the details behind it, then the next project. */
+/** A project's own page: what it is, what Robert did, its own sections, then the next project. */
 export function CaseStudy({ project }: { project: Project }) {
-  const { title, description, part, link, image, features, caseStudy } = project;
-  const { phone, walkthrough, gallery, note } = caseStudy;
+  const { title, description, part, link, image, caseStudy } = project;
+  const { phone } = caseStudy;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const links = [...(link ? [link] : []), ...(caseStudy.links ?? [])];
   return (
@@ -86,52 +84,7 @@ export function CaseStudy({ project }: { project: Project }) {
         </div>
       </Container>
 
-      {walkthrough ? <Walkthrough {...walkthrough} /> : null}
-
-      <Section labelledBy="details-h" tone={walkthrough ? 'base' : 'surface'} className={walkthrough ? undefined : 'border-y border-border'}>
-        <h2 id="details-h" className="font-display text-section font-extrabold text-balance uppercase">
-          {caseStudy.detailsTitle}
-        </h2>
-        <dl className="mt-10 grid gap-x-20 gap-y-10 lg:mt-14 lg:grid-cols-2 lg:gap-y-14">
-          {caseStudy.details.map((detail) => (
-            <div key={detail.title} className="border-t-2 border-primary pt-4">
-              <dt className="font-display text-project font-extrabold text-balance uppercase">{detail.title}</dt>
-              <dd className="mt-3 max-w-[34rem] text-muted-foreground lg:text-lg">{detail.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-
-      {features || gallery.length || note ? (
-        <Container className="py-section">
-          {features ? (
-            <>
-              <h2 className="font-display text-section font-extrabold uppercase">Features</h2>
-              <dl className="mt-8 grid gap-x-8 border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-                {features.map(({ name, detail }) => (
-                  <div key={name} className="border-b border-border py-5">
-                    <dt className="font-display text-2xl font-extrabold uppercase">{name}</dt>
-                    <dd className="mt-1 text-muted-foreground">{detail}</dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          ) : null}
-          {gallery.length ? (
-            <div className={cn('grid gap-8 lg:grid-cols-2', features && 'mt-12 lg:mt-16')}>
-              {gallery.map(({ caption, ...shot }) => (
-                <figure key={shot.src}>
-                  <div className="overflow-hidden rounded-md border border-border elevate">
-                    <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 90rem) calc(41rem + (100vw - 90rem) * 0.22), (min-width: 64rem) 46vw, 100vw" className="h-auto w-full" />
-                  </div>
-                  <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          ) : null}
-          {note ? <p className="mt-8 max-w-[62ch] text-sm text-muted-foreground">{note}</p> : null}
-        </Container>
-      ) : null}
+      <CaseSections sections={caseStudy.sections} />
 
       <a href={caseStudyPath(next.id)} className={cn('block border-t border-border py-section hover:text-primary', colorTransition)}>
         <Container>

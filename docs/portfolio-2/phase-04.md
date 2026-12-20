@@ -1,20 +1,36 @@
 # Phase 04: case studies
 
-Built 2026-12-19 from the mockup Robert approved (`concepts/case-study/`).
+Built 2026-12-19 from the mockups Robert approved (`concepts/case-study/` and `concepts/case-studies-2/`).
 
 ## All five pages
 
 - A large title, then the main picture. It starts as a small window and grows to full size with the first scroll (`CaseOpening.tsx`, Robert's request, 2026-12-19). With reduced motion or no JavaScript it is full size from the start.
 - My part, next to the short facts. "AI-assisted development" is the last item in "Built with".
-- The details in two columns, then the next project as a large link.
+- The project's own sections, then the next project as a large link. The content is `sections` in `src/content/projects.ts`; `CaseSections.tsx` has one component for each kind.
+- Project screenshots use `Shot.tsx`, which asks for higher quality (90) than other pictures (75).
 
 ## Liquid Mirror
 
 - "One booking, start to finish" tells the booking in four steps on real phone screens.
 - Desktop: one phone stays in place and shows the current step. Phones, very short windows and no JavaScript: each step has its own picture.
 - Weekday / Weekend swaps two real calendar screens.
-- Content: `walkthrough` in `src/content/projects.ts`. Any project can have one. Code: `Walkthrough.tsx` and `site.css`.
 - Pictures were taken 2026-12-19 from the public site with every form and payment request blocked.
+
+## The other four
+
+| Project | Sections |
+|---|---|
+| ERA Solutions LMS | Two phones, student and staff, take turns in front. A switch shows a finished lesson still open, or closed |
+| Legacy Leaders 7 | A line to drag between the concept and the live site. What I built |
+| Dark Horde | The view moves around the real window. The four steps of a release |
+| Portfolio 2.0 | Design directions as cards that slide over each other. A line to drag between dark and light |
+
+## Where the pictures came from (2026-12-19)
+
+- Legacy Leaders 7 and Portfolio 2.0: photographed again at 2.5 times the detail, phones at 3 times. Every form and API request was blocked.
+- LMS student and lesson screens: Robert's local copy of the finished-lesson branch, at 2.5 to 3 times the detail. The sample students and projects were in a temporary copy of the local practice database.
+- LMS staff review and class screens: still the first pull request screenshots, at 1 time the detail.
+- Dark Horde: Robert's screenshots at their full size, with player names painted over.
 
 ## Confirmed by Robert
 
@@ -23,7 +39,9 @@ Built 2026-12-19 from the mockup Robert approved (`concepts/case-study/`).
 ## Open, before release
 
 - Robert checks the new wording: the two headings, the step titles, steps 1 and 2, and the opening hours.
-- The other four projects have no walkthrough. Decide each one when its case study is refined.
-- Larger ERA Solutions LMS screenshots. The current ones are 1040 px wide and look soft on large screens.
+- Robert checks the new wording in the other four: section headings, step titles, the "Show the class", "Still open", "Closed" and "Ask a crafter" sentences, the four release steps, and the descriptions of the design directions.
+- Retake the LMS staff review and class screens (`era-lms-phone-queue`, `era-lms-phone-class`) at 3 times the detail. The local staff branch did not stay running on 2026-12-19.
+- New Dark Horde screenshots: the pictures show 2.0.1 and the page says 2.1.0. A larger game window would also make them sharper.
+- Retake the Portfolio 2.0 pictures after the last visual change.
 - Recheck the Liquid Mirror prices, deposit and opening hours shown in the pictures against the live site.
 - A real-phone check.

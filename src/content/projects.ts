@@ -7,17 +7,33 @@ export type ProjectLink = { label: string; href: string };
 export type ProjectImage = { src: string; alt: string; width: number; height: number };
 export type ProjectId = 'liquid-mirror' | 'era-lms' | 'legacy-leaders-7' | 'dark-horde' | 'portfolio-2';
 
-/** A process shown step by step on phone screens. Steps with several screens get a switch between them. */
-export type Walkthrough = {
-  title: string;
-  steps: readonly {
-    title: string;
-    text: string;
-    /** Names the switch for screen readers. Needed with more than one screen. */
-    switchLabel?: string;
-    screens: readonly { label?: string; note?: string; image: ProjectImage }[];
-  }[];
-};
+type Step = { title: string; text: string };
+
+/** One part of a case study, under its own heading. CaseSections.tsx has a component for each kind. */
+export type CaseSection = { title: string } & (
+  | {
+      /** A process on one phone. Steps with several screens get a switch between them. */
+      kind: 'walkthrough';
+      steps: readonly (Step & {
+        /** Names the switch for screen readers. Needed with more than one screen. */
+        switchLabel?: string;
+        screens: readonly { label?: string; note?: string; image: ProjectImage }[];
+      })[];
+    }
+  /** Two people's phones. The one each step is about comes forward. */
+  | { kind: 'sides'; steps: readonly (Step & { side: string; image: ProjectImage })[] }
+  /** One phone and a switch between its states. */
+  | { kind: 'states'; text: string; switchLabel: string; states: readonly { label: string; note: string; image: ProjectImage }[]; note?: string }
+  /** Two pictures in one frame with a line to drag between them. ends names the left and the right one. */
+  | { kind: 'compare'; text: string; sliderLabel: string; ends: readonly [string, string]; switchLabel?: string; pairs: readonly { label?: string; images: readonly [ProjectImage, ProjectImage] }[] }
+  /** One window the view moves around in. view: [zoom, how far right 0-1, how far down 0-1]. */
+  | { kind: 'camera'; steps: readonly { title: string; text?: string; areas?: readonly { name: string; detail: string }[]; image: ProjectImage; view: readonly [number, number, number] }[]; note?: string }
+  /** Numbered steps along a line. */
+  | { kind: 'line'; steps: readonly Step[] }
+  /** Cards that slide over each other. */
+  | { kind: 'deck'; text: string; cards: readonly (Step & { mark?: string; image: ProjectImage })[] }
+  | { kind: 'points'; items: readonly (Step & { list?: readonly string[] })[] }
+);
 
 export type Project = {
   id: ProjectId;
@@ -30,8 +46,6 @@ export type Project = {
   image: ProjectImage;
   /** Large projects only: a second real screen, shown in front of the first. */
   front?: ProjectImage;
-  /** Listed in the case study. */
-  features?: readonly { name: string; detail: string }[];
   caseStudy: {
     type: string;
     tools: readonly string[];
@@ -40,13 +54,7 @@ export type Project = {
     status: string;
     /** The same page on a phone, shown in front of the main picture. */
     phone?: ProjectImage;
-    walkthrough?: Walkthrough;
-    /** "Key decisions" on solo projects; "What I built" on team projects and lists of features; its own title after a walkthrough. */
-    detailsTitle: string;
-    details: readonly { title: string; text: string }[];
-    gallery: readonly (ProjectImage & { caption: string })[];
-    /** Credits or limits the reader should know. */
-    note?: string;
+    sections: readonly CaseSection[];
     links?: readonly ProjectLink[];
   };
 };
@@ -73,6 +81,10 @@ export const work = {
 const screen = (file: string, alt: string, width = 1600, height = 1000): ProjectImage => ({ src: `/images/projects/${file}.webp`, alt, width, height });
 
 const phone = (name: string, alt: string) => screen(`liquid-mirror-phone-${name}`, alt, 780, 1688);
+const lms = (name: string, alt: string) => screen(`era-lms-phone-${name}`, alt, 390, 822);
+
+const guildBank = screen('dark-horde', 'The Dark Horde guild bank: a list of items with icons and counts, beside the gold total and slots used. The menu on the left lists every screen.', 1744, 1090);
+const homeDark = screen('portfolio-2', 'The Portfolio 2.0 homepage in its dark theme: a large headline, "Driven by curiosity", with wide copper ribbons sweeping behind it.', 2880, 1800);
 
 /** In page order: the first three are large, the rest are cards. */
 export const projects: readonly Project[] = [
@@ -90,7 +102,8 @@ export const projects: readonly Project[] = [
       aiAssisted: true,
       status: 'Online',
       phone: phone('home', 'The same homepage on a phone.'),
-      walkthrough: {
+      sections: [{
+        kind: 'walkthrough',
         title: 'One booking, start to finish',
         steps: [
           {
@@ -119,8 +132,10 @@ export const projects: readonly Project[] = [
           },
         ],
       },
-      detailsTitle: 'Behind the booking',
-      details: [
+      {
+        kind: 'points',
+        title: 'Behind the booking',
+        items: [
         {
           title: 'Inquiries in a spreadsheet',
           text: 'The contact form adds each inquiry to a Google Sheet. Its address stays on the server.',
@@ -130,7 +145,7 @@ export const projects: readonly Project[] = [
           text: 'Automated tests cover the services, booking cart, calendar, contact form and checkout.',
         },
       ],
-      gallery: [],
+      }],
       links: [{ label: 'View the code', href: 'https://github.com/RBicknell0523/liquid-mirror-auto-spa' }],
     },
   },
@@ -139,33 +154,58 @@ export const projects: readonly Project[] = [
     title: 'ERA Solutions LMS',
     description: 'A learning management system for ERA Solutions. I work on its next version with the development team.',
     part: ['Student Showcase for sharing projects', 'Staff screens for reviewing them', 'Lesson access after a course ends'],
-    image: screen('era-lms-review', 'The staff review queue in the learning management system: a sample student project with Approve, Send back with a note and Hide.', 1040, 650),
-    front: screen('era-lms-public-panel', "The student's public Showcase switch, with a list of what visitors see and what they never see.", 260, 351),
+    image: screen('era-lms', 'A sample student profile in the learning management system: the public Showcase switch, what visitors see, and a project waiting for staff to check it.', 2840, 1775),
+    front: screen('era-lms-lesson-panel', 'A finished lesson on a phone, with the date its class ended and the date its lessons close.', 1170, 1580),
     caseStudy: {
       type: 'Team project at ERA Solutions',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
       aiAssisted: true,
       status: 'In development. Student Showcase merged, the other two in review',
-      detailsTitle: 'What I built',
-      details: [
+      sections: [
         {
-          title: 'Student Showcase',
-          text: 'Students add, edit and submit projects from their profile. The page lists exactly what visitors will see, and what they never will.',
+          kind: 'sides',
+          title: 'One project, two sides',
+          steps: [
+            {
+              side: 'Student',
+              title: 'Share a project',
+              text: 'Students add, edit and submit projects from their profile. The page lists exactly what visitors will see, and what they never will.',
+              image: lms('student', 'A sample student profile on a phone: the public Showcase switch, what visitors see, and a project waiting for staff to check it.'),
+            },
+            {
+              side: 'Staff',
+              title: 'Review it',
+              text: 'Staff approve a project or send it back with a note. The student gets an email either way.',
+              image: lms('queue', 'The staff review queue on a phone: a sample project with Approve and Send back with a note.'),
+            },
+            {
+              side: 'Staff',
+              title: 'Show the class',
+              text: "Visitors see approved projects once the class is shown and the student's page is on.",
+              image: lms('class', "A class page on a phone: its approved projects, and a note that the class isn't shown yet."),
+            },
+          ],
         },
         {
-          title: 'Staff review',
-          text: 'Staff approve a project or send it back with a note. The student gets an email either way.',
-        },
-        {
-          title: 'Lesson access after a course',
-          text: 'A school chooses how long students can open finished lessons. Students see the date in advance, and a clear message once access ends.',
+          kind: 'states',
+          title: 'After the course ends',
+          text: 'A school chooses how long students can open finished lessons.',
+          switchLabel: 'Lesson state',
+          states: [
+            {
+              label: 'Still open',
+              note: 'The lesson says when the class ended, and how long it stays open.',
+              image: lms('open', 'A finished lesson on a phone: the class ended June 1, and the lessons stay open until June 1, 2027.'),
+            },
+            {
+              label: 'Closed',
+              note: 'The page says when the lessons closed, and links to the grades.',
+              image: lms('closed', 'A closed lesson on a phone: it was open until August 30, 2026, and grades are kept on the courses page.'),
+            },
+          ],
+          note: "Screens show sample students. The platform, its design system and the original Showcase design are the team's work.",
         },
       ],
-      gallery: [
-        { ...screen('era-lms-showcase', 'A sample student profile: a switch for the public Showcase, what visitors see, and a list of projects.', 1040, 650), caption: 'Student profile' },
-        { ...screen('era-lms-classes', 'Class settings: two sample classes, each with a checkbox to show it on the public Showcase.', 1040, 650), caption: 'Class visibility' },
-      ],
-      note: "Screens show sample students. The platform, its design system and the original Showcase design are the team's work.",
     },
   },
   {
@@ -176,31 +216,47 @@ export const projects: readonly Project[] = [
       'A collaborative client website redesign focused on translating stakeholder requirements into a cohesive, responsive digital experience using modern frontend technologies.',
     part: ['Original redesign concept', 'Story, process, footer and video sections', 'Accessibility, SEO and speed fixes'],
     link: { label: 'Visit the site', href: 'https://legacy-leaders-7.vercel.app' },
-    image: screen('legacy-leaders-7', 'Legacy Leaders 7 homepage: the headline "Build a future that lasts" beside a portrait of the two founders, on black and purple.'),
-    front: screen('legacy-leaders-7-process', 'The process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house.'),
+    image: screen('legacy-leaders-7', 'Legacy Leaders 7 homepage: the headline "Build a future that lasts" beside a portrait of the two founders, on black and purple.', 2880, 1800),
+    front: screen('legacy-leaders-7-process', 'The process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house.', 2880, 1800),
     caseStudy: {
       type: 'Client website, team of three',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       aiAssisted: true,
       status: 'Online, still in development',
-      detailsTitle: 'What I built',
-      details: [
+      phone: screen('legacy-leaders-7-phone', 'The same homepage on a phone.', 1170, 2532),
+      sections: [
         {
-          title: 'The concept',
+          kind: 'compare',
+          title: 'From concept to live site',
           text: 'I designed a separate concept project first. Its story, process, footer and photo sections then moved into the live site.',
+          sliderLabel: 'Show more of the concept or the live site',
+          ends: ['My concept', 'Live site'],
+          switchLabel: 'Section to compare',
+          pairs: [
+            {
+              label: 'Process',
+              images: [
+                screen('legacy-leaders-7-concept-process', 'Concept: three steps along a rising line, under "Your plan starts with a conversation".', 2880, 1800),
+                screen('legacy-leaders-7-process', 'Live site: the same three steps and rising line, now ending in the outline of a house.', 2880, 1800),
+              ],
+            },
+            {
+              label: 'Story',
+              images: [
+                screen('legacy-leaders-7-concept-story', "Concept: the founders' story on the left, their portraits and biographies on the right.", 2880, 1800),
+                screen('legacy-leaders-7-story', 'Live site: the same story and layout in the final colors and lettering.', 2880, 1800),
+              ],
+            },
+          ],
         },
         {
-          title: 'The video section',
-          text: "The client's own YouTube Shorts sit in one simple row, above a grid of event photos.",
+          kind: 'points',
+          title: 'What I built',
+          items: [
+            { title: 'The video section', text: "The client's own YouTube Shorts sit in one simple row, above a grid of event photos." },
+            { title: 'Fixes from testing', text: 'Found by Lighthouse and code review.', list: ['Phone links', 'Search engine files', 'Security headers', 'Headings', 'Mobile speed'] },
+          ],
         },
-        {
-          title: 'Fixes from testing',
-          text: 'I fixed issues found by Lighthouse and code review: phone links, search engine files, security headers, headings and mobile speed.',
-        },
-      ],
-      gallery: [
-        { ...screen('legacy-leaders-7-process', 'The process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house.'), caption: 'Process section' },
-        { ...screen('legacy-leaders-7-story', "The story section: the founders' story on the left and their portraits and biographies on the right."), caption: 'Story section' },
       ],
     },
   },
@@ -211,40 +267,57 @@ export const projects: readonly Project[] = [
     description:
       'A World of Warcraft addon built in Lua for a guild, combining in-game interface design, feature development, automated testing, and a structured release process.',
     part: ['Interface design', 'Feature development', 'Testing and release process'],
-    image: screen('dark-horde', 'The Dark Horde guild bank: a list of items with icons and counts, beside the gold total and slots used. The menu on the left lists every screen.'),
-    features: [
-      { name: 'Guild', detail: 'Roster, member pages and activity' },
-      { name: 'The hunt', detail: 'Kill tracking and bounties' },
-      { name: 'Marks', detail: 'Points, ranks and a guild shop' },
-      { name: 'Workshop', detail: 'Crafting orders and the guild bank' },
-      { name: 'Events', detail: 'Raids, calendar and sign-ups' },
-      { name: 'Officers', detail: 'Recruiting, promotions and problem reports' },
-    ],
+    image: guildBank,
     caseStudy: {
       type: 'Game addon for a guild',
       tools: ['Lua', 'GitHub Actions'],
       aiAssisted: true,
       status: 'Version 2.1.0, still in development',
-      detailsTitle: 'What I built',
-      details: [
+      sections: [
         {
-          title: 'One window for the guild',
-          text: 'The roster, guild bank, crafting orders, raids and officer tools open from one place in the game.',
+          kind: 'camera',
+          title: 'The guild in one window',
+          steps: [
+            { title: 'One window', text: 'The roster, guild bank, crafting orders, raids and officer tools open from one place in the game.', image: guildBank, view: [1, 0, 0] },
+            {
+              title: 'Six areas, one menu',
+              areas: [
+                { name: 'Guild', detail: 'Roster, member pages and activity' },
+                { name: 'The hunt', detail: 'Kill tracking and bounties' },
+                { name: 'Marks', detail: 'Points, ranks and a guild shop' },
+                { name: 'Workshop', detail: 'Crafting orders and the guild bank' },
+                { name: 'Events', detail: 'Raids, calendar and sign-ups' },
+                { name: 'Officers', detail: 'Recruiting, promotions and problem reports' },
+              ],
+              image: guildBank,
+              view: [1.6, 0, 0.2],
+            },
+            {
+              title: 'Ask a crafter',
+              text: 'Request opens a craft order with the recipe filled in. Nothing is ordered until the member places it.',
+              image: screen('dark-horde-crafts', 'The crafts screen: filters above a list of recipes, each with its profession, skill level and a Request button.', 1744, 1090),
+              view: [1.2, 1, 0.3],
+            },
+            {
+              title: 'Report a problem',
+              text: 'Members report a problem and see everything that will be sent with it. Officers answer in the same window, and the member is told when it is fixed.',
+              image: screen('dark-horde-report', 'The problem report form: where it happened, what went wrong, how often, and a list of everything sent with the report.', 1744, 1090),
+              view: [1.6, 0.53, 0.72],
+            },
+          ],
+          note: 'Player names are hidden in these screens.',
         },
         {
-          title: 'Problem reports inside the game',
-          text: 'Members report a problem and see everything that will be sent with it. Officers answer in the same window, and the member is told when it is fixed.',
-        },
-        {
-          title: 'Safer releases',
-          text: 'Proposed changes run automated tests. Each release has a changelog, and members see what changed after they update.',
+          kind: 'line',
+          title: 'How a change reaches the guild',
+          steps: [
+            { title: 'Propose', text: 'A change is proposed for review.' },
+            { title: 'Test', text: 'Automated tests run on it.' },
+            { title: 'Package', text: 'The download is built and checked the same way every time.' },
+            { title: 'Release', text: 'Each version has a changelog. Members see what changed after they update.' },
+          ],
         },
       ],
-      gallery: [
-        { ...screen('dark-horde-crafts', 'The crafts screen: filters above a list of recipes, each with its profession, skill level and a Request button.'), caption: 'Recipes and craft requests' },
-        { ...screen('dark-horde-report', 'The problem report form: where it happened, what went wrong, how often, and a list of everything sent with the report.'), caption: 'Problem report' },
-      ],
-      note: 'Player names are hidden in these screens.',
     },
   },
   {
@@ -254,34 +327,47 @@ export const projects: readonly Project[] = [
     description:
       'A personal portfolio redesign exploring the intersection of frontend architecture, cinematic interaction design, reusable design systems, and accessibility.',
     part: ['Creative direction and content', 'Design system for two themes', 'Browser and accessibility testing'],
-    image: screen('portfolio-2', 'The Portfolio 2.0 homepage in its dark theme: a large headline, "Driven by curiosity", with wide copper ribbons sweeping behind it.'),
+    image: homeDark,
     caseStudy: {
       type: 'Personal website, solo project',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Playwright'],
       aiAssisted: true,
       status: 'In development',
-      detailsTitle: 'Key decisions',
-      details: [
+      phone: screen('portfolio-2-phone', 'The same homepage on a phone.', 1170, 2532),
+      sections: [
         {
-          title: 'Direction',
-          text: 'I compared several working prototypes, chose one, then pushed it toward deeper black and more metallic copper.',
+          kind: 'deck',
+          title: 'How the design got here',
+          text: 'I compared several working prototypes, chose one, then kept refining it.',
+          cards: [
+            { title: 'Cinematic editorial', text: 'Large lettering and trails of light', image: screen('portfolio-2-design-a', 'First direction: a large condensed headline with thin trails of copper light.', 2560, 1600) },
+            { title: 'Architectural engineering', text: 'A visible grid and a contour drawing', image: screen('portfolio-2-design-b', 'Second direction: a fine grid, with a framed copper contour drawing beside the headline.', 2560, 1600) },
+            { title: 'Sculptural minimalism', text: 'One copper shape and quiet type', image: screen('portfolio-2-design-c', 'Third direction: one polished copper ring beside a small headline.', 2560, 1600) },
+            {
+              title: 'Editorial engineering',
+              text: 'The first direction with parts of the second, in deeper black and more metallic copper',
+              mark: 'Chosen',
+              image: screen('portfolio-2-design-d', 'Chosen direction: the large headline on deeper black, with brighter trails of copper.', 2560, 1600),
+            },
+            { title: 'Today', text: 'New wording, and copper that fills the screen', image: { ...homeDark, alt: 'The homepage today: "Driven by curiosity. Built with precision." with wide copper ribbons.' } },
+          ],
         },
         {
-          title: 'Text before effects',
-          text: 'The headline shows first and the copper ribbons start after it. Motion can be paused, and it stays still for visitors who ask for reduced motion.',
-        },
-        {
+          kind: 'compare',
           title: 'Two themes, one system',
           text: 'Dark and light share the same components. A script checks that text and control colors have enough contrast in both.',
+          sliderLabel: 'Show more of the dark or the light theme',
+          ends: ['Dark', 'Light'],
+          pairs: [{ images: [{ ...homeDark, alt: 'The homepage in its dark theme.' }, screen('portfolio-2-light', 'The same homepage in its light theme.', 2880, 1800)] }],
         },
         {
-          title: 'Tested in three browsers',
-          text: 'Automated tests run in Chromium, Firefox and WebKit, including keyboard and accessibility checks.',
+          kind: 'points',
+          title: 'Built to be used',
+          items: [
+            { title: 'Text before effects', text: 'The headline shows first and the copper ribbons start after it. Motion can be paused, and it stays still for visitors who ask for reduced motion.' },
+            { title: 'Tested in three browsers', text: 'Automated tests run in Chromium, Firefox and WebKit, including keyboard and accessibility checks.' },
+          ],
         },
-      ],
-      gallery: [
-        { ...screen('portfolio-2-light', 'The same homepage in its light theme: dark lettering on warm paper, with deeper copper.'), caption: 'Light theme' },
-        { ...screen('portfolio-2-capabilities', 'The capabilities section: four skill areas beside a diagram of a web application.'), caption: 'Capabilities diagram' },
       ],
       links: [{ label: 'View the code', href: 'https://github.com/RBicknell0523/bicknell-portfolio' }],
     },

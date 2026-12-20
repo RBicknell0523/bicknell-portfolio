@@ -1,6 +1,6 @@
 # Mockups: the other four case studies
 
-Made 2026-12-19. **Waiting for Robert's choice.** Nothing in the site changed.
+Made 2026-12-19. **Approved and built the same day**, with sharper pictures (`../../phase-04.md`). The files that made these pages were removed.
 Open `era-lms.html`; the buttons at the bottom left switch between the four.
 
 | Project | Its own section | What the visitor does |
@@ -27,8 +27,3 @@ All are real screens, with nothing redrawn. Every form and API request was block
 - Legacy Leaders 7: the heading. The fixes are the current sentence, as a list.
 - Dark Horde: the headings, "Ask a crafter" (from the changelog), and the four release steps (from the project's GitHub workflows).
 - Portfolio 2.0: the headings, and one line for each design direction.
-
-## If approved
-
-- Move `shots/` into `public/images/projects` and the content into `projects.ts`, then remove the build files.
-- Retake the Portfolio 2.0 pictures after the last visual change, and the Dark Horde ones in the current version.
