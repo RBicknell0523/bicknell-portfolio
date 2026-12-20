@@ -12,6 +12,16 @@ import { Shot } from './Shot';
 
 const textLink = cn('inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4 hover:text-primary', colorTransition);
 
+/** What kind of project it is, then what it does. */
+function Summary({ project }: { project: Project }) {
+  return (
+    <div className="max-w-[62ch]">
+      <p className="font-medium">{project.caseStudy.type}</p>
+      <p className="mt-1 text-muted-foreground">{project.description}</p>
+    </div>
+  );
+}
+
 function MyPart({ project }: { project: Project }) {
   return (
     <div>
@@ -94,7 +104,8 @@ function SceneRibbon({ ribbon, flip }: { ribbon: number; flip: boolean }) {
 
 /** One large project: a title, a screen that runs off the window, a second screen in front, and the hero's copper behind. */
 function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCENES)[number] }) {
-  const { image, front } = project;
+  const { front } = project;
+  const image = project.homeImage ?? project.image;
   const { flip } = scene;
   return (
     <article id={project.id} aria-labelledby={`${project.id}-h`} data-scene className="relative isolate pt-16 lg:pt-[clamp(5rem,8vw,8rem)]">
@@ -132,10 +143,10 @@ function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCE
       <div
         className={cn(
           'page-edges mt-8 grid gap-4 md:grid-cols-2 md:gap-6 lg:mt-12 lg:gap-8',
-          flip ? 'lg:ml-(--scene-inset) lg:grid-cols-[7fr_10fr_6fr]' : 'lg:grid-cols-[5fr_4fr_3fr]',
+          flip ? 'lg:ml-(--scene-inset) lg:grid-cols-[1fr_auto_auto]' : 'lg:grid-cols-[5fr_4fr_3fr]',
         )}
       >
-        <p className="max-w-[62ch] text-muted-foreground">{project.description}</p>
+        <Summary project={project} />
         <MyPart project={project} />
         <Actions project={project} featured />
       </div>
@@ -152,14 +163,16 @@ function ProjectCard({ project, className }: { project: Project; className?: str
         <h3 id={`${project.id}-h`} className="font-display text-tile font-extrabold uppercase">
           {project.title}
         </h3>
-        <p className="mt-3 mb-5 max-w-[62ch] text-muted-foreground">{project.description}</p>
+        <div className="mt-3 mb-5">
+          <Summary project={project} />
+        </div>
         <MyPart project={project} />
         <div className="mt-5">
           <Actions project={project} />
         </div>
       </div>
       <div className="order-1 overflow-hidden rounded-md border border-border elevate">
-        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 90rem) calc(41rem + (100vw - 90rem) * 0.22), (min-width: 48rem) 46vw, 100vw" className="h-auto w-full" />
+        <Shot image={image} sizes="(min-width: 90rem) calc(41rem + (100vw - 90rem) * 0.22), (min-width: 48rem) 46vw, 100vw" className="h-auto w-full" />
       </div>
     </article>
   );
@@ -168,7 +181,7 @@ function ProjectCard({ project, className }: { project: Project; className?: str
 /** Selected work: three full-width scenes, two smaller projects, and earlier projects as an index table. */
 export function SelectedWork({ id, lines }: { id: string; lines: string[] }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="relative py-section">
+    <section id={id} aria-labelledby={`${id}-h`} className="relative pt-section pb-10 lg:pb-12">
       <Container>
         <SectionHead id={`${id}-h`} lines={lines} intro={work.intro} />
       </Container>
@@ -177,7 +190,7 @@ export function SelectedWork({ id, lines }: { id: string; lines: string[] }) {
       ))}
 
       <Container>
-        <div className="mt-24 grid gap-x-6 gap-y-16 md:grid-cols-2 lg:mt-44">
+        <div className="mt-24 grid gap-x-6 gap-y-16 md:grid-cols-2 lg:mt-28">
           {cardProjects.map((project, i) => (
             <ProjectCard key={project.id} project={project} className={i % 2 ? 'lg:mt-36' : undefined} />
           ))}

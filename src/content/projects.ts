@@ -44,6 +44,8 @@ export type Project = {
   link?: ProjectLink;
   /** A real screenshot. */
   image: ProjectImage;
+  /** Large projects only: shown on the homepage instead of image. */
+  homeImage?: ProjectImage;
   /** Large projects only: a second real screen, shown in front of the first. */
   front?: ProjectImage;
   caseStudy: {
@@ -71,10 +73,10 @@ export const work = {
   // Approved.
   intro:
     'A selection of client, team, and independent projects that reflect my technical skills and approach to solving problems. Each was built with a defined purpose.',
-  partTitle: 'My part',
+  partTitle: 'My contributions',
   archiveTitle: 'Earlier projects',
   /** Said once for the whole section. Each case study then lists aiLabel under "Built with". */
-  aiNote: 'I use AI-assisted development on these projects. Each case study shows my part in the work.',
+  aiNote: 'I use AI-assisted development on these projects. Each case study shows my contributions.',
   aiLabel: 'AI-assisted development',
 } as const;
 
@@ -95,6 +97,7 @@ export const projects: readonly Project[] = [
     part: ['Design and full build', 'Booking cart with date and time picker', 'Deposit checkout with Square'],
     link: { label: 'Visit the site', href: 'https://www.liquidmirrorautospa.com' },
     image: screen('liquid-mirror', 'Liquid Mirror Auto Spa homepage: the headline "Mirror finish. Every time." on black, above a chrome and blue wave.', 2400, 1500),
+    homeImage: screen('liquid-mirror-services', 'The Liquid Mirror services page: three exterior packages with prices from $60, $90 and $150, and a View Details button on each.', 2880, 1800),
     front: screen('liquid-mirror-booking-panel', 'The booking cart: vehicle size, one chosen service, the total, and a button to choose a date and time.', 424, 1000),
     caseStudy: {
       type: 'Business website, solo project',

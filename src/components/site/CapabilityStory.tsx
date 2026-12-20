@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { capabilities } from '@/content/capabilities';
 import { followStory, type Story } from '@/lib/capability-story';
 import { useMotionPaused } from '@/lib/motion';
+import { CaseStudyLink } from './CaseStudyLink';
 
 const { areas, story: labels } = capabilities;
 
@@ -57,6 +58,13 @@ export function CapabilityStory() {
                   <li key={tool}>{tool}</li>
                 ))}
               </ul>
+              {/* Tabbing to a link in a step that isn't showing brings that step up. */}
+              <div data-seen-in onFocus={() => i !== step && go(i)}>
+                <p className="text-muted-foreground">{labels.seenIn}</p>
+                {area.projects.map((project) => (
+                  <CaseStudyLink key={project} project={project} />
+                ))}
+              </div>
             </div>
           ))}
         </div>

@@ -32,7 +32,7 @@ The full matrix ran before the AI credit line was added. The homepage specs pass
 
 | Item | Revisit when |
 |---|---|
-| Dark Horde has no screenshot, so its feature list is shown | Robert sends one with other players' names hidden |
+| ~~Dark Horde has no screenshot~~ | Done: 2026-12-18 |
 | Legacy Leaders 7 may be renamed Legacy Leaders 007 | The rename goes live: update the name, image and alt text |
 | "Version 2.1.0" and the "in development" statuses go out of date | Before release |
 | "View the code" for Portfolio 2.0 opens the current site's code until the redesign is merged | Release |

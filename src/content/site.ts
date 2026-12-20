@@ -23,6 +23,7 @@ export const navigation = [
   { label: 'Work', href: '#projects' },
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
   { label: 'Résumé', href: RESUME_URL },
 ] as const;

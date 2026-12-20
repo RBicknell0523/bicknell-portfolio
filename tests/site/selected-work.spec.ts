@@ -20,6 +20,7 @@ test.describe('selected work', () => {
     for (const project of projects) {
       const article = section.getByRole('article', { name: project.title });
       await expect(article.getByText(project.description)).toBeVisible();
+      await expect(article.getByText(project.caseStudy.type, { exact: true })).toBeVisible();
       for (const item of project.part) await expect(article.getByText(item, { exact: true }), `${project.title}: ${item}`).toBeVisible();
       await expect(article.getByRole('link', { name: new RegExp(`^Read the case study\\s?: ${project.title}$`) })).toHaveAttribute('href', caseStudyPath(project.id));
       await expect(article.getByRole('link')).toHaveCount(project.link ? 2 : 1);
@@ -55,7 +56,7 @@ test.describe('selected work', () => {
 
   test('images are real files that load, with a description, and wait until needed (M3)', async ({ page }) => {
     await page.goto(PREVIEW);
-    for (const image of projects.flatMap((p) => (p.front ? [p.image, p.front] : [p.image]))) {
+    for (const image of projects.flatMap((p) => [p.homeImage ?? p.image, ...(p.front ? [p.front] : [])])) {
       expect(existsSync(path.join(process.cwd(), 'public', image.src)), image.src).toBe(true);
       const img = page.getByRole('img', { name: image.alt, exact: true });
       await expect(img).toHaveAttribute('loading', 'lazy');

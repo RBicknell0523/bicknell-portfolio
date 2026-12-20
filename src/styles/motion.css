@@ -79,3 +79,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Theme change: one cross-fade of the whole page (lib/theme.ts). Clicks still reach the page during it. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-theme); animation-timing-function: var(--ease-state); }

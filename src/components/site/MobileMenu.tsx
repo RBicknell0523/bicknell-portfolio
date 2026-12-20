@@ -65,7 +65,7 @@ export function MobileMenu({ home, className }: { home?: string; className?: str
                 onClick={() => {
                   if (ref.current) ref.current.open = false;
                 }}
-                className={cn('flex min-h-12 items-center text-xl font-medium hover:text-primary', colorTransition)}
+                className={cn('flex min-h-12 items-center text-xl font-medium hover:text-primary aria-[current]:text-primary', colorTransition)}
               >
                 {label}
               </a>

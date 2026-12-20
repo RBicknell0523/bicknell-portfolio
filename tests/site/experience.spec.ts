@@ -9,7 +9,7 @@ test.describe('experience', () => {
     await page.goto(PREVIEW);
     for (const role of roles) {
       const article = page.locator('#experience').getByRole('article', { name: role.organization });
-      for (const text of [role.title, role.dates, role.description, ...(role.program ? [role.program] : []), ...role.focus]) {
+      for (const text of [role.title, role.dates, ...(role.description ? [role.description] : []), ...(role.program ? [role.program] : []), ...(role.focus ?? []), ...(role.duties ?? []).flatMap((d) => [d.name, d.text])]) {
         await expect(article.getByText(text, { exact: true }), text).toBeVisible();
       }
       for (const { value, label } of role.figures) {
@@ -34,7 +34,7 @@ test.describe('experience', () => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto(PREVIEW);
     for (const role of roles) {
-      const cells = await page.locator(`#${role.id} dl > div`).evaluateAll((els) =>
+      const cells = await page.locator(`#${role.id} dl:not([data-duties]) > div`).evaluateAll((els) =>
         els.map((el) => ({ top: el.getBoundingClientRect().top, fits: [...el.children].every((c) => c.scrollWidth <= c.clientWidth) })),
       );
       expect(cells).toHaveLength(2);

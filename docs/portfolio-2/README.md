@@ -5,6 +5,20 @@
 **Source of truth:** [`../redesign-handoff/creative-direction-specification.md`](../redesign-handoff/creative-direction-specification.md) and [`../redesign-handoff/README.md`](../redesign-handoff/README.md)
 **Date:** 2026-12-17
 
+## Roadmap
+
+| Phase | Status, 2026-12-19 |
+|---|---|
+| 01 Creative direction | Done: Concept D |
+| 02 Design system | Done |
+| 03 Homepage | Built. Third refinement waiting for review: [refinement-3.md](refinement-3.md) |
+| 04 Case studies | Built, all five: [phase-04.md](phase-04.md). New wording waiting for Robert |
+| 05 Motion | Next: moving from a project into its case study |
+| 06 Phones, speed, security, full testing | Not started |
+| Release | Needs Robert's approval |
+
+Everything postponed is in one list: [deferred.md](deferred.md). Each item is finished or accepted by Robert before release.
+
 ## How to view the prototypes
 
 The prototypes load shared CSS/JS files, so open them through a local server rather than by double-clicking:

@@ -7,6 +7,7 @@
 [data-area] h3 { margin-bottom: .9rem; font-size: clamp(2.4rem, 11vw, 3.25rem); line-height: 1; }
 [data-area] p { max-width: 32rem; }
 [data-area] ul { margin-top: 1rem; }
+[data-seen-in] { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-top: .5rem; }
 
 /* The plain list: no JavaScript, a failed hydration, or a screen too short for the stage. */
 [data-story-picture], [data-story-steps] { display: none; }
@@ -50,6 +51,17 @@
 
     [data-story-picture] { position: relative; display: block; min-height: 0; container-type: size; perspective: 70rem; }
   }
+  /* Small phones: the links share the room with the picture. */
+  @media (width < 48rem) and (height < 42rem) {
+    html:not(.motion-recovered) {
+      [data-area] h3 { margin-bottom: .5rem; font-size: 1.85rem; }
+      [data-area] p { font-size: .9375rem; line-height: 1.4; }
+      [data-checks] { font-size: .875rem; }
+      [data-area] ul { margin-top: .5rem; font-size: .9375rem; }
+      [data-seen-in] { margin-top: 0; font-size: .9375rem; }
+      [data-seen-in] p { display: none; }
+    }
+  }
   @media (width >= 64rem) {
     html:not(.motion-recovered) {
       [data-story-stage] { grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; padding-block: 6rem 3rem; }
@@ -57,6 +69,10 @@
       [data-area] h3 { margin-bottom: 1.5rem; font-size: min(6.4vw, 12svh, 6rem); }
       [data-area] p { max-width: 27rem; font-size: 1.125rem; }
       [data-area] ul { margin-top: 1.5rem; font-size: 1.0625rem; }
+      [data-seen-in] { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--border); }
+      [data-area] [data-seen-in] p { font-size: inherit; }
+      /* The stage keeps room at its top for the header. The heading above uses that room until then. */
+      [data-story] { margin-top: -6rem; }
     }
   }
 }

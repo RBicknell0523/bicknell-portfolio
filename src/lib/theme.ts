@@ -40,7 +40,16 @@ export function syncThemeColor() {
 
 export function setThemePref(pref: ThemePref) {
   writeStorage('localStorage', THEME_KEY, pref);
-  apply(pref);
+  const root = document.documentElement;
+  // Set now, so fast repeated clicks read the new choice while the page is still fading.
+  root.dataset.themePref = pref;
+  const still = root.classList.contains('motion-paused') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !still) {
+    // The whole page fades as one picture: text, surfaces and copper together (motion.css).
+    const { ready } = document.startViewTransition(() => apply(readPref()));
+    // A second click or a hidden tab skips the fade. The theme still changes.
+    ready.catch(() => {});
+  } else apply(pref);
   notify();
 }
 

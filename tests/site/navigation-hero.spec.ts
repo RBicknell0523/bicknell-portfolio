@@ -131,6 +131,33 @@ test.describe('navigation', () => {
     expect(sections.map((s) => `#${s.id}`)).toEqual(expect.arrayContaining(['#projects', '#about', '#contact']));
   });
 
+  test('the section being read is marked, and only where there is a link for it', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    const marked = page.locator('header nav').first().locator('[aria-current]');
+    await expect(marked).toHaveCount(0);
+    for (const { id } of [...sections, ...[...sections].reverse()]) {
+      await page.evaluate((id) => document.getElementById(id)!.scrollIntoView({ behavior: 'instant' }), id);
+      const link = navigation.find((n) => n.href === `#${id}`);
+      await expect(marked, id).toHaveText(link ? [link.label] : []);
+    }
+  });
+
+  test('fast theme changes end on the last choice', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(PREVIEW, { waitUntil: 'networkidle' });
+    const toggle = page.getByRole('button', { name: /^Theme/ });
+    for (const pref of ['Light', 'Dark', 'System', 'Light']) {
+      await toggle.click();
+      await expect(toggle).toHaveText(pref);
+    }
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect(errors).toEqual([]);
+  });
+
   test('phone menu: keyboard open, Escape closes and returns focus (H3)', async ({ page }) => {
     await page.setViewportSize(PHONE);
     await page.goto(PREVIEW, { waitUntil: 'networkidle' });
@@ -267,6 +294,8 @@ test.describe('ribbons and motion', () => {
     await expect.poll(() => frames(page)).toBeGreaterThan(start + 2);
 
     const pause = page.getByRole('button', { name: 'Pause motion' });
+    // At once: a press during the page's smooth scroll can start on the button and end beside it.
+    await pause.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await pause.click();
     await expect(pause).toHaveAttribute('aria-pressed', 'true');
     const frozen = await frames(page);

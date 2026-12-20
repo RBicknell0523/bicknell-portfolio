@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { BrandMark } from './BrandMark';
 import { HeaderScrollState } from './HeaderScrollState';
 import { MobileMenu } from './MobileMenu';
+import { SectionMarker } from './SectionMarker';
 
 /** First keyboard stop on the page (Phase 03 S3). */
 export function SkipLink() {
@@ -26,6 +27,7 @@ export function SiteHeader({ home }: { home?: string }) {
     <>
       <StickyHeaderOffset />
       <HeaderScrollState />
+      {home ? null : <SectionMarker />}
       <header
         data-sticky-header
         data-at-top=""
@@ -41,6 +43,7 @@ export function SiteHeader({ home }: { home?: string }) {
             <a
               href={fromPage('#top', home)}
               data-enter
+              data-brand
               className={cn('inline-flex min-h-11 items-center gap-3 font-semibold hover:text-primary', colorTransition)}
             >
               <BrandMark className="size-9 shrink-0" />
@@ -53,6 +56,7 @@ export function SiteHeader({ home }: { home?: string }) {
                     <li key={href}>
                       <a
                         href={fromPage(href, home)}
+                        data-nav-link
                         className={cn(
                           'inline-flex min-h-11 items-center px-3 text-[.9375rem] font-medium hover:text-primary',
                           colorTransition,

@@ -1,0 +1,80 @@
+# Everything left to do before release
+
+**Collected:** 2026-12-19, from every phase note. This is the list to keep up to date. The older notes keep their own tables as a record.
+
+## Robert decides or supplies
+
+| Item | Needed |
+|---|---|
+| Résumé file | A new file. The current one says seven years of service and has no teaching figures, and the page links to it |
+| New wording | A check of the case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
+| Refinement 3 | The Experience layout, "My contributions", and the Liquid Mirror picture |
+| Desktop hero | Approval |
+| Apprenticeship | Whether the paperwork says "Registered Apprenticeship" |
+| Experience | Whether the missing "Contractor" and the certificate titles are right |
+| Phone number | It is on the live site and left out here |
+| Portrait | A larger original, if there is one |
+| Dark Horde screenshots (optional) | New ones whose title bar says 2.1.0. The current ones show 2.1.0 but are labelled 2.0.1 |
+
+## Needs Robert's approval when the time comes
+
+| Item | Why |
+|---|---|
+| Push, merge and deploy | Each one, every time |
+| Vercel Firewall rule for the contact form | Second layer against spam, and a limit on message size |
+| One real test message | The form has only been tested without sending |
+| Vercel preview protection | Only if the hidden page is ever switched on there |
+
+## Check again right before release
+
+| Item | Why |
+|---|---|
+| Teaching figures | They keep growing |
+| LMS status | Two pull requests were still in review |
+| Dark Horde version, and every "in development" status | They go out of date |
+| Liquid Mirror prices, deposit and opening hours | They appear in the pictures |
+| Legacy Leaders 7 name | It may become Legacy Leaders 007 |
+| Portfolio 2.0 pictures | Retaken 2026-12-19. Needed again after any visual change |
+
+## Pictures
+
+| Item | When |
+|---|---|
+| LMS staff review and class screens are less sharp than the rest | When the staff branch runs locally |
+| `public/images/ribbons/` | If the hero's copper changes |
+
+## Phase 05: motion
+
+| Item | Note |
+|---|---|
+| Moving from a project into its case study | The title and picture carry over. The page opens normally where this isn't supported |
+
+## Phase 06: phones and speed
+
+| Item | Note |
+|---|---|
+| Speed score | Target 90. Last measured 73 to 75 |
+| Phone spacing and layout polish | Deferred by Robert |
+| A real phone: finger scrolling and frame rate | Only a simulated phone so far |
+| Real Safari and screen readers | Not checked yet |
+| Final image compression and bundle size | With the speed work |
+
+## Phase 06: code and security
+
+| Item | Note |
+|---|---|
+| Content security policy | No header yet. Needs a nonce strategy |
+| Dependency warnings | `npm audit fix`, not forced |
+| Unused template code | `integrations.config.tsx`, and `ui/form.tsx` with `react-hook-form` |
+| Edge runtime warning | The link preview picture's route |
+| `experimental.inlineCss` | Recheck at every Next.js upgrade |
+
+## Release steps
+
+| Item | Note |
+|---|---|
+| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-19 ([refinement-3.md](refinement-3.md)). Again after the last change |
+| Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
+| Browser tab icon | `src/app/icon.png` is still the old design, because the live site uses it |
+| Link preview picture | Add PostgreSQL in `src/app/(site)/opengraph-image.tsx` |
+| Remove the `(preview)` group and its flag | Once the new page is live |

@@ -8,6 +8,6 @@
 | ERA Solutions learning management system | Large | Nothing. Robert confirmed that ERA Solutions agreed to its screens being public, 2026-12-18 |
 | Legacy Leaders 7 | Large | Nothing |
 | Dark Horde | Card | Nothing. Robert confirmed that version 2.1.0 is published, 2026-12-18 |
-| Portfolio 2.0 | Card | New pictures after the last visual change |
+| Portfolio 2.0 | Card | Pictures retaken 2026-12-19. Needed again after any later visual change |
 
 Decided: the About heading stays "Discipline, carried forward."

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { philosophy } from '../../src/content/philosophy';
+import { caseStudyPath } from '../../src/content/site';
 import { PREVIEW, revealAll } from '../helpers';
 
 /* Phase 03E: development philosophy. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
@@ -15,6 +16,7 @@ test.describe('development philosophy', () => {
       await expect(items.nth(i).getByRole('heading', { level: 3, name: step.name, exact: true })).toBeVisible();
       await expect(items.nth(i).getByText(step.description)).toBeVisible();
       await expect(items.nth(i).getByText(step.example)).toBeVisible();
+      await expect(items.nth(i).getByRole('link')).toHaveAttribute('href', caseStudyPath(step.project));
     }
   });
 

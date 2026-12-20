@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { capabilities } from '../../src/content/capabilities';
+import { caseStudyPath } from '../../src/content/site';
 import { PREVIEW } from '../helpers';
 
 /* The Capabilities scroll story. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
@@ -87,6 +88,19 @@ test.describe('capabilities', () => {
     });
   }
 
+  test('tabbing to a project link brings up its step', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await open(page);
+    await toStart(page);
+    for (const step of [2, 0]) {
+      const link = parts(page).text.nth(step).getByRole('link').first();
+      await expect(link).toHaveAttribute('href', caseStudyPath(areas[step].projects[0]));
+      await link.focus();
+      await expectStep(page, step);
+      await expect(link).toBeFocused();
+    }
+  });
+
   test('a press still arrives when its scroll is interrupted', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await open(page);
@@ -101,6 +115,7 @@ test.describe('capabilities', () => {
   });
 
   test('every step fits on the screen and nothing overlaps', async ({ page }) => {
+    test.slow(); // Ten window sizes, four steps each.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const viewport of [{ width: 2560, height: 1300 }, { width: 1920, height: 950 }, DESKTOP, { width: 1280, height: 640 }, { width: 1024, height: 768 }, { width: 820, height: 1100 }, PHONE, { width: 360, height: 640 }, { width: 320, height: 568 }]) {
       await page.setViewportSize(viewport);

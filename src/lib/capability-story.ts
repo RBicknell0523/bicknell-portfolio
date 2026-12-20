@@ -105,6 +105,7 @@ export function followStory({ track, stage, steps, still, onStep, onSent }: Opti
   /** The step a press is on its way to. A slow computer can pause that scroll for long enough to look finished. */
   let heading: number | null = null;
   const go = (next: number) => {
+    if (!active()) return;
     heading = still ? null : next;
     window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + next * stepSize(), behavior: still ? 'instant' : 'smooth' });
   };
