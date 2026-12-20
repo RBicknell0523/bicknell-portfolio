@@ -18,16 +18,16 @@ mat2 spin(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 // One strip of sheet metal. depth: 0 far, 1 near. Near strips move more with the pointer and throw shade on
 // the ones behind. The strips bend towards the pointer, and a quick movement (wake) tugs them and sends a ripple along. The strip turns along its length, so its width, its lit side and its reflections change together.
 void strip(inout vec3 col,inout float a,vec2 p,float depth,float mid,float amp,float freq,float phase,float size,float twist){
-  p-=look*(.018+.092*depth);
+  p-=look*(.015+.075*depth);
   float s1=p.x*freq+phase+t*.11, s2=p.x*freq*1.9-t*.07+phase*2.3;
   float y=mid+amp*sin(s1)+amp*.22*sin(s2);
   float slope=amp*freq*cos(s1)+amp*.42*freq*cos(s2);
   float dx=p.x-near.x, reach=exp(-dx*dx*7.), loose=.35+.65*depth;
-  float pull=clamp(near.y-y,-.35,.35)*(.22*depth+.17*on*loose)+wake.y*.34*loose;
-  float ripple=min(length(wake),.4)*.085*loose*exp(-dx*dx*2.5);
+  float pull=clamp(near.y-y,-.35,.35)*(.22*depth+.11*on*loose)+wake.y*.2*loose;
+  float ripple=min(length(wake),.4)*.045*loose*exp(-dx*dx*2.5);
   y+=reach*pull+ripple*sin(dx*13.-t*5.);
   slope+=-14.*dx*reach*pull+ripple*13.*cos(dx*13.-t*5.);
-  float turn=p.x*twist+phase*1.7+t*.09+look.x*.4*depth+reach*(wake.x*1.5+on*look.y*.5)*loose;
+  float turn=p.x*twist+phase*1.7+t*.09+look.x*.35*depth+reach*(wake.x*.9+on*look.y*.33)*loose;
   // Where the strip is seen edge-on, its two sides meet softly. A hard switch left a jagged notch there.
   float c=cos(turn), side=sin(1.5708*clamp(c*2.2,-1.,1.)), back=.5-.5*side;
   float w=size*(.02+.98*sqrt(c*c+.004));
@@ -55,7 +55,7 @@ void strip(inout vec3 col,inout float a,vec2 p,float depth,float mid,float amp,f
   metal=mix(metal,v>0.?mix(acc,hi,.55+.45*fill):lo*.4,rim*.75);
   metal*=mix(mix(.5,1.08,depth),1.,day);
   // The metal catches light where the pointer is.
-  metal=mix(metal*(1.+glow*.4),hi,glow*(.06+.34*lampA+.14*fill));
+  metal=mix(metal*(1.+glow*.27),hi,glow*(.04+.22*lampA+.09*fill));
   col=mix(col,metal,cover); a=mix(a,1.,cover);
 }
 void main(){
@@ -104,8 +104,8 @@ const KEEPS_UP_MS = 21;
 const TOO_SLOW_MS = 30;
 
 /** Seconds the sheets take to follow the pointer. The light is quicker, and the gap between the two is the tug. */
-const SHEET_DELAY = 0.26;
-const LIGHT_DELAY = 0.07;
+const SHEET_DELAY = 0.36;
+const LIGHT_DELAY = 0.12;
 
 type Options = {
   paused: boolean;

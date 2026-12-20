@@ -35,6 +35,8 @@
 | Fast movement | Tugs the metal and sends a ripple along it |
 | Pointer leaves | Settles back |
 
+Made about a third calmer at Robert's request, the same day: smaller bends, a softer light, a gentler ripple, and a slower follow.
+
 Paused and reduced motion still show one still picture.
 
 ## Checks
@@ -43,6 +45,7 @@ Paused and reduced motion still show one still picture.
 |---|---|
 | Complete run, Chromium, Firefox and WebKit | 872 passed, 28 skipped, 0 failed |
 | After that, one change: detail comes back after a busy spell. Hero and Projects tests again, three browsers | 187 passed, 20 skipped, 0 failed |
+| After the calmer mouse effect: the animation and contrast tests in Chromium | 15 passed |
 | Text contrast over the copper, mouse in different places, both themes, three sizes | Passes |
 | Built without the preview flag, before that last change | Preview pages return 404, the live homepage works |
 
