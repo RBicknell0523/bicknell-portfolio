@@ -58,7 +58,7 @@ test.describe('case studies', () => {
       await expect(page).toHaveTitle(`${project.title} | Robert Bicknell`);
       await expect(main.getByRole('heading', { level: 1, name: project.title })).toBeVisible();
       await expect(main.getByText(project.description)).toBeVisible();
-      for (const text of [caseStudy.purpose, ...caseStudy.contributions, caseStudy.type, caseStudy.role, caseStudy.status, ...caseStudy.tools]) await expect(main.getByText(text, { exact: true }).first(), text).toBeVisible();
+      for (const text of [caseStudy.purpose, ...(caseStudy.credit ? [caseStudy.credit] : []), ...caseStudy.contributions, caseStudy.type, caseStudy.role, caseStudy.status, ...caseStudy.tools]) await expect(main.getByText(text, { exact: true }).first(), text).toBeVisible();
       await expect(main.getByRole('listitem').filter({ hasText: work.aiLabel })).toHaveCount(caseStudy.aiAssisted ? 1 : 0);
       await expect(main.getByRole('term').filter({ hasText: /^Process$/ }), 'AI is listed under Built with, not as a process').toHaveCount(0);
       const others = main.getByRole('navigation', { name: work.moreTitle }).getByRole('link');

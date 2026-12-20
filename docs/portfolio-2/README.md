@@ -12,7 +12,7 @@
 | 01 Creative direction | Done: Concept D |
 | 02 Design system | Done |
 | 03 Homepage | Desktop design approved and locked: [refinement-3.md](refinement-3.md) |
-| 04 Case studies | Content refined, waiting for an independent review: [phase-04.md](phase-04.md) |
+| 04 Case studies | Design approved. Wording waiting for Robert's confirmation: [refinement-4.md](refinement-4.md) |
 | 05 Motion and transitions | Not started: moving from a project into its case study |
 | 06 Phones and tablets | Deferred |
 | 07 Production readiness: speed, security, full testing, release | Deferred. Release needs Robert's approval |

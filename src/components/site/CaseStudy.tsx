@@ -69,6 +69,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <div>
             <h2 className="font-display text-project font-extrabold uppercase">{work.purposeTitle}</h2>
             <p className="mt-5 max-w-[34rem] text-lead text-pretty">{caseStudy.purpose}</p>
+            {caseStudy.credit ? <p className="mt-4 max-w-[34rem] text-pretty text-muted-foreground lg:text-lg">{caseStudy.credit}</p> : null}
           </div>
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <h2 className="font-display text-project font-extrabold uppercase">{work.partTitle}</h2>

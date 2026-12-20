@@ -39,6 +39,9 @@ next-env.d.ts
 # Personal Claude Code settings (machine-specific permissions); shared settings go in .claude/settings.json
 .claude/settings.local.json
 
+# Links into private repositories. This repository is public, so they stay on this computer
+/docs/private/
+
 # Playwright CLI session logs
 .playwright-cli/
 

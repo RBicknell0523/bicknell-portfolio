@@ -3,6 +3,7 @@
 **Date:** 2026-12-19. **Status:** refined, waiting for Robert and an independent review. Not approved yet.
 **Started from:** the "Phase 3 Approval & Phase 4 Refinement" brief, at commit `bf5e497`.
 **Pictures:** [`phase-04/`](phase-04/)
+**Final wording and fact check:** [refinement-4.md](refinement-4.md). It replaces the wording described and pictured here.
 
 ## Summary
 

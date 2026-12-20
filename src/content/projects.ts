@@ -57,6 +57,8 @@ export type Project = {
     role: string;
     /** Why the project exists and what it had to do. */
     purpose: string;
+    /** Team projects only: what is the team's work and what is Robert's. Shown under the purpose. */
+    credit?: string;
     /** What Robert did, in full. Each starts with a verb that says how much of it was Robert's. */
     contributions: readonly string[];
     tools: readonly string[];
@@ -114,16 +116,16 @@ export const projects: readonly Project[] = [
     caseStudy: {
       type: 'Business website, solo project',
       role: 'Designer and developer',
-      purpose: 'Detailing prices change with the size of the vehicle, and appointments have to fit the hours the business works. Customers needed to see both before they book.',
+      purpose: "Detailing prices vary with vehicle size, and appointments have to fit the business's working hours. The site shows customers both before they request a booking.",
       contributions: [
-        'Designed and built the whole site',
+        'Designed and developed the complete website',
         'Built the booking cart and the date and time picker',
-        'Connected Square for real deposits',
+        "Integrated Square's hosted checkout for booking deposits",
         'Wrote automated tests for booking and checkout',
       ],
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Square', 'Vitest'],
       aiAssisted: true,
-      status: 'Online and taking deposits',
+      status: 'Online, accepting booking deposits',
       phone: phone('home', 'The same homepage on a phone.'),
       sections: [{
         kind: 'walkthrough',
@@ -141,7 +143,7 @@ export const projects: readonly Project[] = [
           },
           {
             title: 'Choose a time',
-            text: 'The calendar only offers times the business works.',
+            text: 'The calendar only offers times within working hours.',
             switchLabel: 'Kind of day',
             screens: [
               { label: 'Weekday', note: 'Evenings: 5:00 PM and 6:00 PM', image: phone('weekday', 'The calendar with a Wednesday chosen. Two times are offered: 5:00 PM and 6:00 PM.') },
@@ -149,20 +151,20 @@ export const projects: readonly Project[] = [
             ],
           },
           {
-            title: "Pay on Square's own page",
-            text: 'The server creates a payment link for the deposit and sends the customer to Square. Card details never pass through the site, and the access key never reaches the browser.',
+            title: 'Pay the deposit through Square',
+            text: "Once the request is sent, the server creates a payment link and the customer moves to Square's hosted checkout. Card details never pass through the site. The screen here is the step just before checkout.",
             screens: [{ image: phone('confirm', 'The calendar with Saturday at 10:00 AM chosen, and the Confirm Booking button ready.') }],
           },
         ],
       },
       {
         kind: 'challenge',
-        title: 'A fixed deposit for a changing price',
-        facts: [{ label: 'Paid when booking', value: '$15' }, { label: 'Paid in person', value: 'The rest' }],
+        title: 'A fixed deposit for variable pricing',
+        facts: [{ label: 'Paid when booking', value: '$15' }, { label: 'Paid in person', value: 'Remaining balance' }],
         parts: [
-          { label: 'Problem', text: 'The final price can change with the condition of the vehicle, so the site could not charge the full amount up front.' },
-          { label: 'Decision', text: 'I chose a flat deposit. It holds the time, and the customer pays the rest at the appointment.' },
-          { label: 'Result', text: 'The booking request is sent before the payment page opens. If that page cannot open, the business still has the request.' },
+          { label: 'Problem', text: 'The final price can change with the condition of the vehicle, so the full amount could not be charged in advance.' },
+          { label: 'Decision', text: 'I implemented a fixed-deposit approach to accommodate variable service pricing. The remaining balance is paid in person.' },
+          { label: 'Result', text: 'The business receives the booking request before checkout begins. If the payment link cannot be created, the request is still recorded.' },
         ],
       },
       {
@@ -170,11 +172,11 @@ export const projects: readonly Project[] = [
         title: 'Behind the booking',
         items: [
         {
-          title: 'Inquiries in a spreadsheet',
-          text: 'The contact form adds each inquiry to a Google Sheet. Its address stays on the server.',
+          title: 'Automated inquiry records',
+          text: "Each inquiry and booking request is added to the business's Google Sheet. The connection details stay on the server.",
         },
         {
-          title: 'Tests for the parts that matter',
+          title: 'Testing critical user workflows',
           text: 'Automated tests cover the services, booking cart, calendar, contact form and checkout.',
         },
       ],
@@ -192,16 +194,17 @@ export const projects: readonly Project[] = [
     caseStudy: {
       type: 'Team project at ERA Solutions',
       role: 'Developer',
-      purpose: "ERA Academy teaches developer courses. Its students and staff use one website, built and run by ERA Solutions' own developers, for learning content, assignments, student accounts and more.",
+      purpose: "ERA Solutions' learning management system supports the delivery and administration of ERA Academy's developer courses. It brings learning materials, assignments, student accounts and staff workflows into one platform. My work extends the student experience and the tools staff use to support it.",
       contributions: [
-        'Built the student Showcase, where students share their projects',
-        'Built the staff screens for reviewing those projects',
-        'Built the screens for lesson access after a course ends',
-        'Tested my work and sent it to the team for review',
+        'Implemented the Student Showcase, where students share their projects',
+        'Developed the staff screens for reviewing those projects',
+        'Developed the screens for lesson access after a course ends',
+        "Tested and submitted changes through the team's pull request workflow",
       ],
+      credit: "I develop features within the team's existing application architecture and design system. The platform and the original Showcase design are the team's work.",
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
       aiAssisted: true,
-      status: 'In development. Student Showcase merged, the other two in review',
+      status: 'Active development: Student Showcase merged, additional features under review',
       sections: [
         {
           kind: 'sides',
@@ -244,14 +247,14 @@ export const projects: readonly Project[] = [
               image: lms('closed', 'A closed lesson on a phone: it was open until August 30, 2026, and grades are kept on the courses page.'),
             },
           ],
-          note: "Screens show sample students. The platform, its design system and the original Showcase design are the team's work.",
+          note: 'Screens show sample students.',
         },
         {
           kind: 'points',
           title: 'Working with the team',
           items: [
-            { title: 'One change at a time', text: 'Each feature is sent to the team as its own pull request, with notes on what changed and how it was tested.' },
-            { title: 'Checked before review', text: 'I check each screen on phone and desktop sizes, in light and dark, and with accessibility tests.' },
+            { title: 'Focused feature development', text: 'Each feature is submitted as its own pull request, with notes on what changed and how it was tested.' },
+            { title: 'Validation before code review', text: 'I check each screen at phone and desktop sizes, in light and dark themes, and with automated accessibility tests.' },
           ],
         },
       ],
@@ -270,16 +273,17 @@ export const projects: readonly Project[] = [
     caseStudy: {
       type: 'Client website, team of three',
       role: 'Designer and developer',
-      purpose: 'Legacy Leaders 7 asks visitors to start with a conversation. The redesign had to introduce the founders, explain what happens after someone books, and work well on a phone.',
+      purpose: 'Legacy Leaders 7 asks visitors to start with a conversation. The redesign introduces the founders, explains what happens after someone books, and adapts to phones and desktops.',
       contributions: [
         'Designed the original redesign concept',
-        'Built the story, process, footer, photo and video sections',
-        'Added the heading animations',
-        'Fixed accessibility, search engine and speed problems',
+        'Developed the story, process, footer, photo and video sections',
+        'Implemented the heading animations',
+        'Resolved accessibility, search engine and performance issues',
       ],
+      credit: 'A team of three works on this website. The contributions listed here are mine.',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       aiAssisted: true,
-      status: 'Online, still in development',
+      status: 'Online, in active development',
       phone: screen('legacy-leaders-7-phone', 'The same homepage on a phone.', 1170, 2532),
       sections: [
         {
@@ -308,20 +312,20 @@ export const projects: readonly Project[] = [
         },
         {
           kind: 'challenge',
-          title: 'A headline that knows when to stop',
-          facts: [{ label: 'Before', value: 'Never stopped' }, { label: 'After', value: 'Under 5 seconds' }],
+          title: 'Balancing motion with accessibility',
+          facts: [{ label: 'Before', value: 'Continuous loop' }, { label: 'After', value: 'Under 5 seconds' }],
           parts: [
-            { label: 'Problem', text: 'I made one word in the headline keep changing. Accessibility rules ask for a way to pause movement like that, and it had none.' },
-            { label: 'Decision', text: 'I raised it when I sent the change for review. A teammate suggested showing each word once instead of adding a pause button.' },
-            { label: 'Result', text: 'The words now play once and stop on "legacy". Visitors who ask for reduced motion see a still headline.' },
+            { label: 'Problem', text: 'My original animation changed one word in the headline continuously. This created an accessibility concern because visitors had no way to pause it.' },
+            { label: 'Decision', text: 'I raised the concern in my pull request and suggested stopping after one pass. A teammate recommended the same approach in code review and worked out the timing, which I implemented.' },
+            { label: 'Result', text: 'The revised animation finishes in under five seconds and settles on the primary message. Visitors who prefer reduced motion see a static headline.' },
           ],
         },
         {
           kind: 'points',
-          title: 'What I built',
+          title: 'Implementation highlights',
           items: [
-            { title: 'The video section', text: "The client's own YouTube Shorts sit in one simple row, above a grid of event photos." },
-            { title: 'Fixes from testing', text: 'Found by Lighthouse and code review.', list: ['Phone links', 'Search engine files', 'Security headers', 'Headings', 'Mobile speed'] },
+            { title: 'The video section', text: "The client's own YouTube Shorts appear in a single row, above a grid of event photos." },
+            { title: 'Improvements from testing', text: 'Identified through Lighthouse and code review.', list: ['Phone links', 'Search engine files', 'Security headers', 'Headings', 'Mobile speed'] },
           ],
         },
       ],
@@ -338,16 +342,16 @@ export const projects: readonly Project[] = [
     caseStudy: {
       type: 'Game addon for a guild',
       role: 'Designer and developer',
-      purpose: 'A guild is a large group of players who share a bank, plan events and reward each other. This guild wanted its own tools in one window, with the same records on every member\'s computer.',
+      purpose: 'A guild is a large group of players who share a bank, plan events and reward each other. Dark Horde brings those tasks into one window inside the game and shares the records between members.',
       contributions: [
-        'Designed the window and its screens',
-        'Set the rules for bounties, the guild shop and shared records',
-        'Built the guild, bank, crafting, event and officer tools',
-        'Set up the automated tests and the release process',
+        'Designed the interface and its screens',
+        'Defined the rules for bounties, the guild shop and shared records',
+        'Developed the guild, bank, crafting, event and officer tools',
+        'Established the automated tests and release process',
       ],
       tools: ['Lua', 'GitHub Actions'],
       aiAssisted: true,
-      status: 'Version 2.1.0, still in development',
+      status: 'Version 2.1.0, in active development',
       sections: [
         {
           kind: 'camera',
@@ -384,33 +388,33 @@ export const projects: readonly Project[] = [
         },
         {
           kind: 'challenge',
-          title: 'One player, two names',
+          title: 'Resolving inconsistent player identities',
           facts: [{ label: 'In the guild list', value: 'Name Surname' }, { label: "In a member's own addon", value: 'Name' }],
           parts: [
-            { label: 'Problem', text: "The game gives the same player two different names. Records didn't match, so members' professions went missing from the crafting screen." },
-            { label: 'Decision', text: 'A first name is matched to a full name only when one member has it. If two members share it, the addon never guesses.' },
-            { label: 'Result', text: "Saved records are repaired too. On a copy of one officer's data, 17 records were put right." },
+            { label: 'Problem', text: 'The game identifies the same player by a full name in one place and a first name in another. Some stored profession records could not be matched to the right guild member.' },
+            { label: 'Decision', text: 'I introduced a matching rule that resolves a first name only when exactly one member has it. Ambiguous records are left unresolved rather than assigned to the wrong person.' },
+            { label: 'Result', text: "The repair process corrected 17 existing records in a copy of one officer's stored data." },
           ],
         },
         {
           kind: 'points',
-          title: 'Rules that keep it fair',
-          text: 'I set the rules, and automated tests check them.',
+          title: 'Application rules and data integrity',
+          text: 'I defined these rules, and automated tests check them.',
           items: [
-            { title: 'Bounties', text: 'Every kill pays. The same member killing the same enemy again within 10 minutes earns nothing extra.' },
-            { title: 'The guild shop', text: 'Members can cancel a request that is still waiting. A denied request never costs points.' },
-            { title: 'Signed records', text: "The addon refuses a new record that one officer sends under another officer's name." },
-            { title: 'The same answer for everyone', text: "If a shop request gets two different answers, every member's addon settles on the same one." },
+            { title: 'Bounties', text: 'Members earn points for defeating players from guilds the officers target. Defeating the same player again within 10 minutes of a rewarded win earns nothing extra.' },
+            { title: 'The guild shop', text: 'Members can cancel a request that is still waiting. Denied and canceled requests do not cost points.' },
+            { title: 'Record attribution and validation', text: 'When a new officer record arrives, the addon refuses it if the named author is not the sender. Records passed along later do not get this check.' },
+            { title: 'Consistent resolution of conflicting records', text: "If a shop request receives two different answers, every member's addon settles on the same one." },
           ],
         },
         {
           kind: 'line',
-          title: 'How a change reaches the guild',
+          title: 'Automated release pipeline',
           steps: [
-            { title: 'Propose', text: 'A change is proposed for review.' },
-            { title: 'Test', text: 'Automated tests run on it.' },
-            { title: 'Package', text: 'The download is built and checked the same way every time.' },
-            { title: 'Release', text: 'Each version has a changelog. Members see what changed after they update.' },
+            { title: 'Propose', text: 'Each change is proposed in a pull request.' },
+            { title: 'Test', text: 'Automated tests run on every proposal.' },
+            { title: 'Package', text: 'The download is built and checked the same way each time.' },
+            { title: 'Release', text: 'An authorized person starts the release. Members see what changed after they update.' },
           ],
         },
       ],
@@ -429,10 +433,10 @@ export const projects: readonly Project[] = [
       role: 'Designer and developer',
       purpose: 'A portfolio is also a work sample. Visitors should quickly see who I am, what I build and how to reach me, without waiting for effects.',
       contributions: [
-        'Chose the creative direction and wrote the content',
+        'Defined the creative direction and refined the portfolio content',
         'Built one design system for the dark and light themes',
-        'Built the scroll stories and the copper animation',
-        'Tested it in three browsers and for accessibility',
+        'Developed the scroll stories and the copper animation',
+        'Tested across three browser engines and for accessibility',
       ],
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Playwright'],
       aiAssisted: true,
@@ -441,8 +445,8 @@ export const projects: readonly Project[] = [
       sections: [
         {
           kind: 'deck',
-          title: 'How the design got here',
-          text: 'I compared several working prototypes, chose one, then kept refining it.',
+          title: 'From exploration to execution',
+          text: 'I compared several working prototypes, selected one, and refined it from there.',
           cards: [
             { title: 'Cinematic editorial', text: 'Large lettering and trails of light', image: screen('portfolio-2-design-a', 'First direction: a large condensed headline with thin trails of copper light.', 2560, 1600) },
             { title: 'Architectural engineering', text: 'A visible grid and a contour drawing', image: screen('portfolio-2-design-b', 'Second direction: a fine grid, with a framed copper contour drawing beside the headline.', 2560, 1600) },
@@ -458,11 +462,11 @@ export const projects: readonly Project[] = [
         },
         {
           kind: 'challenge',
-          title: 'Less on the screen at once',
+          title: 'Simplifying a complex interaction',
           parts: [
-            { label: 'Problem', text: 'I turned down two designs for the Capabilities section. Each had too much moving at the same time.' },
-            { label: 'Decision', text: 'I kept the interactive idea and split it into short scenes. Each one shows a single picture and one kind of work.' },
-            { label: 'Result', text: 'One button now goes from design to release in four scenes. Each scene fits on the screen, and the scroll sets the pace.' },
+            { label: 'Problem', text: 'Two earlier designs for the Capabilities section showed too much movement at once. I rejected both because they felt too busy.' },
+            { label: 'Decision', text: 'I retained the interactive storytelling approach but divided it into focused scenes, so each technical discipline receives its own attention.' },
+            { label: 'Result', text: 'A single button now moves from design to release across four scenes. Each scene fits on the screen, and scrolling sets the pace.' },
           ],
         },
         {
@@ -475,7 +479,7 @@ export const projects: readonly Project[] = [
         },
         {
           kind: 'points',
-          title: 'Built to be used',
+          title: 'Accessibility and usability',
           items: [
             { title: 'Text before effects', text: 'The headline shows first and the copper ribbons start after it. Motion can be paused, and it stays still for visitors who ask for reduced motion.' },
             { title: 'Tested in three browsers', text: 'Automated tests run in Chromium, Firefox and WebKit, including keyboard and accessibility checks.' },

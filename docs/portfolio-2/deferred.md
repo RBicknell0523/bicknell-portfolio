@@ -7,7 +7,7 @@
 | Item | Needed |
 |---|---|
 | Résumé file | A new file. The current one says seven years of service and has no teaching figures, and the page links to it |
-| New wording | A check of the Phase 04 text in [phase-04.md](phase-04.md#new-wording), plus the case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
+| New wording | The four confirmations in [refinement-4.md](refinement-4.md#3-requires-roberts-confirmation), plus the case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
 | Apprenticeship | Whether the paperwork says "Registered Apprenticeship" |
 | Experience | Whether the missing "Contractor" and the certificate titles are right |
