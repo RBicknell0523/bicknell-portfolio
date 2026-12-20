@@ -23,7 +23,8 @@ export const roles: readonly Role[] = [
   {
     id: 'era-solutions',
     organization: 'ERA Solutions',
-    title: 'Apprentice Developer',
+    // Robert, 2026-12-19: a full-stack developer who is in an apprenticeship program, so the program has its own line.
+    title: 'Full-Stack Developer',
     dates: 'June 2026 – Present',
     program: 'U.S. Department of Labor apprenticeship',
     figures: [

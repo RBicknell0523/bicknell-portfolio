@@ -42,7 +42,7 @@ I believe good development begins with understanding the problem, not simply wri
 
 ### ERA Solutions, June 2026 – Present
 
-Apprentice Developer, in a U.S. Department of Labor apprenticeship. Technical Instruction · Military Outreach · Web Development
+Full-Stack Developer, in a U.S. Department of Labor apprenticeship (title changed by Robert, 2026-12-19). Technical Instruction · Military Outreach · Web Development
 
 - 100+ students instructed
 - 12 classes instructed
@@ -97,7 +97,7 @@ Feature the first three once status, contributions and permissions are confirmed
 | Project | Description |
 |---|---|
 | Dark Horde | A World of Warcraft addon built in Lua for a guild, combining in-game interface design, feature development, automated testing, and a structured release process. |
-| Legacy Leaders 7 | A collaborative client website redesign focused on translating stakeholder requirements into a cohesive, responsive digital experience using modern frontend technologies. |
+| Legacy Leaders 7 | A website for a licensed insurance agent, where visitors can explore insurance options, ways to strengthen their savings plans, and other financial advisory services. (Robert, 2026-12-19) |
 | Portfolio 2.0 | A personal portfolio redesign exploring the intersection of frontend architecture, cinematic interaction design, reusable design systems, and accessibility. |
 | Warriors Blood Coffee | A collaborative React project exploring component-driven development and responsive interface design through a coffee brand website. |
 | The Beans Place | A website for a fictional café, focused on responsive layouts, visual presentation, and JavaScript-driven interactions. |

@@ -1,6 +1,6 @@
 # Refinement 4: professional wording and fact check
 
-**Date:** 2026-12-19. **Status:** ready for Robert's confirmation. Phase 04 is not marked as approved.
+**Date:** 2026-12-19. **Status:** Robert's answers are in. One optional question is left. Phase 04 is not marked as approved.
 **Started from:** the "Phase 4 Final Refinement & Closeout" brief, at commit `4fa5422`.
 **Pictures:** [`refinement-4/`](refinement-4/)
 
@@ -36,12 +36,18 @@
 
 ### 3. Requires Robert's confirmation
 
-| Project | Proposed wording or claim | Available evidence | Confirmation required |
+| Project | Claim | Evidence | Confirmation required |
 |---|---|---|---|
-| Liquid Mirror | "Business website, solo project" | All 57 commits are Robert's | Whether it was built for a client, and whether Robert or the business decided on the $15 deposit |
-| ERA Solutions LMS | "Developer" as the role on this page | The Experience section says Apprentice Developer | Whether to use the same title in both places |
-| Legacy Leaders 7 | "A team of three works on this website" | Three accounts have commits | That the team is three people |
-| Portfolio 2.0 | "Defined the creative direction and refined the portfolio content" | Robert's decisions in these notes | That it describes the role fairly |
+| Liquid Mirror | "Business website, solo project" | All 57 commits are Robert's | Whether it was built for a client, and who decided on the $15 deposit. Until then the page claims neither |
+
+### Answered by Robert, 2026-12-19
+
+| Project | Answer | Change |
+|---|---|---|
+| Legacy Leaders 7 | A website for a licensed agent, to explore insurance options, savings plan enhancements and other financial advisory options | New description on the homepage and the case study, and a new purpose. The client site's own content matches it |
+| Legacy Leaders 7 | Two developers: Robert and one other | "Client website, two developers", and the credit line |
+| ERA Solutions | A full-stack developer who is in an apprenticeship program, not only an apprentice developer | Title is "Full-Stack Developer" in Experience and the LMS page. The apprenticeship stays on its own line |
+| Portfolio 2.0 | The description is good | None |
 
 ### 4. Cannot currently be verified
 
@@ -62,6 +68,8 @@
 | "deterministic matching rule" | "a matching rule" | Same meaning without the jargon |
 
 ## Wording, before and after
+
+Legacy Leaders 7's description, purpose and team size changed again after Robert's answers, listed above.
 
 ### Liquid Mirror Auto Spa
 
@@ -173,7 +181,7 @@ The button's accessible name is unchanged: "Book now, go to the next step".
 | Project | Stated under the purpose |
 |---|---|
 | ERA Solutions LMS | The platform and the original Showcase design are the team's. Robert develops features within them |
-| Legacy Leaders 7 | A team of three works on the website. The contributions listed are Robert's |
+| Legacy Leaders 7 | Robert and one other developer work on the website. The contributions listed are Robert's |
 
 ## The last booking step
 
@@ -188,10 +196,14 @@ Legacy Leaders 7, Dark Horde and the LMS are private, and this repository is pub
 | Check | Result |
 |---|---|
 | Types, lint, build | Clean |
-| All site tests in Chromium, Firefox and WebKit | 436 passed, 16 skipped, 0 failed |
+| All site tests in three browsers, before Robert's answers | 436 passed, 16 skipped, 0 failed |
+| The same tests after his answers | 435 passed, 16 skipped, 1 failed (explained below) |
+| The failing test file after its correction | WebKit 160 of 160 on the path tests, Chromium 18 of 18, Firefox 18 of 18 |
 | Normal build without the preview switch | The hidden pages return "not found" (1 passed) |
 | Layout | Five pages looked at in dark and light at 1440 px and on a 390 px phone. No overflow |
-| Homepage | Only the Capabilities label changed |
+| Homepage | Only the Capabilities label, the Legacy Leaders 7 description and the ERA Solutions title changed |
+
+**The failure:** WebKit, the copper path between the development philosophy steps. The test ran down the page in fast jumps, and WebKit sometimes passed that section between two frames, so the path was never started. In all 5 failures out of 80 repeats, the path drew fully once the page went to the section. The test now goes to the section itself. The site was not changed, and the complete site run was not repeated after this correction.
 
 The design system tests were not repeated, because nothing they cover changed. The last complete run, at `4fa5422`, was 795 passed, 24 skipped, 0 failed.
 
@@ -202,6 +214,8 @@ The design system tests were not repeated, because nothing they cover changed. T
 | `src/content/projects.ts` | Wording, and a `credit` line for team projects |
 | `src/components/site/CaseStudy.tsx` | Shows the credit line |
 | `src/content/capabilities.ts` | Homepage label |
+| `src/content/experience.ts` | The ERA Solutions title |
+| `tests/site/philosophy.spec.ts` | Goes to the section before checking its path |
 | `tests/site/case-study.spec.ts` | Checks the credit line. All other checks read the wording from the content file |
 | `.gitignore` | Keeps `docs/private/` out of git |
 
@@ -213,4 +227,4 @@ The design system tests were not repeated, because nothing they cover changed. T
 
 ## Closeout readiness
 
-Recommended status: **design approved, content waiting for Robert's four answers above.** Then Phase 04 can close.
+Recommended status: **ready to close.** The one open question, about Liquid Mirror, concerns wording the page leaves out. Codex or Robert marks the phase as approved.

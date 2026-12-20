@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { philosophy } from '../../src/content/philosophy';
 import { caseStudyPath } from '../../src/content/site';
-import { PREVIEW, revealAll } from '../helpers';
+import { PREVIEW } from '../helpers';
 
 /* Phase 03E: development philosophy. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
 
@@ -29,7 +29,8 @@ test.describe('development philosophy', () => {
     test(`steps run ${across ? 'across' : 'down'}, and the path joins every one (${width}px)`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(PREVIEW);
-      await revealAll(page);
+      // Go to the section itself, as a visitor would. A fast run down the page can pass it between two frames, and then it is not drawn yet.
+      await page.locator('#philosophy ol').evaluate((ol) => ol.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await expect
         .poll(() =>
           page.locator('#philosophy ol').evaluate((ol, isAcross) => {

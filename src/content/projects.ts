@@ -193,7 +193,7 @@ export const projects: readonly Project[] = [
     front: screen('era-lms-lesson-panel', 'A finished lesson on a phone, with the date its class ended and the date its lessons close.', 1170, 1580),
     caseStudy: {
       type: 'Team project at ERA Solutions',
-      role: 'Developer',
+      role: 'Full-stack developer',
       purpose: "ERA Solutions' learning management system supports the delivery and administration of ERA Academy's developer courses. It brings learning materials, assignments, student accounts and staff workflows into one platform. My work extends the student experience and the tools staff use to support it.",
       contributions: [
         'Implemented the Student Showcase, where students share their projects',
@@ -263,24 +263,24 @@ export const projects: readonly Project[] = [
   {
     id: 'legacy-leaders-7',
     title: 'Legacy Leaders 7',
-    // Approved.
+    // From Robert's own description, 2026-12-19.
     description:
-      'A collaborative client website redesign focused on translating stakeholder requirements into a cohesive, responsive digital experience using modern frontend technologies.',
+      'A website for a licensed insurance agent, where visitors can explore insurance options, ways to strengthen their savings plans, and other financial advisory services.',
     part: ['Original redesign concept', 'Story, process, footer and video sections', 'Accessibility, SEO and speed fixes'],
     link: { label: 'Visit the site', href: 'https://legacy-leaders-7.vercel.app' },
     image: screen('legacy-leaders-7', 'Legacy Leaders 7 homepage: the headline "Build a future that lasts" beside a portrait of the two founders, on black and purple.', 2880, 1800),
     front: screen('legacy-leaders-7-process', 'The process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house.', 2880, 1800),
     caseStudy: {
-      type: 'Client website, team of three',
+      type: 'Client website, two developers',
       role: 'Designer and developer',
-      purpose: 'Legacy Leaders 7 asks visitors to start with a conversation. The redesign introduces the founders, explains what happens after someone books, and adapts to phones and desktops.',
+      purpose: 'The website helps visitors understand their insurance, savings and retirement options before they speak with an agent. The redesign introduces the founders and explains what happens after someone books a consultation.',
       contributions: [
         'Designed the original redesign concept',
         'Developed the story, process, footer, photo and video sections',
         'Implemented the heading animations',
         'Resolved accessibility, search engine and performance issues',
       ],
-      credit: 'A team of three works on this website. The contributions listed here are mine.',
+      credit: 'I work on this website with one other developer. The contributions listed here are mine.',
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       aiAssisted: true,
       status: 'Online, in active development',
