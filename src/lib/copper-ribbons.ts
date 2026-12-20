@@ -10,23 +10,27 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 r; uniform float t; uniform vec3 lo; uniform vec3 acc; uniform vec3 hi; uniform vec2 ptr; uniform float phone; uniform float day;
-vec2 look; vec2 near;
+uniform vec2 r; uniform float t; uniform vec3 lo; uniform vec3 acc; uniform vec3 hi; uniform vec2 ptr; uniform vec2 tip; uniform float on; uniform float phone; uniform float day;
+vec2 look; vec2 near; vec2 wake; float glow;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 mat2 spin(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 // One strip of sheet metal. depth: 0 far, 1 near. Near strips move more with the pointer and throw shade on
-// the ones behind. The strip turns along its length, so its width, its lit side and its reflections change together.
+// the ones behind. The strips bend towards the pointer, and a quick movement (wake) tugs them and sends a ripple along. The strip turns along its length, so its width, its lit side and its reflections change together.
 void strip(inout vec3 col,inout float a,vec2 p,float depth,float mid,float amp,float freq,float phase,float size,float twist){
-  p-=look*(.015+.075*depth);
+  p-=look*(.018+.092*depth);
   float s1=p.x*freq+phase+t*.11, s2=p.x*freq*1.9-t*.07+phase*2.3;
   float y=mid+amp*sin(s1)+amp*.22*sin(s2);
   float slope=amp*freq*cos(s1)+amp*.42*freq*cos(s2);
-  float reach=exp(-(p.x-near.x)*(p.x-near.x)*7.);
-  y+=reach*clamp(near.y-y,-.35,.35)*.22*depth;
-  float turn=p.x*twist+phase*1.7+t*.09+look.x*.35*depth;
-  float c=cos(turn), side=c<0.?-1.:1.;
-  float w=size*(.05+.95*abs(c));
+  float dx=p.x-near.x, reach=exp(-dx*dx*7.), loose=.35+.65*depth;
+  float pull=clamp(near.y-y,-.35,.35)*(.22*depth+.17*on*loose)+wake.y*.34*loose;
+  float ripple=min(length(wake),.4)*.085*loose*exp(-dx*dx*2.5);
+  y+=reach*pull+ripple*sin(dx*13.-t*5.);
+  slope+=-14.*dx*reach*pull+ripple*13.*cos(dx*13.-t*5.);
+  float turn=p.x*twist+phase*1.7+t*.09+look.x*.4*depth+reach*(wake.x*1.5+on*look.y*.5)*loose;
+  // Where the strip is seen edge-on, its two sides meet softly. A hard switch left a jagged notch there.
+  float c=cos(turn), side=sin(1.5708*clamp(c*2.2,-1.,1.)), back=.5-.5*side;
+  float w=size*(.02+.98*sqrt(c*c+.004));
   float d=(p.y-y)/sqrt(1.+slope*slope), v=d/w;
   // Shade falls below and behind the strip.
   col*=1.-mix(.72,.42,day)*depth*(1.-smoothstep(w*.8,w+.11,abs(d+.035)));
@@ -39,15 +43,19 @@ void strip(inout vec3 col,inout float a,vec2 p,float depth,float mid,float amp,f
   float lampA=pow(.5+.5*cos(angle*2.-.9+look.x*1.2),9.);
   float lampB=pow(.5+.5*cos(angle*2.+1.5),34.);
   float fill=.5+.5*sin(angle*1.6+phase+p.x*.8);
-  float brush=n(vec2(p.x*2.5+phase*9.,v*46.))*.6+n(vec2(p.x*7.,v*120.+phase))*.4-.5;
+  // Brushed lines finer than a pixel would flicker, so they fade out where the strip is narrow.
+  float fine=px/w;
+  float brush=(n(vec2(p.x*2.5+phase*9.,v*46.))-.5)*.6*(1.-smoothstep(.3,.9,fine*46.))+(n(vec2(p.x*7.,v*120.+phase))-.5)*.4*(1.-smoothstep(.3,.9,fine*120.));
   vec3 metal=mix(lo*mix(1.,1.35,day),acc,clamp(mix(.1,.22,day)+fill*.7+lampA*.5+brush*.11,0.,1.));
   metal=mix(metal,hi,clamp(lampA*lampA*.7+lampB*.62,0.,1.)*(1.+brush*.35));
-  metal*=side<0.?mix(.78,.84,day):1.;
+  metal*=1.-back*mix(.22,.16,day);
   metal*=1.-mix(.45,.28,day)*v*v*(1.-lampA);
   // Cut edge: a thin line of light on the upper rim, dark on the lower one.
   float rim=smoothstep(1.-max(.022,3.*px/w),1.,abs(v));
   metal=mix(metal,v>0.?mix(acc,hi,.55+.45*fill):lo*.4,rim*.75);
   metal*=mix(mix(.5,1.08,depth),1.,day);
+  // The metal catches light where the pointer is.
+  metal=mix(metal*(1.+glow*.4),hi,glow*(.06+.34*lampA+.14*fill));
   col=mix(col,metal,cover); a=mix(a,1.,cover);
 }
 void main(){
@@ -58,6 +66,8 @@ void main(){
   mat2 m=spin(mix(-.30,-.86,phone));
   vec2 size=vec2(r.x/r.y,1.)*mix(1.,1.75,phone);
   vec2 p=m*((uv-at)*size); near=m*((ptr-at)*size);
+  wake=clamp(m*((tip-ptr)*size),-.5,.5);
+  vec2 away=(uv-tip)*size; glow=on*exp(-dot(away,away)*9.);
   vec3 col=vec3(0.); float a=0.;
   strip(col,a,p,.0,.23,.10,1.5,.6,.10,1.9);
   strip(col,a,p,.35,-.20,.13,1.3,2.5,.13,1.7);
@@ -69,15 +79,33 @@ void main(){
     phone);
   // Premultiplied: transparent pixels carry no colour. Some browser and GPU combinations add it anyway,
   // which showed as a solid copper box.
-  gl_FragColor=vec4(min(col,vec3(a)),a)*shown;
+  // A grain finer than one color step keeps the dark gradients from showing bands.
+  col+=(h(gl_FragCoord.xy)-.5)/255.*a;
+  gl_FragColor=vec4(clamp(col,0.,a),a)*shown;
 }
 `;
 
 /** A composed frame, used as the starting point and as the still image when motion is off. */
 const START_SECONDS = 6;
 
-/** Large and high-resolution screens draw fewer pixels than they show. The metal is soft enough that it doesn't. */
-const MAX_PIXELS = 1_400_000;
+/**
+ * How sharp it draws: a share of the screen's own resolution (up to 2x) and a limit on the pixels.
+ * It starts in the middle, goes to full detail once the computer has shown it keeps up, and steps down if it doesn't.
+ * After a busy spell (a game, another page loading) it tries again, waiting longer each time.
+ */
+const DETAIL = [
+  { share: 0.5, pixels: 700_000 },
+  { share: 0.75, pixels: 1_400_000 },
+  { share: 1, pixels: 7_000_000 },
+];
+const FULL = DETAIL.length - 1;
+/** Time between drawn frames: most below KEEPS_UP allow more detail, a third above TOO_SLOW ask for less. */
+const KEEPS_UP_MS = 21;
+const TOO_SLOW_MS = 30;
+
+/** Seconds the sheets take to follow the pointer. The light is quicker, and the gap between the two is the tug. */
+const SHEET_DELAY = 0.26;
+const LIGHT_DELAY = 0.07;
 
 type Options = {
   paused: boolean;
@@ -97,7 +125,7 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
   const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
   if (!gl) return null;
 
-  let uniforms: Record<'r' | 't' | 'lo' | 'acc' | 'hi' | 'ptr' | 'phone' | 'day', WebGLUniformLocation | null>;
+  let uniforms: Record<'r' | 't' | 'lo' | 'acc' | 'hi' | 'ptr' | 'tip' | 'on' | 'phone' | 'day', WebGLUniformLocation | null>;
   let buildFrame = 0;
   const build = (done: (ok: boolean) => void) => {
     cancelAnimationFrame(buildFrame);
@@ -131,14 +159,18 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const at = (name: string) => gl.getUniformLocation(program, name);
-    uniforms = { r: at('r'), t: at('t'), lo: at('lo'), acc: at('acc'), hi: at('hi'), ptr: at('ptr'), phone: at('phone'), day: at('day') };
+    uniforms = { r: at('r'), t: at('t'), lo: at('lo'), acc: at('acc'), hi: at('hi'), ptr: at('ptr'), tip: at('tip'), on: at('on'), phone: at('phone'), day: at('day') };
     return true;
   };
 
   const root = document.documentElement;
   const small = matchMedia('(max-width: 63.99rem)').matches;
-  const frameMs = 1000 / (small ? 20 : 30);
-  const detail = Math.min(window.devicePixelRatio || 1, 1.5) * (small ? 0.6 : 0.85);
+  // Draws on every screen refresh up to about 80 a second, or 40 on phones to save battery. Faster screens skip
+  // a fixed number of refreshes, so the steps stay even.
+  const frameMs = 1000 / (small ? 45 : 90);
+  const keepsUpMs = small ? 36 : KEEPS_UP_MS;
+  const tooSlowMs = small ? 50 : TOO_SLOW_MS;
+  let level = paused ? FULL : 1; // A still picture is drawn once, so it can have full detail.
 
   let colors = { lo: [0, 0, 0], acc: [0, 0, 0], hi: [0, 0, 0], day: 0 };
   const readColors = () => {
@@ -149,8 +181,10 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
 
   let built = false;
   let seconds = START_SECONDS; // Advances only while drawing, so pausing freezes the picture in place.
-  const pointer = [0.5, 0.5];
-  const target = [0.5, 0.5];
+  const sheet = [0.5, 0.5]; // Where the sheets think the pointer is.
+  const light = [0.5, 0.5];
+  let mouse: { x: number; y: number } | null = null;
+  let touch = 0; // 0 without a pointer, 1 with one.
   const draw = () => {
     if (!built) return;
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -159,7 +193,9 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
     gl.uniform3fv(uniforms.lo, colors.lo);
     gl.uniform3fv(uniforms.acc, colors.acc);
     gl.uniform3fv(uniforms.hi, colors.hi);
-    gl.uniform2f(uniforms.ptr, pointer[0], pointer[1]);
+    gl.uniform2f(uniforms.ptr, sheet[0], sheet[1]);
+    gl.uniform2f(uniforms.tip, light[0], light[1]);
+    gl.uniform1f(uniforms.on, touch);
     gl.uniform1f(uniforms.day, colors.day);
     gl.uniform1f(uniforms.phone, canvas.height > canvas.width ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -171,24 +207,78 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
   let last = 0;
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
-    if (now - last < frameMs) return;
-    seconds += Math.min(now - last, 100) / 1000;
+    const passed = now - last;
+    if (passed < frameMs) return;
+    const step = Math.min(passed, 100) / 1000;
+    seconds += step;
     last = now;
-    pointer[0] += (target[0] - pointer[0]) * 0.06;
-    pointer[1] += (target[1] - pointer[1]) * 0.06;
+    follow(step);
+    judge(passed);
     draw();
+  };
+  /** Moves the sheets and the light towards the pointer, or back to the middle when it leaves. */
+  const follow = (step: number) => {
+    let to = [0.5, 0.5];
+    if (mouse) {
+      const box = canvas.getBoundingClientRect();
+      const within = (v: number) => Math.min(1, Math.max(0, v));
+      to = [within((mouse.x - box.left) / Math.max(1, box.width)), within(1 - (mouse.y - box.top) / Math.max(1, box.height))];
+    }
+    const ease = (delay: number) => 1 - Math.exp(-step / delay);
+    touch += ((mouse ? 1 : 0) - touch) * ease(SHEET_DELAY * 1.5);
+    for (const i of [0, 1]) {
+      sheet[i] += (to[i] - sheet[i]) * ease(SHEET_DELAY);
+      light[i] += (to[i] - light[i]) * ease(LIGHT_DELAY);
+    }
+  };
+  /** Counts quick and slow frames and picks the detail. Counting, so one hiccup while the page loads decides nothing. */
+  let frames = 0;
+  let quick = 0;
+  let slow = 0;
+  let calm = 0; // Rounds of 24 frames in a row that kept up.
+  let calmNeeded = 1; // Grows with every step down, so the detail never goes back and forth.
+  const restart = () => {
+    frames = quick = slow = 0;
+  };
+  const judge = (passed: number) => {
+    frames++;
+    if (passed < keepsUpMs) quick++;
+    if (passed > tooSlowMs) slow++;
+    if (slow >= 8 && level > 0) {
+      calm = 0;
+      calmNeeded = Math.min(Math.max(20, calmNeeded * 2), 400); // About 6 seconds, then 12, up to 2 minutes.
+      setLevel(level - 1);
+    }
+    if (frames < 24) return;
+    calm = quick >= 20 ? calm + 1 : 0;
+    if (calm >= calmNeeded && level < FULL) {
+      calm = 0;
+      setLevel(level + 1);
+    }
+    restart();
+  };
+  const setLevel = (next: number) => {
+    level = next;
+    restart();
+    fit();
+  };
+  const fit = () => {
+    const { share, pixels } = DETAIL[level];
+    const scale = Math.min(Math.min(window.devicePixelRatio || 1, 2) * share, Math.sqrt(pixels / Math.max(1, canvas.clientWidth * canvas.clientHeight)));
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
+    canvas.dataset.detail = String(level); // Lets tests see it.
   };
   const schedule = () => {
     cancelAnimationFrame(raf);
     if (paused || !built || !visible || document.hidden) return;
     last = performance.now();
+    restart();
     raf = requestAnimationFrame(loop);
   };
 
   const resize = new ResizeObserver(() => {
-    const scale = Math.min(detail, Math.sqrt(MAX_PIXELS / Math.max(1, canvas.clientWidth * canvas.clientHeight)));
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
+    fit();
     draw();
   });
   const visibility = new IntersectionObserver((entries) => {
@@ -201,9 +291,10 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
   });
   const onPointer = (event: PointerEvent) => {
     if (event.pointerType !== 'mouse') return;
-    const box = canvas.getBoundingClientRect();
-    target[0] = Math.min(1, Math.max(0, (event.clientX - box.left) / Math.max(1, box.width)));
-    target[1] = Math.min(1, Math.max(0, 1 - (event.clientY - box.top) / Math.max(1, box.height)));
+    mouse = { x: event.clientX, y: event.clientY };
+  };
+  const onLeave = () => {
+    mouse = null;
   };
   const onBuilt = (ok: boolean) => {
     built = ok;
@@ -223,6 +314,7 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
   visibility.observe(canvas);
   theme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   window.addEventListener('pointermove', onPointer, { passive: true });
+  root.addEventListener('pointerleave', onLeave);
   document.addEventListener('visibilitychange', schedule);
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
@@ -240,6 +332,7 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
       visibility.disconnect();
       theme.disconnect();
       window.removeEventListener('pointermove', onPointer);
+      root.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', schedule);
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);

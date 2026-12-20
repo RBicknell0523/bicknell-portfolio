@@ -309,6 +309,70 @@ test.describe('ribbons and motion', () => {
     await expect.poll(() => frames(page)).toBeGreaterThan(frozen);
   });
 
+  test('the copper draws less detail on a busy computer, and recovers', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'same code in every browser; one is enough');
+    test.slow();
+    // A clock of our own: the result must not depend on how busy the test computer is.
+    await page.addInitScript(() => {
+      const w = window as unknown as { gap: number };
+      w.gap = 12;
+      const real = window.requestAnimationFrame.bind(window);
+      let clock = 0;
+      let seen = 0;
+      window.requestAnimationFrame = (callback) =>
+        real((now) => {
+          if (now !== seen) clock = Math.max(clock + w.gap, clock ? 0 : now);
+          seen = now;
+          callback(clock);
+        });
+    });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto(PREVIEW);
+    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+    const detail = () => page.evaluate(() => document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.dataset.detail);
+    const everyFrame = (ms: number) => page.evaluate((gap) => ((window as unknown as { gap: number }).gap = gap), ms);
+    await expect.poll(detail, { timeout: 15_000 }).toBe('2');
+    await everyFrame(80);
+    await expect.poll(detail, { timeout: 15_000 }).toBe('0');
+    await everyFrame(30);
+    await expect.poll(detail, { timeout: 45_000 }).toBe('1');
+  });
+
+  test('the copper answers the mouse, and settles again when it leaves', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
+    await page.addInitScript(() => {
+      const gl = WebGLRenderingContext.prototype;
+      const { getUniformLocation, uniform1f, uniform2f } = gl;
+      const names = new Map<WebGLUniformLocation, string>();
+      const sent: Record<string, number[]> = {};
+      (window as unknown as { sent: typeof sent }).sent = sent;
+      gl.getUniformLocation = function (program, name) {
+        const location = getUniformLocation.call(this, program, name);
+        if (location) names.set(location, name);
+        return location;
+      };
+      gl.uniform1f = function (location, x) {
+        sent[names.get(location!)!] = [x];
+        uniform1f.call(this, location, x);
+      };
+      gl.uniform2f = function (location, x, y) {
+        sent[names.get(location!)!] = [x, y];
+        uniform2f.call(this, location, x, y);
+      };
+    });
+    await page.setViewportSize(DESKTOP);
+    await page.goto(PREVIEW);
+    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    const sent = (name: string) => page.evaluate((n) => (window as unknown as { sent: Record<string, number[]> }).sent[n], name);
+    expect(await sent('on')).toEqual([0]);
+    await page.mouse.move(DESKTOP.width * 0.9, DESKTOP.height * 0.2);
+    await expect.poll(async () => (await sent('on'))[0]).toBeGreaterThan(0.9);
+    await expect.poll(async () => (await sent('ptr'))[0]).toBeCloseTo((0.9 - 0.18) / 0.82, 1);
+    await page.evaluate(() => document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));
+    await expect.poll(async () => (await sent('on'))[0]).toBeLessThan(0.1);
+  });
+
   test('ribbons stop drawing when scrolled out of view', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto(PREVIEW);
@@ -470,7 +534,8 @@ test.describe('text stays readable over the ribbons', () => {
           await page.mouse.move(viewport.width * [0.1, 0.5, 0.95][i % 3], viewport.height * [0.2, 0.8, 0.5, 0.05][i % 4]);
           await page.evaluate((t) => ((window as unknown as { at: number }).at = t), at);
           const before = await frames(page);
-          await expect.poll(() => frames(page)).toBeGreaterThan(before + 12); // the pointer eases in
+          await expect.poll(() => frames(page)).toBeGreaterThan(before + 12);
+          await page.waitForTimeout(900); // the metal follows the pointer within about a second, at any frame rate
           const png = (await page.screenshot()).toString('base64');
           const ratios = await page.evaluate(
             async ({ png, texts }) => {

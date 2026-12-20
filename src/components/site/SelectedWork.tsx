@@ -1,5 +1,4 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
 import { Container } from '@/components/layout/Container';
 import { SectionHead } from '@/components/layout/SectionHead';
 import { Button } from '@/components/ui/button';
@@ -92,12 +91,22 @@ const SCENES = [
   },
 ] as const;
 
-/** Still pictures of the hero's ribbons, one per theme. The hidden one is never downloaded. */
+/**
+ * Still pictures of the hero's ribbons, one per theme, made by scripts/ribbon-stills.mjs. The hidden one is never downloaded.
+ * Plain images on purpose: Next's image service would compress them a second time, which showed as blocks in the metal.
+ */
 function SceneRibbon({ ribbon, flip }: { ribbon: number; flip: boolean }) {
   return (
     <div data-scene-ribbon aria-hidden="true" className={cn(flip && '-scale-x-100')}>
       {(['dark', 'light'] as const).map((theme) => (
-        <Image key={theme} data-ribbon-theme={theme} src={`/images/ribbons/ribbon-${theme}-${ribbon}.webp`} alt="" width={1920} height={1080} sizes="(min-width: 64rem) 100vw, 200vw" />
+        <picture key={theme}>
+          <source
+            type="image/avif"
+            srcSet={[1920, 3840].map((width) => `/images/ribbons/ribbon-${theme}-${ribbon}-${width}.avif ${width}w`).join(', ')}
+            sizes="(min-width: 64rem) 100vw, 200vw"
+          />
+          <img data-ribbon-theme={theme} loading="lazy" decoding="async" src={`/images/ribbons/ribbon-${theme}-${ribbon}-3840.webp`} alt="" width={3840} height={2160} />
+        </picture>
       ))}
     </div>
   );

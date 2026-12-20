@@ -125,10 +125,10 @@
 @keyframes scene-settle { from { scale: 1.08; } }
 
 /* The Projects section's still picture of the hero ribbon, as a background for Capabilities and Contact. */
-:is([data-capabilities], [data-contact]) { --copper: url('/images/ribbons/ribbon-dark-1.webp'); }
-[data-theme='light'] :is([data-capabilities], [data-contact]) { --copper: url('/images/ribbons/ribbon-light-1.webp'); }
+:is([data-capabilities], [data-contact]) { --copper: image-set(url('/images/ribbons/ribbon-dark-1-3840.avif') type('image/avif'), url('/images/ribbons/ribbon-dark-1-3840.webp') type('image/webp')); }
+[data-theme='light'] :is([data-capabilities], [data-contact]) { --copper: image-set(url('/images/ribbons/ribbon-light-1-3840.avif') type('image/avif'), url('/images/ribbons/ribbon-light-1-3840.webp') type('image/webp')); }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) :is([data-capabilities], [data-contact]) { --copper: url('/images/ribbons/ribbon-light-1.webp'); }
+  :root:not([data-theme]) :is([data-capabilities], [data-contact]) { --copper: image-set(url('/images/ribbons/ribbon-light-1-3840.avif') type('image/avif'), url('/images/ribbons/ribbon-light-1-3840.webp') type('image/webp')); }
 }
 
 /* About portrait: monochrome with a copper wash (Concept D). It fades into the page: downwards on phones, right and down on desktop. */

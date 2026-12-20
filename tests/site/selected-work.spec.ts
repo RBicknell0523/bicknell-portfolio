@@ -101,6 +101,25 @@ test.describe('selected work', () => {
     }
   });
 
+  test('copper pictures are served as made, with a pixel for every pixel they cover', async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ baseURL, viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+    await page.goto(PREVIEW);
+    for (const { id } of featuredProjects) {
+      const picture = page.locator(`#${id} [data-ribbon-theme]:visible`);
+      await picture.scrollIntoViewIfNeeded();
+      await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      const { src, real, shown } = await picture.evaluate(async (img: HTMLImageElement) => ({
+        src: img.currentSrc,
+        real: (await createImageBitmap(await (await fetch(img.currentSrc)).blob())).width,
+        shown: img.offsetWidth * devicePixelRatio,
+      }));
+      // A second compression by the image service showed as blocks in the metal.
+      expect(src).not.toContain('_next/image');
+      expect(real, id).toBeGreaterThanOrEqual(shown);
+    }
+    await page.close();
+  });
+
   test('only the copper picture for the current theme is shown', async ({ page }) => {
     for (const theme of ['dark', 'light'] as const) {
       await page.emulateMedia({ colorScheme: theme });

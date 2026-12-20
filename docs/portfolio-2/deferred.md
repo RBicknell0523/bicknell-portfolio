@@ -33,14 +33,14 @@
 | Dark Horde version, and every "in development" status | They go out of date |
 | Liquid Mirror prices, deposit and opening hours | They appear in the pictures |
 | Legacy Leaders 7 name | It may become Legacy Leaders 007 |
-| Portfolio 2.0 pictures | Retaken 2026-12-19. Needed again after any visual change |
+| Portfolio 2.0 pictures | Retaken 2026-12-19. Needed again: the copper changed on 2026-12-20 ([copper-quality.md](copper-quality.md)) |
 
 ## Pictures
 
 | Item | When |
 |---|---|
 | LMS staff review and class screens are less sharp than the rest | When the staff branch runs locally |
-| `public/images/ribbons/` | If the hero's copper changes |
+| `public/images/ribbons/` | If the hero's copper changes: run `scripts/ribbon-stills.mjs` |
 
 ## Phase 05: motion
 
