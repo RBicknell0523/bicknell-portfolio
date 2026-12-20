@@ -8,6 +8,7 @@ import { caseStudyPath } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { NewTab } from './NewTab';
+import { ProjectTitle } from './ProjectTitle';
 import { Shot } from './Shot';
 
 const textLink = cn('inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4 hover:text-primary', colorTransition);
@@ -113,11 +114,13 @@ function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCE
         id={`${project.id}-h`}
         className={cn('page-edges mb-4 font-display text-scene font-extrabold text-balance uppercase lg:mb-5 lg:whitespace-nowrap', flip && 'lg:ml-(--scene-inset)')}
       >
-        {project.title}
+        <ProjectTitle project={project} />
       </h3>
       <div className="relative max-lg:pb-12">
         <SceneRibbon ribbon={scene.ribbon} flip={flip} />
         <div
+          data-travel-picture={project.id}
+          data-travel-swap={project.homeImage ? '' : undefined}
           className={cn(
             'overflow-hidden border-y border-border bg-card lg:h-(--scene-h) lg:w-(--scene-w) lg:border',
             flip ? 'lg:ml-auto lg:rounded-l-lg lg:border-r-0' : 'lg:rounded-r-lg lg:border-l-0',
@@ -133,6 +136,7 @@ function ProjectScene({ project, scene }: { project: Project; scene: (typeof SCE
         {front ? (
           <div
             data-scene-front
+            data-travel-front={project.id}
             style={{ aspectRatio: `${front.width} / ${front.height}` }}
             className={cn('absolute bottom-0 overflow-hidden rounded-md border bg-card lg:-bottom-6 lg:w-auto', scene.front)}
           >
@@ -158,7 +162,8 @@ function ProjectCard({ project, className }: { project: Project; className?: str
   const { image } = project;
   return (
     <article id={project.id} aria-labelledby={`${project.id}-h`} className={cn('flex flex-col gap-5', className)}>
-      {/* The heading is first in the code for screen readers; the picture shows first. */}
+      {/* The heading is first in the code for screen readers; the picture shows first.
+          A plain title: on the case study it is above the picture, so a travelling one would disappear behind it. */}
       <div className="order-2">
         <h3 id={`${project.id}-h`} className="font-display text-tile font-extrabold uppercase">
           {project.title}
@@ -171,7 +176,7 @@ function ProjectCard({ project, className }: { project: Project; className?: str
           <Actions project={project} />
         </div>
       </div>
-      <div className="order-1 overflow-hidden rounded-md border border-border elevate">
+      <div data-travel-picture={project.id} className="order-1 overflow-hidden rounded-md border border-border elevate">
         <Shot image={image} sizes="(min-width: 90rem) calc(41rem + (100vw - 90rem) * 0.22), (min-width: 48rem) 46vw, 100vw" className="h-auto w-full" />
       </div>
     </article>

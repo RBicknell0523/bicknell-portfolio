@@ -4,6 +4,8 @@
   history and pull requests (sources: docs/portfolio-2/refinement-2.md and phase-04.md).
   ERA Solutions LMS: describe what the platform is and does. Its code is private, so nothing about how it works (Robert, 2026-12-19).
 */
+import { HOME_PATH } from './site';
+
 export type ProjectLink = { label: string; href: string };
 export type ProjectImage = { src: string; alt: string; width: number; height: number };
 export type ProjectId = 'liquid-mirror' | 'era-lms' | 'legacy-leaders-7' | 'dark-horde' | 'portfolio-2';
@@ -107,7 +109,7 @@ export const projects: readonly Project[] = [
   {
     id: 'liquid-mirror',
     title: 'Liquid Mirror Auto Spa',
-    description: 'A website for a veteran-owned auto detailing business. Customers compare services, pick a time, and book in one place.',
+    description: 'A website for a veteran-owned auto detailing business. Customers compare services, pick a time, and request a booking with a deposit.',
     part: ['Design and full build', 'Booking cart with date and time picker', 'Deposit checkout with Square'],
     link: { label: 'Visit the site', href: 'https://www.liquidmirrorautospa.com' },
     image: screen('liquid-mirror', 'Liquid Mirror Auto Spa homepage: the headline "Mirror finish. Every time." on black, above a chrome and blue wave.', 2400, 1500),
@@ -493,6 +495,9 @@ export const projects: readonly Project[] = [
 
 export const featuredProjects = projects.slice(0, 3);
 export const cardProjects = projects.slice(3);
+
+/** Where a case study's "All projects" link returns to: that project, below the header. Large projects start with their title, smaller ones with their picture. */
+export const homeProjectPath = (project: Project) => `${HOME_PATH}#${project.id}${featuredProjects.includes(project) ? '-h' : ''}`;
 
 /** Descriptions approved. */
 export const archiveProjects: readonly ArchiveProject[] = [

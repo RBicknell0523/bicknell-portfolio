@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { projects, work, type CaseSection, type ProjectImage } from '../../src/content/projects';
+import { homeProjectPath, projects, work, type CaseSection, type ProjectImage } from '../../src/content/projects';
 import { caseStudyPath, navigation } from '../../src/content/site';
 import { PREVIEW, runAxe, seedStorage, THEMES } from '../helpers';
 
@@ -272,8 +272,9 @@ test.describe('case studies', () => {
       }
     }
     await page.getByRole('link', { name: 'All projects' }).click();
-    await expect(page).toHaveURL(/\/preview#projects$/);
-    await expect(page.locator('#projects-h')).toBeInViewport();
+    // Back to this project on the homepage, not to the top of the list (Phase 05).
+    await expect(page).toHaveURL(new RegExp(`${homeProjectPath(projects[0])}$`));
+    await expect(page.getByRole('heading', { level: 3, name: projects[0].title, exact: true })).toBeInViewport();
   });
 
   test('"Next project" goes through every case study and back to the first', async ({ page }) => {

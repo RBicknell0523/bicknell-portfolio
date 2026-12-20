@@ -1,6 +1,6 @@
 # Phase 04: case studies
 
-**Date:** 2026-12-19. **Status:** refined, waiting for Robert and an independent review. Not approved yet.
+**Date:** 2026-12-19. **Status:** design and content approved in the independent review, 2026-12-20 (9.5 out of 10). Not an approval for release.
 **Started from:** the "Phase 3 Approval & Phase 4 Refinement" brief, at commit `bf5e497`.
 **Pictures:** [`phase-04/`](phase-04/)
 **Final wording and fact check:** [refinement-4.md](refinement-4.md). It replaces the wording described and pictured here.
@@ -99,7 +99,7 @@ The 24 skipped are checks that only apply to one browser.
 
 - Test failures still being tracked are in [deferred.md](deferred.md#test-failures-being-tracked).
 - Speed, real phones, real Safari and screen readers were not checked in this phase.
-- Phase 05 has not been started.
+- Next: [Phase 05](phase-05.md).
 
 ## Review handoff
 

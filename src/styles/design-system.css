@@ -10,6 +10,7 @@
 */
 @import 'tailwindcss';
 @import './motion.css';
+@import './travel.css';
 @import './site.css';
 @import './capabilities.css';
 

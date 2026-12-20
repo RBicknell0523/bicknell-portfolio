@@ -2,13 +2,14 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/ui/button';
-import { projects, work, type Project } from '@/content/projects';
+import { homeProjectPath, projects, work, type Project } from '@/content/projects';
 import { caseStudyPath, HOME_PATH } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { CaseOpening } from './CaseOpening';
 import { CaseSections } from './CaseSections';
 import { NewTab } from './NewTab';
+import { ProjectTitle } from './ProjectTitle';
 
 /** One labelled fact: label left, value right. In the opening row it sits above its value on wider screens. */
 function Fact({ label, stacked, children }: { label: string; stacked?: boolean; children: ReactNode }) {
@@ -22,7 +23,7 @@ function Fact({ label, stacked, children }: { label: string; stacked?: boolean; 
 
 /** A project's own page: what it is, why it exists, what Robert did, its own sections, then where to go next. */
 export function CaseStudy({ project }: { project: Project }) {
-  const { title, description, link, image, caseStudy } = project;
+  const { description, link, caseStudy } = project;
   const { phone } = caseStudy;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const more = projects.filter((p) => p !== project && p !== next);
@@ -31,7 +32,7 @@ export function CaseStudy({ project }: { project: Project }) {
     <article aria-labelledby="case-h">
       <Container className="pt-6 lg:pt-10">
         <a
-          href={`${HOME_PATH}#projects`}
+          href={homeProjectPath(project)}
           className={cn('inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:text-primary', colorTransition)}
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
@@ -39,7 +40,7 @@ export function CaseStudy({ project }: { project: Project }) {
         </a>
         <div className="mt-4 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[8fr_4fr]">
           <h1 id="case-h" className="font-display text-case font-extrabold text-balance uppercase">
-            {title}
+            <ProjectTitle project={project} />
           </h1>
           <div>
             <p className="max-w-[34rem] text-lead font-medium">{description}</p>
@@ -63,7 +64,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <Fact label="Role" stacked>{caseStudy.role}</Fact>
           <Fact label="Status" stacked>{caseStudy.status}</Fact>
         </dl>
-        <CaseOpening image={image} phone={phone} />
+        <CaseOpening project={project} />
 
         <div className={cn('grid gap-x-28 gap-y-12 pb-section lg:grid-cols-2 lg:grid-rows-[auto_1fr]', phone ? 'pt-24 lg:pt-36' : 'pt-12 lg:pt-20')}>
           <div>
@@ -98,7 +99,7 @@ export function CaseStudy({ project }: { project: Project }) {
       <a href={caseStudyPath(next.id)} className={cn('block border-t border-border py-section hover:text-primary', colorTransition)}>
         <Container>
           <span className="block text-muted-foreground">Next project</span>
-          <span className="mt-2 block font-display text-case font-extrabold text-balance uppercase">{next.title}</span>
+          <span className="mt-2 block font-display text-case font-extrabold text-balance uppercase"><ProjectTitle project={next} /></span>
         </Container>
       </a>
 

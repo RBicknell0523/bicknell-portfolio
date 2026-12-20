@@ -3,7 +3,9 @@ import '@/styles/design-system.css';
 import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from 'next/font/google';
 import { EntranceController } from '@/components/motion/EntranceController';
+import { caseStudyPath } from '@/content/site';
 import { themeScript } from '@/lib/theme-script';
+import { travelScript } from '@/lib/travel-script';
 
 /*
   Root layout for Portfolio 2.0 preview routes (Phase 02).
@@ -14,6 +16,12 @@ import { themeScript } from '@/lib/theme-script';
 const display = Big_Shoulders({ subsets: ['latin'], axes: ['opsz'], display: 'swap', variable: '--font-big-shoulders', adjustFontFallback: false, fallback: ['Arial Narrow', 'sans-serif'] });
 const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-plex-mono' });
+
+/*
+  Fetches a case study when its link is pointed at or pressed, so the travel between pages starts sooner (Phase 05).
+  Only the page itself, not run ahead of time. Browsers without speculation rules ignore it.
+*/
+const prefetchRules = JSON.stringify({ prefetch: [{ where: { href_matches: `${caseStudyPath('')}*` }, eagerness: 'moderate' }] });
 
 export const metadata: Metadata = {
   title: 'Portfolio 2.0 design system preview',
@@ -38,6 +46,8 @@ export default function PreviewLayout({ children }: { children: React.ReactNode 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: travelScript }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: prefetchRules }} />
       </head>
       <body className="min-h-dvh antialiased">
         <EntranceController />

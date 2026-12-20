@@ -1,16 +1,19 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
-import type { ProjectImage } from '@/content/projects';
+import type { Project } from '@/content/projects';
 import { useMotionPaused } from '@/lib/motion';
 import { Shot } from './Shot';
 
 /**
  * The main picture of a case study. It starts as a small window and grows with the first scroll, staying on screen
  * until it is full size; then the phone, if there is one, comes up over its edge. The CSS in site.css reads --grow
- * (0 to 1). Without JavaScript or with motion off, it is simply full size.
+ * (0 to 1). Coming from another page, the project's picture lands in that small window (lib/travel-script.ts), so the
+ * page never grows it twice. Without JavaScript or with motion off, it is simply full size.
  */
-export function CaseOpening({ image, phone }: { image: ProjectImage; phone?: ProjectImage }) {
+export function CaseOpening({ project }: { project: Project }) {
+  const { image, homeImage } = project;
+  const { phone } = project.caseStudy;
   const track = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const paused = useMotionPaused();
@@ -45,9 +48,9 @@ export function CaseOpening({ image, phone }: { image: ProjectImage; phone?: Pro
   }, [paused]);
 
   return (
-    <div ref={track} data-case-show className="mt-10 lg:mt-12" style={{ '--ratio': image.width / image.height } as CSSProperties}>
+    <div ref={track} id="opening" data-case-show className="mt-10 lg:mt-12" style={{ '--ratio': image.width / image.height } as CSSProperties}>
       <div ref={pin} data-case-pin>
-        <div data-case-main className="overflow-hidden rounded-md border border-border elevate">
+        <div data-case-main data-travel-picture={project.id} data-travel-swap={homeImage ? '' : undefined} className="overflow-hidden rounded-md border border-border elevate">
           <Shot image={image} sizes="(min-width: 90rem) calc(83rem + (100vw - 90rem) * 0.45), 100vw" preload className="h-auto w-full" />
         </div>
         {phone ? (

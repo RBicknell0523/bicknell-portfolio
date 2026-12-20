@@ -24,9 +24,12 @@ export function readPref(): ThemePref {
 function apply(pref: ThemePref) {
   const root = document.documentElement;
   const dark = pref === 'dark' || (pref === 'system' && matchMedia(QUERY).matches);
+  // Links and buttons fade their own colors, which left them in the old theme long after the page had changed.
+  root.dataset.themeChanging = '';
   root.dataset.theme = dark ? 'dark' : 'light';
   root.dataset.themePref = pref;
   syncThemeColor();
+  requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.themeChanging));
 }
 
 /** Points the browser UI colour at the active theme, including an explicit choice that differs from the OS. */

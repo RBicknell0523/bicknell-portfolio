@@ -52,7 +52,8 @@ export function StickyHeaderOffset({ selector = '[data-sticky-header]' }: { sele
       if (!target) return;
       const headerBottom = header.getBoundingClientRect().bottom;
       const top = target.getBoundingClientRect().top;
-      if (top < headerBottom) {
+      // Further up than that, the visitor has read past it: Back or a reload returned them there (Phase 05).
+      if (top < headerBottom && top > -headerBottom) {
         // Instant: this corrects a landing spot, it isn't a navigation.
         window.scrollTo({ top: window.scrollY + top - headerBottom - GAP_PX, behavior: 'instant' });
       }

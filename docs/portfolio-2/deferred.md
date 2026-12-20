@@ -1,6 +1,6 @@
 # Everything left to do before release
 
-**Collected:** 2026-12-19, from every phase note. This is the list to keep up to date. The older notes keep their own tables as a record.
+**Collected:** 2026-12-19, from every phase note. **Updated:** 2026-12-20. This is the list to keep up to date. The older notes keep their own tables as a record.
 
 ## Robert decides or supplies
 
@@ -46,7 +46,16 @@
 
 | Item | Note |
 |---|---|
-| Moving from a project into its case study | The title and picture carry over. The page opens normally where this isn't supported |
+| Moving between projects and case studies | Built: [phase-05.md](phase-05.md). Closed when the independent review approves it |
+| Safari, returning to the homepage | The old text disappears at once instead of fading. Safari's engine does not draw it. Look again when Playwright's WebKit is updated |
+
+## Other projects
+
+Not part of this portfolio. Each is fixed in its own repository.
+
+| Item | Note |
+|---|---|
+| Liquid Mirror: "you're booked" message | It appears whenever the page address says so, without checking that Square was paid. Fix in that website's own maintenance work |
 
 ## Test failures being tracked
 
@@ -54,7 +63,7 @@
 |---|---|---|
 | Capabilities: a press still arrives when its scroll is interrupted | Was a real bug, not chance. Cause found and fixed in Phase 04, then 42 of 42 repeats passed | An independent run confirms it |
 | Pause control: ribbons move, then freeze | The test pressed while the page was still scrolling. Fixed in refinement 3, and it has passed in every complete run since | An independent run confirms it |
-| Navigation: the section being read is marked | Failed once in Firefox during a complete run on 2026-12-19: nothing was marked at Projects. 44 repeats passed and the cause is unknown | The cause is found, or Phase 07's complete runs stay clean |
+| Navigation: the section being read is marked | Failed once in Firefox during a complete run on 2026-12-19: nothing was marked at Projects. 44 repeats passed and the cause is unknown. Not seen again in Phase 05's complete runs | The cause is found, or Phase 07's complete runs stay clean |
 
 ## Phase 06 and 07: phones and speed
 

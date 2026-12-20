@@ -1,8 +1,8 @@
 # Refinement 4: professional wording and fact check
 
-**Date:** 2026-12-19. **Status:** Robert's answers are in. One optional question is left. Phase 04 is not marked as approved.
+**Date:** 2026-12-19. **Status:** design and content approved in the independent review, 2026-12-20. Not an approval for release. One optional question is left.
 **Started from:** the "Phase 4 Final Refinement & Closeout" brief, at commit `4fa5422`.
-**Pictures:** [`refinement-4/`](refinement-4/)
+**Pictures:** [`refinement-4/`](refinement-4/). The case study pictures were retaken on 2026-12-20, with Robert's answers and the Liquid Mirror sentence from Phase 05.
 
 ## Summary
 
@@ -222,9 +222,9 @@ The design system tests were not repeated, because nothing they cover changed. T
 ## Known issues and deferred work
 
 - The menu marker test that failed once in Firefox is still open. Its cause is unknown.
-- Found while checking, in Liquid Mirror and not in this portfolio: its "you're booked" message appears whenever the page address says so, without checking that Square was paid.
-- Everything postponed is in [deferred.md](deferred.md). Phase 05 has not been started.
+- Found while checking, in Liquid Mirror and not in this portfolio: its "you're booked" message appears whenever the page address says so, without checking that Square was paid. Tracked in [deferred.md](deferred.md#other-projects).
+- Everything postponed is in [deferred.md](deferred.md). Next: [Phase 05](phase-05.md).
 
 ## Closeout readiness
 
-Recommended status: **ready to close.** The one open question, about Liquid Mirror, concerns wording the page leaves out. Codex or Robert marks the phase as approved.
+**Closed**, 2026-12-20. The one open question, about Liquid Mirror, concerns wording the page leaves out.

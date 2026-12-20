@@ -27,8 +27,8 @@
 /* data-enter="rise": movement only, fully opaque from first paint. Use it on the LCP element
    (the hero headline) so it is never hidden by an animation (spec 9: hero not gated on motion). */
 @keyframes enter-rise { from { transform: translateY(14px); } }
-.motion-ok:not(.entered) [data-enter] { animation: enter 500ms var(--ease-arrive) var(--d, 0ms) both; }
-.motion-ok:not(.entered) [data-enter='rise'] { animation-name: enter-rise; }
+html:not([data-arrived]).motion-ok:not(.entered) [data-enter] { animation: enter 500ms var(--ease-arrive) var(--d, 0ms) both; }
+html:not([data-arrived]).motion-ok:not(.entered) [data-enter='rise'] { animation-name: enter-rise; }
 
 /* Masked line reveal */
 .mask-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -80,6 +80,8 @@
   }
 }
 
-/* Theme change: one cross-fade of the whole page (lib/theme.ts). Clicks still reach the page during it. */
+/* Theme change: one cross-fade of the whole page (lib/theme.ts). Clicks still reach the page during it.
+   Colors change at once underneath. Only fades that would start now are stopped: a heading already moving carries on. */
+[data-theme-changing], [data-theme-changing] :is(*, *::before, *::after) { transition-duration: 0s !important; transition-delay: 0s !important; }
 ::view-transition { pointer-events: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-theme); animation-timing-function: var(--ease-state); }
