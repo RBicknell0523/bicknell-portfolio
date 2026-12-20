@@ -45,6 +45,32 @@ const toStart = async (page: Page) => {
 };
 
 test.describe('capabilities', () => {
+  test('reached from the header and moved on with its own steps, the story is where it was after a case study', async ({ page }) => {
+    // Closeout (refinement-5.md): the whole visit, with the section's real controls rather than a jump to a position.
+    await page.setViewportSize(DESKTOP);
+    await open(page);
+    await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Capabilities' }).click();
+    await expect(page).toHaveURL(/#capabilities$/);
+    const { steps } = parts(page);
+    await steps.nth(2).click();
+    await expectStep(page, 2);
+    const at = () => page.evaluate(() => Math.round(scrollY));
+    let before = -1;
+    await expect.poll(async () => before === (before = await at()), { intervals: [400] }).toBe(true);
+
+    await page.goto(caseStudyPath('era-lms'));
+    await page.goBack({ waitUntil: 'load' });
+    await page.waitForFunction(() => document.documentElement.matches('.entered, .motion-recovered'));
+    // The header's landing correction runs for 1.5 seconds after loading.
+    await page.waitForTimeout(1700);
+    expect(Math.abs((await at()) - before), 'scroll position after Back').toBeLessThan(3);
+    await expectStep(page, 2);
+    await steps.nth(0).click();
+    await expectStep(page, 0);
+    await steps.nth(3).click();
+    await expectStep(page, 3);
+  });
+
   test('one scroll moves one step, both ways, and the page can be left at either end', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await open(page);

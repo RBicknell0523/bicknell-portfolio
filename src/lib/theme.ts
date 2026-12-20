@@ -86,6 +86,15 @@ function subscribe(listener: () => void) {
   };
 }
 
+// A page restored by Back or Forward: the head script has already applied the latest choice. Tell the controls.
+if (typeof window !== 'undefined') {
+  addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    syncThemeColor();
+    notify();
+  });
+}
+
 /** Current theme preference. Renders "system" on the server, then the stored choice. */
 export function useThemePref(): ThemePref {
   return useSyncExternalStore(subscribe, readPref, () => 'system');

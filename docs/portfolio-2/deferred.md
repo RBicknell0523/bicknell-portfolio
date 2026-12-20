@@ -46,7 +46,9 @@
 
 | Item | Note |
 |---|---|
-| Moving between projects and case studies | Built: [phase-05.md](phase-05.md). Closed when the independent review approves it |
+| Moving between projects and case studies | Built: [phase-05.md](phase-05.md), closeout in [refinement-5.md](refinement-5.md). Closed when the final review approves it |
+| Pages restored by Back in real Firefox and Safari | Playwright's browsers never restore from the cache. Check by hand: Phase 06 on a phone, Phase 07 on Safari ([refinement-5.md](refinement-5.md#13-still-open)) |
+| Restore tests | Run only where Google Chrome is installed. Elsewhere they are skipped, with the reason |
 | Safari, returning to the homepage | The old text disappears at once instead of fading. Safari's engine does not draw it. Look again when Playwright's WebKit is updated |
 
 ## Other projects
@@ -79,7 +81,7 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Content security policy | No header yet. Needs a nonce strategy |
+| Content security policy | No header yet. Needs a nonce strategy. The head script's hash changed on 2026-12-20 ([refinement-5.md](refinement-5.md#7-changes)) |
 | Dependency warnings | `npm audit fix`, not forced |
 | Unused template code | `integrations.config.tsx`, and `ui/form.tsx` with `react-hook-form` |
 | Edge runtime warning | The link preview picture's route |
@@ -89,7 +91,7 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-19, all passed ([phase-04.md](phase-04.md#checks)). Again after the last change |
+| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20: 907 passed, 46 skipped, 1 timeout while the computer was busy ([refinement-5.md](refinement-5.md#12-checks)). Again on an idle computer, and after the last change |
 | Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
 | Browser tab icon | `src/app/icon.png` is still the old design, because the live site uses it |
 | Link preview picture | Add PostgreSQL in `src/app/(site)/opengraph-image.tsx` |

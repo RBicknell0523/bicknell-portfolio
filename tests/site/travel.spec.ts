@@ -49,6 +49,48 @@ const showProject = (page: Page, project: Project) => page.goto(homeProjectPath(
 const nextOf = (project: Project) => projects[(projects.indexOf(project) + 1) % projects.length];
 const isLarge = (project: Project) => featuredProjects.includes(project);
 
+/*
+  Holding a travel still (closeout, refinement-5.md): the next page's transition is paused as soon as it starts, so a test
+  acts while it is certainly running, instead of racing a 640 ms animation. `holdNext` holds only the next page;
+  `holdEvery` holds every page until `letGo`.
+*/
+async function holding(page: Page) {
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', (event) => {
+      const transition = (event as Event & { viewTransition?: ViewTransition | null }).viewTransition;
+      const mode = sessionStorage.getItem('hold');
+      if (!transition || !mode) return;
+      if (mode === 'next') sessionStorage.removeItem('hold');
+      transition.ready.then(
+        () => {
+          window.held = document.getAnimations().filter((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition'));
+          window.held.forEach((a) => a.pause());
+        },
+        () => {},
+      );
+    });
+  });
+}
+const holdNext = (page: Page) => page.evaluate(() => sessionStorage.setItem('hold', 'next'));
+const holdEvery = (page: Page) => page.evaluate(() => sessionStorage.setItem('hold', 'every'));
+const letGo = (page: Page) =>
+  page.evaluate(() => {
+    sessionStorage.removeItem('hold');
+    window.held?.forEach((a) => a.finish());
+  });
+/** Proof that the page is in the middle of its travel: held, unfinished, and with its parts named. Returns the names. */
+async function midTravel(page: Page, kind: string) {
+  await page.waitForFunction(() => window.held?.length);
+  const state = await page.evaluate(() => ({
+    done: window.arrival?.done,
+    kind: document.documentElement.dataset.travel,
+    names: [...document.querySelectorAll<HTMLElement>('[style*="view-transition-name"]')].map((el) => el.style.viewTransitionName),
+  }));
+  expect(state, 'the travel is running').toMatchObject({ done: false, kind });
+  expect(new Set(state.names).size, 'no transition name is used twice').toBe(state.names.length);
+  return state.names;
+}
+
 test.describe('travel between pages', () => {
   for (const project of projects) {
     const path = caseStudyPath(project.id);
@@ -261,18 +303,211 @@ test.describe('travel between pages', () => {
     await expect(page.getByRole('heading', { level: 1, name: first.title, exact: true })).toBeInViewport();
   });
 
-  test('a theme change during the travel keeps the new theme on both pages', async ({ page }) => {
+  const next = nextOf(first);
+  const nextPath = caseStudyPath(next.id);
+  const heading = (page: Page, project: Project) => page.getByRole('heading', { level: 1, name: project.title, exact: true });
+  /** Fails the test on any script error in the page. */
+  const noErrors = (page: Page) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    return () => expect(errors, 'script errors').toEqual([]);
+  };
+
+  test('Back during the opening travel: the homepage returns at the project, with nothing left behind', async ({ page }) => {
+    const clean = noErrors(page);
+    await watch(page);
+    await holding(page);
+    await showProject(page, first);
+    const before = await page.evaluate(() => scrollY);
+    await holdNext(page);
+    await page.locator(open(first)).click();
+    await page.waitForURL(`**${firstPath}`, { waitUntil: 'commit' });
+    await midTravel(page, 'open');
+    await page.goBack();
+    await arrive(page, homeProjectPath(first));
+    await expect(heading(page, first).or(page.locator(`[data-travel-title="${first.id}"]`)).first()).toBeInViewport();
+    expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(150);
+    clean();
+  });
+
+  test('Back during the return travel: the case study returns and still works', async ({ page }) => {
+    const clean = noErrors(page);
+    await watch(page);
+    await holding(page);
+    await showProject(page, first);
+    await page.locator(open(first)).click();
+    await arrive(page, firstPath);
+    await holdNext(page);
+    await page.getByRole('link', { name: 'All projects' }).click();
+    await page.waitForURL(`**${homeProjectPath(first)}`, { waitUntil: 'commit' });
+    await midTravel(page, 'close');
+    await page.goBack();
+    await arrive(page, firstPath);
+    await expect(heading(page, first)).toBeInViewport();
+    await page.getByRole('button', { name: /^Theme:/ }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme-pref', 'light');
+    await page.locator(`main a[href="${nextPath}"]`).first().click();
+    await arrive(page, nextPath);
+    await expect(heading(page, next)).toBeInViewport();
+    clean();
+  });
+
+  test('Forward during a Back travel lands on the right case study', async ({ page }) => {
+    const clean = noErrors(page);
+    await watch(page);
+    await holding(page);
+    await showProject(page, first);
+    await page.locator(open(first)).click();
+    await arrive(page, firstPath);
+    await page.locator(`main a[href="${nextPath}"]`).first().click();
+    await arrive(page, nextPath);
+    const theme = await page.locator('html').getAttribute('data-theme');
+    await holdNext(page);
+    await page.goBack({ waitUntil: 'commit' });
+    await page.waitForURL(`**${firstPath}`, { waitUntil: 'commit' });
+    await midTravel(page, 'next');
+    await page.goForward();
+    await arrive(page, nextPath);
+    await expect(heading(page, next)).toBeInViewport();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme!);
+    await expect(page.locator('html')).not.toHaveClass(/motion-paused/);
+    clean();
+  });
+
+  test('rapid Back and Forward, each during a travel: right page, links work, nothing stuck', async ({ page }) => {
+    test.slow();
+    const clean = noErrors(page);
+    await watch(page);
+    await holding(page);
+    await showProject(page, first);
+    await page.locator(open(first)).click();
+    await arrive(page, firstPath);
+    await page.locator(`main a[href="${nextPath}"]`).first().click();
+    await arrive(page, nextPath);
+    const theme = await page.locator('html').getAttribute('data-theme');
+    // History: homepage, first, next. Every step below leaves a page whose travel is still running.
+    await holdEvery(page);
+    const steps = [
+      ['back', firstPath, 'next'],
+      ['back', homeProjectPath(first), 'close'],
+      ['forward', firstPath, 'open'],
+      ['back', homeProjectPath(first), 'close'],
+      ['forward', firstPath, 'open'],
+      ['forward', nextPath, 'next'],
+    ] as const;
+    for (const [way, path, kind] of steps) {
+      await (way === 'back' ? page.goBack({ waitUntil: 'commit' }) : page.goForward({ waitUntil: 'commit' }));
+      await page.waitForURL(`**${path}`, { waitUntil: 'commit' });
+      await midTravel(page, kind);
+    }
+    await letGo(page);
+    await arrive(page, nextPath);
+    await expect(heading(page, next)).toBeInViewport();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme!);
+    await expect(page.locator('html')).not.toHaveClass(/motion-paused/);
+    await page.getByRole('link', { name: 'All projects' }).click();
+    await arrive(page, homeProjectPath(next));
+    await expect(page.locator(`[data-travel-title="${next.id}"]`).first()).toBeInViewport();
+    clean();
+  });
+
+  for (const [from, to, seeded] of [
+    ['dark', 'light', null],
+    ['light', 'dark', 'light'],
+  ] as const) {
+    test(`a theme change during the travel wins, and holds through Back and Forward (${from} to ${to})`, async ({ page }) => {
+      const clean = noErrors(page);
+      await page.emulateMedia({ colorScheme: 'dark' });
+      // Once only: seeding on every load would undo the choice made below when Back loads the homepage again.
+      if (seeded) await page.addInitScript((theme) => sessionStorage.getItem('seeded') || (localStorage.setItem('theme', theme), sessionStorage.setItem('seeded', '1')), seeded);
+      await watch(page);
+      await holding(page);
+      await showProject(page, first);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', from);
+      await holdNext(page);
+      await page.locator(open(first)).click();
+      await page.waitForURL(`**${firstPath}`, { waitUntil: 'commit' });
+      await midTravel(page, 'open');
+      // The page is covered by the travel, so the control is reached by keyboard, as any visitor can.
+      await page.getByRole('button', { name: /^Theme:/ }).focus();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', to);
+      // Firefox and WebKit end the travel for the theme's own fade; Chromium lets it finish. Either way it must end clean.
+      await letGo(page);
+      await arrive(page, firstPath);
+      await expect(page.locator('html')).not.toHaveAttribute('data-theme-changing');
+      await expect(heading(page, first)).toBeInViewport();
+      await page.goBack();
+      await arrive(page, homeProjectPath(first));
+      await expect(page.locator('html')).toHaveAttribute('data-theme', to);
+      await page.goForward();
+      await arrive(page, firstPath);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', to);
+      await expect(page.getByRole('button', { name: /^Theme:/ })).toHaveAccessibleName(new RegExp(`^Theme: ${to === 'light' ? 'Light' : 'Dark'}\\.`));
+      clean();
+    });
+  }
+
+  test('several theme changes during the travel: the last one, System, is the one kept', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
+    await watch(page);
+    await holding(page);
+    await showProject(page, first);
+    await holdNext(page);
+    await page.locator(open(first)).click();
+    await page.waitForURL(`**${firstPath}`, { waitUntil: 'commit' });
+    await midTravel(page, 'open');
+    await page.getByRole('button', { name: /^Theme:/ }).focus();
+    // System, Light, Dark, then System again.
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Enter');
+    await letGo(page);
+    await arrive(page, firstPath);
+    await expect(page.locator('html')).toHaveAttribute('data-theme-pref', 'system');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme-changing');
+    await expect(page.getByRole('button', { name: /^Theme:/ })).toHaveAccessibleName(/^Theme: System\./);
+    await page.getByRole('link', { name: 'All projects' }).click();
+    await arrive(page, homeProjectPath(first));
+    await expect(page.locator('html')).toHaveAttribute('data-theme-pref', 'system');
+  });
+
+  test('a theme change with motion paused holds through Back and Forward', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await seedStorage(page, 'sessionStorage', 'motion-paused', '1');
     await watch(page);
     await showProject(page, first);
     await page.locator(open(first)).click();
-    await page.waitForURL(`**${firstPath}`, { waitUntil: 'commit' });
-    await page.getByRole('button', { name: /^Theme: System/ }).click();
+    expect(await arrive(page, firstPath)).toMatchObject({ ran: false });
+    await page.getByRole('button', { name: /^Theme:/ }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.goBack();
+    expect(await arrive(page, homeProjectPath(first))).toMatchObject({ ran: false });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveClass(/motion-paused/);
+    await page.goForward();
     await arrive(page, firstPath);
-    await page.getByRole('link', { name: 'All projects' }).click();
-    await arrive(page, homeProjectPath(first));
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveClass(/motion-paused/);
+  });
+
+  test('pause, then Back and Forward, then resume: each page follows the latest choice', async ({ page }) => {
+    await watch(page);
+    await showProject(page, first);
+    await page.getByRole('button', { name: /pause motion/i }).click();
+    await page.locator(open(first)).click();
+    expect(await arrive(page, firstPath)).toMatchObject({ ran: false });
+    await page.goBack();
+    expect(await arrive(page, homeProjectPath(first))).toMatchObject({ ran: false });
+    await expect(page.locator('button[aria-pressed]').filter({ hasText: /motion/i })).toHaveAttribute('aria-pressed', 'true');
+    await page.goForward();
+    expect(await arrive(page, firstPath)).toMatchObject({ ran: false });
+    await page.goBack();
+    await arrive(page, homeProjectPath(first));
+    await page.locator('button[aria-pressed]').filter({ hasText: /motion/i }).click();
+    await expect(page.locator('html')).not.toHaveClass(/motion-paused/);
+    await page.goForward();
+    expect(await arrive(page, firstPath)).toMatchObject({ ran: true, kind: 'open' });
+    await expect(page.locator('html')).not.toHaveClass(/motion-paused/);
   });
 
   test('a case study opens in a new tab and the homepage stays as it is', async ({ page, context }) => {

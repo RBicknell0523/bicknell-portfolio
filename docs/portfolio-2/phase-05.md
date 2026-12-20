@@ -1,6 +1,6 @@
 # Phase 05: cinematic motion
 
-**Date:** 2026-12-20. **Status:** ready for an independent review. Not approved.
+**Date:** 2026-12-20. **Status:** reviewed at 9.5/10. Technical closeout done in [refinement-5.md](refinement-5.md), waiting for the final review. Not approved.
 **Started from:** the "Phase 5: Cinematic Motion & Interactive Experience" brief, at commit `f790456`.
 **Recordings and pictures:** [`phase-05/`](phase-05/)
 
@@ -155,6 +155,7 @@ WebKit writes "Prefetch request denied" in its console on a local, unencrypted a
 | Built without the preview flag | 1 passed: the preview pages return 404 and the live homepage works |
 | WebKit philosophy test corrected in Phase 04 | Passed in all three runs |
 | Live site | No files under `src/app/(site)` changed. Nothing was pushed |
+| Closeout, [refinement-5.md](refinement-5.md) | Last complete run: 907 passed, 46 skipped, 1 timeout while the computer was busy |
 
 The skipped checks only apply to some browsers.
 
@@ -198,6 +199,7 @@ All in [`phase-05/`](phase-05/), in real time. The round pointer was added for t
 
 ## Known issues and deferred work
 
+- Closeout: pages restored by Back showed an old theme and pause, and could lose their motion. Fixed in [refinement-5.md](refinement-5.md).
 - In Safari's engine, the old text disappears at once on the return, instead of fading.
 - The Firefox menu marker that failed once is still open. It did not fail in this phase, and the cause is still unknown.
 - Not checked: a real phone, real Safari, screen readers.

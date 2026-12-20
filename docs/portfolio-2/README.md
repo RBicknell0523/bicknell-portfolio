@@ -13,7 +13,7 @@
 | 02 Design system | Done |
 | 03 Homepage | Desktop design approved and locked: [refinement-3.md](refinement-3.md) |
 | 04 Case studies | Design and content approved. Not yet approved for release. One optional question left: [refinement-4.md](refinement-4.md) |
-| 05 Motion and transitions | Built, waiting for an independent review: [phase-05.md](phase-05.md) |
+| 05 Motion and transitions | Reviewed at 9.5/10. Closeout done, waiting for the final review: [phase-05.md](phase-05.md), [refinement-5.md](refinement-5.md) |
 | 06 Phones and tablets | Deferred |
 | 07 Production readiness: speed, security, full testing, release | Deferred. Release needs Robert's approval |
 

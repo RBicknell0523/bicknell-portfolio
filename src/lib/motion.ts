@@ -71,6 +71,15 @@ function subscribe(listener: () => void) {
   };
 }
 
+// A page restored by Back or Forward: pause may have changed on another page, and the OS setting while it was away.
+if (typeof window !== 'undefined') {
+  addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    const stored = readStorage('sessionStorage', PAUSE_KEY);
+    apply(make(matchMedia(QUERY).matches, stored === null ? current().userPaused : stored === '1'));
+  });
+}
+
 export function setMotionPaused(paused: boolean) {
   writeStorage('sessionStorage', PAUSE_KEY, paused ? '1' : '0');
   apply(make(current().osReduced, paused));
