@@ -18,7 +18,7 @@ All are real screens, with nothing redrawn. Every form and API request was block
 
 - LMS: Robert's pull request screenshots with sample students, cropped above a developer badge.
 - Legacy Leaders 7: the concept from Robert's `LegacyLeaders7-concept` project, and the live site, both on 2026-12-19.
-- Dark Horde: the pictures already on the site, taken in version 2.0.1, with player names covered.
+- Dark Horde: the pictures already on the site, taken in version 2.1.0 before its number was raised from 2.0.1, with player names covered.
 - Portfolio 2.0: the four prototypes from Phase 01, and the homepage on 2026-12-19.
 
 ## New wording for Robert to approve

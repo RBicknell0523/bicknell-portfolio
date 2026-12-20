@@ -41,7 +41,7 @@ Built 2026-12-19 from the mockups Robert approved (`concepts/case-study/` and `c
 - Robert checks the new wording: the two headings, the step titles, steps 1 and 2, and the opening hours.
 - Robert checks the new wording in the other four: section headings, step titles, the "Show the class", "Still open", "Closed" and "Ask a crafter" sentences, the four release steps, and the descriptions of the design directions.
 - Retake the LMS staff review and class screens (`era-lms-phone-queue`, `era-lms-phone-class`) at 3 times the detail. The local staff branch did not stay running on 2026-12-19.
-- New Dark Horde screenshots: the pictures show 2.0.1 and the page says 2.1.0. A larger game window would also make them sharper.
+- Dark Horde: the screenshots show 2.1.0 features (problem reports, real item names in the bank), but their title bar and report form still read 2.0.1, because the version number was raised later. Robert confirmed 2.1.0 on 2026-12-19. Optional: retake them in the published version with a larger game window, for the right number and a sharper picture.
 - Retake the Portfolio 2.0 pictures after the last visual change.
 - Recheck the Liquid Mirror prices, deposit and opening hours shown in the pictures against the live site.
 - A real-phone check.
