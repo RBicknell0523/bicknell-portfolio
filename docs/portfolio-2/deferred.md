@@ -7,8 +7,7 @@
 | Item | Needed |
 |---|---|
 | Résumé file | A new file. The current one says seven years of service and has no teaching figures, and the page links to it |
-| New wording | A check of the case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
-| Refinement 3 | The Experience layout, "My contributions", and the Liquid Mirror picture |
+| New wording | A check of the Phase 04 text in [phase-04.md](phase-04.md#new-wording), plus the case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
 | Apprenticeship | Whether the paperwork says "Registered Apprenticeship" |
 | Experience | Whether the missing "Contractor" and the certificate titles are right |
@@ -49,7 +48,15 @@
 |---|---|
 | Moving from a project into its case study | The title and picture carry over. The page opens normally where this isn't supported |
 
-## Phase 06: phones and speed
+## Test failures being tracked
+
+| Test | What is known | Closed when |
+|---|---|---|
+| Capabilities: a press still arrives when its scroll is interrupted | Was a real bug, not chance. Cause found and fixed in Phase 04, then 42 of 42 repeats passed | An independent run confirms it |
+| Pause control: ribbons move, then freeze | The test pressed while the page was still scrolling. Fixed in refinement 3, and it has passed in every complete run since | An independent run confirms it |
+| Navigation: the section being read is marked | Failed once in Firefox during a complete run on 2026-12-19: nothing was marked at Projects. 44 repeats passed and the cause is unknown | The cause is found, or Phase 07's complete runs stay clean |
+
+## Phase 06 and 07: phones and speed
 
 | Item | Note |
 |---|---|
@@ -59,7 +66,7 @@
 | Real Safari and screen readers | Not checked yet |
 | Final image compression and bundle size | With the speed work |
 
-## Phase 06: code and security
+## Phase 07: code and security
 
 | Item | Note |
 |---|---|
@@ -73,7 +80,7 @@
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-19 ([refinement-3.md](refinement-3.md)). Again after the last change |
+| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-19, all passed ([phase-04.md](phase-04.md#checks)). Again after the last change |
 | Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
 | Browser tab icon | `src/app/icon.png` is still the old design, because the live site uses it |
 | Link preview picture | Add PostgreSQL in `src/app/(site)/opengraph-image.tsx` |

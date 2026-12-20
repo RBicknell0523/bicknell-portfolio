@@ -16,6 +16,8 @@ export const capabilities = {
     button: 'Book now',
     buttonSent: 'Booked',
     height: '44 px',
+    /** Says the button isn't a real booking. Screen readers hear "go to the next step" instead. */
+    example: 'Example button: press it for the next step',
     seenIn: 'See it in',
     checks: ['Tested', 'Reviewed', 'Live'],
   },

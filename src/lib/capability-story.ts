@@ -108,6 +108,8 @@ export function followStory({ track, stage, steps, still, onStep, onSent }: Opti
     if (!active()) return;
     heading = still ? null : next;
     window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + next * stepSize(), behavior: still ? 'instant' : 'smooth' });
+    // A scroll stopped before it moves sends no scroll event, so check from here too that it arrives.
+    settleSoon();
   };
   const letGo = () => {
     heading = null;
@@ -125,10 +127,10 @@ export function followStory({ track, stage, steps, still, onStep, onSent }: Opti
     if (p <= 0 || p >= end || Math.abs(p - Math.round(p)) < 0.02) return;
     go(forward ? Math.ceil(p) : Math.floor(p));
   };
-  const settleSoon = () => {
+  function settleSoon() {
     window.clearTimeout(timer);
     timer = window.setTimeout(settle, SETTLE_AFTER_MS);
-  };
+  }
 
   const onScroll = () => {
     if (window.scrollY !== last) forward = window.scrollY > last;

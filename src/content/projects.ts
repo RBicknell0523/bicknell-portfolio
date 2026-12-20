@@ -1,7 +1,8 @@
 /*
   Projects. Descriptions marked "Approved" were approved by Robert on 2026-12-18 (docs/portfolio-2/approved-copy.md).
   Everything else is new wording, waiting for Robert's review. Its facts come from each project's code,
-  history and pull requests, checked on 2026-12-18 (docs/portfolio-2/refinement-2.md lists the sources).
+  history and pull requests (sources: docs/portfolio-2/refinement-2.md and phase-04.md).
+  ERA Solutions LMS: describe what the platform is and does. Its code is private, so nothing about how it works (Robert, 2026-12-19).
 */
 export type ProjectLink = { label: string; href: string };
 export type ProjectImage = { src: string; alt: string; width: number; height: number };
@@ -32,14 +33,16 @@ export type CaseSection = { title: string } & (
   | { kind: 'line'; steps: readonly Step[] }
   /** Cards that slide over each other. */
   | { kind: 'deck'; text: string; cards: readonly (Step & { mark?: string; image: ProjectImage })[] }
-  | { kind: 'points'; items: readonly (Step & { list?: readonly string[] })[] }
+  | { kind: 'points'; text?: string; items: readonly (Step & { list?: readonly string[] })[] }
+  /** One real problem, what was decided and what came of it. facts: the two sides of it, shown large. */
+  | { kind: 'challenge'; facts?: readonly { label: string; value: string }[]; parts: readonly { label: string; text: string }[] }
 );
 
 export type Project = {
   id: ProjectId;
   title: string;
   description: string;
-  /** What Robert did, one item per line. */
+  /** What Robert did, one item per line, for the homepage. The case study has contributions instead. */
   part: readonly string[];
   link?: ProjectLink;
   /** A real screenshot. */
@@ -49,7 +52,13 @@ export type Project = {
   /** Large projects only: a second real screen, shown in front of the first. */
   front?: ProjectImage;
   caseStudy: {
+    /** Also shown on the homepage. */
     type: string;
+    role: string;
+    /** Why the project exists and what it had to do. */
+    purpose: string;
+    /** What Robert did, in full. Each starts with a verb that says how much of it was Robert's. */
+    contributions: readonly string[];
     tools: readonly string[];
     /** Adds work.aiLabel to the end of "Built with". True when the project's commits credit an AI co-author. */
     aiAssisted: boolean;
@@ -74,6 +83,9 @@ export const work = {
   intro:
     'A selection of client, team, and independent projects that reflect my technical skills and approach to solving problems. Each was built with a defined purpose.',
   partTitle: 'My contributions',
+  purposeTitle: 'The purpose',
+  moreTitle: 'More projects',
+  contactLabel: 'Contact me',
   archiveTitle: 'Earlier projects',
   /** Said once for the whole section. Each case study then lists aiLabel under "Built with". */
   aiNote: 'I use AI-assisted development on these projects. Each case study shows my contributions.',
@@ -101,9 +113,17 @@ export const projects: readonly Project[] = [
     front: screen('liquid-mirror-booking-panel', 'The booking cart: vehicle size, one chosen service, the total, and a button to choose a date and time.', 424, 1000),
     caseStudy: {
       type: 'Business website, solo project',
+      role: 'Designer and developer',
+      purpose: 'Detailing prices change with the size of the vehicle, and appointments have to fit the hours the business works. Customers needed to see both before they book.',
+      contributions: [
+        'Designed and built the whole site',
+        'Built the booking cart and the date and time picker',
+        'Connected Square for real deposits',
+        'Wrote automated tests for booking and checkout',
+      ],
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Square', 'Vitest'],
       aiAssisted: true,
-      status: 'Online',
+      status: 'Online and taking deposits',
       phone: phone('home', 'The same homepage on a phone.'),
       sections: [{
         kind: 'walkthrough',
@@ -136,6 +156,16 @@ export const projects: readonly Project[] = [
         ],
       },
       {
+        kind: 'challenge',
+        title: 'A fixed deposit for a changing price',
+        facts: [{ label: 'Paid when booking', value: '$15' }, { label: 'Paid in person', value: 'The rest' }],
+        parts: [
+          { label: 'Problem', text: 'The final price can change with the condition of the vehicle, so the site could not charge the full amount up front.' },
+          { label: 'Decision', text: 'I chose a flat deposit. It holds the time, and the customer pays the rest at the appointment.' },
+          { label: 'Result', text: 'The booking request is sent before the payment page opens. If that page cannot open, the business still has the request.' },
+        ],
+      },
+      {
         kind: 'points',
         title: 'Behind the booking',
         items: [
@@ -161,6 +191,14 @@ export const projects: readonly Project[] = [
     front: screen('era-lms-lesson-panel', 'A finished lesson on a phone, with the date its class ended and the date its lessons close.', 1170, 1580),
     caseStudy: {
       type: 'Team project at ERA Solutions',
+      role: 'Developer',
+      purpose: "ERA Academy teaches developer courses. Its students and staff use one website, built and run by ERA Solutions' own developers, for learning content, assignments, student accounts and more.",
+      contributions: [
+        'Built the student Showcase, where students share their projects',
+        'Built the staff screens for reviewing those projects',
+        'Built the screens for lesson access after a course ends',
+        'Tested my work and sent it to the team for review',
+      ],
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
       aiAssisted: true,
       status: 'In development. Student Showcase merged, the other two in review',
@@ -208,6 +246,14 @@ export const projects: readonly Project[] = [
           ],
           note: "Screens show sample students. The platform, its design system and the original Showcase design are the team's work.",
         },
+        {
+          kind: 'points',
+          title: 'Working with the team',
+          items: [
+            { title: 'One change at a time', text: 'Each feature is sent to the team as its own pull request, with notes on what changed and how it was tested.' },
+            { title: 'Checked before review', text: 'I check each screen on phone and desktop sizes, in light and dark, and with accessibility tests.' },
+          ],
+        },
       ],
     },
   },
@@ -223,6 +269,14 @@ export const projects: readonly Project[] = [
     front: screen('legacy-leaders-7-process', 'The process section: three steps, talk, compare and plan, along a rising line that ends in the outline of a house.', 2880, 1800),
     caseStudy: {
       type: 'Client website, team of three',
+      role: 'Designer and developer',
+      purpose: 'Legacy Leaders 7 asks visitors to start with a conversation. The redesign had to introduce the founders, explain what happens after someone books, and work well on a phone.',
+      contributions: [
+        'Designed the original redesign concept',
+        'Built the story, process, footer, photo and video sections',
+        'Added the heading animations',
+        'Fixed accessibility, search engine and speed problems',
+      ],
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       aiAssisted: true,
       status: 'Online, still in development',
@@ -253,6 +307,16 @@ export const projects: readonly Project[] = [
           ],
         },
         {
+          kind: 'challenge',
+          title: 'A headline that knows when to stop',
+          facts: [{ label: 'Before', value: 'Never stopped' }, { label: 'After', value: 'Under 5 seconds' }],
+          parts: [
+            { label: 'Problem', text: 'I made one word in the headline keep changing. Accessibility rules ask for a way to pause movement like that, and it had none.' },
+            { label: 'Decision', text: 'I raised it when I sent the change for review. A teammate suggested showing each word once instead of adding a pause button.' },
+            { label: 'Result', text: 'The words now play once and stop on "legacy". Visitors who ask for reduced motion see a still headline.' },
+          ],
+        },
+        {
           kind: 'points',
           title: 'What I built',
           items: [
@@ -273,6 +337,14 @@ export const projects: readonly Project[] = [
     image: guildBank,
     caseStudy: {
       type: 'Game addon for a guild',
+      role: 'Designer and developer',
+      purpose: 'A guild is a large group of players who share a bank, plan events and reward each other. This guild wanted its own tools in one window, with the same records on every member\'s computer.',
+      contributions: [
+        'Designed the window and its screens',
+        'Set the rules for bounties, the guild shop and shared records',
+        'Built the guild, bank, crafting, event and officer tools',
+        'Set up the automated tests and the release process',
+      ],
       tools: ['Lua', 'GitHub Actions'],
       aiAssisted: true,
       status: 'Version 2.1.0, still in development',
@@ -311,6 +383,27 @@ export const projects: readonly Project[] = [
           note: 'Player names are hidden in these screens.',
         },
         {
+          kind: 'challenge',
+          title: 'One player, two names',
+          facts: [{ label: 'In the guild list', value: 'Name Surname' }, { label: "In a member's own addon", value: 'Name' }],
+          parts: [
+            { label: 'Problem', text: "The game gives the same player two different names. Records didn't match, so members' professions went missing from the crafting screen." },
+            { label: 'Decision', text: 'A first name is matched to a full name only when one member has it. If two members share it, the addon never guesses.' },
+            { label: 'Result', text: "Saved records are repaired too. On a copy of one officer's data, 17 records were put right." },
+          ],
+        },
+        {
+          kind: 'points',
+          title: 'Rules that keep it fair',
+          text: 'I set the rules, and automated tests check them.',
+          items: [
+            { title: 'Bounties', text: 'Every kill pays. The same member killing the same enemy again within 10 minutes earns nothing extra.' },
+            { title: 'The guild shop', text: 'Members can cancel a request that is still waiting. A denied request never costs points.' },
+            { title: 'Signed records', text: "The addon refuses a new record that one officer sends under another officer's name." },
+            { title: 'The same answer for everyone', text: "If a shop request gets two different answers, every member's addon settles on the same one." },
+          ],
+        },
+        {
           kind: 'line',
           title: 'How a change reaches the guild',
           steps: [
@@ -333,6 +426,14 @@ export const projects: readonly Project[] = [
     image: homeDark,
     caseStudy: {
       type: 'Personal website, solo project',
+      role: 'Designer and developer',
+      purpose: 'A portfolio is also a work sample. Visitors should quickly see who I am, what I build and how to reach me, without waiting for effects.',
+      contributions: [
+        'Chose the creative direction and wrote the content',
+        'Built one design system for the dark and light themes',
+        'Built the scroll stories and the copper animation',
+        'Tested it in three browsers and for accessibility',
+      ],
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Playwright'],
       aiAssisted: true,
       status: 'In development',
@@ -353,6 +454,15 @@ export const projects: readonly Project[] = [
               image: screen('portfolio-2-design-d', 'Chosen direction: the large headline on deeper black, with brighter trails of copper.', 2560, 1600),
             },
             { title: 'Today', text: 'New wording, and copper that fills the screen', image: { ...homeDark, alt: 'The homepage today: "Driven by curiosity. Built with precision." with wide copper ribbons.' } },
+          ],
+        },
+        {
+          kind: 'challenge',
+          title: 'Less on the screen at once',
+          parts: [
+            { label: 'Problem', text: 'I turned down two designs for the Capabilities section. Each had too much moving at the same time.' },
+            { label: 'Decision', text: 'I kept the interactive idea and split it into short scenes. Each one shows a single picture and one kind of work.' },
+            { label: 'Result', text: 'One button now goes from design to release in four scenes. Each scene fits on the screen, and the scroll sets the pace.' },
           ],
         },
         {

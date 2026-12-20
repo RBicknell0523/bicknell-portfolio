@@ -62,6 +62,7 @@ test.describe('accessibility', () => {
       });
 
       test(`every keyboard stop shows a real outline (${theme}, ${viewport.width}px) (B4)`, async ({ page, browserName }) => {
+        test.slow(); // 40 stops while the ribbons are drawn without a graphics card: 29 to 60 seconds in Chromium.
         await page.setViewportSize(viewport);
         await seedStorage(page, 'localStorage', 'theme', theme);
         await page.goto(PREVIEW);

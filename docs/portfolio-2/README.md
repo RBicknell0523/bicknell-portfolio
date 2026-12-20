@@ -11,11 +11,11 @@
 |---|---|
 | 01 Creative direction | Done: Concept D |
 | 02 Design system | Done |
-| 03 Homepage | Built. Third refinement waiting for review: [refinement-3.md](refinement-3.md) |
-| 04 Case studies | Built, all five: [phase-04.md](phase-04.md). New wording waiting for Robert |
-| 05 Motion | Next: moving from a project into its case study |
-| 06 Phones, speed, security, full testing | Not started |
-| Release | Needs Robert's approval |
+| 03 Homepage | Desktop design approved and locked: [refinement-3.md](refinement-3.md) |
+| 04 Case studies | Content refined, waiting for an independent review: [phase-04.md](phase-04.md) |
+| 05 Motion and transitions | Not started: moving from a project into its case study |
+| 06 Phones and tablets | Deferred |
+| 07 Production readiness: speed, security, full testing, release | Deferred. Release needs Robert's approval |
 
 Everything postponed is in one list: [deferred.md](deferred.md). Each item is finished or accepted by Robert before release.
 

@@ -103,6 +103,8 @@
   clip-path: inset(-1px calc(100% - var(--s1) * 100%) -1px -1px);
 }
 [data-fill] [data-label] { opacity: 1; }
+/* Right under the button on step 1 only. It stays there unseen while the button moves over it, so presses must pass through. */
+[data-example] { pointer-events: none; width: calc(var(--u) * 72); margin: calc(var(--u) * 12) 0 0 calc(var(--u) * -36); font-size: max(.875rem, var(--u) * 2.4); text-align: center; opacity: calc(var(--s0) * (1 - var(--s1))); }
 @media (forced-colors: active) { [data-thing] { border: 2px solid ButtonText; } }
 
 /* Step 1: its height, marked like a drawing. */

@@ -10,21 +10,22 @@ import { CaseOpening } from './CaseOpening';
 import { CaseSections } from './CaseSections';
 import { NewTab } from './NewTab';
 
-/** One labelled fact: label left, value right. */
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+/** One labelled fact: label left, value right. In the opening row it sits above its value on wider screens. */
+function Fact({ label, stacked, children }: { label: string; stacked?: boolean; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[6.5rem_1fr] gap-x-3 border-t border-border py-3">
+    <div className={cn('grid grid-cols-[6.5rem_1fr] gap-x-3 border-t border-border py-3', stacked && 'md:block md:pb-0')}>
       <dt className="text-muted-foreground">{label}</dt>
       <dd className="font-medium">{children}</dd>
     </div>
   );
 }
 
-/** A project's own page: what it is, what Robert did, its own sections, then the next project. */
+/** A project's own page: what it is, why it exists, what Robert did, its own sections, then where to go next. */
 export function CaseStudy({ project }: { project: Project }) {
-  const { title, description, part, link, image, caseStudy } = project;
+  const { title, description, link, image, caseStudy } = project;
   const { phone } = caseStudy;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const more = projects.filter((p) => p !== project && p !== next);
   const links = [...(link ? [link] : []), ...(caseStudy.links ?? [])];
   return (
     <article aria-labelledby="case-h">
@@ -57,13 +58,22 @@ export function CaseStudy({ project }: { project: Project }) {
             ) : null}
           </div>
         </div>
+        <dl className="mt-8 md:grid md:grid-cols-3 md:gap-x-12 lg:mt-9">
+          <Fact label="Type" stacked>{caseStudy.type}</Fact>
+          <Fact label="Role" stacked>{caseStudy.role}</Fact>
+          <Fact label="Status" stacked>{caseStudy.status}</Fact>
+        </dl>
         <CaseOpening image={image} phone={phone} />
 
-        <div className={cn('grid gap-x-28 gap-y-10 pb-section lg:grid-cols-[6fr_5fr]', phone ? 'pt-24 lg:pt-36' : 'pt-12 lg:pt-20')}>
+        <div className={cn('grid gap-x-28 gap-y-12 pb-section lg:grid-cols-2 lg:grid-rows-[auto_1fr]', phone ? 'pt-24 lg:pt-36' : 'pt-12 lg:pt-20')}>
           <div>
+            <h2 className="font-display text-project font-extrabold uppercase">{work.purposeTitle}</h2>
+            <p className="mt-5 max-w-[34rem] text-lead text-pretty">{caseStudy.purpose}</p>
+          </div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <h2 className="font-display text-project font-extrabold uppercase">{work.partTitle}</h2>
-            <ul className="mt-4 text-xl leading-snug font-medium">
-              {part.map((item) => (
+            <ul className="mt-5 text-xl leading-snug font-medium">
+              {caseStudy.contributions.map((item) => (
                 <li key={item} className="border-t border-border py-3">
                   {item}
                 </li>
@@ -71,7 +81,6 @@ export function CaseStudy({ project }: { project: Project }) {
             </ul>
           </div>
           <dl className="self-start">
-            <Fact label="Type">{caseStudy.type}</Fact>
             <Fact label="Built with">
               <ul className="flex flex-wrap gap-x-4">
                 {[...caseStudy.tools, ...(caseStudy.aiAssisted ? [work.aiLabel] : [])].map((tool) => (
@@ -79,7 +88,6 @@ export function CaseStudy({ project }: { project: Project }) {
                 ))}
               </ul>
             </Fact>
-            <Fact label="Status">{caseStudy.status}</Fact>
           </dl>
         </div>
       </Container>
@@ -92,6 +100,24 @@ export function CaseStudy({ project }: { project: Project }) {
           <span className="mt-2 block font-display text-case font-extrabold text-balance uppercase">{next.title}</span>
         </Container>
       </a>
+
+      <Container className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t border-border py-12">
+        <nav aria-labelledby="more-h">
+          <h2 id="more-h" className="text-muted-foreground">{work.moreTitle}</h2>
+          <ul className="mt-1 flex flex-wrap gap-x-9 text-lg font-medium">
+            {more.map((other) => (
+              <li key={other.id}>
+                <a href={caseStudyPath(other.id)} className={cn('inline-flex min-h-11 items-center hover:text-primary', colorTransition)}>
+                  {other.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Button asChild variant="metal" size="lg">
+          <a href={`${HOME_PATH}#contact`}>{work.contactLabel}</a>
+        </Button>
+      </Container>
     </article>
   );
 }

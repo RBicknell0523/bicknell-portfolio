@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Section } from '@/components/layout/Section';
 import type { CaseSection } from '@/content/projects';
+import { cn } from '@/lib/utils';
 import { CameraWalk } from './CameraWalk';
 import { Compare } from './Compare';
 import { PhoneStates } from './PhoneStates';
@@ -71,6 +72,32 @@ function Points({ items }: Kind<'points'>) {
   );
 }
 
+/** A real problem and what came of it. The two sides of it are shown large beside the story. */
+function Challenge({ facts, parts }: Kind<'challenge'>) {
+  return (
+    <div className={cn('mt-10 grid gap-x-28 gap-y-12 lg:mt-14', facts && 'lg:grid-cols-[5fr_7fr]')}>
+      {facts ? (
+        <dl className="grid content-start gap-y-8">
+          {facts.map(({ label, value }) => (
+            <div key={label}>
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="mt-1 font-display text-section leading-[.95] font-extrabold text-balance text-primary uppercase">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      <dl className={facts ? undefined : 'grid gap-x-12 lg:grid-cols-3'}>
+        {parts.map(({ label, text }) => (
+          <div key={label} className={cn('border-t border-border py-5', facts && 'sm:grid sm:grid-cols-[7.5rem_1fr] sm:gap-x-4')}>
+            <dt className="text-lg font-semibold">{label}</dt>
+            <dd className={cn('mt-1.5 max-w-[34rem] text-pretty text-muted-foreground lg:text-lg', facts && 'sm:mt-0')}>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function Body({ section }: { section: CaseSection }) {
   switch (section.kind) {
     case 'walkthrough':
@@ -87,6 +114,8 @@ function Body({ section }: { section: CaseSection }) {
       return <Deck {...section} />;
     case 'points':
       return <Points {...section} />;
+    case 'challenge':
+      return <Challenge {...section} />;
   }
 }
 
@@ -103,7 +132,7 @@ export function CaseSections({ sections }: { sections: readonly CaseSection[] })
             <h2 id={id} className="max-w-[11em] font-display text-section font-extrabold text-balance uppercase">
               {section.title}
             </h2>
-            {'text' in section ? <p className="mt-5 max-w-[38rem] text-pretty text-muted-foreground lg:text-lg">{section.text}</p> : null}
+            {'text' in section && section.text ? <p className="mt-5 max-w-[38rem] text-pretty text-muted-foreground lg:text-lg">{section.text}</p> : null}
             <Body section={section} />
             {'note' in section && section.note ? <p className="mt-10 max-w-[40rem] text-sm text-muted-foreground">{section.note}</p> : null}
           </>

@@ -23,11 +23,12 @@ function find<K extends CaseSection['kind']>(kind: K) {
 
 /** Every sentence and title a section shows before anything is pressed. */
 function wording(s: CaseSection): string[] {
-  const own = [...('text' in s ? [s.text] : []), ...('note' in s && s.note ? [s.note] : [])];
+  const own = [...('text' in s && s.text ? [s.text] : []), ...('note' in s && s.note ? [s.note] : [])];
   if (s.kind === 'compare') return [...own, ...s.ends];
   if (s.kind === 'states') return [...own, s.states[0].note];
   if (s.kind === 'camera') return [...own, ...s.steps.flatMap((x) => [x.title, ...(x.text ? [x.text] : []), ...(x.areas ?? []).flatMap((a) => [a.name, a.detail])])];
-  if (s.kind === 'points') return s.items.flatMap((x) => [x.title, x.text, ...(x.list ?? [])]);
+  if (s.kind === 'points') return [...own, ...s.items.flatMap((x) => [x.title, x.text, ...(x.list ?? [])])];
+  if (s.kind === 'challenge') return [...(s.facts ?? []).flatMap((x) => [x.label, x.value]), ...s.parts.flatMap((x) => [x.label, x.text])];
   return [...own, ...(s.kind === 'deck' ? s.cards : s.steps).flatMap((x) => [x.title, x.text])];
 }
 
@@ -57,9 +58,12 @@ test.describe('case studies', () => {
       await expect(page).toHaveTitle(`${project.title} | Robert Bicknell`);
       await expect(main.getByRole('heading', { level: 1, name: project.title })).toBeVisible();
       await expect(main.getByText(project.description)).toBeVisible();
-      for (const text of [...project.part, caseStudy.type, caseStudy.status, ...caseStudy.tools]) await expect(main.getByText(text, { exact: true }).first(), text).toBeVisible();
+      for (const text of [caseStudy.purpose, ...caseStudy.contributions, caseStudy.type, caseStudy.role, caseStudy.status, ...caseStudy.tools]) await expect(main.getByText(text, { exact: true }).first(), text).toBeVisible();
       await expect(main.getByRole('listitem').filter({ hasText: work.aiLabel })).toHaveCount(caseStudy.aiAssisted ? 1 : 0);
       await expect(main.getByRole('term').filter({ hasText: /^Process$/ }), 'AI is listed under Built with, not as a process').toHaveCount(0);
+      const others = main.getByRole('navigation', { name: work.moreTitle }).getByRole('link');
+      await expect(others).toHaveCount(projects.length - 2);
+      await expect(main.getByRole('link', { name: work.contactLabel })).toHaveAttribute('href', `${PREVIEW}#contact`);
       for (const section of caseStudy.sections) {
         const region = main.getByRole('region', { name: section.title });
         await expect(region.getByRole('heading', { level: 2, name: section.title })).toBeVisible();

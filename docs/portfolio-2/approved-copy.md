@@ -134,7 +134,7 @@ Connect with me.
 
 ## Not approved yet
 
-Written in refinement 2 and waiting for Robert: the Liquid Mirror and ERA Solutions LMS descriptions, "My part" lists, case studies, the AI note, one example per philosophy step, and the capability examples. They are in `src/content/projects.ts`, `philosophy.ts` and `capabilities.ts`.
+Written in refinement 2 and waiting for Robert: the Liquid Mirror and ERA Solutions LMS descriptions, "My contributions" lists, case studies, the AI note, one example per philosophy step, and the capability examples. They are in `src/content/projects.ts`, `philosophy.ts` and `capabilities.ts`.
 
 ## Facts to confirm before publishing
 

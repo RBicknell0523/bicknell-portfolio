@@ -161,7 +161,7 @@
 [data-figure] { color: var(--primary); }
 
 /* What the work involved: name beside text, one line each. */
-[data-duties] > div { display: grid; gap: .25rem 2rem; padding-block: 1.125rem; border-top: 1px solid var(--border); }
+[data-duties] > div { display: grid; gap: .25rem 2rem; padding-block: .8125rem; border-top: 1px solid var(--border); }
 [data-duties] > div:first-child { border-image: linear-gradient(90deg, var(--cu-2), var(--cu-1) 30%, var(--border) 70%) 1; }
 @media (width >= 80rem) { [data-duties] > div { grid-template-columns: 10.5rem 1fr; } }
 
@@ -297,15 +297,15 @@
 @keyframes line-grow { from { scale: var(--from-scale); } }
 
 /* Cards that slide over each other. Each stops a little lower, so the edges of the earlier ones show. */
-[data-deck] { --rest: 7rem; margin-bottom: calc(-1 * var(--rest)); }
+[data-deck] { --rest: 7rem; }
 [data-deck] li { position: sticky; top: calc(var(--sticky-offset, 0px) + .75rem + var(--i) * .75rem); }
 [data-deck] li + li { margin-top: 2rem; }
-/* Keeps the taller cards in place until the last one has arrived. The margin above takes the room back. */
+/* Keeps the taller cards in place until the last one has arrived. The last card ends in this room. */
 [data-deck]::after { content: ''; display: block; height: var(--rest); }
 [data-deck] li > div { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: 0 -1rem 3rem rgb(0 0 0 / .45); }
 [data-theme='light'] [data-deck] li > div { box-shadow: 0 -1rem 3rem rgb(74 36 16 / .2); }
 @media (width >= 64rem) {
-  [data-deck] { --rest: 3rem; width: min(100%, max(28rem, (100svh - var(--sticky-offset, 0px) - 10rem) * 1.6)); margin-inline: auto; }
+  [data-deck] { --rest: 3rem; margin-bottom: -3rem; width: min(100%, max(28rem, (100svh - var(--sticky-offset, 0px) - 10rem) * 1.6)); margin-inline: auto; }
   [data-deck] li + li { margin-top: 12svh; }
 }
 

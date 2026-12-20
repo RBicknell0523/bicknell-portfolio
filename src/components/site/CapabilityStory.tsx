@@ -90,6 +90,7 @@ export function CapabilityStory() {
               <span className="sr-only">, go to the {last ? 'first' : 'next'} step</span>
             </button>
             <div data-size aria-hidden="true"><span>{labels.height}</span></div>
+            <p data-example aria-hidden="true" className="text-muted-foreground">{labels.example}</p>
             <svg data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-6.6 1.6L9 19z" /></svg>
           </div>
         </div>
