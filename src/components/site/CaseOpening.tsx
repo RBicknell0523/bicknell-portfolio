@@ -25,9 +25,13 @@ export function CaseOpening({ project }: { project: Project }) {
     let frame = 0;
     const draw = () => {
       frame = 0;
-      const top = outer.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(inner).top);
-      // Full size slightly before the picture lets go, so there is a moment to see it whole.
-      const end = top + (outer.offsetHeight - inner.offsetHeight) * 0.8;
+      const pinned = getComputedStyle(inner).position === 'sticky';
+      const start = outer.getBoundingClientRect().top + window.scrollY;
+      // Pinned (wider screens): full size slightly before the picture lets go, so there is a moment to see it whole.
+      // Phones (Phase 06) do not pin it: it reaches full size as it comes to the middle of the screen.
+      const end = pinned
+        ? start - parseFloat(getComputedStyle(inner).top) + (outer.offsetHeight - inner.offsetHeight) * 0.8
+        : start - Math.max(0, window.innerHeight - inner.offsetHeight) / 2;
       outer.style.setProperty('--grow', Math.min(1, Math.max(0, window.scrollY / end)).toFixed(4));
     };
     const ask = () => {

@@ -39,7 +39,7 @@ export function SiteHeader({ home }: { home?: string }) {
             aria-hidden="true"
             className="absolute inset-x-[calc(var(--spacing-gutter)-1rem)] inset-y-2 rounded-lg border border-border bg-card shadow-xl"
           />
-          <div className="relative flex min-h-20 items-center justify-between gap-3 py-3">
+          <div className="relative flex min-h-20 items-center justify-between gap-3 py-3 short:min-h-14 short:py-1">
             <a
               href={fromPage('#top', home)}
               data-enter

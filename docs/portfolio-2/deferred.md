@@ -72,8 +72,10 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Item | Note |
 |---|---|
 | Speed score | Target 90. Last measured 73 to 75 |
-| Phone spacing and layout polish | Deferred by Robert |
-| A real phone: finger scrolling and frame rate | Only a simulated phone so far |
+| Phone spacing and layout polish | **Done in Phase 06** ([phase-06.md](phase-06.md)) |
+| A real phone: finger scrolling and frame rate | Only a simulated phone so far. On a real iPhone and Android phone, check: swiping over the copper, the finger light, the phone hero's readability in sunlight, the menu on a phone on its side, Safari's moving address bar, and Back restoring the page ([phase-06.md](phase-06.md#7-limits-and-what-is-still-open)) |
+| 320 x 568 phone held upright | The hero buttons are just below the first screen. Revisit only if analytics show many visitors on that size |
+| "Book now" demo on two short sizes | Its visible box stays small; the tap area is 44 px. Revisit if the Capabilities picture is redrawn |
 | Real Safari and screen readers | Not checked yet |
 | Final image compression and bundle size | With the speed work |
 
@@ -91,7 +93,7 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 on a quiet computer: 907 passed, 46 skipped, 1 accepted Firefox failure ([refinement-5.md](refinement-5.md#16-closeout-run-after-the-review-of-cec942c)). Again after the last change |
+| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 after Phase 06, with a game running: 977 passed, 50 skipped, 2 load failures that pass alone ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
 | Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
 | Browser tab icon | `src/app/icon.png` is still the old design, because the live site uses it |
 | Link preview picture | Add PostgreSQL in `src/app/(site)/opengraph-image.tsx` |

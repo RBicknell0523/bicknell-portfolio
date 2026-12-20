@@ -5,7 +5,7 @@ import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { BrandMark } from './BrandMark';
 
-const linkClass = cn('inline-flex min-h-11 items-center text-sm font-medium hover:text-primary', colorTransition);
+const linkClass = cn('inline-flex min-h-11 min-w-11 items-center text-sm font-medium hover:text-primary', colorTransition);
 
 /** Site footer: the same brand mark and links as the header. The year is set when the site is built. */
 export function SiteFooter({ home }: { home?: string }) {

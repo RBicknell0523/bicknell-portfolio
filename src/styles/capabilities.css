@@ -44,12 +44,24 @@
     [data-area][data-on] { pointer-events: auto; user-select: auto; }
 
     [data-story-steps] { position: absolute; top: 50%; right: calc(var(--spacing-gutter) * .5 - .75rem); display: grid; translate: 0 -50%; }
-    [data-story-steps] button { position: relative; display: block; width: 1.5rem; height: 2.75rem; cursor: pointer; }
-    [data-story-steps] button::before { content: ''; position: absolute; inset: .2rem auto .2rem .6875rem; width: 2px; background: var(--input); transition: background-color 300ms, scale 300ms; }
+    /* 44px wide to tap (Phase 06); the line keeps its place at the right edge of the button. */
+    [data-story-steps] button { position: relative; display: block; width: 2.75rem; height: 2.75rem; margin-left: -1.25rem; cursor: pointer; }
+    [data-story-steps] button::before { content: ''; position: absolute; inset: .2rem .6875rem .2rem auto; width: 2px; background: var(--input); transition: background-color 300ms, scale 300ms; }
     [data-story-steps] button:hover::before { background: var(--foreground); }
     [data-story-steps] [aria-current]::before { background: var(--primary); scale: 2 1; }
 
     [data-story-picture] { position: relative; display: block; min-height: 0; container-type: size; perspective: 70rem; }
+  }
+  /* Phones and tablets (Phase 06): the picture and its text sit together in the middle of the screen. The picture's row
+     is capped near its own shape, so the spare height goes above and below the pair instead of between them. */
+  @media (width < 64rem) {
+    html:not(.motion-recovered) {
+      [data-story-stage] { grid-template: minmax(0, 1fr) minmax(0, min(100vw, 54svh)) auto minmax(0, 1fr) / minmax(0, 1fr); row-gap: clamp(.5rem, 2svh, 1.5rem); }
+      [data-story-picture] { grid-row: 2; }
+      /* Room on the right for the step buttons, which sit above the text so they always take a tap. */
+      [data-story-text] { grid-row: 3; padding-right: 1.75rem; }
+      [data-story-steps] { z-index: 1; }
+    }
   }
   /* Small phones: the links share the room with the picture. */
   @media (width < 48rem) and (height < 42rem) {
@@ -90,6 +102,8 @@
     translate(calc(var(--u) * var(--s3) * -21.7), calc(var(--u) * (var(--s2) * -34 + var(--s3) * 47)))
     scale(calc(1 - var(--s2) * .42 - var(--s3) * .21 - var(--press, 0) * .05));
 }
+/* At least 44px tall to tap, however small the picture draws it (Phase 06). */
+[data-thing]::after { content: ''; position: absolute; inset: min(0px, calc((var(--u) * 19 - 2.75rem) / 2)) 0; }
 [data-thing] > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: calc(1 - var(--s1)); }
 [data-thing] rect { width: 100%; height: 100%; rx: calc(var(--u) * 4); fill: none; stroke: var(--primary); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--s0)); }
 [data-label] { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--u) * 6.4); font-weight: 600; letter-spacing: -.02em; opacity: var(--s0); }

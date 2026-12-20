@@ -61,10 +61,11 @@ void strip(inout vec3 col,inout float a,vec2 p,float depth,float mid,float amp,f
 void main(){
   vec2 uv=gl_FragCoord.xy/r;
   look=(ptr-.5)*vec2(1.,.7);
-  // Desktop sweeps up from behind the headline. Phones get an upright sweep that opens below the buttons.
-  vec2 at=mix(vec2(.60,.50),vec2(.74,.22),phone);
-  mat2 m=spin(mix(-.30,-.86,phone));
-  vec2 size=vec2(r.x/r.y,1.)*mix(1.,1.75,phone);
+  // Desktop sweeps up from behind the headline. Phones (Phase 06): a steep sweep through the headline, so the metal is
+  // there from the first screen; the page puts a soft shade behind the letters (site.css).
+  vec2 at=mix(vec2(.60,.50),vec2(.64,.60),phone);
+  mat2 m=spin(mix(-.30,-1.02,phone));
+  vec2 size=vec2(r.x/r.y,1.)*mix(1.,1.45,phone);
   vec2 p=m*((uv-at)*size); near=m*((ptr-at)*size);
   wake=clamp(m*((tip-ptr)*size),-.5,.5);
   vec2 away=(uv-tip)*size; glow=on*exp(-dot(away,away)*9.);
@@ -75,7 +76,7 @@ void main(){
   strip(col,a,p,1.,-.04,.12,1.75,.4,.21,1.25);
   float shown=mix(
     smoothstep(.04,.62,uv.x-.2*(1.-smoothstep(.1,.5,uv.y)))*smoothstep(0.,.16,uv.y)*(1.-.75*smoothstep(.84,1.,uv.y)),
-    smoothstep(0.,.10,uv.y)*(1.-smoothstep(.2,.48,uv.y-.24*uv.x)),
+    smoothstep(0.,.12,uv.y)*(1.-.6*smoothstep(.84,1.,uv.y)),
     phone);
   // Premultiplied: transparent pixels carry no colour. Some browser and GPU combinations add it anyway,
   // which showed as a solid copper box.
@@ -103,6 +104,8 @@ const FULL = DETAIL.length - 1;
 const KEEPS_UP_MS = 21;
 const TOO_SLOW_MS = 30;
 
+/** How strongly a finger lights the copper, against 1 for a mouse: a touch is a quieter answer. */
+const FINGER = 0.6;
 /** Seconds the sheets take to follow the pointer. The light is quicker, and the gap between the two is the tug. */
 const SHEET_DELAY = 0.36;
 const LIGHT_DELAY = 0.12;
@@ -183,8 +186,9 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
   let seconds = START_SECONDS; // Advances only while drawing, so pausing freezes the picture in place.
   const sheet = [0.5, 0.5]; // Where the sheets think the pointer is.
   const light = [0.5, 0.5];
-  let mouse: { x: number; y: number } | null = null;
-  let touch = 0; // 0 without a pointer, 1 with one.
+  // A mouse, or a finger resting on the copper. A finger lights it more softly (strength) and lets go when it lifts.
+  let mouse: { x: number; y: number; strength: number } | null = null;
+  let touch = 0; // 0 without a pointer, up to 1 with one.
   const draw = () => {
     if (!built) return;
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -200,6 +204,7 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
     gl.uniform1f(uniforms.phone, canvas.height > canvas.width ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     canvas.dataset.frame = String(Number(canvas.dataset.frame ?? 0) + 1); // Lets tests see whether it is moving.
+    canvas.dataset.lit = touch.toFixed(2); // And how strongly a pointer or finger lights it.
   };
 
   let visible = true;
@@ -225,7 +230,7 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
       to = [within((mouse.x - box.left) / Math.max(1, box.width)), within(1 - (mouse.y - box.top) / Math.max(1, box.height))];
     }
     const ease = (delay: number) => 1 - Math.exp(-step / delay);
-    touch += ((mouse ? 1 : 0) - touch) * ease(SHEET_DELAY * 1.5);
+    touch += ((mouse ? mouse.strength : 0) - touch) * ease(SHEET_DELAY * 1.5);
     for (const i of [0, 1]) {
       sheet[i] += (to[i] - sheet[i]) * ease(SHEET_DELAY);
       light[i] += (to[i] - light[i]) * ease(LIGHT_DELAY);
@@ -290,10 +295,28 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
     draw();
   });
   const onPointer = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return;
-    mouse = { x: event.clientX, y: event.clientY };
+    if (event.pointerType === 'mouse') mouse = { x: event.clientX, y: event.clientY, strength: 1 };
+    else if (finger === event.pointerId) mouse = { x: event.clientX, y: event.clientY, strength: FINGER };
   };
   const onLeave = () => {
+    mouse = null;
+  };
+  /*
+    Touch (Phase 06). Listeners are passive and never cancel anything, so swipes, taps and links work as before. The light
+    follows a finger only while it rests or moves slowly on the copper: once the browser takes the gesture as a scroll it
+    sends pointercancel, and the light settles back. Nothing is tracked while the page scrolls.
+  */
+  let finger: number | null = null;
+  const onDown = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse' || !event.isPrimary) return;
+    const box = canvas.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) return;
+    finger = event.pointerId;
+    onPointer(event);
+  };
+  const onUp = (event: PointerEvent) => {
+    if (event.pointerId !== finger) return;
+    finger = null;
     mouse = null;
   };
   const onBuilt = (ok: boolean) => {
@@ -314,6 +337,8 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
   visibility.observe(canvas);
   theme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   window.addEventListener('pointermove', onPointer, { passive: true });
+  window.addEventListener('pointerdown', onDown, { passive: true });
+  for (const type of ['pointerup', 'pointercancel'] as const) window.addEventListener(type, onUp, { passive: true });
   root.addEventListener('pointerleave', onLeave);
   document.addEventListener('visibilitychange', schedule);
   canvas.addEventListener('webglcontextlost', onLost);
@@ -332,6 +357,8 @@ export function startRibbons(canvas: HTMLCanvasElement, { paused, onReady }: Opt
       visibility.disconnect();
       theme.disconnect();
       window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('pointerdown', onDown);
+      for (const type of ['pointerup', 'pointercancel'] as const) window.removeEventListener(type, onUp);
       root.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', schedule);
       canvas.removeEventListener('webglcontextlost', onLost);

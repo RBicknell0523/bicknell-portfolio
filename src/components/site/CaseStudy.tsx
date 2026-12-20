@@ -38,7 +38,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <ArrowLeft className="size-4" aria-hidden="true" />
           All projects
         </a>
-        <div className="mt-4 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[8fr_4fr]">
+        <div className="mt-4 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[8fr_4fr] short:sm:grid-cols-[7fr_5fr] short:sm:items-start short:sm:gap-x-8">
           <h1 id="case-h" className="font-display text-case font-extrabold text-balance uppercase">
             <ProjectTitle project={project} />
           </h1>

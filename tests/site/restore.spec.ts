@@ -39,7 +39,8 @@ const [first] = projects;
 const firstPath = caseStudyPath(first.id);
 const openFirst = `#${first.id} a[href="${firstPath}"]`;
 const themeButton = (page: Page) => page.getByRole('button', { name: /^Theme:/ });
-const pauseButton = (page: Page) => page.locator('button[aria-pressed]').filter({ hasText: /motion/i });
+// The visible one: the closed menu holds a second copy (Phase 06).
+const pauseButton = (page: Page) => page.locator('button[aria-pressed]:visible').filter({ hasText: /motion/i });
 const html = (page: Page) => page.locator('html');
 
 test.beforeEach(async ({ page }) => {

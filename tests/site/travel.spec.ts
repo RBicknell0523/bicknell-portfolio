@@ -498,12 +498,12 @@ test.describe('travel between pages', () => {
     expect(await arrive(page, firstPath)).toMatchObject({ ran: false });
     await page.goBack();
     expect(await arrive(page, homeProjectPath(first))).toMatchObject({ ran: false });
-    await expect(page.locator('button[aria-pressed]').filter({ hasText: /motion/i })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('button[aria-pressed]:visible').filter({ hasText: /motion/i })).toHaveAttribute('aria-pressed', 'true');
     await page.goForward();
     expect(await arrive(page, firstPath)).toMatchObject({ ran: false });
     await page.goBack();
     await arrive(page, homeProjectPath(first));
-    await page.locator('button[aria-pressed]').filter({ hasText: /motion/i }).click();
+    await page.locator('button[aria-pressed]:visible').filter({ hasText: /motion/i }).click();
     await expect(page.locator('html')).not.toHaveClass(/motion-paused/);
     await page.goForward();
     expect(await arrive(page, firstPath)).toMatchObject({ ran: true, kind: 'open' });

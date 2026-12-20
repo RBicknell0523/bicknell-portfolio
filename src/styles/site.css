@@ -59,10 +59,45 @@
   }
 }
 /* Warm light behind the ribbons only, so it never lowers the contrast of the text. */
-[data-hero] { background-image: radial-gradient(80% 7rem at 75% calc(100% - 6.5rem), var(--hero-wash), transparent); }
+[data-hero] { --glow-size: 80% 40%; --glow-at: 72% 50%; --glow-top: 35%; background-image: radial-gradient(90% 45% at 70% 50%, var(--hero-wash), transparent); }
+/* Phones and tablets (Phase 06): the copper runs behind the headline, so the letters get a soft shade in the page color.
+   It dims the metal right behind the text and fades out at the edges, so the copper still reads between and beside the lines. */
+@media (width < 64rem) {
+  [data-hero-main] { position: relative; isolation: isolate; }
+  [data-hero-main]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    /* The soft top edge ends above the small identity line, which needs the full shade (4.5:1). */
+    inset: -2.75rem calc(-1 * var(--spacing-gutter)) -1.75rem;
+    background:
+      linear-gradient(rgba(var(--graphic-base), .6) 0 calc(2.75rem + 4.25rem), transparent calc(2.75rem + 5.5rem)),
+      linear-gradient(90deg, rgba(var(--graphic-base), .9), rgba(var(--graphic-base), .88) 85%, rgba(var(--graphic-base), .8));
+    mask: linear-gradient(transparent, #000 1.75rem calc(100% - 1.75rem), transparent);
+    pointer-events: none;
+  }
+}
 @media (width >= 64rem) {
   [data-ribbons-glow] { --glow-size: 42% 50%; --glow-at: 76% 46%; --glow-top: 30%; }
   [data-hero] { background-image: radial-gradient(54% 48% at 82% 50%, var(--hero-wash), transparent); }
+}
+/*
+  Hero on short screens (Phase 06). A phone on its side: the name and headline on the left, the text and buttons
+  beside them, so the first screen holds the whole introduction. A short laptop: tighter spacing, and the text
+  runs a little wider, so the buttons stay on the first screen. Tall screens keep the approved layout.
+*/
+@media (width >= 40rem) and (width < 64rem) and (height < 32rem) {
+  [data-hero-body] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: clamp(1.5rem, 5vw, 3.5rem); padding-block: 4.5rem 4.75rem; }
+  [data-hero-id] { margin-bottom: .75rem; }
+  [data-hero-side] { padding-top: clamp(.25rem, 4vw - 1.25rem, 1.5rem); }
+  [data-hero-side] > [data-clearing] { margin-top: 0; max-width: 46ch; font-size: .9375rem; line-height: 1.5; }
+  [data-hero-actions] { margin-top: 1.25rem; }
+}
+@media (width >= 64rem) and (height < 50rem) {
+  [data-hero-body] { padding-top: 6rem; }
+  [data-hero-id] { margin-bottom: .75rem; }
+  [data-hero-side] > [data-clearing] { margin-top: 1.5rem; max-width: 52ch; }
+  [data-hero-actions] { margin-top: 1.5rem; }
 }
 [data-ribbons] canvas { opacity: 0; transition: opacity 1350ms var(--ease-arrive); }
 [data-ribbons='ready'] canvas { opacity: 1; }
@@ -327,4 +362,15 @@
   [data-case-main] { transform-origin: 50% 0; scale: calc(var(--from) + (1 - var(--from)) * var(--grow, 0)); }
   [data-case-phone] { --up: clamp(0, (var(--grow, 0) - .7) / .3, 1); opacity: var(--up); translate: 0 calc((1 - var(--up)) * 5rem); }
   @media (width >= 64rem) { [data-case-show] { --from: .4; --hold: 45svh; } }
+}
+/* Phones (Phase 06): the picture runs edge to edge and is nearly full size from the start. It grows the last step as it
+   scrolls into view, without holding still, so there is no empty screen above or below it. */
+@media (width < 48rem) {
+  [data-case-pin] { width: 100vw; margin-inline: calc(50% - 50vw); }
+  [data-case-main] { border-radius: 0; border-inline: 0; }
+  [data-case-phone] { right: var(--spacing-gutter); }
+  .motion-ok:not(.motion-paused) {
+    [data-case-show] { --from: .9; --hold: 0px; }
+    [data-case-pin] { position: relative; top: 0; }
+  }
 }

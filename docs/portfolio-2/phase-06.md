@@ -1,58 +1,152 @@
-# Phase 06: phones, tablets and large screens
+# Phase 06: phones, tablets and short screens
 
-**Date:** 2026-12-20. **Status:** audit done, changes not started.
-**Started from:** the "Phase 5 Closeout and Phase 6 Implementation" brief, at commit `3e63293` (Phase 05 closed).
-**Evidence:** [`phase-06/`](phase-06/). Baseline pictures and measurements in [`phase-06/before/`](phase-06/before/).
+**Date:** 2026-12-20. **Status:** implemented, waiting for Robert's review.
+**Briefs:** "Phase 5 Closeout and Phase 6 Implementation", then "Phase 6 — Responsive Audit Approval and Implementation".
+**Audit baseline:** `b5600e9`. **Evidence:** [`phase-06/before/`](phase-06/before/) and [`phase-06/after/`](phase-06/after/).
 
-## 1. Audit
+**Emulation, not real phones.** Every phone and tablet check here ran in desktop browsers (Chromium for the audit, plus
+Firefox and WebKit for the tests) set to a phone-sized window with touch and 2x pixels. Nothing was checked on physical
+hardware. See section 7.
 
-### How it was done
+## 1. Audit findings and what was done
 
-| Item | Detail |
-|---|---|
-| Pages | Homepage and all five case studies |
-| Sizes | 18: 320, 360, 375, 390, 414 and 430 wide phones; two phones on their side (667 x 375, 844 x 390); 768, 820, 1024 x 768 and 1024 x 1366 tablets; 1280 x 600, 1280 x 800, 1440, 1920, 2560 and 3440 |
-| Themes | Dark and light, 216 page loads in all |
-| Browser | Chromium. Below 600 px it imitated a touch phone (touch, mobile viewport, 2x pixels). **This is emulation, not a real phone** |
-| Measured on every load | Sideways overflow, anything running off screen, controls under 24 px (and under 44 px on touch sizes), text under 12 px, clipped text, header height |
-| Looked at | First screen at all sizes; full scroll-throughs at 320, 390, 768, 1024, 1440 and 2560; the menu open on phones |
-
-### What is already right
-
-- No sideways overflow at any size, in either theme.
-- Nothing runs off screen by accident. No clipped text. No text under 12 px.
-- Tablets (768 to 1024) and desktops read well. The desktop baseline is the approved design.
-- Swiping over the copper scrolls the page normally: a 400 px swipe moved the page 400 px.
-- The menu opens and closes by touch and with Escape. Focus returns to the Menu button.
-- Light and dark are equally finished on every page checked.
-
-### Findings
-
-| # | Where | What | Seriousness |
+| # | Finding (before) | Resolution | Evidence |
 |---|---|---|---|
-| 1 | Phone on its side (375 to 430 tall), homepage | The headline is sized by width, so only "Driven by curiosity" fits. The copper, the text and both buttons are below the screen | **Blocking** |
-| 2 | Phone on its side, case studies | The title fills the screen. The buttons are below it | **Blocking** |
-| 3 | Phone on its side, all pages | The header takes 21% of the height | High |
-| 4 | Phone on its side, menu | The menu is taller than the screen. "Résumé" and the theme button are cut off | **Blocking** |
-| 5 | Short laptop, 1280 x 600 | The hero's buttons are cut off at the bottom of the first screen | High |
-| 6 | Phone, hero | The copper is only a band at the bottom. At 320 x 568 none shows on the first screen. The hero loses its main picture | High |
-| 7 | Touch sizes | Footer links are about 20 px tall. Menu rows are about 32 px. Capabilities step buttons are 24 px wide. The "Book now" demo button is under 24 px at two sizes | Medium |
-| 8 | Phones | Pause motion is only in the hero. Once scrolled, it can only be reached by going back to the top | Medium |
-| 9 | Phone, case study opening | The opening picture starts small and grows to only about 350 px wide, under a large empty gap | Medium |
-| 10 | Phone, Capabilities | Large empty space between the picture and the text; the text sits low | Low |
-| 11 | Phones | The copper does not answer touch at all | Low: an opportunity, not a fault |
-| 12 | Phones | The homepage is 20 screens tall at 390 px, 30 at 320 px | Note: most of it is the Capabilities story and the projects, both approved |
+| 1 | Phone on its side: only "Driven by curiosity" fit on the first screen | Headline sized by height as well as width. From 640 px wide and under 512 px tall, the name and headline sit on the left, with the text and buttons beside them | [compare-landscape](phase-06/after/compare-landscape.webp) |
+| 2 | Phone on its side: the case study title filled the screen | Title capped at 16% of the screen height. Title and text sit side by side, both starting at the top | Same picture, right pair |
+| 3 | Phone on its side: the header took 21% of the height | Under 512 px tall the header is 56 px instead of 80 px. Now 14 to 15% | Section 4 |
+| 4 | Phone on its side: the menu was taller than the screen | The menu scrolls inside itself (`100dvh` minus the header). Rows are a little tighter on short screens and stay at least 44 px | Test "the menu scrolls inside itself" |
+| 5 | Short laptop (1280 x 600): hero buttons cut off | Also true at 1366 x 768 and 1280 x 800. The headline gains a height limit (`29svh - 7.75rem`) that only applies under about 860 px tall, and spacing tightens under 800 px tall | [compare-short-laptop](phase-06/after/compare-short-laptop.webp) |
+| 6 | Phone: the copper was a strip at the bottom; none on a 320 x 568 first screen | The phone composition is redrawn: a steep sweep through the headline across the whole hero. The name and headline get a soft shade in the page colour, so the letters stay readable while the metal shows between and beside them | [compare-phone-hero](phase-06/after/compare-phone-hero.webp), [both themes](phase-06/after/phone-hero-both-themes.webp) |
+| 7 | Touch: footer links 35 to 40 px wide, Capabilities steps 24 px wide, "Book now" demo under 24 px tall at two short sizes | Footer links at least 44 px wide. Step buttons 44 x 44, with the line drawn where it was. "Book now" gets an invisible 44 px tap area | Test "tap targets are at least 44 by 44" |
+| 8 | Pause motion only in the hero | The same control is in the menu, on every page. One motion setting, so the two always agree | [menu-with-pause](phase-06/after/menu-with-pause-390.webp) |
+| 9 | Phone: the case study picture started small under an empty screen | Under 768 px the picture runs edge to edge, starts at 90% and grows to full size as it scrolls in, without holding still | [case-opening-390](phase-06/after/case-opening-390.webp), [320 light](phase-06/after/case-opening-320-light.webp), [768](phase-06/after/case-opening-768.webp) |
+| 10 | Phone: a large gap between the Capabilities picture and its text | Below 1024 px the picture's row is capped near its own shape, and the pair sits in the middle of the screen. Gap now 12 to 20 px | [capabilities](phase-06/after/capabilities-phone-tablet.webp) |
+| 11 | The copper did not answer touch | A finger resting on the copper lights it softly (60% of the mouse effect). It settles when the finger lifts or the browser starts a scroll | Tests "a finger lights the copper", "with motion paused" |
+| 12 | The homepage is 20 to 30 screens tall on phones | Not changed: it is the approved Capabilities story and projects | Note only |
 
-Pictures: [first screens, dark](phase-06/before/first-home-dark.webp), [light](phase-06/before/first-home-light.webp), [a case study](phase-06/before/first-liquid-mirror-dark.webp), [menus](phase-06/before/menus.webp), and the `scroll-*` sheets.
+## 2. Decisions and why
 
-## 2. Proposed changes
+- **Height, not orientation.** Every new rule asks "is the screen short?" (`height < 32rem`, or under 50rem on laptops),
+  never "is it a phone on its side?". A short desktop window gets the same help, and in-between sizes do not jump.
+- **First screen, within reason.** On a phone on its side the name, headline and main button fit. On the narrowest ones
+  (667 and 740 wide) the second button sits just below, which the brief allows. On a 320 x 568 phone held upright the
+  buttons are still below the first screen: fitting them would mean shrinking the headline or cutting approved text.
+- **Shade, not a dark overlay.** The headline shade is the page colour at 70% on the left, fading to 10% on the right,
+  with soft top and bottom edges. Cream in light mode, near-black in dark mode, so each theme keeps its own look.
+- **Touch light without tracking.** Listeners are passive and cancel nothing. The light follows a finger only until the
+  browser decides the gesture is a scroll (`pointercancel`), so nothing is tracked while the page moves. There are no React
+  updates: it all runs inside the copper's own drawing loop, which stops when motion is paused or reduced.
+- **Case study picture on phones.** It no longer holds still while it grows. Holding still is what left an empty screen
+  above and below it on a narrow screen.
+- **Desktop is untouched.** At 1440, 1920 and 2560, and on every case study, first screens differ by 0 to 0.7%, which is
+  the copper moving between shots ([compare-desktop](phase-06/after/compare-desktop.webp),
+  [case studies](phase-06/after/compare-desktop-case.webp)). The homepage at 1280 x 800 and 1024 x 768 changed on purpose
+  (finding 5).
 
-1. **Phones on their side and short screens:** size the hero headline and case study titles by height as well as width, shrink the header, and let the menu scroll inside itself.
-2. **Phone hero:** bring the copper up behind and around the headline, so it is the first thing seen, keeping the text readable over it.
-3. **Touch targets:** at least 44 px for footer links, menu rows and Capabilities steps, without changing how they look.
-4. **Pause motion in the menu** on touch sizes, using the existing control.
-5. **Case study opening on phones:** the picture starts and ends full width, with no empty gap.
-6. **Capabilities on phones:** close the gap between picture and text.
-7. **Copper on touch:** a light that follows the finger while it touches, never stopping the scroll.
+## 3. Before and after
 
-Desktop stays as approved. Each change is checked at every size in both themes.
+| Picture | Before | After |
+|---|---|---|
+| First screen at all 18 sizes, homepage, dark | [before](phase-06/before/first-home-dark.webp) | [after](phase-06/after/first-home-dark.webp) |
+| Same, light | [before](phase-06/before/first-home-light.webp) | [after](phase-06/after/first-home-light.webp) |
+| A case study, dark | [before](phase-06/before/first-liquid-mirror-dark.webp) | [after](phase-06/after/first-liquid-mirror-dark.webp) |
+| A case study, light | [before](phase-06/before/first-portfolio-2-light.webp) | [after](phase-06/after/first-portfolio-2-light.webp) |
+| Menu | [before](phase-06/before/menus.webp) | [after](phase-06/after/menu-with-pause-390.webp) |
+
+The full scroll-throughs from before are the `scroll-*` sheets in `before/`. Recordings are in section 5.
+
+## 4. Re-audit (same 18 sizes, 6 pages, both themes: 216 loads)
+
+| Check | Before | After |
+|---|---|---|
+| Sideways overflow | 0 | 0 |
+| Anything off screen, clipped text, text under 12 px | 0 | 0 |
+| Header share of the screen height, worst case | 21% | 15% |
+| Controls under 44 px on touch sizes | 4 kinds, at 10 sizes | None. The "Book now" demo's visible box is still small at 2 sizes; its tap area is 44 px |
+
+## 5. Verification
+
+All on 2026-12-20, on the final code, with World of Warcraft running on the same computer.
+
+| Check | Result |
+|---|---|
+| TypeScript | Clean |
+| Lint, including the colour contrast check | Clean, 64 of 64 |
+| Production build, with and without the preview flag | Both pass |
+| Hidden page stays hidden without the flag | 1 passed |
+| New responsive tests (`responsive.spec.ts`) | 25 per browser, all pass; the 2 touch tests run in Chromium only (they send touch through its DevTools protocol) |
+| Hero text over the copper, worst pixel over 12 copper positions | 6 of 6 pass (phone, desktop, large; both themes) |
+| Complete run, three browsers, final code | **977 passed, 50 skipped, 2 failed** |
+| The 2 failures | Chromium, Projects section. Under load the browser could not even write its own trace file. Alone: 9 of 9 pass. Repeated 4 times with 3 at once: 36 of 36 pass. Treated as load, per Robert's rule |
+
+**The first complete run found 16 failures, 5 real causes, all fixed:**
+
+1. **Hero contrast on phones.** The worst-pixel test found the copper's brightest highlights behind the small identity
+   line (1.1:1) and the headline (2.1:1). The shade behind the name and headline went from 70% fading to 10%, to 90% fading
+   to 80%, with extra shade in the identity line's band. Now at least 4.5:1 and 3:1. The copper stays at full strength
+   above, beside and below the text ([after](phase-06/after/phone-hero-both-themes.webp)).
+2. **Capabilities step buttons on phones.** Once the text moved up, it covered the widened buttons and took their taps.
+   The buttons now sit above the text, and the text keeps 28 px clear on the right.
+3. **Case study picture on phones.** It reached full size only when its top touched the top of the screen. Now it
+   finishes growing as it reaches the middle of the screen.
+4. **Narrowest phone on its side (667 x 375).** The main button sat 11 px below the edge. The intro there is 1 px smaller,
+   with a smaller top gap.
+5. **Tests that assumed the old design:** the menu's last control is now Pause motion; two Pause buttons exist (one in the
+   closed menu), so tests pick the visible one; the phone case study picture no longer starts small.
+
+**Recordings** (phone-sized Chromium, not a real phone), in [`phase-06/recordings/`](phase-06/recordings/):
+
+| File | Shows |
+|---|---|
+| `phone-hero-and-touch.webm` | The phone hero, a finger drawn across the copper, the light settling, then a swipe scrolling the page |
+| `phone-menu-pause.webm` | Opening the menu, pausing motion from it, closing it with Escape |
+| `landscape-menu.webm` | A short phone on its side: the menu scrolling inside itself |
+| `phone-case-opening.webm` | The case study picture growing to full size as it scrolls in |
+| `phone-capabilities.webm` | The Capabilities story on a phone, picture and text together |
+
+## Self-review
+
+Scores out of 10, from three points of view. Honest, not padded.
+
+| Criterion | Recruiter | Senior developer | UI/UX designer | Note |
+|---|---|---|---|---|
+| First impression on a phone | 8 | 8 | 8 | Copper and name from the first screen; the copper is quieter behind the letters than at the edges |
+| Readability | 9 | 9 | 9 | Every hero text passes its worst-pixel contrast in both themes |
+| Phone on its side | 8 | 8 | 7 | Works and fits; the side-by-side layout is tidy rather than striking |
+| Short laptops | 9 | 9 | 8 | Buttons now fit at 1280 x 600 to 1280 x 800 |
+| Navigation and menu | 9 | 9 | 9 | Scrolls when short, Pause motion included, Escape and focus as before |
+| Touch | 8 | 8 | 8 | 44 px targets; the finger light is subtle and never blocks a swipe |
+| Case studies on phones | 8 | 8 | 8 | Edge-to-edge picture, no empty screen |
+| Capabilities on phones | 8 | 8 | 7 | Picture and text together; the picture could still be larger on tall phones |
+| Desktop unchanged | 10 | 10 | 10 | 0 to 0.7% pixel difference, which is the copper moving |
+| Code and tests | – | 8 | – | Small, height-based rules, no new dependencies; 25 new tests per browser. No real-device test yet |
+
+**Not fixed, deliberately:** the 320 x 568 buttons (section 7), and real-phone checks, which need hardware.
+
+## 6. Files changed
+
+| File | Change |
+|---|---|
+| `src/styles/design-system.css` | `short` variant; height limits on the hero, project and case study title sizes |
+| `src/styles/site.css` | Hero on short screens, phone headline shade, phone hero glow, case study picture on phones |
+| `src/styles/capabilities.css` | Picture and text together on phones, 44 px step buttons above the text, "Book now" tap area |
+| `src/lib/copper-ribbons.ts` | Phone composition, finger light, `data-lit` for tests |
+| `src/components/site/Hero.tsx` | Main and side groups, short-screen spacing |
+| `src/components/site/SiteHeader.tsx`, `MobileMenu.tsx` | Slimmer header on short screens, scrolling menu, Pause motion in the menu |
+| `src/components/site/CaseStudy.tsx` | Title and text side by side on short screens |
+| `src/components/site/SiteFooter.tsx` | Links at least 44 px wide |
+| `src/components/layout/Container.tsx` | Passes attributes through (needed for `data-hero-body`) |
+| `tests/site/responsive.spec.ts` | New: 25 tests per browser |
+| `tests/site/case-study.spec.ts`, `navigation-hero.spec.ts`, `restore.spec.ts`, `travel.spec.ts` | Follow the new design: phone case picture, Pause in the menu |
+| `src/components/site/CaseOpening.tsx` | On phones, full size at the middle of the screen |
+| `docs/portfolio-2/phase-06.md`, `phase-06/`, `deferred.md` | This record |
+
+## 7. Limits and what is still open
+
+- **No real phone yet.** Finger scrolling feel, frame rate, the finger light, Safari's moving address bar and notches need
+  a real iPhone and Android phone. Tracked in [deferred.md](deferred.md).
+- **320 x 568 upright:** the buttons are below the first screen (section 2).
+- **Safe areas:** the site does not use `viewport-fit=cover`, so browsers keep content clear of notches and rounded corners
+  themselves. Nothing to adjust unless that changes.
+- **Case study pictures** were not retaken: the pictures did not change, only how phones frame them.

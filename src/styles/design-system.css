@@ -15,6 +15,8 @@
 @import './capabilities.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* Short screens: a phone on its side, or a browser window that is wide but not tall (Phase 06). */
+@custom-variant short (@media (height < 32rem));
 
 /* Dark is also the default before (or without) the head script. */
 :root,
@@ -180,7 +182,8 @@
   --text-hero-stacked--line-height: .86;
   --text-section: clamp(2.4rem, 6.2vw, 5.75rem);
   --text-section--line-height: 1;   /* room for a comma above the next line */
-  --text-case: clamp(3.25rem, 9.4vw, 9rem);
+  /* Case study title. Short screens (phones on their side, short laptops) cap it by height too. */
+  --text-case: min(clamp(3.25rem, 9.4vw, 9rem), max(2.5rem, 16svh));
   --text-case--line-height: .92;
   --text-tile: clamp(2rem, 5vw, 4.5rem);
   --text-tile--line-height: .95;
@@ -210,9 +213,11 @@
 }
 
 @layer base {
-  :root { --hero-size: clamp(4.1rem, 21.4vw, 6.5rem); --scene-size: clamp(3rem, 14vw, 4.5rem); }
+  /* Phones fill the column. Short screens (a phone on its side) are capped by height, so the name and headline fit. */
+  :root { --hero-size: clamp(2.75rem, min(21.4vw, 15svh), 6.5rem); --scene-size: clamp(2.5rem, min(14vw, 13svh), 4.5rem); }
   @media (width >= 64rem) {
-    :root { --hero-size: max(4.25rem, min(6vw + 2.6rem, 8.5rem, 14.5svh)); --scene-size: min(6.6vw, 11svh); }
+    /* The last term keeps the buttons on the first screen of a short laptop (Phase 06); from about 860px tall it no longer applies. */
+    :root { --hero-size: max(4rem, min(6vw + 2.6rem, 8.5rem, 14.5svh, 29svh - 7.75rem)); --scene-size: min(6.6vw, 11svh); }
   }
   /* Sticky headers reserve this much space for focus scrolling and #anchors (WCAG 2.4.11).
      The preview header is sticky only at md+ with at least 32rem of height. 6rem is the no-JS

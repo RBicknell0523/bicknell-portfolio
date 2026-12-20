@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { PauseMotionButton } from '@/components/ui/pause-motion-button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { fromPage, navigation } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
@@ -56,7 +57,11 @@ export function MobileMenu({ home, className }: { home?: string; className?: str
         </svg>
         Menu
       </summary>
-      <nav aria-label="Primary" className="absolute inset-x-0 top-full z-20 rounded-lg border border-input bg-card p-5 shadow-2xl">
+      <nav
+        aria-label="Primary"
+        data-menu-panel
+        className="absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-lg border border-input bg-card p-5 shadow-2xl short:max-h-[calc(100dvh-4rem)] short:p-4"
+      >
         <ul>
           {navigation.map(({ label, href }) => (
             <li key={href} className="border-b border-border">
@@ -65,14 +70,18 @@ export function MobileMenu({ home, className }: { home?: string; className?: str
                 onClick={() => {
                   if (ref.current) ref.current.open = false;
                 }}
-                className={cn('flex min-h-12 items-center text-xl font-medium hover:text-primary aria-[current]:text-primary', colorTransition)}
+                className={cn('flex min-h-12 items-center text-xl font-medium hover:text-primary aria-[current]:text-primary short:min-h-11 short:text-lg', colorTransition)}
               >
                 {label}
               </a>
             </li>
           ))}
         </ul>
-        <ThemeToggle className="mt-5 sm:hidden" />
+        {/* The same controls as the page: one theme setting and one motion setting (Phase 06). */}
+        <div className="mt-5 flex flex-wrap items-start gap-3 short:mt-3">
+          <ThemeToggle className="sm:hidden" />
+          <PauseMotionButton />
+        </div>
       </nav>
     </details>
   );

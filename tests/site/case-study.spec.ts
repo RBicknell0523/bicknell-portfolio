@@ -97,13 +97,15 @@ test.describe('case studies', () => {
   }
 
   for (const viewport of [PHONE, DESKTOP]) {
-    test(`the opening picture grows from a small window to full size (${viewport.width}px)`, async ({ page }) => {
+    // Phones (Phase 06): edge to edge and nearly full size from the start, growing the last step. Desktop: from a small window.
+    test(`the opening picture grows to full size (${viewport.width}px)`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto(caseStudyPath(projects[0].id));
       const picture = page.locator('[data-case-main]');
       const full = await page.locator('[data-case-pin]').evaluate((el) => el.clientWidth);
       const share = () => picture.evaluate((el, w) => el.getBoundingClientRect().width / w, full);
-      expect(await share()).toBeLessThan(0.65);
+      if (viewport.width < 768) expect(await share()).toBeGreaterThanOrEqual(0.88);
+      else expect(await share()).toBeLessThan(0.65);
       const shares = [await share()];
       const height = await page.locator('[data-case-show]').evaluate((el) => el.getBoundingClientRect().bottom + scrollY);
       for (let y = 100; y < height && shares.at(-1)! < 0.999; y += 60) {

@@ -189,7 +189,8 @@ test.describe('navigation', () => {
     expect(await menuOpen(page)).toBe(false);
 
     await menuButton(page).click();
-    await nav.getByRole('button', { name: /^Theme/ }).focus();
+    // The last control in the menu is Pause motion (Phase 06).
+    await nav.getByRole('button', { name: 'Pause motion' }).focus();
     await page.keyboard.press('Tab');
     expect(await menuOpen(page)).toBe(false);
   });

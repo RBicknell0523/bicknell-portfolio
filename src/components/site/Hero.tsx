@@ -20,19 +20,22 @@ export function Hero() {
     <section
       aria-labelledby="hero-h"
       data-hero
-      className="relative -mt-20 flex flex-col overflow-hidden lg:min-h-[min(100svh,61rem)] lg:justify-center"
+      className="relative -mt-20 short:-mt-14 flex flex-col overflow-hidden lg:min-h-[min(100svh,61rem)] lg:justify-center"
     >
       <HeroRibbons className="absolute inset-0 lg:left-[18%]" />
-      <Container className="relative z-10 pb-48 pt-24 sm:pb-72 sm:pt-28 lg:pb-10 lg:pt-28">
-        <div data-enter className="mb-5" style={delay(220)}>
+      <Container data-hero-body className="relative z-10 pb-28 pt-24 sm:pb-56 sm:pt-28 lg:pb-10 lg:pt-28">
+        <div data-hero-main>
+        <div data-enter data-hero-id className="mb-5" style={delay(220)}>
           <p className="text-lg font-semibold">{site.name}</p>
           <p className="mt-1 font-mono text-meta uppercase text-muted-foreground">{hero.identity}</p>
         </div>
         <HeroHeadline id="hero-h" />
+        </div>
+        <div data-hero-side>
         <p data-enter data-clearing className="mt-6 max-w-[46ch] lg:mt-8 text-muted-foreground lg:max-w-[36ch] xl:max-w-[46ch]" style={delay(700)}>
           {hero.intro}
         </p>
-        <div data-enter className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8" style={delay(850)}>
+        <div data-enter data-hero-actions className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8" style={delay(850)}>
           <Button asChild variant="metal" size="lg">
             <a href={hero.primary.href}>
               {hero.primary.label}
@@ -44,6 +47,7 @@ export function Hero() {
               {hero.secondary.label}
             </a>
           </Button>
+        </div>
         </div>
       </Container>
       <Container className="absolute inset-x-0 bottom-0 z-10 flex justify-end pb-4 lg:pb-6">
