@@ -306,7 +306,21 @@ After the page settled: 0 of 53. A visitor can't reach the form that fast, so it
 - Lighthouse on the other four case studies, and the page-drawn copper measured by Lighthouse on its own.
 - Real visitors' speed: there is no data until the redesign is live.
 
-**Before going live:** a full code review, then Robert's approval to merge. Nothing from this phase is on the live site.
+### Code review of Phase 7 (2026-12-21)
+
+| Problem found | Fix | Guard |
+|---|---|---|
+| Copper could be gone for the rest of a visit: the 5-second wait for lost graphics ran on in a hidden tab | The wait counts only while the page is in view | `navigation-hero.spec.ts`, hidden tab test |
+| Returning to the browser window could scroll back to Capabilities | Focus that only comes back with the window is ignored | `capabilities.spec.ts`, coming back to the window |
+| A mouse press on a Capabilities case study link could scroll the page and lose the click | A press on the current step no longer scrolls; the keyboard still does | `capabilities.spec.ts`, mouse press |
+| Junk sent to `/api/csp-report` added empty log lines | Only reports that name a rule are logged | `tests/unit/csp-report.spec.ts` |
+
+The first three tests failed on the old build and pass on the new one. The affected tests ran in three browsers: 95 passed,
+29 skipped on purpose, 1 failed (Chromium, the copper had not started within 7 seconds while two test runs shared the
+computer; 20 of 20 passed on its own). The full suite was not run again. `/api/csp-report` has no rate limit: anyone can
+still send made-up reports that name a rule.
+
+**Before going live:** Robert's approval to merge. Nothing from this phase is on the live site.
 
 ## Evidence
 

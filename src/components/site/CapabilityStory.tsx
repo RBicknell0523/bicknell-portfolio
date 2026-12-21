@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import { capabilities } from '@/content/capabilities';
 import { followStory, type Story } from '@/lib/capability-story';
 import { useMotionPaused } from '@/lib/motion';
@@ -42,6 +42,22 @@ export function CapabilityStory() {
     setAnnounced(`Step ${next + 1} of ${areas.length}: ${areas[next].name}`);
     story.current?.go(next);
   };
+  /*
+    Tabbing to a link brings its step up and to rest. Also for the step already counted as current: the browser
+    scrolls only far enough to show the link, which can leave the step half faded (Phase 07).
+    Not for a mouse press on the current step: the scroll would move the link away before the button is let go.
+    Not when the window gets its focus back either, or it would pull a reader who has scrolled on back here.
+  */
+  const leftOn = useRef<EventTarget | null>(null);
+  const onLinkBlur = (event: FocusEvent) => {
+    // The link is still the active element only when the whole window lost focus.
+    leftOn.current = document.activeElement === event.target ? event.target : null;
+  };
+  const onLinkFocus = (event: FocusEvent, i: number) => {
+    const returning = leftOn.current === event.target;
+    leftOn.current = null;
+    if (!returning && (i !== step || event.target.matches(':focus-visible'))) go(i);
+  };
   const last = step === areas.length - 1;
   const label = sent ? labels.buttonSent : labels.button;
 
@@ -58,11 +74,7 @@ export function CapabilityStory() {
                   <li key={tool}>{tool}</li>
                 ))}
               </ul>
-              {/*
-                Tabbing to a link brings its step up and to rest. Also for the step already counted as current: the
-                browser scrolls only far enough to show the link, which can leave the step half faded (Phase 07).
-              */}
-              <div data-seen-in onFocus={() => go(i)}>
+              <div data-seen-in onFocus={(event) => onLinkFocus(event, i)} onBlur={onLinkBlur}>
                 <p className="text-muted-foreground">{labels.seenIn}</p>
                 {area.projects.map((project) => (
                   <CaseStudyLink key={project} project={project} />

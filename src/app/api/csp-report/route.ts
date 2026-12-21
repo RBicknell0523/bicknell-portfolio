@@ -19,6 +19,12 @@ const short = (value: unknown) => {
 
 type Body = Record<string, unknown>;
 
+/** The rule's name ('script-src'), or null when there is none: then it isn't a report. Older browsers add its value. */
+const ruleOf = (r: Body | null | undefined) => {
+  const named = r?.['effective-directive'] ?? r?.effectiveDirective ?? r?.['violated-directive'];
+  return typeof named === 'string' ? (/^[a-z][a-z-]{2,40}(?=\s|$)/.exec(named.trim())?.[0] ?? null) : null;
+};
+
 export async function POST(req: NextRequest) {
   const none = new Response(null, { status: 204 });
   if (Number(req.headers.get('content-length') ?? 0) > MAX_BYTES) return none;
@@ -31,7 +37,8 @@ export async function POST(req: NextRequest) {
       ? parsed.filter((r) => r?.type === 'csp-violation').map((r) => r.body as Body)
       : [((parsed as Body)?.['csp-report'] ?? {}) as Body];
     for (const r of reports.slice(0, 5)) {
-      const rule = short(r['effective-directive'] ?? r.effectiveDirective ?? r['violated-directive']);
+      const rule = ruleOf(r);
+      if (!rule) continue; // Junk would hide the real reports.
       console.warn(`[csp-report] ${rule} blocked ${short(r['blocked-uri'] ?? r.blockedURL)} on ${short(r['document-uri'] ?? r.documentURL)}`);
     }
   } catch {

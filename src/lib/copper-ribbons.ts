@@ -14,7 +14,7 @@ import type { FromWorker, ToWorker } from './copper.worker';
 const FINGER = 0.6;
 /** A worker that hasn't started in this long is treated as failed. */
 const WORKER_SILENT_MS = 10_000;
-/** A lost graphics context the browser hasn't given back in this long: start again on a fresh canvas. */
+/** A lost graphics context the browser hasn't given back in this long, with the page in view: start again on a fresh canvas. */
 const LOST_MS = 5_000;
 
 /** Where the copper is drawn: in a worker, on the page, or nowhere (the static glow). Shown on the hero for tests. */
@@ -120,11 +120,18 @@ export function startRibbons(stage: HTMLElement, { paused, onReady, onRenderer }
 
   let attempt = 0;
   let lostTimer = 0;
+  let giveUp: (() => void) | null = null; // Set while a lost context may still come back.
+  /** Counts only while the page is in view: phones take graphics from a hidden tab and give them back on return. */
+  const waitForRestore = () => {
+    window.clearTimeout(lostTimer);
+    if (giveUp && !document.hidden) lostTimer = window.setTimeout(giveUp, LOST_MS);
+  };
   /** Tries each place to draw in turn, from `from`, on a fresh canvas each time. */
   const begin = (from: number) => {
     drawing?.destroy();
     drawing = null;
-    window.clearTimeout(lostTimer);
+    giveUp = null;
+    waitForRestore();
     for (let i = from; i < ORDER.length; i++) {
       const token = ++attempt;
       const current = () => token === attempt;
@@ -134,11 +141,11 @@ export function startRibbons(stage: HTMLElement, { paused, onReady, onRenderer }
       const report: Report = {
         drawn: (ok) => {
           if (!current()) return;
-          window.clearTimeout(lostTimer);
           onReady(ok);
+          giveUp = !ok && shown ? next : null; // Lost after drawing: give the browser time to restore it.
+          waitForRestore();
           if (ok) shown = true;
           else if (!shown) next(); // Never drew: try the next place.
-          else lostTimer = window.setTimeout(next, LOST_MS); // Lost after drawing: give the browser time to restore it.
         },
         failed: () => current() && next(),
       };
@@ -161,7 +168,10 @@ export function startRibbons(stage: HTMLElement, { paused, onReady, onRenderer }
     onScreen = entries[entries.length - 1].isIntersecting;
     update({ visible: onScreen && !document.hidden });
   });
-  const onVisibility = () => update({ visible: onScreen && !document.hidden });
+  const onVisibility = () => {
+    update({ visible: onScreen && !document.hidden });
+    waitForRestore();
+  };
   const theme = new MutationObserver(() => update({ colors: readColors() }));
 
   // A mouse, or a finger resting on the copper. Turned into a place over the canvas once a frame, not on every event.
@@ -230,6 +240,7 @@ export function startRibbons(stage: HTMLElement, { paused, onReady, onRenderer }
       attempt++;
       drawing?.destroy();
       drawing = null;
+      giveUp = null;
       window.clearTimeout(lostTimer);
       cancelAnimationFrame(pointerFrame);
       resize.disconnect();

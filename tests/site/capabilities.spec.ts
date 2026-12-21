@@ -137,6 +137,42 @@ test.describe('capabilities', () => {
     await expect(step.getByRole('link').first()).toBeInViewport();
   });
 
+  // Phase 07 review: the press scrolled the page before the button was let go, and the click landed beside the link.
+  test('a mouse press opens the first case study while the section is still scrolling in', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // its scroll is instant, so nothing depends on timing
+    await open(page);
+    await toStart(page);
+    const step = await page.locator('[data-story]').evaluate((el) => ((el as HTMLElement).offsetHeight - el.querySelector<HTMLElement>('[data-story-stage]')!.offsetHeight) / 3);
+    await page.evaluate((by) => scrollBy({ top: by, behavior: 'instant' }), -0.2 * step);
+    await expect.poll(() => place(page)).toBeCloseTo(-0.2, 1);
+    const box = (await parts(page).text.first().getByRole('link').first().boundingBox())!;
+    await page.mouse.move(box.x + 20, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(150);
+    expect(await place(page), 'the page stays put').toBeCloseTo(-0.2, 1);
+    await page.mouse.up();
+    await expect(page).toHaveURL(new RegExp(`${caseStudyPath(areas[0].projects[0])}$`));
+  });
+
+  // Phase 07 review: the browser focuses the link again when its window comes back, which pulled the page back here.
+  test('coming back to the window leaves the page where it was', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await open(page);
+    await toStart(page);
+    const link = parts(page).text.first().getByRole('link').first();
+    await link.focus();
+    await expectStep(page, 0);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    // What the browser sends when the window loses and gets back its focus: the link stays the active element.
+    await link.evaluate((el) => {
+      el.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+      el.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    });
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+
   test('a press still arrives when its scroll is interrupted', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await open(page);

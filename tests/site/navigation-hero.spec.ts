@@ -648,6 +648,38 @@ test.describe('copper worker fallbacks', () => {
     await drawsOnPage(page);
   });
 
+  // Phase 07 review: the wait for the graphics ran out while the visitor was in another app, using up a fallback.
+  test('a graphics context lost in a hidden tab is waited for until the visitor is back', async ({ page }) => {
+    await page.goto(PREVIEW);
+    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    expect(await copperRenderer(page)).toBe('worker');
+    const hide = (hidden: boolean) =>
+      page.evaluate((h) => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, hidden);
+    const call = (method: 'loseContext' | 'restoreContext') =>
+      inCopper(
+        page,
+        (m) => {
+          const scope = globalThis as unknown as { lose?: WEBGL_lose_context; copper: { gl: WebGLRenderingContext } };
+          scope.lose ??= scope.copper.gl.getExtension('WEBGL_lose_context')!;
+          scope.lose[m]();
+        },
+        method,
+      );
+    await hide(true);
+    await call('loseContext');
+    await expect.poll(() => ribbonState(page)).toBe('fallback');
+    await page.waitForTimeout(6500); // longer than the 5 seconds a visible page waits
+    expect(await copperRenderer(page)).toBe('worker');
+    await hide(false);
+    await call('restoreContext');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    expect(await copperRenderer(page)).toBe('worker');
+  });
+
   test('back and forward keep the worker drawing', async ({ page }) => {
     await page.goto(PREVIEW);
     test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
