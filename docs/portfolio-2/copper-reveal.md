@@ -1,6 +1,6 @@
 # The Copper Reveal
 
-**Status:** Robert chose **A, Forged** on 2026-12-21. On `experiment/copper-reveal`, waiting for approval to merge into the release candidate.
+**Status:** Robert chose **A, Forged** on 2026-12-21. Merged into `redesign/portfolio-2` on 2026-12-21 with Robert's approval (merge `b8101d3`, built on `experiment/copper-reveal`).
 **Safe point to return to:** `becab2d` (`redesign/portfolio-2-before-reveal`).
 
 An opening for the first visit. Light uncovers the RB logo as metal, crosses it, and becomes the copper that uncovers the homepage.
@@ -149,7 +149,7 @@ Phase 7's targets still hold: phone 90 or more, desktop 95 or more, largest cont
 
 ## Next
 
-Merge into `redesign/portfolio-2` once Robert approves it.
+A real phone check, and the full checks in Phase 8F.
 
 ## Checked after slowing it down
 
