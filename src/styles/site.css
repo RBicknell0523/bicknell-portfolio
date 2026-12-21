@@ -109,6 +109,35 @@
   [data-hero-side] > [data-clearing] { margin-top: 1.5rem; max-width: 52ch; }
   [data-hero-actions] { margin-top: 1.5rem; }
 }
+/*
+  The copper word (Phase 07). Its sheen sweeps every colour of the gradient over every letter, so each needs 3:1 against
+  what is behind it. Where the word reached a ribbon's edge (light desktop) or ran past the phone shade, none could. A soft
+  shade in the page colour behind the last line only, even over the longest word (about 4em) and fading out beyond it, so
+  the copper still shows around it. The word's box runs about 1.25rem below the line and a little above it, so the shade does too.
+*/
+[data-hero] h1 { position: relative; }
+[data-hero] h1::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -3rem;
+  bottom: -3.5rem;
+  width: calc(4em + 7rem);
+  height: calc(1lh + 6.5rem);
+  background: rgba(var(--graphic-base), .9);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 3rem calc(100% - 3rem), transparent), linear-gradient(transparent, #000 2rem calc(100% - 2rem), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 3rem calc(100% - 3rem), transparent), linear-gradient(transparent, #000 2rem calc(100% - 2rem), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+/* Short laptops (Phase 07): the copper sits higher, so it fades out under the header, and the text's clearing is fuller. */
+@media (width >= 64rem) and (height < 50rem) {
+  [data-ribbons] { mask: linear-gradient(transparent 2rem, #000 9rem); }
+  [data-clearing]::before {
+    background: radial-gradient(closest-side, rgba(var(--graphic-base), .9) 40%, rgba(var(--graphic-base), .85) 60%, rgba(var(--graphic-base), .7) 78%, rgba(var(--graphic-base), .35) 92%, transparent);
+  }
+}
 [data-ribbons] canvas { opacity: 0; transition: opacity 1350ms var(--ease-arrive); }
 [data-ribbons='ready'] canvas { opacity: 1; }
 [data-ribbons='ready'] [data-ribbons-glow] { opacity: 0; }

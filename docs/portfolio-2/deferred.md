@@ -89,6 +89,8 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Edge runtime warning | The link preview picture's route |
 | `experimental.inlineCss` | Kept on: off was 0.1 s quicker on the homepage but 0.3 s slower on case studies ([phase-07.md](phase-07.md#f5-inlinecss-on-or-off)). Recheck at every Next.js upgrade |
 | Desktop `sizes` for the main project screens | 74vw is an upper bound: their width follows the window height. Revisit if image weight on desktop matters |
+| Content policy enforced (now report-only) | Set in `next.config.js` in Phase 07, with no reports on any page in Chrome or Firefox. Enforce it (rename the header to `Content-Security-Policy`) a week after the redesign goes live, if Vercel's logs show no `[csp-report]` lines from the site itself (browser extensions cause some) |
+| Content policy without `'unsafe-inline'` scripts | Needs nonces, which make every page render on request. Revisit if the site ever takes user content or loads outside scripts |
 | Worker source copied to `/_next/static/media/` by the server build | Harmless, never loaded. Revisit if Next.js changes how it bundles workers |
 | Lighthouse on the other four case studies | Phase 07 measured the homepage and Dark Horde only (Robert's choice, 2026-12-21). Run all six pages if a case study's code or pictures change, and before launch |
 

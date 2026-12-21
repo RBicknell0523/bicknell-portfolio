@@ -668,8 +668,9 @@ test.describe('text stays readable over the ribbons', () => {
   // One after another: test browsers draw the ribbons without a graphics card, and six at once starve each other.
   test.describe.configure({ mode: 'default' });
   for (const theme of THEMES) {
-    for (const viewport of [PHONE, TABLET, DESKTOP, LARGE]) {
-      test(`worst contrast behind hero text (${theme}, ${viewport.width}px)`, async ({ page, browserName }) => {
+    // Phase 07: small phone, phones on their side and a short laptop too (the Phase 06 review asked for them).
+    for (const viewport of [{ width: 320, height: 568 }, PHONE, { width: 667, height: 375 }, { width: 844, height: 390 }, TABLET, { width: 1280, height: 600 }, DESKTOP, LARGE]) {
+      test(`worst contrast behind hero text (${theme}, ${viewport.width}x${viewport.height})`, async ({ page, browserName }) => {
         test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
         test.setTimeout(240_000);
         await beforeCopper(page, () => {
@@ -704,14 +705,20 @@ test.describe('text stays readable over the ribbons', () => {
                 name: el.textContent!.trim().slice(0, 24),
                 box: { x, y, width, height },
                 large: !!el.closest('h1'),
-                // The copper word is a gradient: its average stop stands for it.
-                colors: metal ? ['--cu-1', '--cu-2'].map((v) => dark.getPropertyValue(v).trim()) : [getComputedStyle(el).color],
+                /*
+                  The copper word is a gradient, and its sheen sweeps the whole gradient across it every 7 seconds, so every
+                  one of its colours passes over every part of it. Phase 07: each is checked against each pixel behind and the
+                  worst counts (before, the ratios of two stops were averaged).
+                */
+                colors: metal ? ['--cu-1', '--cu-2', '--cu-3', '--cu-4'].map((v) => dark.getPropertyValue(v).trim()) : [getComputedStyle(el).color],
               };
             });
-          const style = document.createElement('style');
-          style.textContent = 'header *, [data-hero] a, [data-hero] button, h1, h1 *, [data-hero] p { visibility: hidden !important } [data-clearing]::before { visibility: visible !important }';
-          document.head.append(style);
           return found;
+        });
+        await page.evaluate(() => {
+          const style = document.createElement('style');
+          style.textContent = 'header *, [data-hero] a, [data-hero] button, h1, h1 *, [data-hero] p { visibility: hidden !important } [data-clearing]::before, [data-hero] h1::before { visibility: visible !important }';
+          document.head.append(style);
         });
         expect(texts.length).toBeGreaterThan(4);
         const worst: Record<string, number> = {};
@@ -732,6 +739,7 @@ test.describe('text stays readable over the ribbons', () => {
               canvas.height = image.height;
               const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
               ctx.drawImage(image, 0, 0);
+              const { width: W, height: H } = canvas;
               const luminance = (c: ArrayLike<number>, o = 0) =>
                 [0.2126, 0.7152, 0.0722].reduce((sum, weight, k) => {
                   const v = c[o + k] / 255;
@@ -743,24 +751,33 @@ test.describe('text stays readable over the ribbons', () => {
                 swatch.fillRect(0, 0, 1, 1);
                 return luminance(swatch.getImageData(0, 0, 1, 1).data);
               };
+              const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
               return texts.map(({ box, colors }) => {
-                const { data } = ctx.getImageData(box.x, box.y, box.width, box.height);
+                // Phase 07: only what is on the screen. Outside the screenshot there are no pixels (they used to read as black).
+                const x0 = Math.max(0, Math.floor(box.x));
+                const y0 = Math.max(0, Math.floor(box.y));
+                const x1 = Math.min(W, Math.ceil(box.x + box.width));
+                const y1 = Math.min(H, Math.ceil(box.y + box.height));
+                if (x1 - x0 < 1 || y1 - y0 < 1) return null;
+                const { data } = ctx.getImageData(x0, y0, x1 - x0, y1 - y0);
                 const inks = colors.map(parse);
                 let low = 21;
                 for (let o = 0; o < data.length; o += 16) {
                   const behind = luminance(data, o);
-                  const ratio = inks.reduce((sum, ink) => sum + (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05), 0) / inks.length;
-                  low = Math.min(low, ratio);
+                  for (const ink of inks) low = Math.min(low, ratio(ink, behind));
                 }
                 return low;
               });
             },
             { png, texts },
           );
-          ratios.forEach((ratio, k) => (worst[texts[k].name] = Math.min(worst[texts[k].name] ?? 21, ratio)));
+          ratios.forEach((ratio, k) => {
+            if (ratio !== null) worst[texts[k].name] = Math.min(worst[texts[k].name] ?? 21, ratio);
+          });
         }
         test.info().annotations.push({ type: 'contrast', description: JSON.stringify(worst) });
-        for (const { name, large } of texts) expect.soft(worst[name], name).toBeGreaterThanOrEqual(large ? 3 : 4.5);
+        // Text below the first screen at this size is checked where it is on screen: at other sizes, and while scrolling past.
+        for (const { name, large } of texts) if (name in worst) expect.soft(worst[name], name).toBeGreaterThanOrEqual(large ? 3 : 4.5);
       });
     }
   }

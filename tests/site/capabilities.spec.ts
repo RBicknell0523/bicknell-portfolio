@@ -127,6 +127,16 @@ test.describe('capabilities', () => {
     }
   });
 
+  // Phase 07: on a phone the browser scrolled only far enough to show the link, leaving the first step faded out.
+  test('tabbing to the first project link on a phone shows its step fully', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await open(page);
+    const step = parts(page).text.first();
+    await step.getByRole('link').first().focus();
+    await expect(step).toHaveCSS('opacity', '1');
+    await expect(step.getByRole('link').first()).toBeInViewport();
+  });
+
   test('a press still arrives when its scroll is interrupted', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await open(page);

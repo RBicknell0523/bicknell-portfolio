@@ -58,8 +58,11 @@ export function CapabilityStory() {
                   <li key={tool}>{tool}</li>
                 ))}
               </ul>
-              {/* Tabbing to a link in a step that isn't showing brings that step up. */}
-              <div data-seen-in onFocus={() => i !== step && go(i)}>
+              {/*
+                Tabbing to a link brings its step up and to rest. Also for the step already counted as current: the
+                browser scrolls only far enough to show the link, which can leave the step half faded (Phase 07).
+              */}
+              <div data-seen-in onFocus={() => go(i)}>
                 <p className="text-muted-foreground">{labels.seenIn}</p>
                 {area.projects.map((project) => (
                   <CaseStudyLink key={project} project={project} />
