@@ -7,15 +7,16 @@
 
 ## Roadmap
 
-| Phase | Status, 2026-12-20 |
+| Phase | Status, 2026-12-21 |
 |---|---|
 | 01 Creative direction | Done: Concept D |
 | 02 Design system | Done |
 | 03 Homepage | Desktop design approved and locked: [refinement-3.md](refinement-3.md) |
-| 04 Case studies | Design and content approved. Not yet approved for release. One optional question left: [refinement-4.md](refinement-4.md) |
+| 04 Case studies | Design and content approved. Not yet approved for release: [refinement-4.md](refinement-4.md) |
 | 05 Motion and transitions | **Closed 2026-12-20**, reviewed at 9.5/10: [phase-05.md](phase-05.md), [refinement-5.md](refinement-5.md) |
-| 06 Phones and tablets | Deferred |
-| 07 Production readiness: speed, security, full testing, release | Deferred. Release needs Robert's approval |
+| 06 Phones and tablets | Done: [phase-06.md](phase-06.md) |
+| 07 Speed, accessibility and security | Done, reviewed at 9.3/10: [phase-07.md](phase-07.md) |
+| 08 Production readiness and release | Started 2026-12-21. Release needs Robert's approval: [phase-08.md](phase-08.md) |
 
 Everything postponed is in one list: [deferred.md](deferred.md). Each item is finished or accepted by Robert before release.
 

@@ -116,7 +116,7 @@ export const projects: readonly Project[] = [
     homeImage: screen('liquid-mirror-services', 'The Liquid Mirror services page: three exterior packages with prices from $60, $90 and $150, and a View Details button on each.', 2880, 1800),
     front: screen('liquid-mirror-booking-panel', 'The booking cart: vehicle size, one chosen service, the total, and a button to choose a date and time.', 424, 1000),
     caseStudy: {
-      type: 'Business website, solo project',
+      type: 'Client website, solo project',
       role: 'Designer and developer',
       purpose: "Detailing prices vary with vehicle size, and appointments have to fit the business's working hours. The site shows customers both before they request a booking.",
       contributions: [
@@ -195,7 +195,7 @@ export const projects: readonly Project[] = [
     front: screen('era-lms-lesson-panel', 'A finished lesson on a phone, with the date its class ended and the date its lessons close.', 1170, 1580),
     caseStudy: {
       type: 'Team project at ERA Solutions',
-      role: 'Full-stack developer',
+      role: 'Software developer apprentice',
       purpose: "ERA Solutions' learning management system supports the delivery and administration of ERA Academy's developer courses. It brings learning materials, assignments, student accounts and staff workflows into one platform. My work extends the student experience and the tools staff use to support it.",
       contributions: [
         'Implemented the Student Showcase, where students share their projects',
@@ -267,7 +267,7 @@ export const projects: readonly Project[] = [
     title: 'Legacy Leaders 7',
     // From Robert's own description, 2026-12-19.
     description:
-      'A website for a licensed insurance agent, where visitors can explore insurance options, ways to strengthen their savings plans, and other financial advisory services.',
+      'A website for two licensed insurance agents, where visitors can explore insurance options, ways to strengthen their savings plans, and other financial advisory services.',
     part: ['Original redesign concept', 'Story, process, footer and video sections', 'Accessibility, SEO and speed fixes'],
     link: { label: 'Visit the site', href: 'https://legacy-leaders-7.vercel.app' },
     image: screen('legacy-leaders-7', 'Legacy Leaders 7 homepage: the headline "Build a future that lasts" beside a portrait of the two founders, on black and purple.', 2880, 1800),

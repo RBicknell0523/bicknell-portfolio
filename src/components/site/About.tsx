@@ -12,7 +12,7 @@ const currentFacts = [
   { label: 'Current role', value: current.title },
   { label: 'Organization', value: current.organization },
   { label: 'Program', value: current.program },
-  { label: 'Dates', value: current.dates },
+  { label: 'Dates', value: current.since ?? current.dates },
 ];
 
 /** About: the portrait fills the left side and fades into the page, with the story on the right and the current role across the foot. Phones read portrait, heading, story, role. Portrait styles in site.css. */

@@ -9,7 +9,7 @@ test.describe('experience', () => {
     await page.goto(PREVIEW);
     for (const role of roles) {
       const article = page.locator('#experience').getByRole('article', { name: role.organization });
-      for (const text of [role.title, role.dates, ...(role.description ? [role.description] : []), ...(role.program ? [role.program] : []), ...(role.focus ?? []), ...(role.duties ?? []).flatMap((d) => [d.name, d.text])]) {
+      for (const text of [role.title, role.dates, ...(role.description ? [role.description] : []), ...(role.program ? [role.program] : []), ...(role.history ? [role.history] : []), ...(role.focus ?? []), ...(role.duties ?? []).flatMap((d) => [d.name, d.text])]) {
         await expect(article.getByText(text, { exact: true }), text).toBeVisible();
       }
       for (const { value, label } of role.figures) {
@@ -24,9 +24,10 @@ test.describe('experience', () => {
     for (const text of [education.school, education.program, education.dates, education.status, education.description]) {
       await expect(section.getByText(text, { exact: true })).toBeVisible();
     }
-    for (const { title, items } of certificates) {
+    for (const { title, issuer, items } of certificates) {
       const group = section.getByRole('heading', { level: 3, name: title }).locator('..');
       await expect(group.getByRole('listitem')).toHaveText([...items]);
+      if (issuer) await expect(group.getByText(issuer, { exact: true })).toBeVisible();
     }
   });
 

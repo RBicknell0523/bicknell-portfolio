@@ -13,6 +13,7 @@ type StopProps = {
   title: string;
   /** The formal program, if there is one. */
   program?: string;
+  history?: string;
   description?: string;
   duties?: Role['duties'];
   notes?: readonly string[];
@@ -22,7 +23,7 @@ type StopProps = {
 };
 
 /** One stop on the copper line. The dates come after the heading in the code, so screen readers hear what they belong to. */
-function Stop({ id, dates, heading, title, program, description, duties, notes, notesLabel, children }: StopProps) {
+function Stop({ id, dates, heading, title, program, history, description, duties, notes, notesLabel, children }: StopProps) {
   return (
     <article id={id} aria-labelledby={`${id}-h`} data-stop>
       <div className="grid items-start gap-x-12 gap-y-7 text-base leading-relaxed lg:grid-cols-[2fr_1fr]">
@@ -35,6 +36,7 @@ function Stop({ id, dates, heading, title, program, description, duties, notes, 
           </p>
           <p className="mt-3 text-lg font-medium">{title}</p>
           {program ? <p className="text-muted-foreground">{program}</p> : null}
+          {history ? <p className="text-muted-foreground">{history}</p> : null}
           {description ? <p className="mt-4 max-w-[38rem] text-muted-foreground">{description}</p> : null}
           {duties ? (
             <dl data-duties className="mt-6 max-w-[46rem]">
@@ -72,8 +74,8 @@ export function Experience({ id, lines }: { id: string; lines: string[] }) {
       </Reveal>
       <div data-path className="mt-[clamp(2.5rem,6vw,5rem)]">
         <i data-path-line aria-hidden="true" />
-        {roles.map(({ id, dates, organization, title, program, description, duties, focus, figures }) => (
-          <Stop key={id} {...{ id, dates, title, program, description, duties }} heading={organization} notes={focus} notesLabel="Focus areas">
+        {roles.map(({ id, dates, organization, title, program, history, description, duties, focus, figures }) => (
+          <Stop key={id} {...{ id, dates, title, program, history, description, duties }} heading={organization} notes={focus} notesLabel="Focus areas">
             <dl className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-1">
               {figures.map(({ value, label }) => (
                 // The label comes first for screen readers; the number shows first.
@@ -98,9 +100,10 @@ export function Experience({ id, lines }: { id: string; lines: string[] }) {
           notesLabel="Status"
         >
           <div className="grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-1">
-            {certificates.map(({ title, items }) => (
+            {certificates.map(({ title, issuer, items }) => (
               <div key={title}>
                 <h3 className="font-display text-2xl font-extrabold uppercase">{title}</h3>
+                {issuer ? <p className="mt-1 text-[.9375rem] leading-snug text-muted-foreground">{issuer}</p> : null}
                 <ul className="mt-2">
                   {items.map((item) => (
                     <li key={item} className="border-t border-border py-2">

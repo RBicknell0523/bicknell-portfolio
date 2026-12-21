@@ -1,17 +1,14 @@
 # Everything left to do before release
 
-**Collected:** 2026-12-19, from every phase note. **Updated:** 2026-12-20. This is the list to keep up to date. The older notes keep their own tables as a record.
+**Collected:** 2026-12-19, from every phase note. **Updated:** 2026-12-21. This is the list to keep up to date. The older notes keep their own tables as a record.
 
 ## Robert decides or supplies
 
 | Item | Needed |
 |---|---|
-| Résumé file | Its ERA Solutions title should match the site: Full-Stack Developer, in an apprenticeship program. A new file. The current one says seven years of service and has no teaching figures, and the page links to it |
-| New wording | The Liquid Mirror question in [refinement-4.md](refinement-4.md#3-requires-roberts-confirmation), plus the case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
+| Résumé file | A new one. The changes are listed in [phase-08.md](phase-08.md#stage-8b-résumé-not-started) |
+| New wording | The case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
-| Apprenticeship | Whether the paperwork says "Registered Apprenticeship" |
-| Experience | Whether the missing "Contractor" and the certificate titles are right |
-| Phone number | It is on the live site and left out here |
 | Portrait | A larger original, if there is one |
 | Dark Horde screenshots (optional) | New ones whose title bar says 2.1.0. The current ones show 2.1.0 but are labelled 2.0.1 |
 
@@ -32,7 +29,7 @@
 | LMS status | Two pull requests were still in review |
 | Dark Horde version, and every "in development" status | They go out of date |
 | Liquid Mirror prices, deposit and opening hours | They appear in the pictures |
-| Legacy Leaders 7 name | It may become Legacy Leaders 007 |
+| Legacy Leaders 7 name | It may become Legacy Leaders 007: the rename is an open pull request |
 | Portfolio 2.0 pictures | Retaken 2026-12-19. Needed again: the copper changed on 2026-12-20 ([copper-quality.md](copper-quality.md)) |
 
 ## Pictures
