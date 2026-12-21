@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { About } from '@/components/site/About';
 import { Capabilities } from '@/components/site/Capabilities';
 import { Contact } from '@/components/site/Contact';
+import { CopperReveal } from '@/components/site/CopperReveal';
 import { Experience } from '@/components/site/Experience';
 import { Hero } from '@/components/site/Hero';
 import { Philosophy } from '@/components/site/Philosophy';
@@ -39,6 +40,7 @@ export default function HomePreviewPage() {
     <>
       <span id="top" className="absolute top-0" />
       <SkipLink />
+      <CopperReveal />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero />

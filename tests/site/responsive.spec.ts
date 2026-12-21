@@ -49,6 +49,15 @@ test.describe('short screens (findings 1 to 5)', () => {
     });
   }
 
+  test('the whole of Explore My Work takes a press on a short window', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(PREVIEW);
+    await page.waitForFunction(() => document.documentElement.matches('.entered, .motion-recovered'));
+    const link = await box(page, '[data-hero-actions] a');
+    const hit = await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-hero-actions] a'), [link.left + 40, link.bottom - 3]);
+    expect(hit).toBe(true);
+  });
+
   test('the desktop headline keeps its size on a tall screen (about 100px since the wording change in Phase 08)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(PREVIEW);

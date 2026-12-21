@@ -50,8 +50,9 @@ export function Hero() {
         </div>
         </div>
       </Container>
-      <Container className="absolute inset-x-0 bottom-0 z-10 flex justify-end pb-4 lg:pb-6">
-        <PauseMotionButton />
+      {/* The row is as wide as the page, so only its button takes presses: on a short window it lies over the buttons above. */}
+      <Container className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-end pb-4 lg:pb-6">
+        <PauseMotionButton className="pointer-events-auto" />
       </Container>
     </section>
   );

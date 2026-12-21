@@ -8,6 +8,7 @@
 |---|---|
 | New wording | The case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
+| Copper Reveal | Approval to merge Forged into `redesign/portfolio-2` (`copper-reveal.md`) |
 | Portrait | A larger original, if there is one |
 | Dark Horde screenshots (optional) | New ones whose title bar says 2.1.0. The current ones show 2.1.0 but are labelled 2.0.1 |
 
@@ -25,6 +26,7 @@
 | Item | Why |
 |---|---|
 | Teaching figures | They keep growing |
+| Copper Reveal on a real phone | Only checked in a slowed-down simulation. Watch for stutter while the page loads |
 | LMS status | Two pull requests were still in review |
 | Dark Horde version, and every "in development" status | They go out of date |
 | Liquid Mirror prices, deposit and opening hours | They appear in the pictures |

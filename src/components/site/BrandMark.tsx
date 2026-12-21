@@ -1,4 +1,6 @@
-const COPPER_B =
+export const LETTER_R =
+  'M2 3H14L18 7V18L14.6 21.4L22 37H16.3L9.4 22.4H7.2V37H2ZM7.2 8V17.4H11.6L12.8 16.2V9.2L11.6 8Z';
+export const COPPER_B =
   'M20.2 3H33L37 7V16L33.6 19.6L38 24V33L34 37H24.2L20.2 28.6ZM25.4 8V17.2H30.6L31.8 16V9.2L30.6 8ZM25.4 22V27.6L27.5 32H31.6L32.8 30.8V23.2L31.6 22Z';
 
 /**
@@ -26,7 +28,7 @@ export function BrandMark({ className }: { className?: string }) {
         </clipPath>
       </defs>
       <g fillRule="evenodd">
-        <path fill="currentColor" d="M2 3H14L18 7V18L14.6 21.4L22 37H16.3L9.4 22.4H7.2V37H2ZM7.2 8V17.4H11.6L12.8 16.2V9.2L11.6 8Z" />
+        <path fill="currentColor" d={LETTER_R} />
         <path
           fill="url(#brand-copper)"
           d={COPPER_B}
