@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
+import { endTide, playTide } from './copper-tide';
 import { readStorage, writeStorage } from './safe-storage';
 import { THEME_KEY } from './theme-script';
 
@@ -21,9 +22,11 @@ export function readPref(): ThemePref {
   return valid(stored) ? stored : 'system';
 }
 
+const isDark = (pref: ThemePref) => pref === 'dark' || (pref === 'system' && matchMedia(QUERY).matches);
+
 function apply(pref: ThemePref) {
   const root = document.documentElement;
-  const dark = pref === 'dark' || (pref === 'system' && matchMedia(QUERY).matches);
+  const dark = isDark(pref);
   // Links and buttons fade their own colors, which left them in the old theme long after the page had changed.
   root.dataset.themeChanging = '';
   root.dataset.theme = dark ? 'dark' : 'light';
@@ -41,18 +44,32 @@ export function syncThemeColor() {
   });
 }
 
-export function setThemePref(pref: ThemePref) {
+/** Sets the preference. `from` is the control that asked, where the Copper Tide starts (lib/copper-tide.ts). */
+export function setThemePref(pref: ThemePref, from?: Element | null) {
   writeStorage('localStorage', THEME_KEY, pref);
   const root = document.documentElement;
-  // Set now, so fast repeated clicks read the new choice while the page is still fading.
+  // Set now, so fast repeated clicks read the new choice while the page is still changing.
   root.dataset.themePref = pref;
   const still = root.classList.contains('motion-paused') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (document.startViewTransition && !still) {
-    // The whole page fades as one picture: text, surfaces and copper together (motion.css).
-    const { ready } = document.startViewTransition(() => apply(readPref()));
+  // A wave still running ends here, showing the theme it was bringing in. The newest choice then takes over.
+  endTide();
+  // Firefox can move the page while a view transition starts (it did with the old fade too). Put it back.
+  const [x, y] = [scrollX, scrollY];
+  const restore = () => (scrollX !== x || scrollY !== y) && scrollTo(x, y);
+  const change = () => {
+    apply(readPref());
+    restore();
+    requestAnimationFrame(restore);
+  };
+  if (still || (root.dataset.theme === 'dark') === isDark(pref)) {
+    // Nothing to see change (System that matches, or motion off): no transition.
+    apply(pref);
+  } else if (!playTide(from, change) && document.startViewTransition) {
+    // No control to start from: the whole page fades as one picture (motion.css).
+    const { ready } = document.startViewTransition(change);
     // A second click or a hidden tab skips the fade. The theme still changes.
     ready.catch(() => {});
-  } else apply(pref);
+  } else if (!document.startViewTransition) apply(pref);
   notify();
 }
 

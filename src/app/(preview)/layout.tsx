@@ -3,6 +3,7 @@ import '@/styles/design-system.css';
 import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from 'next/font/google';
 import { EntranceController } from '@/components/motion/EntranceController';
+import { CopperTideEdge } from '@/components/motion/CopperTideEdge';
 import { caseStudyPath, HOME_PATH, site } from '@/content/site';
 import { themeScript } from '@/lib/theme-script';
 import { revealScript } from '@/lib/reveal-script';
@@ -55,6 +56,7 @@ export default function PreviewLayout({ children }: { children: React.ReactNode 
       </head>
       <body className="min-h-dvh antialiased">
         <EntranceController />
+        <CopperTideEdge />
         {children}
       </body>
     </html>
