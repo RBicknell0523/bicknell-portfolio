@@ -87,7 +87,8 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Dependency warnings | `npm audit fix`, not forced |
 | Unused template code | `integrations.config.tsx`, and `ui/form.tsx` with `react-hook-form` |
 | Edge runtime warning | The link preview picture's route |
-| `experimental.inlineCss` | Recheck at every Next.js upgrade |
+| `experimental.inlineCss` | Recheck at every Next.js upgrade. Measured on and off in Phase 07 (finding F5 in [phase-07.md](phase-07.md#3-findings)) |
+| Lighthouse on the other four case studies | Phase 07 measured the homepage and Dark Horde only (Robert's choice, 2026-12-21). Run all six pages if a case study's code or pictures change, and before launch |
 
 ## Release steps
 

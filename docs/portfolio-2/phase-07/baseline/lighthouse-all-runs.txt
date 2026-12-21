@@ -1,0 +1,12 @@
+dark-horde-desktop-1 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.3 s | main thread 0.2 s | JS 0.0 s
+dark-horde-desktop-2 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.3 s | main thread 0.1 s | JS 0.0 s
+dark-horde-desktop-3 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.3 s | main thread 0.1 s | JS 
+dark-horde-mobile-1 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.9 s LCP 1.6 s TBT 30 ms CLS 0 SI 0.9 s | main thread 0.6 s | JS 0.2 s
+dark-horde-mobile-2 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.9 s LCP 1.6 s TBT 50 ms CLS 0 SI 0.9 s | main thread 0.6 s | JS 0.2 s
+dark-horde-mobile-3 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.9 s LCP 1.6 s TBT 10 ms CLS 0 SI 0.9 s | main thread 0.6 s | JS 0.2 s
+preview-desktop-1 | perf 88 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 290 ms CLS 0 SI 0.7 s | main thread 0.8 s | JS 0.5 s
+preview-desktop-2 | perf 87 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 320 ms CLS 0 SI 0.6 s | main thread 0.8 s | JS 0.5 s
+preview-desktop-3 | perf 89 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 290 ms CLS 0 SI 0.6 s | main thread 0.8 s | JS 0.5 s
+preview-mobile-1 | perf 77 a11y 100 bp 100 seo 63 | FCP 1.2 s LCP 1.2 s TBT 1,090 ms CLS 0 SI 1.8 s | main thread 3.0 s | JS 1.7 s
+preview-mobile-2 | perf 77 a11y 100 bp 100 seo 63 | FCP 1.2 s LCP 1.2 s TBT 1,150 ms CLS 0 SI 1.8 s | main thread 3.3 s | JS 1.9 s
+preview-mobile-3 | perf 78 a11y 100 bp 100 seo 63 | FCP 1.2 s LCP 1.2 s TBT 1,010 ms CLS 0 SI 1.8 s | main thread 3.0 s | JS 1.7 s
