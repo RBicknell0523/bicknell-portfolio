@@ -1,6 +1,6 @@
 # Phase 07 — Performance, accessibility and technical quality
 
-**Status:** Stage 7A approved 2026-12-21 (independent review 9.5/10). All stages done (sections 5 to 7). Open: the phone and screen reader checklist.
+**Status:** Stage 7A approved 2026-12-21 (independent review 9.5/10). All stages done (sections 5 to 7). Robert checked the redesign on a real phone the same day: "It all looks good".
 
 **Baseline:** `3ae5da3` (Phase 06, approved 9.2/10). Nothing in the site was changed in Stage 7A.
 
@@ -266,7 +266,8 @@ Pictures, the page beside what the test reads: [light](phase-07/7c/copper-word-l
 |---|---|
 | Chrome (Chromium), Firefox | Copper drawn in the worker, pages work |
 | Safari's engine (WebKit on Windows) | Copper drawn on the page, pages work |
-| Real iPhone, real Android phone, screen reader | **Not checked.** [Checklist for Robert](phase-07/checks-for-robert.md), about 20 minutes |
+| Robert's own phone, home Wi-Fi | Looks good (Robert, 2026-12-21). One phone; model and browser not recorded |
+| A second kind of phone, screen reader | Not confirmed. [Checklist](phase-07/checks-for-robert.md) |
 
 ### 7E: security and cleanup
 
@@ -301,11 +302,11 @@ After the page settled: 0 of 53. A visitor can't reach the form that fast, so it
 
 - The hero contrast test's full run (16 size and theme pairs), stopped at Robert's request: 10 had run, all passing.
   The shade's desktop edges were softened after that. Five desktop sizes were then checked at one moment each: no failures.
-- Real phones and screen readers: [checklist](phase-07/checks-for-robert.md).
+- A second kind of phone, and a screen reader: [checklist](phase-07/checks-for-robert.md).
 - Lighthouse on the other four case studies, and the page-drawn copper measured by Lighthouse on its own.
 - Real visitors' speed: there is no data until the redesign is live.
 
-**Before going live:** the phone checklist, then Robert's approval to merge. Nothing from this phase is on the live site.
+**Before going live:** a full code review, then Robert's approval to merge. Nothing from this phase is on the live site.
 
 ## Evidence
 
