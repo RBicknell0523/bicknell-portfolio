@@ -1,6 +1,6 @@
 # Phase 08: production readiness and release
 
-**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stages 8A and 8B done. The design is frozen. Nothing is merged or deployed.
+**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stages 8A, 8B and 8C done. The design is frozen. Nothing is merged or deployed.
 
 ## Stage 8A: facts and wording
 
@@ -47,6 +47,35 @@ No sideways overflow at 1440 px and 390 px. The full suite runs in Stage 8F.
   Its numbers are the Stage 7B medians (homepage, simulated phone), not the final release measurements, and it says "in lab tests".
 - **The other four:** facts checked in Stage 8A. No other wording changes.
 - **At launch:** the Portfolio 2.0 status changes from "In development" to "Online".
+
+## Stage 8C: pictures and branding
+
+One script makes all of these from the running site: `node scripts/release-pictures.mjs`. The copper is held at one moment, so a retake looks the same.
+
+| Item | Result |
+|---|---|
+| Portfolio 2.0 pictures | Dark, light and phone retaken with the current copper. Same sizes and names |
+| Browser tab icon | The RB monogram on obsidian, as SVG and PNG, plus an iPhone icon. Hidden pages only: the live site keeps its own icon until launch |
+| Link previews | Six pictures, 1200 x 630, 56 to 77 KB, in `public/images/share/`: the homepage and each case study. Not connected to the pages yet (Stage 8D) |
+| Theme colors | Already set for both themes. No change |
+| Hidden data in pictures | No camera or editing data in any project, share or portrait picture |
+
+### Other projects' pictures, looked at again
+
+| Project | Result |
+|---|---|
+| Liquid Mirror | Prices matched the live site in Stage 8A. No change |
+| LMS | Sample people only. The two staff screens stay less sharp than the rest |
+| Legacy Leaders 7 | The name matches the live site. No change |
+| Dark Horde | Player names stay covered. The title bar still reads 2.0.1; new screenshots are optional |
+
+### Found on the way
+
+- **The repository's `README.md` is still the old template's**, about an OpenAI demo. The Portfolio 2.0 "View the code" button leads there. Its three pictures show no real key.
+- **Six picture files in `public/` are not used by any page.** They came with the template.
+
+**Checks:** views in [phase-08/views](phase-08/views/) at five sizes, both themes, no sideways overflow. Types clean, lint without errors.
+Case study and Selected Work tests: 108 passed in three browsers. The full suite and Lighthouse run in Stage 8F.
 
 ## Known for Stage 8E
 

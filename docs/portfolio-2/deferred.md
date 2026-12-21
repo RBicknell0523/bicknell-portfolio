@@ -29,7 +29,7 @@
 | Dark Horde version, and every "in development" status | They go out of date |
 | Liquid Mirror prices, deposit and opening hours | They appear in the pictures |
 | Legacy Leaders 7 name | It may become Legacy Leaders 007: the rename is an open pull request |
-| Portfolio 2.0 pictures | Retaken 2026-12-19. Needed again: the copper changed on 2026-12-20 ([copper-quality.md](copper-quality.md)) |
+| Portfolio 2.0 pictures | Retaken 2026-12-21. If the homepage's first screen changes: run `scripts/release-pictures.mjs` |
 
 ## Pictures
 
@@ -94,6 +94,8 @@ Not part of this portfolio. Each is fixed in its own repository.
 |---|---|
 | Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
 | Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
-| Browser tab icon | `src/app/icon.png` is still the old design, because the live site uses it |
-| Link preview picture | Add PostgreSQL in `src/app/(site)/opengraph-image.tsx` |
+| Browser tab icon | The new icons are in `src/app/(preview)/`. Move them with the routes, and remove `src/app/icon.png` with the old site |
+| Link preview pictures | Ready in `public/images/share/`. Connect them in Stage 8D. `src/app/(site)/opengraph-image.tsx` goes with the old site |
+| `README.md` | Still the old template's, and "View the code" leads there. Replace it before launch, with its three pictures |
+| Unused template pictures | `next.svg`, `vercel.svg`, and `404.svg`, `about/about.svg`, `logo/logo.svg`, `favicon.ico` in `public/images/`. Remove with the old site |
 | Remove the `(preview)` group and its flag | Once the new page is live |
