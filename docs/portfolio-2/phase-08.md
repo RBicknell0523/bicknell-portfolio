@@ -172,9 +172,13 @@ Both passed on the first real run, so no site change was needed. A first draft o
 - **A real email:** automated tests use a mocked sender. One real test email needs Robert's approval first.
 - **Rate limiting:** needs the Vercel Firewall, proposed below. Not activated.
 
-### Proposed Vercel Firewall rule (waiting for approval)
+### Vercel Firewall rule (active, log only)
 
-**Not activated.** Taken from Vercel's documentation on 2026-12-21 (rate limiting updated 2026-11-20, usage and pricing 2026-12-03). The project's plan isn't recorded here; the rule fits both Hobby and Pro.
+**Added on 2026-12-21 at Robert's request, in log-only mode.** Published in the Vercel dashboard for the `bicknell-portfolio` project (Hobby plan): rule "Contact form rate limit", id `rule_contact_form_rate_limit_61wAWI`. Saved settings checked afterwards: path `/api/contact`, method POST, fixed window 600 seconds, 5 requests, keyed by IP address, then Log. Request headers are not logged. Afterwards the live homepage answered 200 and `/api/contact` its usual 405 to a plain visit. No message was sent.
+
+**Next, needs Robert's approval:** around 2026-12-28, look at the rule's traffic (Firewall, the rule, View Traffic). If no real visitor came near the limit, change the action to Too Many Requests (429) and publish.
+
+The proposal as approved, from Vercel's documentation on 2026-12-21 (rate limiting updated 2026-11-20, usage and pricing 2026-12-03). The project's plan isn't recorded here; the rule fits both Hobby and Pro.
 
 **One rate-limit rule:**
 
@@ -205,7 +209,7 @@ Both passed on the first real run, so no site change was needed. A first draft o
 
 **Not recommended:** Vercel's bot challenge on this endpoint. A challenged API route works only for a browser that has already passed a challenge page, so visitors' form posts could be refused.
 
-**To activate (Robert, or me with approval):** Vercel dashboard, Firewall, Configure, New Rule, Rate Limit, the settings above with action Log, Publish. After a week, change the action to 429 and publish again. To remove: delete the rule and publish.
+**To change it:** Vercel dashboard, the project, Firewall, Rules, "Contact form rate limit". Set the action, Save Rule, then Publish. To remove: Delete Rule, then Publish. Either takes effect at once, with no redeploy.
 
 ### Security settings and the policy report endpoint
 
