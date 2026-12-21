@@ -90,10 +90,10 @@ async function branding() {
 
 /** The RB monogram on its obsidian tile. The same paths as src/components/site/BrandMark.tsx. */
 async function icons() {
-  const svg = sharp('src/app/(preview)/icon1.svg', { density: 900 });
-  await svg.clone().resize(96).png().toFile('src/app/(preview)/icon2.png');
+  const svg = sharp('src/app/icon1.svg', { density: 900 });
+  await svg.clone().resize(96).png().toFile('src/app/icon2.png');
   // iPhones round the corners themselves, so the tile fills the square.
-  await svg.clone().resize(180).flatten({ background: '#060608' }).png().toFile('src/app/(preview)/apple-icon.png');
+  await svg.clone().resize(180).flatten({ background: '#060608' }).png().toFile('src/app/apple-icon.png');
 }
 
 if (only !== 'share') {
