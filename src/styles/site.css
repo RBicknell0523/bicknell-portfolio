@@ -131,6 +131,20 @@
   mask-composite: intersect;
   pointer-events: none;
 }
+/* Desktop: the copper starts right beside the word, so the shade thins out slowly there, or its corner would show. */
+@media (width >= 64rem) {
+  [data-hero] h1::before {
+    --x: linear-gradient(90deg, transparent, #000 3rem calc(100% - 16rem), rgb(0 0 0 / .72) calc(100% - 12.5rem), rgb(0 0 0 / .36) calc(100% - 8rem), rgb(0 0 0 / .1) calc(100% - 3.5rem), transparent);
+    --y: linear-gradient(transparent, rgb(0 0 0 / .1) 1.5rem, rgb(0 0 0 / .36) 3rem, rgb(0 0 0 / .72) 4.5rem, #000 6rem calc(100% - 5rem), rgb(0 0 0 / .5) calc(100% - 2.5rem), transparent);
+    bottom: -6.5rem;
+    width: calc(4em + 19rem);
+    height: calc(1lh + 13.5rem);
+    -webkit-mask: var(--x), var(--y);
+    -webkit-mask-composite: source-in;
+    mask: var(--x), var(--y);
+    mask-composite: intersect;
+  }
+}
 /* Short laptops (Phase 07): the copper sits higher, so it fades out under the header, and the text's clearing is fuller. */
 @media (width >= 64rem) and (height < 50rem) {
   [data-ribbons] { mask: linear-gradient(transparent 2rem, #000 9rem); }

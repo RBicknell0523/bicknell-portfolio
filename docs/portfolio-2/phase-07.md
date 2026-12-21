@@ -1,6 +1,6 @@
 # Phase 07 — Performance, accessibility and technical quality
 
-**Status:** Stage 7A approved 2026-12-21 (independent review 9.5/10). Stage 7B done (section 5). Stages 7C to 7F next.
+**Status:** Stage 7A approved 2026-12-21 (independent review 9.5/10). All stages done (sections 5 to 7). Open: the phone and screen reader checklist.
 
 **Baseline:** `3ae5da3` (Phase 06, approved 9.2/10). Nothing in the site was changed in Stage 7A.
 
@@ -235,6 +235,77 @@ Off, the CSS would also cache between pages; worth another look at the next Next
 ### F6
 
 Accepted, as approved: about 67 KB of unused or older-browser code inside Next.js and React's shared chunks.
+
+## 6. Stages 7C to 7E results
+
+**Testing was kept light at Robert's request** ("reliably functional, not industry test ready"): one check per change and
+one full run at the end. What was skipped is listed in section 7.
+
+### 7C: accessibility
+
+| Found | Fix |
+|---|---|
+| The copper word fell to 2.1 to 2.9 contrast (3 needed) where copper ran behind it: light theme at most sizes, dark on a very large screen | A soft shade in the page colour behind that line only. On desktop its edges thin out slowly, so the copper melts away beside the word |
+| Short laptop (1280 x 600): header links 3.9 and 4.2, hero paragraph 3.9 (4.5 needed) | The copper fades out under the header, and the paragraph's shade is fuller, on short laptops only |
+| Capabilities, phone, keyboard: the first project link got focus while its step was faded out | Focusing a link now always brings its step to rest |
+
+**The contrast test was too kind, so it was corrected:**
+
+- It read pixels outside the screenshot as black. It now measures only what is on screen.
+- It averaged two of the copper word's colours. The sheen sweeps all four over every letter, so the worst one now counts.
+- It gained a small phone, two phones on their side and a short laptop: 8 sizes, both themes.
+
+**Keyboard:** every stop on the homepage (desktop and phone) and on Dark Horde has a visible focus ring.
+
+Pictures, the page beside what the test reads: [light](phase-07/7c/copper-word-light-1440.webp),
+[dark](phase-07/7c/copper-word-dark-1440.webp).
+
+### 7D: browsers
+
+| Browser | Result |
+|---|---|
+| Chrome (Chromium), Firefox | Copper drawn in the worker, pages work |
+| Safari's engine (WebKit on Windows) | Copper drawn on the page, pages work |
+| Real iPhone, real Android phone, screen reader | **Not checked.** [Checklist for Robert](phase-07/checks-for-robert.md), about 20 minutes |
+
+### 7E: security and cleanup
+
+| Item | Result |
+|---|---|
+| `npm audit` | 0 advisories. Fixed without `--force`; 50 packages moved within their allowed ranges |
+| Unused template code | `integrations.config.tsx`, 8 UI components (accordion, avatar, checkbox, form, navigation menu, separator, sheet, tabs) and 9 packages removed. Swiper stays: the live homepage uses it |
+| Security headers, every page | `nosniff`, no framing, short referrer, no camera, microphone, location, payment or USB |
+| Content policy | Report-only: nothing is blocked. No reports on the homepage, two case studies or the live homepage, in Chrome and Firefox |
+| Policy reports | `/api/csp-report` writes one log line: the rule, the blocked address, the page path. No query strings or visitor details. Safari ignores a report-only policy, and logs an error on every page, if there is no such address |
+
+**These headers cover the current live pages too**, once this branch is merged into `main`.
+
+**Limit:** the policy allows inline scripts, which Next.js and the theme script need. It limits where scripts and data
+come from, but is not full protection against injected scripts ([deferred.md](deferred.md)).
+
+## 7. Stage 7F: final check
+
+| Check | Result |
+|---|---|
+| Full suite, three browsers, two parts side by side | 1,006 passed, 2 failed (explained below), 63 skipped on purpose |
+| Preview switched off: hidden pages stay hidden | 3 passed |
+| Live homepage after the cleanup | Loads, no errors |
+| Homepage speed, one run each | Phone 100 (LCP 1.2 s, TBT 50 ms), desktop 100 (LCP 0.3 s, TBT 0 ms) |
+| Type check, lint, colour check, `npm audit` | Clean |
+
+**The 2 failures:** contact form, Firefox. The robot presses Send within half a second of the page loading, and now and
+then the page above finishes laying out between press and release, so the button moves away. Rushed: 3 of 81 clicks lost.
+After the page settled: 0 of 53. A visitor can't reach the form that fast, so it was left as it is.
+
+**Skipped or not fully covered:**
+
+- The hero contrast test's full run (16 size and theme pairs), stopped at Robert's request: 10 had run, all passing.
+  The shade's desktop edges were softened after that. Five desktop sizes were then checked at one moment each: no failures.
+- Real phones and screen readers: [checklist](phase-07/checks-for-robert.md).
+- Lighthouse on the other four case studies, and the page-drawn copper measured by Lighthouse on its own.
+- Real visitors' speed: there is no data until the redesign is live.
+
+**Before going live:** the phone checklist, then Robert's approval to merge. Nothing from this phase is on the live site.
 
 ## Evidence
 

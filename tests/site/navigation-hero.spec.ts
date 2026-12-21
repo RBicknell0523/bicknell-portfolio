@@ -776,7 +776,7 @@ test.describe('text stays readable over the ribbons', () => {
           });
         }
         test.info().annotations.push({ type: 'contrast', description: JSON.stringify(worst) });
-        // Text below the first screen at this size is checked where it is on screen: at other sizes, and while scrolling past.
+        // Text below the first screen at this size isn't measured here; sizes that show it on the first screen do.
         for (const { name, large } of texts) if (name in worst) expect.soft(worst[name], name).toBeGreaterThanOrEqual(large ? 3 : 4.5);
       });
     }
