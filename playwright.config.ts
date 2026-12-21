@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
   Browser regression suite (Phase 02 remediation).
   Runs against a production build served by `next start`. Use `npm run test:e2e`, which builds
   with ENABLE_DESIGN_PREVIEW=1, runs the suite, then rebuilds without the flag and runs the
-  @flag-off isolation checks. See tests/README.md.
+  @flag-off checks (the site works without the flag). See tests/README.md.
 */
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 // Firefox cannot start from a Windows path containing an apostrophe (side-by-side manifest

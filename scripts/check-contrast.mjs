@@ -149,7 +149,6 @@ for (const theme of Object.keys(themes)) {
   for (const name of ['background', 'card', 'sunk']) {
     const bg = surfaces[name];
     check(theme, `copper text on ${name}`, c('--primary'), bg, 4.5);
-    check(theme, `copper hover text on ${name}`, c('--primary-hover'), bg, 4.5);
     check(theme, `status text on ${name}`, c('--status'), bg, 4.5);
     check(theme, `destructive text on ${name}`, c('--destructive'), bg, 4.5);
     check(theme, `control border on ${name}`, c('--input'), bg, 3);

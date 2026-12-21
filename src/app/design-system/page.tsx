@@ -82,7 +82,7 @@ export default function DesignSystemPage() {
         <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
           <p className="font-semibold">
             Portfolio 2.0 design system
-            <span className="hidden font-mono text-meta font-normal text-muted-foreground sm:block">Phase 02 preview, not linked from the live site</span>
+            <span className="hidden font-mono text-meta font-normal text-muted-foreground sm:block">Development page, not linked from the site, 404 in production</span>
           </p>
           <div className="flex flex-wrap gap-2">
             <ThemeToggle />

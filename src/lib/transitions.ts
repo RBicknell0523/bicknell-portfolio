@@ -8,5 +8,3 @@
 */
 export const colorTransition = 'transition-[color,background-color,border-color,text-decoration-color,fill,stroke]';
 
-/** Colours plus box-shadow (tabs' active shadow). */
-export const colorShadowTransition = 'transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow]';

@@ -31,7 +31,6 @@
   --foreground: #f3eee7;          /* 17.54 */
   --muted-foreground: #a7a6ab;    /* 8.37 */
   --primary: #d4925f;             /* copper, 7.79 */
-  --primary-hover: #edb98e;
   --primary-foreground: #060608;  /* 7.79 on copper */
   --border: #22232a;              /* decorative only, 1.29 */
   --input: #6e7078;               /* control border, 4.10 (3.88 on card) */
@@ -64,7 +63,6 @@
   --foreground: #0e0e11;          /* obsidian ink, 17.26 */
   --muted-foreground: #62605d;    /* 5.61 */
   --primary: #8a4a2a;             /* 6.08 */
-  --primary-hover: #6b3519;
   --primary-foreground: #ffffff;  /* 6.79 on copper */
   --border: #ded8cf;
   --input: #857e75;               /* 3.59 (4.01 on card) */
@@ -103,7 +101,6 @@
     --foreground: #0e0e11;          /* obsidian ink, 17.26 */
     --muted-foreground: #62605d;    /* 5.61 */
     --primary: #8a4a2a;             /* 6.08 */
-    --primary-hover: #6b3519;
     --primary-foreground: #ffffff;  /* 6.79 on copper */
     --border: #ded8cf;
     --input: #857e75;               /* 3.59 (4.01 on card) */
@@ -162,7 +159,6 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
