@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { hero } from '../../src/content/hero';
 import { navigation, sections, site } from '../../src/content/site';
-import { contrast, failHydration, heroOpacity, nextStop, PREVIEW, revealAll, rgb, runAxe, seedStorage, tabStops, THEMES, WIDTHS } from '../helpers';
+import { beforeCopper, contrast, copperRenderer, copperStats, drawOnPage, failHydration, heroOpacity, inCopper, nextStop, PREVIEW, revealAll, rgb, runAxe, seedStorage, tabStops, THEMES, WIDTHS } from '../helpers';
 
 /* Phase 03A: navigation and hero. Requirement numbers are from docs/portfolio-2/phase-03-requirements.md. */
 
@@ -13,7 +13,7 @@ const LARGE = { width: 2560, height: 1300 };
 const menuButton = (page: Page) => page.locator('summary', { hasText: 'Menu' });
 const menuOpen = (page: Page) => page.evaluate(() => document.querySelector('details')!.open);
 const ribbonState = (page: Page) => page.locator('[data-ribbons]').getAttribute('data-ribbons');
-const frames = (page: Page) => page.evaluate(() => Number(document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.dataset.frame ?? 0));
+const frames = async (page: Page) => (await copperStats(page)).frame;
 const hasWebGL = (page: Page) => page.evaluate(() => !!document.createElement('canvas').getContext('webgl'));
 
 test.describe('content', () => {
@@ -290,41 +290,175 @@ test.describe('first screen', () => {
 });
 
 test.describe('ribbons and motion', () => {
-  test('ribbons move, freeze when paused, and resume (B9)', async ({ page }) => {
-    await page.goto(PREVIEW);
-    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
-    await expect.poll(() => ribbonState(page)).toBe('ready');
-    const start = await frames(page);
-    await expect.poll(() => frames(page)).toBeGreaterThan(start + 2);
+  // Phase 07: the copper draws in a worker where the browser can. Each of these runs on that path and on the page
+  // fallback, and reads the real drawing in both (helpers: beforeCopper, inCopper, copperStats).
+  for (const where of ['worker', 'page'] as const) {
+    test.describe(`drawn ${where === 'worker' ? 'in a worker' : 'on the page'}`, () => {
+      test.beforeEach(async ({ page }) => {
+        if (where === 'page') await drawOnPage(page);
+      });
+      const ready = async (page: Page) => {
+        await expect.poll(() => ribbonState(page)).toBe('ready');
+        const renderer = await copperRenderer(page);
+        // A browser without worker graphics draws on the page on its own: that path is checked by the 'page' run.
+        test.skip(where === 'worker' && renderer === 'page', 'this browser build draws the copper on the page');
+        expect(renderer).toBe(where);
+      };
 
-    const pause = page.getByRole('button', { name: 'Pause motion' });
-    // At once: a press during the page's smooth scroll can start on the button and end beside it.
-    await pause.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await pause.click();
-    await expect(pause).toHaveAttribute('aria-pressed', 'true');
-    const frozen = await frames(page);
-    const word = await page.locator('.kw > [data-active]').textContent();
-    await page.waitForTimeout(3200); // longer than one keyword swap
-    expect(await frames(page)).toBe(frozen);
-    expect(await page.locator('.kw > [data-active]').textContent()).toBe(word);
+      test('ribbons move, freeze when paused, and resume (B9)', async ({ page }) => {
+        await page.goto(PREVIEW);
+        test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+        await ready(page);
+        const start = await frames(page);
+        await expect.poll(() => frames(page)).toBeGreaterThan(start + 2);
 
-    await pause.click();
-    await expect.poll(() => frames(page)).toBeGreaterThan(frozen);
-  });
+        const pause = page.getByRole('button', { name: 'Pause motion' });
+        // At once: a press during the page's smooth scroll can start on the button and end beside it.
+        await pause.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await pause.click();
+        await expect(pause).toHaveAttribute('aria-pressed', 'true');
+        await page.waitForTimeout(200); // the worker hears about the pause one message later
+        const frozen = await frames(page);
+        const word = await page.locator('.kw > [data-active]').textContent();
+        await page.waitForTimeout(3200); // longer than one keyword swap
+        expect(await frames(page)).toBe(frozen);
+        expect(await page.locator('.kw > [data-active]').textContent()).toBe(word);
+
+        await pause.click();
+        await expect.poll(() => frames(page)).toBeGreaterThan(frozen);
+      });
+
+      test('the copper answers the mouse, and settles again when it leaves', async ({ page, browserName }) => {
+        test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
+        await beforeCopper(page, () => {
+          const gl = WebGLRenderingContext.prototype;
+          const { getUniformLocation, uniform1f, uniform2f } = gl;
+          const names = new Map<WebGLUniformLocation, string>();
+          const sent: Record<string, number[]> = {};
+          (globalThis as unknown as { sent: typeof sent }).sent = sent;
+          gl.getUniformLocation = function (program, name) {
+            const location = getUniformLocation.call(this, program, name);
+            if (location) names.set(location, name);
+            return location;
+          };
+          gl.uniform1f = function (location, x) {
+            sent[names.get(location!)!] = [x];
+            uniform1f.call(this, location, x);
+          };
+          gl.uniform2f = function (location, x, y) {
+            sent[names.get(location!)!] = [x, y];
+            uniform2f.call(this, location, x, y);
+          };
+        });
+        await page.setViewportSize(DESKTOP);
+        await page.goto(PREVIEW);
+        test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+        await ready(page);
+        const sent = (name: string) => inCopper(page, (n) => (globalThis as unknown as { sent: Record<string, number[]> }).sent[n], name);
+        expect(await sent('on')).toEqual([0]);
+        await page.mouse.move(DESKTOP.width * 0.9, DESKTOP.height * 0.2);
+        await expect.poll(async () => (await sent('on'))[0]).toBeGreaterThan(0.9);
+        await expect.poll(async () => (await sent('ptr'))[0]).toBeCloseTo((0.9 - 0.18) / 0.82, 1);
+        await page.evaluate(() => document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));
+        await expect.poll(async () => (await sent('on'))[0]).toBeLessThan(0.1);
+      });
+
+      test('ribbons stop drawing when scrolled out of view', async ({ page }) => {
+        await page.setViewportSize(DESKTOP);
+        await page.goto(PREVIEW);
+        test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+        await ready(page);
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        await page.waitForTimeout(400);
+        const away = await frames(page);
+        await page.waitForTimeout(600);
+        expect(await frames(page)).toBe(away);
+      });
+
+      test('reduced motion: one still frame, first word only (B9, M2)', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto(PREVIEW);
+        if (await hasWebGL(page)) {
+          await ready(page);
+          await expect.poll(() => frames(page)).toBeGreaterThan(0);
+        }
+        await page.waitForTimeout(300);
+        const still = await frames(page);
+        await page.waitForTimeout(3000);
+        expect(await frames(page)).toBe(still);
+        await expect(page.locator('.kw > [data-active]')).toHaveText('purpose.');
+      });
+
+      // Robert saw a solid copper box: some browser and GPU combinations add a canvas's colour even where it is
+      // fully transparent. Colour must never exceed opacity, so a clear pixel has nothing to add.
+      test('transparent parts of the ribbons carry no colour', async ({ page }) => {
+        await beforeCopper(page, () => {
+          const original = WebGLRenderingContext.prototype.drawArrays;
+          WebGLRenderingContext.prototype.drawArrays = function (...args) {
+            original.apply(this, args);
+            const px = new Uint8Array(this.drawingBufferWidth * this.drawingBufferHeight * 4);
+            this.readPixels(0, 0, this.drawingBufferWidth, this.drawingBufferHeight, this.RGBA, this.UNSIGNED_BYTE, px);
+            let excess = 0;
+            let strongest = 0;
+            for (let i = 0; i < px.length; i += 4) {
+              excess = Math.max(excess, Math.max(px[i], px[i + 1], px[i + 2]) - px[i + 3]);
+              strongest = Math.max(strongest, px[i + 3]);
+            }
+            (globalThis as unknown as { ribbonPixels: unknown }).ribbonPixels = { excess, strongest, premultiplied: this.getContextAttributes()?.premultipliedAlpha };
+          };
+        });
+        await page.emulateMedia({ reducedMotion: 'reduce' }); // one frame is enough
+        for (const theme of THEMES) {
+          await page.emulateMedia({ colorScheme: theme });
+          await page.goto(PREVIEW);
+          test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+          await ready(page);
+          await expect.poll(() => frames(page)).toBeGreaterThan(0);
+          const px = await inCopper(page, () => (globalThis as unknown as { ribbonPixels: { excess: number; strongest: number; premultiplied: boolean } }).ribbonPixels);
+          expect(px.strongest, `${theme}: ribbons are drawn`).toBeGreaterThan(100);
+          expect(px.excess, `${theme}: colour above opacity`).toBeLessThanOrEqual(1);
+          expect(px.premultiplied).toBe(true);
+        }
+      });
+
+      test('static glow returns if the graphics context is lost, and ribbons recover (M2)', async ({ page }) => {
+        await page.goto(PREVIEW);
+        test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
+        await ready(page);
+        const call = (method: 'loseContext' | 'restoreContext') =>
+          inCopper(
+            page,
+            (m) => {
+              const scope = globalThis as unknown as { lose?: WEBGL_lose_context; copper?: { gl: WebGLRenderingContext } };
+              // Kept from before the loss: a lost context no longer hands out extensions.
+              const gl = scope.copper?.gl ?? document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.getContext('webgl')!;
+              scope.lose ??= gl.getExtension('WEBGL_lose_context')!;
+              scope.lose[m]();
+            },
+            method,
+          );
+        await call('loseContext');
+        await expect.poll(() => ribbonState(page)).toBe('fallback');
+        await call('restoreContext');
+        await expect.poll(() => ribbonState(page)).toBe('ready');
+        expect(await copperRenderer(page)).toBe(where);
+      });
+    });
+  }
 
   test('the copper draws less detail on a busy computer, and recovers', async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'same code in every browser; one is enough');
     test.slow();
     // A clock of our own: the result must not depend on how busy the test computer is.
-    await page.addInitScript(() => {
-      const w = window as unknown as { gap: number };
-      w.gap = 12;
-      const real = window.requestAnimationFrame.bind(window);
+    await beforeCopper(page, () => {
+      const scope = globalThis as unknown as { gap: number; requestAnimationFrame: typeof requestAnimationFrame };
+      scope.gap = 12;
+      const real = scope.requestAnimationFrame.bind(scope);
       let clock = 0;
       let seen = 0;
-      window.requestAnimationFrame = (callback) =>
+      scope.requestAnimationFrame = (callback) =>
         real((now) => {
-          if (now !== seen) clock = Math.max(clock + w.gap, clock ? 0 : now);
+          if (now !== seen) clock = Math.max(clock + scope.gap, clock ? 0 : now);
           seen = now;
           callback(clock);
         });
@@ -332,151 +466,128 @@ test.describe('ribbons and motion', () => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(PREVIEW);
     test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
-    const detail = () => page.evaluate(() => document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.dataset.detail);
-    const everyFrame = (ms: number) => page.evaluate((gap) => ((window as unknown as { gap: number }).gap = gap), ms);
-    await expect.poll(detail, { timeout: 15_000 }).toBe('2');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    const detail = async () => (await copperStats(page)).detail;
+    const everyFrame = (ms: number) => inCopper(page, (gap) => ((globalThis as unknown as { gap: number }).gap = gap), ms);
+    await expect.poll(detail, { timeout: 15_000 }).toBe(2);
     await everyFrame(80);
-    await expect.poll(detail, { timeout: 15_000 }).toBe('0');
+    await expect.poll(detail, { timeout: 15_000 }).toBe(0);
     await everyFrame(30);
-    await expect.poll(detail, { timeout: 45_000 }).toBe('1');
+    await expect.poll(detail, { timeout: 45_000 }).toBe(1);
   });
 
-  test('the copper answers the mouse, and settles again when it leaves', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
-    await page.addInitScript(() => {
-      const gl = WebGLRenderingContext.prototype;
-      const { getUniformLocation, uniform1f, uniform2f } = gl;
-      const names = new Map<WebGLUniformLocation, string>();
-      const sent: Record<string, number[]> = {};
-      (window as unknown as { sent: typeof sent }).sent = sent;
-      gl.getUniformLocation = function (program, name) {
-        const location = getUniformLocation.call(this, program, name);
-        if (location) names.set(location, name);
-        return location;
-      };
-      gl.uniform1f = function (location, x) {
-        sent[names.get(location!)!] = [x];
-        uniform1f.call(this, location, x);
-      };
-      gl.uniform2f = function (location, x, y) {
-        sent[names.get(location!)!] = [x, y];
-        uniform2f.call(this, location, x, y);
-      };
-    });
-    await page.setViewportSize(DESKTOP);
-    await page.goto(PREVIEW);
-    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
-    await expect.poll(() => ribbonState(page)).toBe('ready');
-    const sent = (name: string) => page.evaluate((n) => (window as unknown as { sent: Record<string, number[]> }).sent[n], name);
-    expect(await sent('on')).toEqual([0]);
-    await page.mouse.move(DESKTOP.width * 0.9, DESKTOP.height * 0.2);
-    await expect.poll(async () => (await sent('on'))[0]).toBeGreaterThan(0.9);
-    await expect.poll(async () => (await sent('ptr'))[0]).toBeCloseTo((0.9 - 0.18) / 0.82, 1);
-    await page.evaluate(() => document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));
-    await expect.poll(async () => (await sent('on'))[0]).toBeLessThan(0.1);
-  });
-
-  test('ribbons stop drawing when scrolled out of view', async ({ page }) => {
-    await page.setViewportSize(DESKTOP);
-    await page.goto(PREVIEW);
-    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
-    await expect.poll(() => ribbonState(page)).toBe('ready');
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(400);
-    const away = await frames(page);
-    await page.waitForTimeout(600);
-    expect(await frames(page)).toBe(away);
-  });
-
-  test('reduced motion: one still frame, first word only (B9, M2)', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(PREVIEW);
-    if (await hasWebGL(page)) {
-      await expect.poll(() => ribbonState(page)).toBe('ready');
-      await expect.poll(() => frames(page)).toBeGreaterThan(0);
-    }
-    await page.waitForTimeout(300);
-    const still = await frames(page);
-    await page.waitForTimeout(3000);
-    expect(await frames(page)).toBe(still);
-    await expect(page.locator('.kw > [data-active]')).toHaveText('purpose.');
-  });
-
-  // Robert saw a solid copper box: some browser and GPU combinations add a canvas's colour even where it is
-  // fully transparent. Colour must never exceed opacity, so a clear pixel has nothing to add.
-  test('transparent parts of the ribbons carry no colour', async ({ page }) => {
-    await page.addInitScript(() => {
-      const original = WebGLRenderingContext.prototype.drawArrays;
-      WebGLRenderingContext.prototype.drawArrays = function (...args) {
-        original.apply(this, args);
-        const px = new Uint8Array(this.drawingBufferWidth * this.drawingBufferHeight * 4);
-        this.readPixels(0, 0, this.drawingBufferWidth, this.drawingBufferHeight, this.RGBA, this.UNSIGNED_BYTE, px);
-        let excess = 0;
-        let strongest = 0;
-        for (let i = 0; i < px.length; i += 4) {
-          excess = Math.max(excess, Math.max(px[i], px[i + 1], px[i + 2]) - px[i + 3]);
-          strongest = Math.max(strongest, px[i + 3]);
-        }
-        (window as unknown as { ribbonPixels: unknown }).ribbonPixels = { excess, strongest, premultiplied: this.getContextAttributes()?.premultipliedAlpha };
-      };
-    });
-    await page.emulateMedia({ reducedMotion: 'reduce' }); // one frame is enough
-    for (const theme of THEMES) {
-      await page.emulateMedia({ colorScheme: theme });
-      await page.goto(PREVIEW);
-      test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
-      await expect.poll(() => ribbonState(page)).toBe('ready');
-      await expect.poll(() => frames(page)).toBeGreaterThan(0);
-      const px = await page.evaluate(() => (window as unknown as { ribbonPixels: { excess: number; strongest: number; premultiplied: boolean } }).ribbonPixels);
-      expect(px.strongest, `${theme}: ribbons are drawn`).toBeGreaterThan(100);
-      expect(px.excess, `${theme}: colour above opacity`).toBeLessThanOrEqual(1);
-      expect(px.premultiplied).toBe(true);
-    }
-  });
-
-  test('static glow stays when WebGL is missing (M2)', async ({ page }) => {
-    await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        return type.includes('webgl') ? null : (original as (...a: unknown[]) => RenderingContext | null).call(this, type, ...rest);
-      } as typeof original;
+  test('static glow stays when WebGL is missing, in the worker and on the page (M2)', async ({ page }) => {
+    await beforeCopper(page, () => {
+      for (const Surface of [globalThis.HTMLCanvasElement, globalThis.OffscreenCanvas]) {
+        if (!Surface) continue;
+        const original = Surface.prototype.getContext as (...a: unknown[]) => unknown;
+        Surface.prototype.getContext = function (this: unknown, type: string, ...rest: unknown[]) {
+          return /webgl/.test(type) ? null : original.call(this, type, ...rest);
+        } as never;
+      }
     });
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(PREVIEW);
+    await expect.poll(() => copperRenderer(page)).toBe('none');
     await expect.poll(() => ribbonState(page)).toBe('fallback');
     await expect(page.locator('[data-ribbons-glow]')).toHaveCSS('opacity', '1');
     await expect(page.locator('[data-ribbons] canvas')).toHaveCSS('opacity', '0');
     expect(errors).toEqual([]);
   });
 
-  test('static glow stays when the shader fails (M2)', async ({ page }) => {
-    await page.addInitScript(() => {
+  test('static glow stays when the shader fails, in the worker and on the page (M2)', async ({ page }) => {
+    await beforeCopper(page, () => {
       const original = WebGLRenderingContext.prototype.shaderSource;
       WebGLRenderingContext.prototype.shaderSource = function (shader, source) {
         return original.call(this, shader, `${source}\n#error forced test failure\n`);
       };
     });
     await page.goto(PREVIEW);
+    await expect.poll(() => copperRenderer(page)).toBe('none');
     await expect.poll(() => ribbonState(page)).toBe('fallback');
     await expect(page.locator('[data-ribbons-glow]')).toHaveCSS('opacity', '1');
   });
+});
 
-  test('static glow returns if the graphics context is lost, and ribbons recover (M2)', async ({ page }) => {
+// Phase 07: every way the worker can fail ends with the copper drawn on the page, on a fresh canvas.
+test.describe('copper worker fallbacks', () => {
+  test.beforeEach(async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'the fallbacks are the same code in every browser; Chromium can break a worker on demand');
+    await page.setViewportSize(DESKTOP);
+  });
+  const drawsOnPage = async (page: Page, timeout = 15_000) => {
+    await expect.poll(() => copperRenderer(page), { timeout }).toBe('page');
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    const start = await frames(page);
+    await expect.poll(() => frames(page)).toBeGreaterThan(start + 2);
+    expect(await page.locator('[data-ribbons] canvas').count()).toBe(1);
+  };
+
+  test('the browser has no worker canvas', async ({ page }) => {
+    await drawOnPage(page);
+    await page.goto(PREVIEW);
+    await drawsOnPage(page);
+  });
+
+  test('the worker has no WebGL', async ({ page }) => {
+    await beforeCopper(page, () => {
+      if (!globalThis.OffscreenCanvas || globalThis.document) return; // in the worker only
+      OffscreenCanvas.prototype.getContext = (() => null) as never;
+    });
+    await page.goto(PREVIEW);
+    await drawsOnPage(page);
+  });
+
+  test('the worker script does not load', async ({ page }) => {
+    await page.route(/\/turbopack-worker-[^/]*\.js/, (route) => route.abort());
+    await page.goto(PREVIEW);
+    await drawsOnPage(page);
+  });
+
+  test('the worker fails while drawing', async ({ page }) => {
+    await beforeCopper(page, () => {
+      if (globalThis.document) return;
+      setTimeout(() => {
+        throw new Error('forced test failure in the copper worker');
+      }, 2500);
+    });
+    await page.goto(PREVIEW);
+    await expect.poll(() => copperRenderer(page)).toBe('worker');
+    await drawsOnPage(page);
+  });
+
+  test('the worker never answers', async ({ page }) => {
+    test.slow();
+    await beforeCopper(page, () => {
+      if (globalThis.document) return;
+      (globalThis as unknown as { postMessage: () => void }).postMessage = () => {};
+    });
+    await page.goto(PREVIEW);
+    await drawsOnPage(page, 20_000);
+  });
+
+  test('the graphics context is lost and never comes back', async ({ page }) => {
     await page.goto(PREVIEW);
     test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
     await expect.poll(() => ribbonState(page)).toBe('ready');
-    const call = (method: 'loseContext' | 'restoreContext') =>
-      page.evaluate((m) => {
-        const w = window as unknown as { lose?: WEBGL_lose_context };
-        // Kept from before the loss: a lost context no longer hands out extensions.
-        w.lose ??= document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.getContext('webgl')!.getExtension('WEBGL_lose_context')!;
-        w.lose[m]();
-      }, method);
-    await call('loseContext');
+    expect(await copperRenderer(page)).toBe('worker');
+    await inCopper(page, () => (globalThis as unknown as { copper: { gl: WebGLRenderingContext } }).copper.gl.getExtension('WEBGL_lose_context')!.loseContext());
     await expect.poll(() => ribbonState(page)).toBe('fallback');
-    await call('restoreContext');
+    await drawsOnPage(page);
+  });
+
+  test('back and forward keep the worker drawing', async ({ page }) => {
+    await page.goto(PREVIEW);
+    test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
     await expect.poll(() => ribbonState(page)).toBe('ready');
+    await page.goto(`${PREVIEW}/work/dark-horde`);
+    await page.goBack();
+    await expect.poll(() => ribbonState(page)).toBe('ready');
+    expect(await copperRenderer(page)).toBe('worker');
+    const start = await frames(page);
+    await expect.poll(() => frames(page)).toBeGreaterThan(start + 2);
+    expect(await page.locator('[data-ribbons] canvas').count()).toBe(1);
   });
 });
 
@@ -490,7 +601,7 @@ test.describe('text stays readable over the ribbons', () => {
       test(`worst contrast behind hero text (${theme}, ${viewport.width}px)`, async ({ page, browserName }) => {
         test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
         test.setTimeout(240_000);
-        await page.addInitScript(() => {
+        await beforeCopper(page, () => {
           const gl = WebGLRenderingContext.prototype;
           const { getUniformLocation, uniform1f } = gl;
           let time: WebGLUniformLocation | null = null;
@@ -500,7 +611,7 @@ test.describe('text stays readable over the ribbons', () => {
             return location;
           };
           gl.uniform1f = function (location, value) {
-            uniform1f.call(this, location, location === time ? ((window as unknown as { at?: number }).at ?? value) : value);
+            uniform1f.call(this, location, location === time ? ((globalThis as unknown as { at?: number }).at ?? value) : value);
           };
         });
         await page.setViewportSize(viewport);
@@ -535,7 +646,7 @@ test.describe('text stays readable over the ribbons', () => {
         const worst: Record<string, number> = {};
         for (const [i, at] of [6, 14, 23, 35, 50, 68, 90, 115, 150, 190, 240, 300].entries()) {
           await page.mouse.move(viewport.width * [0.1, 0.5, 0.95][i % 3], viewport.height * [0.2, 0.8, 0.5, 0.05][i % 4]);
-          await page.evaluate((t) => ((window as unknown as { at: number }).at = t), at);
+          await inCopper(page, (t) => ((globalThis as unknown as { at: number }).at = t), at);
           const before = await frames(page);
           await expect.poll(() => frames(page)).toBeGreaterThan(before + 12);
           await page.waitForTimeout(900); // the metal follows the pointer within about a second, at any frame rate

@@ -9,10 +9,11 @@ import { cn } from '@/lib/utils';
  * Decorative copper ribbons over a static glow. The glow is in the server HTML and stays whenever
  * WebGL is missing or fails; the canvas fades in on top once it can draw (styles/site.css).
  * With motion paused or reduced, one still frame is drawn. Starts after load, so it never delays the text.
+ * The canvas is made by copper-ribbons.ts, which may replace it (a canvas handed to a worker can't be used again).
  */
 export function HeroRibbons({ className }: { className?: string }) {
   const wrapper = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const ribbons = useRef<Ribbons | null>(null);
   const paused = useMotionPaused();
   const pausedNow = useRef(paused);
@@ -25,11 +26,11 @@ export function HeroRibbons({ className }: { className?: string }) {
   useEffect(() => {
     let timer = 0;
     const show = (ready: boolean) => wrapper.current?.setAttribute('data-ribbons', ready ? 'ready' : 'fallback');
+    const where = (renderer: string) => wrapper.current?.setAttribute('data-renderer', renderer);
     const start = () => {
       timer = window.setTimeout(() => {
-        if (!canvas.current) return;
-        ribbons.current = startRibbons(canvas.current, { paused: pausedNow.current, onReady: show });
-        if (!ribbons.current) show(false);
+        if (!stage.current) return;
+        ribbons.current = startRibbons(stage.current, { paused: pausedNow.current, onReady: show, onRenderer: where });
       });
     };
     if (document.readyState === 'complete') start();
@@ -45,7 +46,7 @@ export function HeroRibbons({ className }: { className?: string }) {
   return (
     <div ref={wrapper} data-ribbons="idle" aria-hidden="true" className={cn('pointer-events-none', className)}>
       <div data-ribbons-glow className="absolute inset-0" />
-      <canvas ref={canvas} className="absolute inset-0 size-full" />
+      <div ref={stage} data-ribbons-stage className="absolute inset-0" />
     </div>
   );
 }

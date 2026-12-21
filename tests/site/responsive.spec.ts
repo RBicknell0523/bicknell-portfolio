@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { PREVIEW } from '../helpers';
+import { copperStats, PREVIEW } from '../helpers';
 
 /* Phase 06: phones, tablets, short screens and touch. Findings are numbered as in docs/portfolio-2/phase-06.md. */
 
@@ -10,7 +10,7 @@ const box = (page: Page, selector: string) =>
     return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height };
   });
 const settle = (page: Page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-const lit = (page: Page) => page.evaluate(() => Number(document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.dataset.lit ?? 0));
+const lit = async (page: Page) => (await copperStats(page)).lit;
 
 test.describe('every size', () => {
   for (const [width, height] of [[320, 568], [390, 844], [667, 375], [844, 390], [768, 1024], [1024, 600], [1280, 800], [1440, 900]]) {
@@ -156,7 +156,7 @@ test.describe('touch (findings 7, 8, 11)', () => {
     await page.goto(PREVIEW);
     await expect(page.locator('[data-ribbons]')).toHaveAttribute('data-ribbons', 'ready', { timeout: 15_000 });
     await page.locator('[data-hero]').getByRole('button', { name: 'Pause motion' }).click();
-    const frame = () => page.evaluate(() => Number(document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas')!.dataset.frame));
+    const frame = async () => (await copperStats(page)).frame;
     const before = await frame();
     const cdp = await context.newCDPSession(page);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 600 }] });

@@ -172,3 +172,55 @@ export async function tabStops(page: Page, max = 40, browserName = '') {
   }
   return stops;
 }
+
+/*
+  The copper ribbons (Phase 07) draw in a worker where the browser can, and on the page otherwise.
+  These helpers reach whichever is drawing, so the tests check the real drawing either way.
+*/
+type CopperStats = { frame: number; lit: number; detail: number };
+type Scope = typeof globalThis & { copper?: { stats: CopperStats; gl: WebGLRenderingContext } };
+
+/** The worker the copper draws in, or null when it draws on the page. */
+export async function copperWorker(page: Page) {
+  for (const worker of page.workers()) if (await worker.evaluate(() => 'copper' in self).catch(() => false)) return worker;
+  return null;
+}
+
+/** Runs `fn` where the copper draws: in its worker, or on the page. */
+export async function inCopper<T, A = undefined>(page: Page, fn: (arg: A) => T | Promise<T>, arg?: A): Promise<T> {
+  const worker = await copperWorker(page);
+  const run = fn as unknown as (arg: unknown) => T;
+  return worker ? worker.evaluate(run, arg) : page.evaluate(run, arg);
+}
+
+/** Frames drawn, how strongly a pointer lights it, and its detail level. */
+export async function copperStats(page: Page): Promise<CopperStats> {
+  const worker = await copperWorker(page);
+  if (worker) return worker.evaluate(() => ({ ...(self as Scope).copper!.stats }));
+  return page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas');
+    return { frame: Number(canvas?.dataset.frame ?? 0), lit: Number(canvas?.dataset.lit ?? 0), detail: Number(canvas?.dataset.detail ?? 0) };
+  });
+}
+
+/** Where it draws: 'worker', 'page', or 'none' (static glow). */
+export const copperRenderer = (page: Page) => page.locator('[data-ribbons]').getAttribute('data-renderer');
+
+/**
+ * Runs `fn` before the copper starts, both on the page and inside its worker: the worker's real script is fetched and
+ * `fn` is put in front of it. Write `fn` for either place (globalThis, not window).
+ */
+export async function beforeCopper(page: Page, fn: () => void) {
+  const source = `(${fn.toString()})();\n`;
+  await page.addInitScript(source);
+  await page.route(/\/turbopack-worker-[^/]*\.js/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: source + (await response.text()) });
+  });
+}
+
+/** Makes the browser look as if it can't hand a canvas to a worker, so the copper draws on the page. */
+export const drawOnPage = (page: Page) =>
+  page.addInitScript(() => {
+    delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen;
+  });
