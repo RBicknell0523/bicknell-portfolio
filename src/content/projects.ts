@@ -4,7 +4,7 @@
   history and pull requests (sources: docs/portfolio-2/refinement-2.md and phase-04.md).
   ERA Solutions LMS: describe what the platform is and does. Its code is private, so nothing about how it works (Robert, 2026-12-19).
 */
-import { HOME_PATH } from './site';
+import { HOME } from './site';
 
 export type ProjectLink = { label: string; href: string };
 export type ProjectImage = { src: string; alt: string; width: number; height: number };
@@ -508,7 +508,7 @@ export const featuredProjects = projects.slice(0, 3);
 export const cardProjects = projects.slice(3);
 
 /** Where a case study's "All projects" link returns to: that project, below the header. Large projects start with their title, smaller ones with their picture. */
-export const homeProjectPath = (project: Project) => `${HOME_PATH}#${project.id}${featuredProjects.includes(project) ? '-h' : ''}`;
+export const homeProjectPath = (project: Project) => `${HOME}#${project.id}${featuredProjects.includes(project) ? '-h' : ''}`;
 
 /** Descriptions approved. */
 export const archiveProjects: readonly ArchiveProject[] = [

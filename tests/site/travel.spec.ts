@@ -255,7 +255,7 @@ test.describe('travel between pages', () => {
       }
     });
     // Same length: the page also carries this text as data with its length in front.
-    await page.route(/\/preview(\/work\/[^/?#]+)?(#.*)?$/, async (route) => {
+    await page.route(/^[^?#]*:\d+(\/|\/work\/[^/?#]+)(#.*)?$/, async (route) => {
       const response = await route.fetch();
       await route.fulfill({ response, body: (await response.text()).replaceAll('@view-transition', '@vvvv-transition') });
     });

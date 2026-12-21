@@ -26,7 +26,6 @@
     "postcss": "^8.5.3",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
-    "swiper": "^12.0.3",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.0.9",
     "tr46": "^6.0.0"

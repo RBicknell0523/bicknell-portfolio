@@ -1,21 +1,33 @@
-import { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Container } from '@/components/layout/Container';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteHeader, SkipLink } from '@/components/site/SiteHeader';
+import { Button } from '@/components/ui/button';
+import { HOME, site } from '@/content/site';
 
-export const metadata: Metadata = {
-  title: "Page Not Found — Robert Bicknell",
-};
+export const metadata: Metadata = { title: `Page not found | ${site.name}` };
 
+/** Any address that isn't a page (Phase 8E: the redesign's own 404, inside its layout, header and footer). */
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center text-center px-4">
-      <h1 className="mb-4 text-6xl font-bold text-foreground">404</h1>
-      <p className="mb-8 text-foreground/60">This page doesn&apos;t exist.</p>
-      <Link
-        href="/"
-        className="rounded-lg border border-primary px-6 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
-      >
-        Go Home
-      </Link>
+    // A column as tall as the screen, so the footer sits at the bottom of this short page.
+    <div className="flex min-h-svh flex-col">
+      <span id="top" className="absolute top-0" />
+      <SkipLink />
+      <SiteHeader home={HOME} />
+      <main id="main" tabIndex={-1} className="flex-1 py-section">
+        <Container className="grid-site">
+          <div className="col-span-4 md:col-span-8 lg:col-span-7">
+            <h1 className="font-display text-section font-extrabold uppercase">Page not found</h1>
+            <p className="mt-6 max-w-[32rem] text-lead font-medium">This address doesn&apos;t match a page on this site.</p>
+            <Button asChild variant="metal" size="lg" className="mt-9">
+              <Link href={HOME}>Go to the homepage</Link>
+            </Button>
+          </div>
+        </Container>
+      </main>
+      <SiteFooter home={HOME} />
     </div>
   );
 }

@@ -95,10 +95,6 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
-| Move the routes | Set `HOME_PATH` to `''` in `src/content/site.ts`. The sitemap, addresses and "noindex" follow it |
-| Browser tab icon | The new icons are in `src/app/(preview)/`. Move them with the routes, and remove `src/app/icon.png` with the old site |
-| Link preview pictures | Connected in Stage 8D. `src/app/(site)/opengraph-image.tsx` goes with the old site |
+| Full test run in three browsers, and the check without the preview flag | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
 | `README.md` | New draft, 2026-12-21. Needs Robert's approval |
-| Unused template pictures | `next.svg`, `vercel.svg`, and `404.svg`, `about/about.svg`, `logo/logo.svg`, `favicon.ico` in `public/images/`. Remove with the old site |
-| Remove the `(preview)` group and its flag | Once the new page is live |
+| Release and rollback | Follow [phase-08/release-plan.md](phase-08/release-plan.md). Every step needs Robert's OK |

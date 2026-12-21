@@ -1,4 +1,4 @@
-import { HOME_PATH } from '@/content/site';
+import { HOME } from '@/content/site';
 
 /*
   The Copper Reveal: when it plays, and how it ends (docs/portfolio-2/copper-reveal.md).
@@ -34,7 +34,7 @@ try{
 var played=sessionStorage.getItem('${REVEAL_KEY}');
 sessionStorage.setItem('${REVEAL_KEY}','1');
 var trip=performance.getEntriesByType('navigation')[0];
-if(played||(trip&&trip.type==='back_forward')||location.pathname.replace(/\\/$/,'')!=='${HOME_PATH}'||location.hash||document.hidden)return;
+if(played||(trip&&trip.type==='back_forward')||location.pathname.replace(/\\/$/,'')!=='${HOME.replace(/\/$/, '')}'||location.hash||document.hidden)return;
 if(!d.classList.contains('motion-ok')||d.classList.contains('motion-paused'))return;
 quiet=matchMedia('(prefers-reduced-motion: reduce)');
 signs.forEach(function(s){w.addEventListener(s,cut,{capture:true,passive:true})});

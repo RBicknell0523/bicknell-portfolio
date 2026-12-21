@@ -10,7 +10,7 @@ test('security headers are set', async ({ request }) => {
   expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
 });
 
-for (const path of [PREVIEW, `${PREVIEW}/work/dark-horde`]) {
+for (const path of [PREVIEW, `/work/dark-horde`]) {
   test(`nothing on ${path} trips the content policy`, async ({ page }) => {
     const reports: string[] = [];
     await page.exposeFunction('cspSeen', (text: string) => reports.push(text));

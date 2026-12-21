@@ -12,9 +12,12 @@ export const site = {
 
 export const RESUME_URL = '/resume.pdf';
 
-/** Where the homepage and case studies live while Portfolio 2.0 is hidden. At release: '' and '/work/'. */
-export const HOME_PATH = '/preview';
-export const caseStudyPath = (id: string) => `${HOME_PATH}/work/${id}`;
+/**
+ * The homepage's address. Other pages link to its sections as HOME + '#id' (fromPage). Phase 8E: the redesign moved
+ * from /preview to the site root; next.config.js sends the old /preview addresses here.
+ */
+export const HOME = '/';
+export const caseStudyPath = (id: string) => `/work/${id}`;
 
 /** Section links are '#id' on the homepage and need its address in front everywhere else. */
 export const fromPage = (href: string, home = '') => (href.startsWith('#') ? `${home}${href}` : href);

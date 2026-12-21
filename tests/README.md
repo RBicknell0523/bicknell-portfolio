@@ -7,7 +7,7 @@ None of the tests send email.
 
 | Command | What it does |
 |---|---|
-| `npm run test:e2e` | Full run: builds **with** `ENABLE_DESIGN_PREVIEW=1` and runs every spec in Chromium, Firefox and WebKit, then rebuilds **without** the flag and runs the `@flag-off` checks (preview route must 404) |
+| `npm run test:e2e` | Full run: builds **with** `ENABLE_DESIGN_PREVIEW=1` and runs every spec in Chromium, Firefox and WebKit, then rebuilds **without** the flag and runs the `@flag-off` checks (the site works without the flag; only `/design-system` must 404) |
 | `npm run test:e2e -- --no-build` | Same, reusing the current `.next` build (both steps then use that one build, so the `@flag-off` step only passes against a flag-off build) |
 | `npm run test:unit` | Contact validation unit tests (Node only, about 3 s) |
 | `npm run lint` | ESLint plus the static token contrast check |
@@ -26,7 +26,7 @@ The web server is `next start` on port 3100 (override with `E2E_PORT`). It reuse
 | `tests/unit/` | Chromium project only (Node) | `src/lib/contact.ts` with a fake sender and Nodemailer `jsonTransport` (no network) |
 | `tests/helpers.ts` | | Shared widths, storage blocking, hydration failure, colour maths |
 
-`tests/design-system/fixtures/homepage-controls.json` records the live homepage's control styles once for every browser and OS, compared with small tolerances (see the comment in `production-isolation.spec.ts`).
+`tests/design-system/release-routes.spec.ts` checks the site's addresses since the redesign replaced the old site (Phase 8E): the pages, the old `/preview` redirects, the 404 page, and `/design-system`, which still needs the flag.
 
 Results must not depend on the Node version. After changing `src/lib/contact.ts`, run `npm run test:unit` on the oldest and newest Node 24 available: built-in URL parsing changed between 24.14 and 24.22.
 

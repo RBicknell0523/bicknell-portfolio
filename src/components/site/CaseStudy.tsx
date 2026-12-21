@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/ui/button';
 import { homeProjectPath, projects, work, type Project } from '@/content/projects';
-import { caseStudyPath, HOME_PATH } from '@/content/site';
+import { caseStudyPath, HOME } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { CaseOpening } from './CaseOpening';
@@ -117,7 +117,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </ul>
         </nav>
         <Button asChild variant="metal" size="lg">
-          <a href={`${HOME_PATH}#contact`}>{work.contactLabel}</a>
+          <a href={`${HOME}#contact`}>{work.contactLabel}</a>
         </Button>
       </Container>
     </article>

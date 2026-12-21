@@ -40,6 +40,13 @@ const nextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+  // Phase 8E: the redesign was previewed under /preview. Links shared from then still arrive.
+  async redirects() {
+    return [
+      { source: '/preview', destination: '/', permanent: true },
+      { source: '/preview/work/:slug', destination: '/work/:slug', permanent: true },
+    ];
+  },
   // 90 is for project screenshots (Shot.tsx); everything else uses 75.
   images: { qualities: [75, 90] },
   experimental: {

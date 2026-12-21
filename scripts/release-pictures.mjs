@@ -5,7 +5,7 @@ import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 
-const [address = 'http://127.0.0.1:3100', home = '/preview', only] = process.argv.slice(2);
+const [address = 'http://127.0.0.1:3100', home = '/', only] = process.argv.slice(2);
 const PROJECTS = 'public/images/projects';
 const SHARE = 'public/images/share';
 /** Seconds into the copper animation, so every retake shows the same moment. */
@@ -76,7 +76,7 @@ async function branding() {
     'home',
   );
   for (const id of CASES) {
-    await page.goto(`${address}${home}/work/${id}`);
+    await page.goto(`${address}/work/${id}`);
     const title = await page.locator('h1').innerText();
     await page.evaluate(() => delete window.mark);
     await draw(

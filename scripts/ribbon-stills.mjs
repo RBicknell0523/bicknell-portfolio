@@ -28,7 +28,7 @@ await Promise.all(
         uniform1f.call(this, location, location === time ? (window.at ?? value) : value);
       };
     });
-    await page.goto(`${address}/preview`);
+    await page.goto(`${address}/`);
     await page.addStyleTag({
       content:
         'body * { visibility: hidden !important } [data-ribbons], [data-ribbons] canvas { visibility: visible !important; opacity: 1 !important; transition: none !important } [data-hero] { background-image: none !important }',

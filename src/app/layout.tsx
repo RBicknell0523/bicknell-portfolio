@@ -4,15 +4,14 @@ import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from 'next/font/google';
 import { EntranceController } from '@/components/motion/EntranceController';
 import { CopperTideEdge } from '@/components/motion/CopperTideEdge';
-import { caseStudyPath, HOME_PATH, site } from '@/content/site';
+import { caseStudyPath, site } from '@/content/site';
 import { themeScript } from '@/lib/theme-script';
 import { revealScript } from '@/lib/reveal-script';
 import { travelScript } from '@/lib/travel-script';
 
 /*
-  Root layout for Portfolio 2.0 preview routes (Phase 02).
-  A separate root layout keeps the new design system, fonts and theme script away from the
-  live site, which still uses (site)/layout.tsx until Phase 03.
+  Root layout for Portfolio 2.0 (Phase 02, the site root since Phase 8E): design system, fonts, and the head scripts
+  that set the theme, the page travel and the opening before the first paint.
 */
 // No metric overrides exist for Big Shoulders, so the fallback stack in design-system.css is used as-is.
 const display = Big_Shoulders({ subsets: ['latin'], axes: ['opsz'], display: 'swap', variable: '--font-big-shoulders', adjustFontFallback: false, fallback: ['Arial Narrow', 'sans-serif'] });
@@ -28,8 +27,6 @@ const prefetchRules = JSON.stringify({ prefetch: [{ where: { href_matches: `${ca
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
-  // Search engines stay out while the site is hidden. Setting HOME_PATH to '' at release lets them in.
-  ...(HOME_PATH && { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = {
@@ -39,7 +36,7 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function PreviewLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // No server data-theme: the head script sets it before paint, and without JavaScript the
     // CSS follows prefers-color-scheme. Only <html> attributes differ between server and client.

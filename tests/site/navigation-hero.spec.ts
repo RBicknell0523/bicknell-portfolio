@@ -724,7 +724,7 @@ test.describe('copper worker fallbacks', () => {
     await page.goto(PREVIEW);
     test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
     await expect.poll(() => ribbonState(page)).toBe('ready');
-    await page.goto(`${PREVIEW}/work/dark-horde`);
+    await page.goto(`/work/dark-horde`);
     await page.goBack();
     await expect.poll(() => ribbonState(page)).toBe('ready');
     expect(await copperRenderer(page)).toBe('worker');

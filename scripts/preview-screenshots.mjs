@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Phase 03 screenshots of /preview at 390 and 1440px in both themes, plus the open phone menu.
+  Phase 03 screenshots of the homepage (/preview until Phase 8E) at 390 and 1440px in both themes, plus the open phone menu.
   Needs a running build: node scripts/preview-screenshots.mjs [baseUrl] [outDir]
 */
 import { chromium } from '@playwright/test';
@@ -12,7 +12,7 @@ const browser = await chromium.launch();
 for (const colorScheme of ['dark', 'light']) {
   for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) {
     const page = await browser.newPage({ viewport: { width, height }, colorScheme });
-    await page.goto(`${base}/preview`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(2200); // entrance and ribbon fade-in finish
     await page.screenshot({ path: `${out}/hero-${width}-${colorScheme}.png`, fullPage: false });
     if (width === 390) {

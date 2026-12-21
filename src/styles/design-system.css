@@ -1,7 +1,7 @@
 /*
   Portfolio 2.0 design system (Phase 02).
   Approved direction: Concept D, obsidian and metallic copper (docs/portfolio-2/README.md).
-  Used only by the (preview) route group for now. Phase 03 moves the live site onto it
+  The site's only stylesheet since Phase 8E, when the redesign replaced the old site at the root
   and retires src/styles/tailwind.css.
 
   Token names follow shadcn/ui so the existing ui/ controls restyle without edits:

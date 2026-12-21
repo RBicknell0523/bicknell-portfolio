@@ -3,7 +3,7 @@ import { copperStats, PREVIEW } from '../helpers';
 
 /* Phase 06: phones, tablets, short screens and touch. Findings are numbered as in docs/portfolio-2/phase-06.md. */
 
-const CASE = `${PREVIEW}/work/liquid-mirror`;
+const CASE = `/work/liquid-mirror`;
 const box = (page: Page, selector: string) =>
   page.locator(selector).first().evaluate((e) => {
     const r = e.getBoundingClientRect();
@@ -93,7 +93,7 @@ test.describe('phones (findings 6, 9, 10)', () => {
 
   test('the case study picture runs edge to edge, with no empty screen above it', async ({ page }) => {
     for (const slug of ['liquid-mirror', 'era-lms', 'legacy-leaders-7', 'dark-horde', 'portfolio-2']) {
-      await page.goto(`${PREVIEW}/work/${slug}`);
+      await page.goto(`/work/${slug}`);
       const opening = await box(page, '#opening');
       await page.evaluate((y) => scrollTo(0, y + scrollY - 200), opening.top);
       await settle(page);

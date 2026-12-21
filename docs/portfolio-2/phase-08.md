@@ -230,3 +230,50 @@ The proposal as approved, from Vercel's documentation on 2026-12-21 (rate limiti
 **Tests added** (`tests/unit/request-limits.spec.ts`): a body within the limit is read whole; an endless body is abandoned just past the limit; exactly at the limit passes and one byte over doesn't; the log cap and its skipped count.
 
 **Checks:** types and lint clean. Server, unit, contact, search, travel, restore, wave and no-script tests: 327 passed, the skips on purpose, in three browsers.
+
+### Routes ready for launch (done on the branch, not live)
+
+**The redesign now lives at the site root on this branch.** The live site is untouched: it changes only when this branch is merged into `main` (see the release plan).
+
+| Address | Before | Now |
+|---|---|---|
+| Homepage | `/preview`, hidden without the preview flag | `/`, open to search engines |
+| Case studies | `/preview/work/<project>` | `/work/<project>` |
+| Old preview addresses | | Permanent redirect (308) to the new ones (`next.config.js`) |
+| Unknown address | The old site's 404 | The redesign's own 404: header, footer, "Go to the homepage" |
+| `/design-system` | Hidden without the flag | Unchanged: still hidden without the flag, and never indexed |
+| Sitemap | Homepage only | Homepage and the five case studies |
+
+**Changed, every place that used the hidden address** (search: `HOME_PATH`, `/preview`, `(preview)`, `(site)`):
+- `src/content/site.ts`: `HOME_PATH = '/preview'` became `HOME = '/'`; case studies at `/work/<id>`
+- `src/app/layout.tsx` (was the `(preview)` layout): the blanket "noindex" removed
+- `src/app/page.tsx`, `src/app/work/[slug]/page.tsx`: moved, flag check removed
+- `src/app/design-system/page.tsx`: moved, keeps its flag check and now sets its own "noindex"
+- `src/app/not-found.tsx`: rewritten in the redesign's layout
+- `src/app/sitemap.ts`, `src/components/site/CaseStudy.tsx`, `src/content/projects.ts`, `src/lib/travel-script.ts`, `src/lib/reveal-script.ts`: the new address
+- New icons moved to `src/app/`; the old `src/app/icon.png` removed
+- Tests: `tests/helpers.ts`, `search`, `travel`, `case-study`, `responsive`, `navigation-hero` specs; scripts `preview-screenshots`, `release-pictures`, `ribbon-stills`
+
+**Left on purpose:** comments that explain the move, and `/preview` in older phase notes, which record what was true then.
+
+**Removed, the old site** (nothing reached these from any page, checked by following every import from `src/app`):
+- `src/app/(site)/`: layout, homepage, `/error` page, link-preview picture
+- Old components: `Header`, `Footer`, `Portfolio/*`, `ScrollReveal`, `ScrollToTop`, `ui/animated-shader-hero`, `bento-grid`, `card`, `gooey-text-morphing`, `mobile-text-cycler`
+- Old styles: `tailwind.css`, `animate.css`, `star.css`, `prism-vsc-dark-plus.css` (`components.json` now points at `design-system.css`)
+- The `swiper` package, used only by the old site
+- Unused template pictures in `public/` (listed in `deferred.md` before)
+- `tests/design-system/production-isolation.spec.ts` and its baseline: they protected the old homepage while both lived side by side. Replaced by `release-routes.spec.ts`: inline styles on every page, the redirects, the 404 page, the design system page, and a check without the flag
+
+**Checks:**
+- Types, lint and contrast check clean
+- Build without the flag: every page 200, `/design-system` 404, redirects correct
+- Full suite with the flag in three browsers at once: 1,031 passed, 63 failed, all timeouts from the overloaded computer. Each failed test re-run alone, one browser at a time: all 121 passed
+- Looked at in the browser: the 404 page in dark, footer at the bottom on a tall screen; `/preview` lands on `/`
+
+### Device walkthrough list (updated)
+
+`phase-07/checks-for-robert.md` now covers the copper opening, the theme wave with Reduce Motion, Back after a theme change, the contact form's errors, and Firefox and Safari on a computer. The one real test email is an optional last item, sent by Robert himself to his own inbox. Open the branch's Vercel preview, signed in to Vercel.
+
+### Release and rollback plan
+
+Written, not started: [phase-08/release-plan.md](phase-08/release-plan.md). Release is one pull request into `main`; rollback is Vercel's Instant Rollback, or reverting the merge. Every step needs Robert's OK.

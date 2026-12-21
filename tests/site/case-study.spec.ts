@@ -5,7 +5,7 @@ import { homeProjectPath, projects, work, type CaseSection, type ProjectImage } 
 import { caseStudyPath, navigation } from '../../src/content/site';
 import { PREVIEW, runAxe, seedStorage, THEMES } from '../helpers';
 
-/* Case study pages (refinement 2). The 404 without the preview flag is checked in production-isolation.spec.ts. */
+/* Case study pages (refinement 2). Their addresses and old /preview redirects are checked in release-routes.spec.ts. */
 
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };

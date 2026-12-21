@@ -1,4 +1,4 @@
-import { caseStudyPath, HOME_PATH } from '@/content/site';
+import { caseStudyPath, HOME } from '@/content/site';
 
 /*
   Travel between the homepage and the case studies (Phase 05).
@@ -22,7 +22,7 @@ const PICTURE_WAIT_MS = 900;
 
 export const travelScript = `(function(){
 if(!('onpagereveal' in window))return;
-var d=document.documentElement,HOME='${HOME_PATH}',WORK='${caseStudyPath('')}',named=[];
+var d=document.documentElement,HOME='${HOME.replace(/\/$/, '')}',WORK='${caseStudyPath('')}',named=[];
 /* '' is the homepage, a project id is its case study, null is anything else. */
 function place(u){try{u=new URL(u);var p=u.pathname.replace(/\\/$/,'');
 if(u.origin!==location.origin)return null;

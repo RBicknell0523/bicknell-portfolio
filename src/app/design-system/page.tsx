@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
@@ -63,6 +64,9 @@ function ThemePanel({ theme }: { theme: 'dark' | 'light' }) {
     </div>
   );
 }
+
+/** A working page for the design system, never for search engines. */
+export const metadata: Metadata = { title: 'Design system', robots: { index: false, follow: false } };
 
 export default function DesignSystemPage() {
   // Release safeguard (R7): the preview exists only in builds made with ENABLE_DESIGN_PREVIEW=1

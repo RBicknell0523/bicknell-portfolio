@@ -4,7 +4,7 @@ import { CaseStudy } from '@/components/site/CaseStudy';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, SkipLink } from '@/components/site/SiteHeader';
 import { projects } from '@/content/projects';
-import { caseStudyPath, HOME_PATH, site } from '@/content/site';
+import { caseStudyPath, HOME, site } from '@/content/site';
 import { pageMetadata } from '@/lib/page-metadata';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +18,6 @@ const findProject = async (params: Props['params']) => {
   return projects.find(({ id }) => id === slug);
 };
 
-// robots noindex comes from the (preview) layout.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await findProject(params);
   if (!project) return {};
@@ -31,21 +30,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** A project's case study. Moves to /work/[slug] at release. */
+/** A project's case study, at /work/[slug]. */
 export default async function CaseStudyPage({ params }: Props) {
-  // Same release safeguard as the homepage preview: a static 404 unless built with ENABLE_DESIGN_PREVIEW=1.
-  if (process.env.ENABLE_DESIGN_PREVIEW !== '1') notFound();
   const project = await findProject(params);
   if (!project) notFound();
   return (
     <>
       <span id="top" className="absolute top-0" />
       <SkipLink />
-      <SiteHeader home={HOME_PATH} />
+      <SiteHeader home={HOME} />
       <main id="main" tabIndex={-1}>
         <CaseStudy project={project} />
       </main>
-      <SiteFooter home={HOME_PATH} />
+      <SiteFooter home={HOME} />
     </>
   );
 }
