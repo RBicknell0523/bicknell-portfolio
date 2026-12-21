@@ -472,6 +472,17 @@ export const projects: readonly Project[] = [
           ],
         },
         {
+          // Approved by Robert, 2026-12-21. Medians of three lab runs on the homepage (docs/portfolio-2/phase-07.md, section 5).
+          kind: 'challenge',
+          title: 'Keeping the copper, losing the freeze',
+          facts: [{ label: 'Phone speed score, before', value: '77' }, { label: 'Phone speed score, after', value: '100' }],
+          parts: [
+            { label: 'Problem', text: 'The copper animation slowed the homepage as it loaded. Profiling showed that setting up its graphics blocked the page for more than a second in a simulated phone test.' },
+            { label: 'Decision', text: "I moved the drawing into a separate worker, so it runs beside the page instead of holding it up. If a browser can't do that, the page draws the copper itself, and a still copper glow remains as the last resort." },
+            { label: 'Result', text: 'The design stayed the same. In lab tests, blocking time on a phone fell from 1,090 to 20 milliseconds, and the Lighthouse performance score rose from 77 to 100. Real devices will vary.' },
+          ],
+        },
+        {
           kind: 'compare',
           title: 'Two themes, one system',
           text: 'Dark and light share the same components. A script checks that text and control colors have enough contrast in both.',

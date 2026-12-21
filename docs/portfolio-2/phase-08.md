@@ -1,6 +1,6 @@
 # Phase 08: production readiness and release
 
-**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stage 8A done, résumé done. The design is frozen. Nothing is merged or deployed.
+**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stages 8A and 8B done. The design is frozen. Nothing is merged or deployed.
 
 ## Stage 8A: facts and wording
 
@@ -41,7 +41,12 @@ No sideways overflow at 1440 px and 390 px. The full suite runs in Stage 8F.
 - No phone number, ZIP code, birthplace or photo.
 - Checked on desktop and phone sizes in Chromium: the hero button downloads the new file, and the menu link opens it.
 
-The case studies in this stage, including the new Portfolio 2.0 performance text, are not started.
+### Case studies
+
+- **Portfolio 2.0:** a new section on the Phase 7 speed work, "Keeping the copper, losing the freeze". Wording approved by Robert, 2026-12-21.
+  Its numbers are the Stage 7B medians (homepage, simulated phone), not the final release measurements, and it says "in lab tests".
+- **The other four:** facts checked in Stage 8A. No other wording changes.
+- **At launch:** the Portfolio 2.0 status changes from "In development" to "Online".
 
 ## Known for Stage 8E
 
