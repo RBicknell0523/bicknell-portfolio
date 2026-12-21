@@ -1,6 +1,6 @@
 # The Copper Tide
 
-**Status:** Robert chose A, Restrained (2026-12-21). On `experiment/copper-tide`; not part of the release candidate until Robert approves the merge.
+**Status:** Robert chose A, Restrained (2026-12-21). Merged into `redesign/portfolio-2` as `c2ad493` (branch commits `a1aa3de`, `6a9032b`). On the merged branch: wave, theme, opening, travel, restore and navigation tests 407 passed. Not pushed.
 **Safe point to return to:** `38b0a7b` (`redesign/portfolio-2-before-tide`).
 
 The theme change as a wave. It starts at the theme button, and the new theme spreads behind an organic edge lit by a thin line of copper. For a moment both themes are on screen together.

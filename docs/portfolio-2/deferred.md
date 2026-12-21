@@ -8,7 +8,6 @@
 |---|---|
 | New wording | The case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
-| Copper Tide | Approval to merge into the redesign (A, Restrained, chosen) |
 | Portrait | A larger original, if there is one |
 | Dark Horde screenshots (optional) | New ones whose title bar says 2.1.0. The current ones show 2.1.0 but are labelled 2.0.1 |
 
