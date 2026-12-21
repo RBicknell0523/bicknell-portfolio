@@ -11,6 +11,18 @@ const post = (request: import('@playwright/test').APIRequestContext, data: strin
 const ok = { name: 'Jordan A. Rivera', email: 'jordan@example.com', message: 'Hello' };
 
 test.describe('contact route', () => {
+  // Phase 8E: only this site's own pages may post, and only JSON.
+  test('a post the browser marks as from another site returns 403', async ({ request }) => {
+    const res = await post(request, JSON.stringify(ok), { 'sec-fetch-site': 'cross-site' });
+    expect(res.status()).toBe(403);
+    expect(await res.json()).toEqual({ error: 'Invalid request.' });
+  });
+
+  test('a body that is not JSON returns 415', async ({ request }) => {
+    const res = await request.post('/api/contact', { data: 'name=Jordan', headers: { 'content-type': 'application/x-www-form-urlencoded' } });
+    expect(res.status()).toBe(415);
+  });
+
   test('malformed JSON returns 400 with a generic message', async ({ request }) => {
     const res = await post(request, '{"name": "Jordan", ');
     expect(res.status()).toBe(400);

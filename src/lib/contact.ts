@@ -1,5 +1,5 @@
 import { toASCII } from 'tr46';
-import { CONTACT_ERRORS, CONTACT_LIMITS, SPAM_FIELD, type ContactInput } from './contact-rules';
+import { ATTEMPT_FIELD, ATTEMPT_PATTERN, CONTACT_ERRORS, CONTACT_LIMITS, SPAM_FIELD, type ContactInput } from './contact-rules';
 
 export { CONTACT_ERRORS, CONTACT_LIMITS, type ContactInput };
 
@@ -107,10 +107,42 @@ function looksLikeSpam(body: unknown): boolean {
   return value !== undefined && value !== '';
 }
 
+/**
+ * Attempt ids sent in the last 10 minutes (Phase 8E). Kept in memory: best effort. A serverless instance keeps it while it
+ * stays warm, which covers a quick retry; a retry that reaches a fresh instance can still send twice. A shared store would
+ * be needed for more, which a personal contact form doesn't justify.
+ */
+export function recentAttempts(ttlMs = 10 * 60_000, max = 500) {
+  const sent = new Map<string, number>();
+  return {
+    has(id: string) {
+      const at = sent.get(id);
+      return at !== undefined && Date.now() - at < ttlMs;
+    },
+    add(id: string) {
+      sent.set(id, Date.now());
+      // Oldest first: expired ids go, and a flood can't grow it past `max`.
+      for (const [old, at] of sent) {
+        if (sent.size <= max && Date.now() - at < ttlMs) break;
+        sent.delete(old);
+      }
+    },
+  };
+}
+export type RecentAttempts = ReturnType<typeof recentAttempts>;
+
+/** The attempt id: undefined when the form sent none (older pages), null when it isn't one. */
+function readAttempt(body: unknown): string | undefined | null {
+  if (typeof body !== 'object' || body === null) return undefined;
+  const value = (body as Record<string, unknown>)[ATTEMPT_FIELD];
+  if (value === undefined) return undefined;
+  return typeof value === 'string' && ATTEMPT_PATTERN.test(value) ? value : null;
+}
+
 export type ContactResponse = { status: number; body: { success: true } | { error: string } };
 
 /** Validates, then sends with the injected sender. Never exposes internal error details. */
-export async function handleContact(body: unknown, mailbox: string | undefined, send: (mail: ContactMail) => Promise<unknown>): Promise<ContactResponse> {
+export async function handleContact(body: unknown, mailbox: string | undefined, send: (mail: ContactMail) => Promise<unknown>, recent?: RecentAttempts): Promise<ContactResponse> {
   // Answers with an error, never a false "sent": if a browser filled the field for a real person, they find out.
   if (looksLikeSpam(body)) {
     console.warn('Contact: rejected, hidden field was filled in');
@@ -118,12 +150,17 @@ export async function handleContact(body: unknown, mailbox: string | undefined, 
   }
   const result = validateContact(body);
   if (!result.ok) return { status: 400, body: { error: result.error } };
+  const attempt = readAttempt(body);
+  if (attempt === null) return { status: 400, body: { error: CONTACT_ERRORS.invalid } };
+  // Already sent: the visitor's earlier try got through, so this one is told so too.
+  if (attempt && recent?.has(attempt)) return { status: 200, body: { success: true } };
   if (!mailbox) {
     console.error('Contact email error: mailbox is not configured');
     return { status: 500, body: { error: CONTACT_ERRORS.failed } };
   }
   try {
     await send(buildContactMail(result.value, mailbox));
+    if (attempt) recent?.add(attempt);
     return { status: 200, body: { success: true } };
   } catch (err) {
     // Log the error type only: never message contents or credentials.

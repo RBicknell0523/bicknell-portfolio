@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { contact } from '../../src/content/contact';
 import { navigation } from '../../src/content/site';
-import { CONTACT_ERRORS, CONTACT_LIMITS, FIELD_ERRORS, SPAM_FIELD } from '../../src/lib/contact-rules';
+import { ATTEMPT_FIELD, CONTACT_ERRORS, CONTACT_LIMITS, FIELD_ERRORS, SPAM_FIELD } from '../../src/lib/contact-rules';
 import { failHydration, nextStop, PREVIEW, runAxe, seedStorage, THEMES } from '../helpers';
 
 /*
@@ -89,7 +89,7 @@ test.describe('contact form', () => {
     finish();
     await expect(page.getByRole('heading', { name: words.sentTitle })).toBeFocused();
     expect(sent).toHaveLength(1);
-    expect({ ...sent[0], message: sent[0].message.replace(/\r\n/g, '\n') }).toEqual({ ...valid, [SPAM_FIELD]: '' });
+    expect({ ...sent[0], message: sent[0].message.replace(/\r\n/g, '\n') }).toEqual({ ...valid, [SPAM_FIELD]: '', [ATTEMPT_FIELD]: expect.stringMatching(/^[\w-]{16,64}$/) });
     await page.getByRole('button', { name: words.again }).click();
     await expect(field(page, 'name')).toBeFocused();
     await expect(field(page, 'message')).toHaveValue('');
@@ -112,6 +112,34 @@ test.describe('contact form', () => {
       expect(endpoint.sent).toHaveLength(2);
     });
   }
+
+  // Phase 8E.
+  test('a retry of the same message carries the same attempt id; a changed message gets a new one', async ({ page }) => {
+    const endpoint = await mockEndpoint(page, 'offline');
+    await page.goto(PREVIEW);
+    await fill(page);
+    await submit(page).click();
+    await expect(page.locator('#contact').getByRole('alert')).toHaveText(words.unsure);
+    await submit(page).click();
+    await expect(page.locator('#contact').getByRole('alert')).toHaveText(words.unsure);
+    await field(page, 'message').fill('A different message.');
+    endpoint.setReply({ status: 200, body: { success: true } });
+    await submit(page).click();
+    await expect(page.getByRole('heading', { name: words.sentTitle })).toBeVisible();
+    const ids = endpoint.sent.map((body) => body[ATTEMPT_FIELD]);
+    expect(ids[0]).toMatch(/^[\w-]{16,64}$/);
+    expect(ids[1]).toBe(ids[0]);
+    expect(ids[2]).not.toBe(ids[0]);
+  });
+
+  test('too many messages: says to wait, and keeps what was typed', async ({ page }) => {
+    await mockEndpoint(page, { status: 429 });
+    await page.goto(PREVIEW);
+    await fill(page);
+    await submit(page).click();
+    await expect(page.locator('#contact').getByRole('alert')).toHaveText(words.busy);
+    for (const key of ['name', 'email', 'message'] as const) await expect(field(page, key)).toHaveValue(valid[key]);
+  });
 
   test('spam field: nobody can see, reach or hear it, and it is sent along (C6)', async ({ page, browserName }) => {
     const endpoint = await mockEndpoint(page, { status: 400, body: { error: CONTACT_ERRORS.invalid } });

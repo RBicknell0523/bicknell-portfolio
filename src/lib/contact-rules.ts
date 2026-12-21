@@ -10,6 +10,13 @@ export const CONTACT_LIMITS = { name: 100, email: 254, message: 5000 } as const;
  */
 export const SPAM_FIELD = 'subject';
 
+/**
+ * One id per message, kept when the same text is sent again after a failure or an unconfirmed send (Phase 8E).
+ * The server skips an id it has just sent, so a retry doesn't send the message twice.
+ */
+export const ATTEMPT_FIELD = 'attempt';
+export const ATTEMPT_PATTERN = /^[\w-]{16,64}$/;
+
 export type ContactInput = { name: string; email: string; message: string };
 export type ContactField = keyof ContactInput;
 

@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { contact } from '@/content/contact';
-import { checkContactFields, CONTACT_ERRORS, FIELD_ERRORS, SPAM_FIELD, type ContactField, type ContactInput } from '@/lib/contact-rules';
+import { ATTEMPT_FIELD, checkContactFields, CONTACT_ERRORS, FIELD_ERRORS, SPAM_FIELD, type ContactField, type ContactInput } from '@/lib/contact-rules';
 
 type Errors = Partial<Record<ContactField, string>>;
 type Status = 'idle' | 'sending' | 'sent';
@@ -15,6 +15,7 @@ const FIELDS = ['name', 'email', 'message'] as const;
 const TIMEOUT_MS = 30_000;
 const words = contact.form;
 const subscribe = () => () => {};
+const newAttempt = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`);
 
 /** Contact form (Phase 03 C1 to C4). Never clears what was typed unless the message was sent. */
 export function ContactForm() {
@@ -22,6 +23,8 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [problem, setProblem] = useState('');
   const sending = useRef(false); // State updates too late to stop a fast second click.
+  // The same text sent again keeps its id, so the server can skip a message it already sent (lib/contact.ts).
+  const attempt = useRef<{ text: string; id: string } | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const sentTitle = useRef<HTMLHeadingElement>(null);
   const focusName = useRef(false);
@@ -55,21 +58,27 @@ export function ContactForm() {
 
     sending.current = true;
     setStatus('sending');
+    const text = JSON.stringify(input);
+    if (attempt.current?.text !== text) attempt.current = { text, id: newAttempt() };
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...input, [SPAM_FIELD]: String(data.get(SPAM_FIELD) ?? '') }),
+        body: JSON.stringify({ ...input, [SPAM_FIELD]: String(data.get(SPAM_FIELD) ?? ''), [ATTEMPT_FIELD]: attempt.current.id }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
-      if (response.ok) return setStatus('sent');
+      if (response.ok) {
+        attempt.current = null;
+        return setStatus('sent');
+      }
       // Emptied so that a real person whose browser filled it can simply try again.
       const spamField = element.elements.namedItem(SPAM_FIELD);
       if (spamField instanceof HTMLInputElement) spamField.value = '';
       const error: unknown = response.status === 400 ? (await response.json().catch(() => null))?.error : null;
       setStatus('idle');
       if (error === CONTACT_ERRORS.email) showErrors({ email: FIELD_ERRORS.email.format });
-      else setProblem(error === CONTACT_ERRORS.characters ? error : words.failed);
+      // 429 comes from the Vercel Firewall's rate limit (phase-08.md).
+      else setProblem(response.status === 429 ? words.busy : error === CONTACT_ERRORS.characters ? error : words.failed);
     } catch {
       setStatus('idle');
       setProblem(words.unsure);

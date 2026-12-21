@@ -29,6 +29,7 @@ export const contact = {
     sentText: 'Thank you. I have your message and your email address.',
     again: 'Send another message',
     failed: "Your message wasn't sent. Try again, or email me instead.",
+    busy: 'Too many messages were sent from here just now. Wait a few minutes and try again, or email me instead.',
     unsure: "I couldn't confirm that your message was sent. Check your connection and try again, or email me instead.",
     noScript: 'This form needs JavaScript. You can email me instead.',
   },

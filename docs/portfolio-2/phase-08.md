@@ -148,3 +148,61 @@ Both passed on the first real run, so no site change was needed. A first draft o
 **Still by hand:** real Firefox and Safari restore pages differently, and neither is installed here (`deferred.md`).
 
 **Checks:** types and lint clean. Hero and copper, wave, opening, restore and no-script tests: 323 passed, the skips on purpose, in three browsers. All restore tests run twice: 20 of 20.
+
+### Contact form (checked, four gaps closed)
+
+**Already in place** (Phases 2 and 3): validation on the server, with a looser matching check beside each field; size limits counted in bytes; no line breaks in fields that reach mail headers; HTML escaped; a hidden spam field; a guard against a fast second click; typed text kept after any failure; errors never show internal details. Covered by 40+ unit, server and page tests.
+
+**Closed in 8E:**
+
+| Gap | What could happen | Change |
+|---|---|---|
+| Gmail could stall for minutes | The form gives up after 30 s and says it couldn't confirm, while the email may still go out later: a retry then sends it twice | The mailer gets 10 s to connect and 15 s of silence mid-send (`route.ts`), so a stall becomes a clear "not sent" |
+| A retry after "couldn't confirm" | Two copies of one message | Each message carries an attempt id, kept while the same text is sent again (`ContactForm.tsx`). The server skips an id it sent in the last 10 minutes and answers "sent" (`contact.ts`) |
+| Posts from other sites' pages | Another site could make its visitors' browsers post to the form | Refused with 403 when the browser marks the post as cross-site. Bodies that aren't JSON get 415 |
+| No message for rate limiting | A visitor stopped by the firewall would only read "try again" | 429 now says to wait a few minutes, or email instead |
+
+**Limit of the duplicate check:** the server remembers attempt ids in memory. A quick retry usually reaches the same warm instance; one that reaches a fresh instance can still send twice. A shared store would close that, which a personal contact form doesn't justify.
+
+**Tests added:** a repeated attempt is sent once; a failed attempt can be retried; a malformed id is refused; a cross-site post gets 403; a non-JSON body gets 415; a retry keeps its id and a changed message gets a new one; 429 says to wait and keeps the text. All 122 contact tests pass in Chrome, Firefox and Safari's engine.
+
+**Not done:**
+
+- **Real Firefox:** not installed here; Playwright's Firefox build ran the page tests. On Robert's device walkthrough (`checks-for-robert.md`).
+- **A real email:** automated tests use a mocked sender. One real test email needs Robert's approval first.
+- **Rate limiting:** needs the Vercel Firewall, proposed below. Not activated.
+
+### Proposed Vercel Firewall rule (waiting for approval)
+
+**Not activated.** Taken from Vercel's documentation on 2026-12-21 (rate limiting updated 2026-11-20, usage and pricing 2026-12-03). The project's plan isn't recorded here; the rule fits both Hobby and Pro.
+
+**One rate-limit rule:**
+
+| Setting | Value |
+|---|---|
+| Matches | Request path equals `/api/contact`, method POST |
+| Counted by | IP address |
+| Window | Fixed, 10 minutes (the longest Hobby and Pro allow) |
+| Limit | 5 requests |
+| Action | Too Many Requests (429), which the form now explains |
+| First week | Log only: nothing is blocked; check the log for real visitors near the limit |
+
+**Why 5 in 10 minutes:** a real visitor sends one message, perhaps two or three with retries. A script sending more is stopped within the minute.
+
+**Cost:**
+
+- Hobby: rate limiting is included, with 1,000,000 checked requests. The contact form gets a handful.
+- Pro: usage-based, priced by region. Vercel's page gives no per-request figure; at this volume it should be negligible, but that's my estimate, not a quote.
+- Blocked requests don't count towards data transfer or requests.
+- Custom rules, IP blocking and DDoS protection are free on every plan.
+
+**Limits:**
+
+- Hobby allows one rate-limit rule per project, within three custom rules. This uses the one.
+- Counters are per region: someone sending from several regions could exceed 5 in total.
+- No longer block after a breach on Hobby (Pro and Enterprise only). The limit resets each window.
+- It protects production only, and it also covers the current live site's form, which posts to the same address. It takes effect at once, with no redeploy.
+
+**Not recommended:** Vercel's bot challenge on this endpoint. A challenged API route works only for a browser that has already passed a challenge page, so visitors' form posts could be refused.
+
+**To activate (Robert, or me with approval):** Vercel dashboard, Firewall, Configure, New Rule, Rate Limit, the settings above with action Log, Publish. After a week, change the action to 429 and publish again. To remove: delete the rule and publish.

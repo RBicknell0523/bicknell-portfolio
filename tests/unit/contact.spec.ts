@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import nodemailer from 'nodemailer';
-import { buildContactMail, CONTACT_ERRORS, CONTACT_LIMITS, handleContact, validateContact, type ContactMail } from '../../src/lib/contact';
-import { checkContactFields, FIELD_ERRORS, SPAM_FIELD } from '../../src/lib/contact-rules';
+import { buildContactMail, CONTACT_ERRORS, CONTACT_LIMITS, handleContact, recentAttempts, validateContact, type ContactMail } from '../../src/lib/contact';
+import { ATTEMPT_FIELD, checkContactFields, FIELD_ERRORS, SPAM_FIELD } from '../../src/lib/contact-rules';
 
 /*
   Node-only tests for contact validation (R10). No network: sends go to a fake sender or to
@@ -130,6 +130,33 @@ test.describe('contact handler', () => {
     });
     expect(r).toEqual({ status: 500, body: { error: CONTACT_ERRORS.failed } });
     expect(JSON.stringify(r)).not.toContain('auth failed');
+  });
+
+  // Phase 8E: a retry after "couldn't confirm" carries the same attempt id, and is not sent twice.
+  test('an attempt already sent is answered as sent, without a second email', async () => {
+    const recent = recentAttempts();
+    let calls = 0;
+    const body = { ...valid, [ATTEMPT_FIELD]: 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d' };
+    expect(await handleContact(body, MAILBOX, async () => calls++, recent)).toEqual({ status: 200, body: { success: true } });
+    expect(await handleContact(body, MAILBOX, async () => calls++, recent)).toEqual({ status: 200, body: { success: true } });
+    expect(calls).toBe(1);
+    expect((await handleContact({ ...body, [ATTEMPT_FIELD]: 'another-attempt-0001' }, MAILBOX, async () => calls++, recent)).status).toBe(200);
+    expect(calls).toBe(2);
+  });
+
+  test('an attempt that failed to send can be sent on retry', async () => {
+    const recent = recentAttempts();
+    const body = { ...valid, [ATTEMPT_FIELD]: 'retry-after-failure-01' };
+    expect((await handleContact(body, MAILBOX, async () => { throw new Error('down'); }, recent)).status).toBe(500);
+    let calls = 0;
+    expect((await handleContact(body, MAILBOX, async () => calls++, recent)).status).toBe(200);
+    expect(calls).toBe(1);
+  });
+
+  test('a malformed attempt id is an invalid request', async () => {
+    for (const bad of [1, 'short', 'x'.repeat(65), 'has space in it', ['list']]) {
+      expect(await handleContact({ ...valid, [ATTEMPT_FIELD]: bad }, MAILBOX, async () => 0, recentAttempts())).toEqual({ status: 400, body: { error: CONTACT_ERRORS.invalid } });
+    }
   });
 
   test('returns a generic 500 when the mailbox is not configured', async () => {
