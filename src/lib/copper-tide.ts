@@ -20,6 +20,7 @@ const WAVE = { ms: 600, reach: 0.22, skew: 0.08, flow: 0.05, turn: 0.4, edge: 2.
 
 const POINTS = 24;
 const ROOT = '::view-transition-new(root)';
+const OLD = '::view-transition-old(root)';
 const EDGE = '::view-transition-new(copper-tide)';
 
 /** The site's state easing as a function: starts at once, travels, settles (motion.css --ease-state is its CSS twin). */
@@ -132,6 +133,24 @@ export function playTide(from: Element | null | undefined, change: () => void): 
   addEventListener('resize', resized);
   addEventListener('pagehide', stop);
 
+  /*
+    A shaped animation failed part-way. What started is stopped, the edge's picture is hidden (styles/copper-tide.css),
+    and the approved cross-fade plays: same length and easing as motion.css. The browser takes no new style animations
+    once a transition runs, so it is played here. If even that fails, the theme is simply there.
+  */
+  const fade = () => {
+    moves.splice(0).forEach((move) => move.cancel());
+    root.dataset.tideFade = '';
+    const css = getComputedStyle(root);
+    const timing = { duration: parseFloat(css.getPropertyValue('--dur-theme')) || 320, easing: css.getPropertyValue('--ease-state').trim() || 'ease', fill: 'both' as const };
+    try {
+      moves.push(root.animate({ opacity: [1, 0] }, { ...timing, pseudoElement: OLD }));
+      moves.push(root.animate({ opacity: [0, 1] }, { ...timing, pseudoElement: ROOT }));
+    } catch {
+      stop();
+    }
+  };
+
   transition.ready
     .then(() => {
       const frames = shapes(origin, toLight, v);
@@ -140,8 +159,7 @@ export function playTide(from: Element | null | undefined, change: () => void): 
         moves.push(root.animate({ clipPath: frames.map((f) => f.root) }, { ...timing, pseudoElement: ROOT }));
         moves.push(root.animate({ clipPath: frames.map((f) => f.edge), opacity: frames.map((_, k) => (k / v.keys < 0.7 ? 1 : 1 - (k / v.keys - 0.7) / 0.3)) }, { ...timing, pseudoElement: EDGE }));
       } catch {
-        // No shaped animation here: the approved cross-fade plays instead (styles/copper-tide.css steps aside).
-        delete root.dataset.tide;
+        fade();
       }
     })
     .catch(() => {});
@@ -159,6 +177,7 @@ export function playTide(from: Element | null | undefined, change: () => void): 
       active = null;
       delete root.dataset.tide;
       delete root.dataset.tideEdge;
+      delete root.dataset.tideFade;
       root.style.removeProperty('--tide-x');
       root.style.removeProperty('--tide-y');
     });

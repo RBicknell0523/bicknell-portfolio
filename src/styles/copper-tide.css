@@ -10,6 +10,10 @@ html[data-tide]::view-transition-group(copper-tide) { animation: none; z-index: 
 html[data-tide]::view-transition-new(copper-tide) { animation: none; }
 
 /* The copper edge: a full screen of metal, of which the script shows only a thin band along the wave. */
+/* A wave that failed part-way (lib/copper-tide.ts, fade): its edge is already in the new picture and is never shown.
+   The two pictures blend as the browser's own cross-fade does. */
+html[data-tide-fade]::view-transition-group(copper-tide) { opacity: 0; }
+html[data-tide-fade]::view-transition-old(root), html[data-tide-fade]::view-transition-new(root) { mix-blend-mode: plus-lighter; }
 [data-copper-tide] { display: none; }
 html[data-tide][data-tide-edge] [data-copper-tide] {
   display: block;

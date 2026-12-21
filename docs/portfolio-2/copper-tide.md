@@ -56,7 +56,7 @@ It shapes the theme change's existing view transition; it adds no new system.
 | A press that changes nothing visible (System when the OS already matches) | The setting changes, with no transition |
 | Reduced motion or Pause motion | The theme changes at once |
 | No view transitions in the browser | The theme changes at once |
-| View transitions, but a shaped animation fails | The approved cross-fade |
+| View transitions, but a shaped animation fails | The approved cross-fade. If one fails after another started, that one is stopped first and the copper edge stays hidden. Firefox ends a fade added this late at once, so there the theme simply changes |
 | The OS switches between light and dark | The theme changes at once, as before |
 | First load | Unchanged: the head script sets the theme before the first frame |
 
@@ -114,6 +114,29 @@ In `copper-tide/`, all `.webm`, recorded in real time from Chrome's own screen f
 | `tide-behaviour` | Real time only: five quick presses, a press with reduced motion, opening a project during a wave |
 
 The feed sends about 40 to 50 frames a second, with one pause of about 125 ms at the press, while the page recolors.
+
+## Checks after the independent review (2026-12-21)
+
+The review of `4068dd8` approved the Tide (9.4/10) and asked for three checks.
+
+**1. A wave that fails part-way.** This found a real gap. If the shape started and the copper edge then failed, the shape kept running, the full-screen copper picture behind the edge lost its band, and no cross-fade played: the browser ended the transition after about 35 ms.
+
+- **Fixed** in `src/lib/copper-tide.ts` (`fade`) and `src/styles/copper-tide.css` (`data-tide-fade`).
+- What started is stopped, the edge's picture is hidden, and the cross-fade is played from the script with motion.css's length and easing. The browser takes no new style animations once a transition runs. If even that fails, the transition is skipped.
+- **Test:** a wave that half fails leaves only the approved cross-fade. It failed on the old code.
+
+**2. The copper's colours inside the new theme.** No change needed.
+
+- The new theme's picture is live, so the copper shows whatever the worker last drew.
+- In 12 presses (desktop, and a phone-sized window with the processor slowed 4 times, both directions), the worker redrew in the new colours 1 to 10 ms before the new picture first appeared.
+- [`copper-tide/tide-copper-colours.png`](copper-tide/tide-copper-colours.png) shows both directions paused at 45%: the copper inside the wave is already in the new theme's colours.
+
+**3. With the copper's recovery and restored pages** (Phase 8E). No change needed.
+
+- A worker that stalls before drawing: the opening plays and ends normally, the copper moves to the page after its time limit, and a wave afterwards plays once, recolours the copper and leaves nothing behind.
+- Restored pages left during a wave or during the opening come back clean (`tests/site/restore.spec.ts`).
+
+**4. Final speed on a quiet computer:** Stage 8F (`deferred.md`).
 
 ## Comparison and recommendation
 

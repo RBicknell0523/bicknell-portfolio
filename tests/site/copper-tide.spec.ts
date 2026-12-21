@@ -194,3 +194,39 @@ test('the copper edge is silent for screen readers and takes no presses', async 
   await expect(edge).toHaveAttribute('aria-hidden', 'true');
   await expect(edge).toBeHidden();
 });
+
+// Review of 4068dd8: a wave whose second animation fails clears the first before the cross-fade takes over.
+test('a wave that half fails leaves only the approved cross-fade', async ({ page, browserName }) => {
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      if (typeof options === 'object' && options.pseudoElement === '::view-transition-new(copper-tide)') throw new Error('forced test failure');
+      // The fallback fade lasts 2 seconds here, so a busy computer still finds it running.
+      const fading = typeof options === 'object' && options.pseudoElement && !Array.isArray(keyframes) && keyframes && 'opacity' in keyframes;
+      return animate.call(this, keyframes, fading ? { ...(options as KeyframeAnimationOptions), duration: 2000 } : options);
+    };
+  });
+  await open(page);
+  await toggle(page).click();
+  // The shaped animations are added as soon as the browser has its pictures.
+  await page.waitForFunction(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition')));
+  await page.waitForTimeout(50);
+  const during = await page.evaluate(() => {
+    const running = document.getAnimations().filter((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition') && a.playState === 'running');
+    const has = (a: Animation, property: string) => (a.effect as KeyframeEffect).getKeyframes().some((k) => property in k);
+    return {
+      shaped: running.filter((a) => has(a, 'clipPath')).length,
+      fades: running.filter((a) => has(a, 'opacity') && (a.effect as KeyframeEffect).pseudoElement!.includes('(root)')).length,
+      edge: getComputedStyle(document.documentElement, '::view-transition-group(copper-tide)').opacity,
+    };
+  });
+  expect(during.shaped, 'no shaped animation left running').toBe(0);
+  // Firefox ends a fade added to a running transition at once (traced 2026-12-21); everything is still cleaned up.
+  if (browserName !== 'firefox') expect(during.fades, 'the cross-fade plays, old and new').toBe(2);
+  expect(during.edge, 'the copper edge picture is not shown full screen').toBe('0');
+  await settled(page);
+  await expect(html(page)).toHaveAttribute('data-theme', 'light');
+  await expect(html(page)).not.toHaveAttribute('data-tide-edge');
+  await expect(html(page)).not.toHaveAttribute('data-tide-fade');
+  expect(await page.evaluate(() => document.getAnimations().filter((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition')).length)).toBe(0);
+});
