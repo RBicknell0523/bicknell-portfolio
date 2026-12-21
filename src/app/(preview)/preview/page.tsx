@@ -10,10 +10,17 @@ import { Philosophy } from '@/components/site/Philosophy';
 import { SelectedWork } from '@/components/site/SelectedWork';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, SkipLink } from '@/components/site/SiteHeader';
-import { sections, site } from '@/content/site';
+import { HOME_PATH, sections, site } from '@/content/site';
+import { pageMetadata } from '@/lib/page-metadata';
 
 // robots noindex comes from the (preview) layout.
-export const metadata: Metadata = { title: site.title, description: site.description };
+export const metadata: Metadata = pageMetadata({
+  title: site.title,
+  description: site.description,
+  path: HOME_PATH || '/',
+  picture: 'home',
+  pictureAlt: 'Robert Bicknell, full-stack developer and U.S. Army veteran, beside wide copper ribbons.',
+});
 
 const components: Record<(typeof sections)[number]['id'], ComponentType<{ id: string; lines: string[] }>> = {
   projects: SelectedWork,

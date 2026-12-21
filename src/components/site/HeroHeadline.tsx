@@ -18,8 +18,10 @@ export function HeroHeadline({ id }: { id: string }) {
           {line} <br />
         </span>
       ))}
-      <span className="sr-only">{hero.headline.keywordsText}</span>
-      <KeywordRotator words={words} wordClassName="text-metal metal-sheen" />
+      <span className="whitespace-nowrap">
+        <span data-lead>{hero.headline.lead}</span> <span className="sr-only">{hero.headline.keywordsText}</span>
+        <KeywordRotator words={words} wordClassName="text-metal metal-sheen" />
+      </span>
     </h1>
   );
 }

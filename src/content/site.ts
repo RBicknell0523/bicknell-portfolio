@@ -4,6 +4,7 @@
 */
 export const site = {
   name: 'Robert Bicknell',
+  url: 'https://robert-bicknell.com',
   title: 'Robert Bicknell | Full-Stack Developer & U.S. Army Veteran',
   description:
     'Robert Bicknell is a full-stack developer and U.S. Army veteran combining leadership experience, technical instruction, and modern web development. Explore his projects, technical capabilities, and professional experience.',
@@ -35,5 +36,5 @@ export const sections = [
   { id: 'about', lines: ['Discipline,', 'carried forward.'] },
   { id: 'experience', lines: ['Professional', 'experience'] },
   { id: 'philosophy', lines: ['Good development', 'starts with', 'understanding.'] },
-  { id: 'contact', lines: ["Let's start", 'a conversation.'] },
+  { id: 'contact', lines: ["Let's discuss", 'your vision.'] },
 ] as const;

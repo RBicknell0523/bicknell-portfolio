@@ -195,7 +195,7 @@
   --text-lead--line-height: 1.5;
   --text-project: clamp(1.5rem, 3vw, 2.75rem);
   --text-project--line-height: .95;
-  /* Title of a large project. Always smaller than the hero headline. */
+  /* Title of a large project. Smaller than the hero headline, except on short screens, where the hero is capped by height. */
   --text-scene: var(--scene-size);
   --text-scene--line-height: .86;
   --text-body: clamp(1rem, .93rem + .25vw, 1.125rem);
@@ -214,10 +214,10 @@
 
 @layer base {
   /* Phones fill the column. Short screens (a phone on its side) are capped by height, so the name and headline fit. */
-  :root { --hero-size: clamp(2.75rem, min(21.4vw, 15svh), 6.5rem); --scene-size: clamp(2.5rem, min(14vw, 13svh), 4.5rem); }
+  :root { --hero-size: clamp(2.625rem, min(14.1vw, 15svh), 6.5rem); --scene-size: clamp(2.5rem, min(14vw, 13svh), 4.5rem); }
   @media (width >= 64rem) {
     /* The last term keeps the buttons on the first screen of a short laptop (Phase 06); from about 860px tall it no longer applies. */
-    :root { --hero-size: max(4rem, min(6vw + 2.6rem, 8.5rem, 14.5svh, 29svh - 7.75rem)); --scene-size: min(6.6vw, 11svh); }
+    :root { --hero-size: max(4rem, min(4.7vw + 2rem, 8.5rem, 11.5svh, 29svh - 7.75rem)); --scene-size: min(6.6vw, 11svh); }
   }
   /* Sticky headers reserve this much space for focus scrolling and #anchors (WCAG 2.4.11).
      The preview header is sticky only at md+ with at least 32rem of height. 6rem is the no-JS

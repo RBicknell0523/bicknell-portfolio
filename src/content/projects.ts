@@ -102,7 +102,7 @@ const phone = (name: string, alt: string) => screen(`liquid-mirror-phone-${name}
 const lms = (name: string, alt: string) => screen(`era-lms-phone-${name}`, alt, 390, 822);
 
 const guildBank = screen('dark-horde', 'The Dark Horde guild bank: a list of items with icons and counts, beside the gold total and slots used. The menu on the left lists every screen.', 1744, 1090);
-const homeDark = screen('portfolio-2', 'The Portfolio 2.0 homepage in its dark theme: a large headline, "Driven by curiosity", with wide copper ribbons sweeping behind it.', 2880, 1800);
+const homeDark = screen('portfolio-2', 'The Portfolio 2.0 homepage in its dark theme: a large headline, "Engineering digital experiences with precision", with wide copper ribbons sweeping behind it.', 2880, 1800);
 
 /** In page order: the first three are large, the rest are cards. */
 export const projects: readonly Project[] = [
@@ -459,7 +459,7 @@ export const projects: readonly Project[] = [
               mark: 'Chosen',
               image: screen('portfolio-2-design-d', 'Chosen direction: the large headline on deeper black, with brighter trails of copper.', 2560, 1600),
             },
-            { title: 'Today', text: 'New wording, and copper that fills the screen', image: { ...homeDark, alt: 'The homepage today: "Driven by curiosity. Built with precision." with wide copper ribbons.' } },
+            { title: 'Today', text: 'The headline in four lines, and copper that fills the screen', image: { ...homeDark, alt: 'The homepage today: "Engineering digital experiences with precision" in four lines, with wide copper ribbons.' } },
           ],
         },
         {

@@ -4,7 +4,8 @@ import { CaseStudy } from '@/components/site/CaseStudy';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, SkipLink } from '@/components/site/SiteHeader';
 import { projects } from '@/content/projects';
-import { HOME_PATH, site } from '@/content/site';
+import { caseStudyPath, HOME_PATH, site } from '@/content/site';
+import { pageMetadata } from '@/lib/page-metadata';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +21,14 @@ const findProject = async (params: Props['params']) => {
 // robots noindex comes from the (preview) layout.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await findProject(params);
-  return project ? { title: `${project.title} | ${site.name}`, description: project.description } : {};
+  if (!project) return {};
+  return pageMetadata({
+    title: `${project.title} | ${site.name}`,
+    description: project.description,
+    path: caseStudyPath(project.id),
+    picture: project.id,
+    pictureAlt: `${project.title}, a case study by ${site.name}, beside a picture of the project.`,
+  });
 }
 
 /** A project's case study. Moves to /work/[slug] at release. */

@@ -59,6 +59,10 @@
     background: radial-gradient(closest-side, rgba(var(--graphic-base), .86) 30%, rgba(var(--graphic-base), .74) 50%, rgba(var(--graphic-base), .4) 70%, rgba(var(--graphic-base), .12) 88%, transparent);
   }
 }
+/* Where the text is narrower than the screen (tablets, a phone on its side), the band runs past it and fades out, so it has no straight edge. */
+@media (width >= 40rem) and (width < 64rem) {
+  [data-clearing]::before { right: -7rem; mask: linear-gradient(90deg, #000 calc(100% - 6rem), transparent); }
+}
 /* Warm light behind the ribbons only, so it never lowers the contrast of the text. */
 [data-hero] { --glow-size: 80% 40%; --glow-at: 72% 50%; --glow-top: 35%; background-image: radial-gradient(90% 45% at 70% 50%, var(--hero-wash), transparent); }
 /* Phones and tablets (Phase 06): the copper runs behind the headline, so the letters get a soft shade in the page color.
@@ -97,6 +101,15 @@
   runs a little wider, so the buttons stay on the first screen. Tall screens keep the approved layout.
 */
 @media (width >= 40rem) and (width < 64rem) and (height < 32rem) {
+  /* Smaller, so the longest headline leaves room for the text and both buttons beside it. */
+  :root { --hero-size: max(2.5rem, 12.5svh); }
+  [data-hero-main]::before {
+    right: -7rem;
+    mask: linear-gradient(transparent, #000 1.75rem calc(100% - 1.75rem), transparent), linear-gradient(90deg, #000 calc(100% - 6rem), transparent);
+    mask-composite: intersect;
+  }
+  [data-hero-id]::before { right: 0; }
+  [data-hero-side] > [data-clearing]::before { mask: linear-gradient(90deg, transparent, #000 1.5rem calc(100% - 6rem), transparent); }
   [data-hero-body] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: clamp(1.5rem, 5vw, 3.5rem); padding-block: 4.5rem 4.75rem; }
   [data-hero-id] { margin-bottom: .75rem; }
   [data-hero-side] { padding-top: clamp(.25rem, 4vw - 1.25rem, 1.5rem); }
@@ -110,9 +123,9 @@
   [data-hero-actions] { margin-top: 1.5rem; }
 }
 /*
-  The copper word (Phase 07). Its sheen sweeps every colour of the gradient over every letter, so each needs 3:1 against
+  The copper word (Phase 07; the whole last line since Phase 08). Its sheen sweeps every colour of the gradient over every letter, so each needs 3:1 against
   what is behind it. Where the word reached a ribbon's edge (light desktop) or ran past the phone shade, none could. A soft
-  shade in the page colour behind the last line only, even over the longest word (about 4em) and fading out beyond it, so
+  shade in the page colour behind the last line only, even over its longest form, "with creativity." (about 6.2em), and fading out beyond it, so
   the copper still shows around it. The word's box runs about 1.25rem below the line and a little above it, so the shade does too.
 */
 [data-hero] h1 { position: relative; }
@@ -122,7 +135,7 @@
   z-index: -1;
   left: -3rem;
   bottom: -3.5rem;
-  width: calc(4em + 7rem);
+  width: calc(6.2em + 7rem);
   height: calc(1lh + 6.5rem);
   background: rgba(var(--graphic-base), .9);
   -webkit-mask: linear-gradient(90deg, transparent, #000 3rem calc(100% - 3rem), transparent), linear-gradient(transparent, #000 2rem calc(100% - 2rem), transparent);
@@ -137,7 +150,7 @@
     --x: linear-gradient(90deg, transparent, #000 3rem calc(100% - 16rem), rgb(0 0 0 / .72) calc(100% - 12.5rem), rgb(0 0 0 / .36) calc(100% - 8rem), rgb(0 0 0 / .1) calc(100% - 3.5rem), transparent);
     --y: linear-gradient(transparent, rgb(0 0 0 / .1) 1.5rem, rgb(0 0 0 / .36) 3rem, rgb(0 0 0 / .72) 4.5rem, #000 6rem calc(100% - 5rem), rgb(0 0 0 / .5) calc(100% - 2.5rem), transparent);
     bottom: -6.5rem;
-    width: calc(4em + 19rem);
+    width: calc(6.2em + 19rem);
     height: calc(1lh + 13.5rem);
     -webkit-mask: var(--x), var(--y);
     -webkit-mask-composite: source-in;

@@ -30,7 +30,7 @@ const TOKENS = [
 ];
 
 const TYPE = [
-  { role: 'Hero', spec: 'Big Shoulders, 800, 40 to 112px', className: 'font-display text-hero font-extrabold uppercase', sample: 'Driven by curiosity.' },
+  { role: 'Hero', spec: 'Big Shoulders, 800, 40 to 112px', className: 'font-display text-hero font-extrabold uppercase', sample: 'Digital experiences' },
   { role: 'Section title', spec: 'Big Shoulders, 800, 38 to 92px', className: 'font-display text-section font-extrabold uppercase', sample: 'Ideas into implementation.' },
   { role: 'Project title', spec: 'Big Shoulders, 800, 24 to 44px', className: 'font-display text-project font-extrabold uppercase', sample: 'Warriors Blood Coffee' },
   { role: 'Body', spec: 'Inter, 400, 16 to 18px', className: 'max-w-[62ch] text-body', sample: hero.intro },

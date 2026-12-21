@@ -3,7 +3,7 @@ import '@/styles/design-system.css';
 import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from 'next/font/google';
 import { EntranceController } from '@/components/motion/EntranceController';
-import { caseStudyPath } from '@/content/site';
+import { caseStudyPath, HOME_PATH, site } from '@/content/site';
 import { themeScript } from '@/lib/theme-script';
 import { travelScript } from '@/lib/travel-script';
 
@@ -24,8 +24,10 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], display
 const prefetchRules = JSON.stringify({ prefetch: [{ where: { href_matches: `${caseStudyPath('')}*` }, eagerness: 'moderate' }] });
 
 export const metadata: Metadata = {
-  title: 'Portfolio 2.0 design system preview',
-  robots: { index: false, follow: false },
+  metadataBase: new URL(site.url),
+  title: site.title,
+  // Search engines stay out while the site is hidden. Setting HOME_PATH to '' at release lets them in.
+  ...(HOME_PATH && { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = {

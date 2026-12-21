@@ -79,10 +79,9 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Edge runtime warning | The link preview picture's route |
 | `experimental.inlineCss` | Kept on: off was 0.1 s quicker on the homepage but 0.3 s slower on case studies ([phase-07.md](phase-07.md#f5-inlinecss-on-or-off)). Recheck at every Next.js upgrade |
 | Desktop `sizes` for the main project screens | 74vw is an upper bound: their width follows the window height. Revisit if image weight on desktop matters |
-| Contrast test over all 16 size and theme pairs | Its last full run was stopped at Robert's request with 10 of 10 passing; the shade's desktop edges were softened after that and checked at five sizes. Runs with the full suite: do it before the redesign goes live |
+| Contrast test over all 16 size and theme pairs | Passed in full on 2026-12-21, with the new headline. Run again if the hero's text, shade or copper changes |
 | Content policy enforced (now report-only) | Set in `next.config.js` in Phase 07, with no reports on any page in Chrome or Firefox. Enforce it (rename the header to `Content-Security-Policy`) a week after the redesign goes live, if Vercel's logs show no `[csp-report]` lines from the site itself (browser extensions cause some) |
 | Content policy without `'unsafe-inline'` scripts | Needs nonces, which make every page render on request. Revisit if the site ever takes user content or loads outside scripts |
 | Worker source copied to `/_next/static/media/` by the server build | Harmless, never loaded. Revisit if Next.js changes how it bundles workers |
@@ -93,9 +92,9 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Item | Note |
 |---|---|
 | Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
-| Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
+| Move the routes | Set `HOME_PATH` to `''` in `src/content/site.ts`. The sitemap, addresses and "noindex" follow it |
 | Browser tab icon | The new icons are in `src/app/(preview)/`. Move them with the routes, and remove `src/app/icon.png` with the old site |
-| Link preview pictures | Ready in `public/images/share/`. Connect them in Stage 8D. `src/app/(site)/opengraph-image.tsx` goes with the old site |
-| `README.md` | Still the old template's, and "View the code" leads there. Replace it before launch, with its three pictures |
+| Link preview pictures | Connected in Stage 8D. `src/app/(site)/opengraph-image.tsx` goes with the old site |
+| `README.md` | New draft, 2026-12-21. Needs Robert's approval |
 | Unused template pictures | `next.svg`, `vercel.svg`, and `404.svg`, `about/about.svg`, `logo/logo.svg`, `favicon.ico` in `public/images/`. Remove with the old site |
 | Remove the `(preview)` group and its flag | Once the new page is live |

@@ -49,10 +49,10 @@ test.describe('short screens (findings 1 to 5)', () => {
     });
   }
 
-  test('the approved desktop headline keeps its size on a tall screen', async ({ page }) => {
+  test('the desktop headline keeps its size on a tall screen (about 100px since the wording change in Phase 08)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(PREVIEW);
-    await expect(page.locator('#hero-h')).toHaveCSS('font-size', '128px');
+    await expect(page.locator('#hero-h')).toHaveCSS('font-size', /^99\.6/);
   });
 
   test('the menu scrolls inside itself when the screen is too short, and every control stays reachable', async ({ page }) => {

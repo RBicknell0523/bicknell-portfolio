@@ -1,6 +1,7 @@
 # Portfolio 2.0: approved wording
 
-**Source:** Robert, 2026-12-18. This replaces all earlier draft copy, including "Engineering digital experiences with purpose."
+**Source:** Robert, 2026-12-18. This replaces all earlier draft copy.
+**Changed by Robert, 2026-12-21:** the first headline, "Engineering digital experiences with purpose.", is back, and the Contact heading is new.
 **Revised:** 13 targeted edits approved by Robert, 2026-12-18. They remove wording that framed development as a new start, and describe finished work as finished. This file holds the current text; git has the earlier one.
 **Rule:** use this wording as written. Don't rewrite it to fill space. Each section moves into `src/content/` when that section is built.
 **In code now:** hero, selected work, capabilities, about, experience, development philosophy, contact, navigation, page title and description, section headings (`src/content/`).
@@ -19,8 +20,8 @@
 
 - Name: Robert Bicknell
 - Identity: Full-Stack Developer · U.S. Army Veteran
-- Headline: Driven by curiosity. Built with purpose.
-- Rotating last word: purpose, precision, intention, care
+- Headline: Engineering digital experiences with purpose.
+- Rotating last word: purpose, precision, creativity, intention
 - Intro: I develop modern web applications with a focus on thoughtful design, practical functionality, and maintainable code. I bring a background in leadership, instruction, and disciplined problem-solving to every project.
 - Buttons: Explore My Work ↗, Download Résumé
 
@@ -118,7 +119,7 @@ I approach development with the same principles that shaped my leadership experi
 
 ## Contact
 
-**Let's start a conversation.**
+**Let's discuss your vision.**
 
 I value opportunities to collaborate, exchange ideas, and solve challenging problems.
 

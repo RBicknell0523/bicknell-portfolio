@@ -21,7 +21,7 @@ test.describe('content', () => {
     await page.goto(PREVIEW);
     await expect(page).toHaveTitle(site.title);
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
-      'Driven by curiosity. Built with purpose, precision, intention, and care.',
+      'Engineering digital experiences with purpose, precision, creativity, and intention.',
     );
     await expect(page.getByText(hero.intro)).toBeVisible();
     await expect(page.getByRole('main').getByText(hero.identity)).toBeVisible();
@@ -726,13 +726,16 @@ test.describe('text stays readable over the ribbons', () => {
         await page.waitForTimeout(1800); // entrance and fade-in
         const texts = await page.evaluate(() => {
           const dark = getComputedStyle(document.documentElement);
-          const found = [...document.querySelectorAll<HTMLElement>('header a, header button, [data-hero] p, h1 > span:not(.sr-only):not(.kw), .kw > [data-active]')]
+          const found = [...document.querySelectorAll<HTMLElement>('header a, header button, [data-hero] p, h1 > span:not(:has(.kw)), h1 [data-lead], .kw > [data-active]')]
             .filter((el) => el.offsetWidth > 1 && el.checkVisibility())
             .map((el) => {
               const range = document.createRange();
               range.selectNodeContents(el);
-              const { x, y, width, height } = range.getBoundingClientRect();
+              const text = range.getBoundingClientRect();
+              const { y, height } = text;
               const metal = el.classList.contains('text-metal');
+              // The copper word changes, so its whole place counts: as wide as the longest word (Phase 08).
+              const { x, width } = metal ? el.parentElement!.getBoundingClientRect() : text;
               return {
                 name: el.textContent!.trim().slice(0, 24),
                 box: { x, y, width, height },

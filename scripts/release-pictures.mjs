@@ -34,11 +34,18 @@ async function homepage(name, colorScheme, viewport, deviceScaleFactor) {
       uniform1f.call(this, location, location === time ? moment : value);
     };
   }, MOMENT);
-  await page.goto(`${address}${home}`);
-  await page.waitForFunction(() => document.querySelector('[data-ribbons="ready"] canvas')?.dataset.detail === '2', null, { timeout: 60_000 });
-  await page.waitForFunction(() => document.querySelector('.kw > [data-active]')?.textContent === 'precision.', null, { timeout: 30_000 });
-  await page.waitForTimeout(1500); // the word has slid in and the copper has faded in
-  const shot = await page.screenshot();
+  // A busy graphics card (a game, for example) lowers the copper's detail, so try again until a picture has all of it.
+  const fullDetail = () => page.evaluate(() => document.querySelector('[data-ribbons="ready"] canvas')?.dataset.detail === '2');
+  let shot;
+  for (let attempt = 1; !shot; attempt += 1) {
+    if (attempt > 8) throw new Error(`${name}: the copper never reached full detail. Close programs that use the graphics card and run this again.`);
+    await page.goto(`${address}${home}`);
+    await page.waitForFunction(() => document.querySelector('.kw > [data-active]')?.textContent === 'precision.', null, { timeout: 30_000 });
+    await page.waitForTimeout(1500); // the word has slid in and the copper has faded in
+    if (!(await fullDetail())) continue;
+    const picture = await page.screenshot();
+    if (await fullDetail()) shot = picture;
+  }
   const { size } = await sharp(shot).webp({ quality: 92, effort: 6, smartSubsample: true }).toFile(`${PROJECTS}/${name}.webp`);
   console.log(`${name}.webp  ${Math.round(size / 1024)} KB`);
   await page.close();

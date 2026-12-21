@@ -1,6 +1,6 @@
 # Phase 08: production readiness and release
 
-**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stages 8A, 8B and 8C done. The design is frozen. Nothing is merged or deployed.
+**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stages 8A to 8D done, README draft waiting for Robert's approval. The design is frozen. Nothing is merged or deployed.
 
 ## Stage 8A: facts and wording
 
@@ -69,16 +69,52 @@ One script makes all of these from the running site: `node scripts/release-pictu
 | Legacy Leaders 7 | The name matches the live site. No change |
 | Dark Horde | Player names stay covered. The title bar still reads 2.0.1; new screenshots are optional |
 
-### Found on the way
+### Found in Stage 8C
 
-- **The repository's `README.md` is still the old template's**, about an OpenAI demo. The Portfolio 2.0 "View the code" button leads there. Its three pictures show no real key.
+- **The repository's `README.md` was still the old template's**, about an OpenAI demo. The Portfolio 2.0 "View the code" button leads there. Its three pictures showed no real key. Replaced in Stage 8D.
 - **Six picture files in `public/` are not used by any page.** They came with the template.
 
 **Checks:** views in [phase-08/views](phase-08/views/) at five sizes, both themes, no sideways overflow. Types clean, lint without errors.
 Case study and Selected Work tests: 108 passed in three browsers. The full suite and Lighthouse run in Stage 8F.
 
+## Two wording changes from Robert, 2026-12-21
+
+| Where | Before | Now |
+|---|---|---|
+| Hero | Driven by curiosity. Built with purpose. | Engineering digital experiences with purpose. The last word changes to precision, creativity and intention, as in Concept D |
+| Contact | Let's start a conversation. | Let's discuss your vision. |
+
+- **Four lines, slightly smaller.** "With creativity." is longer than the old last line. At 1440 px the letters go from 128 to 100 px, on a 390 px phone from 83 to 55 px.
+- **The soft shade** behind the last line now covers its full length.
+- **Phone on its side:** smaller letters, so the text and both buttons stay on the first screen.
+- **Also fixed:** the shade behind the text ended in a straight edge on tablets and sideways phones. It fades out now.
+- **Case study:** the "Today" caption no longer says "New wording". It says "The headline in four lines, and copper that fills the screen".
+- The Portfolio 2.0 pictures were retaken with the new headline.
+
+## Stage 8D: search and sharing
+
+| Item | Result |
+|---|---|
+| Titles, descriptions, own addresses | On the homepage and all five case studies (`src/lib/page-metadata.ts`) |
+| Link previews | The six pictures from Stage 8C are connected |
+| Sitemap | Named `robertbicknell.dev`, which isn't this site. Now `robert-bicknell.com`, with the case studies added at release. **The live site has the wrong address until launch** |
+| `robots.txt` | New. The live site has none |
+| Hidden pages | Still marked "noindex". Setting `HOME_PATH` to `''` at release opens them, adds them to the sitemap and corrects every address |
+| `SITE_URL` | No longer read. The address is in `src/content/site.ts` |
+| Edge runtime warning | Gone |
+| `README.md` | New draft. The template's three pictures are removed, and the package is named `bicknell-portfolio` |
+
+New test: `tests/site/search.spec.ts`.
+
+**To do after launch, by Robert:** submit the sitemap in Google Search Console, and check the website link on the GitHub and LinkedIn profiles.
+
+**Checks (headline and Stage 8D):** types and lint clean. Hero, contact, case study, travel, no-JavaScript, live-page and search tests: 499 passed, 53 skipped on purpose, in three browsers.
+Layout tests passed after the size they expect was updated. The readability check over the copper passed at all 16 size and theme pairs.
+Its first run failed on ten: it had measured the hidden screen reader text beside the new last line. It now measures only what is seen, and the full place of the longest word.
+The full suite and Lighthouse run in Stage 8F.
+
 ## Known for Stage 8E
 
 | Item | Note |
 |---|---|
-| Copper startup recovery | The 10-second limit ends when the worker says it is alive, not when it has drawn. A worker that stalls after that leaves only the glow |
+| Copper startup recovery | The 10-second limit ends when the worker says it is alive, not when it has drawn. A worker that stalls after that leaves only the glow. On 2026-12-21, one of six windows opened together got no copper in 30 seconds, with a game using the graphics card. Likely the same fault, not confirmed |
