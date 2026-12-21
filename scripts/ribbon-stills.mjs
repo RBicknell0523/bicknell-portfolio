@@ -1,4 +1,4 @@
-// Redraws public/images/ribbons/ from the live hero shader (src/lib/copper-ribbons.ts). Run it after changing the shader.
+// Redraws public/images/ribbons/ from the live hero shader (src/lib/copper-engine.ts). Run it after changing the shader.
 // Needs a preview build running (ENABLE_DESIGN_PREVIEW=1) and Chrome, which uses the graphics card.
 // Usage: node scripts/ribbon-stills.mjs [address] [output folder]
 import { chromium } from '@playwright/test';
@@ -14,6 +14,8 @@ await Promise.all(
     // 3840 x 2160: sharp across a 2560px monitor and on screens with double the pixels.
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2, colorScheme: theme });
     await page.addInitScript(() => {
+      // Draw on the page, not in the worker (Phase 07), so this hook reaches the shader.
+      delete HTMLCanvasElement.prototype.transferControlToOffscreen;
       const gl = WebGLRenderingContext.prototype;
       const { getUniformLocation, uniform1f } = gl;
       let time;
@@ -41,7 +43,7 @@ await Promise.all(
       }, moment);
       const shot = await page.screenshot();
       // AVIF in full color detail: WebP left visible steps in the long gradients, at twice the size.
-      for (const width of [3840, 1920]) {
+      for (const width of [3840, 1920, 1280]) {
         const info = await sharp(shot).resize(width).avif({ quality: 82, effort: 6, chromaSubsampling: '4:4:4' }).toFile(`${folder}/ribbon-${theme}-${i}-${width}.avif`);
         console.log(`ribbon-${theme}-${i}-${width}.avif  ${Math.round(info.size / 1024)} KB`);
       }

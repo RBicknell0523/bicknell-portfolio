@@ -63,6 +63,8 @@ function Actions({ project, featured }: { project: Project; featured?: boolean }
   How each scene is set. flip: the screen runs off the right edge instead of the left.
   main: the part of the screen that stays in view when it is cropped. front: size and place of the second screen.
   From 1024px, sizes follow --scene-h and --scene-w (site.css), so every project fits on one screen.
+  `sizes` (checked in Phase 07): the screens are measured widths. From 1024px the main screen's width follows the window's
+  height, which `sizes` can't express, so 74vw is an upper bound: 15 to 25% more pixels than shown on most desktops.
 */
 const SCENES = [
   {
@@ -71,7 +73,7 @@ const SCENES = [
     main: 'aspect-[4/3] object-top',
     sizes: '(min-width: 64rem) 74vw, (min-width: 48rem) 100vw, 120vw',
     front: 'right-gutter w-[27%] md:w-[22%] lg:right-auto lg:left-[calc(var(--scene-w)+2%)] lg:h-[88%]',
-    frontSizes: '(min-width: 64rem) 16vw, 27vw',
+    frontSizes: '(min-width: 64rem) 16vw, (min-width: 48rem) 22vw, 27vw',
   },
   {
     ribbon: 2,
@@ -79,7 +81,7 @@ const SCENES = [
     main: 'aspect-[4/3] object-left-top',
     sizes: '(min-width: 64rem) 74vw, (min-width: 48rem) 100vw, 120vw',
     front: 'left-gutter w-[36%] md:w-[26%] lg:right-[calc(var(--scene-w)-1.5%)] lg:left-auto lg:h-[70%]',
-    frontSizes: '(min-width: 64rem) 20vw, 36vw',
+    frontSizes: '(min-width: 64rem) 18vw, (min-width: 48rem) 26vw, 35vw',
   },
   {
     ribbon: 0,
@@ -87,7 +89,7 @@ const SCENES = [
     main: 'aspect-[16/10] object-top',
     sizes: '(min-width: 64rem) 74vw, 100vw',
     front: 'right-gutter w-[44%] md:w-[38%] lg:right-auto lg:left-[calc(var(--scene-w)-5%)] lg:h-[42%]',
-    frontSizes: '(min-width: 64rem) 28vw, 44vw',
+    frontSizes: '(min-width: 64rem) 28vw, (min-width: 48rem) 38vw, 44vw',
   },
 ] as const;
 
@@ -102,8 +104,9 @@ function SceneRibbon({ ribbon, flip }: { ribbon: number; flip: boolean }) {
         <picture key={theme}>
           <source
             type="image/avif"
-            srcSet={[1920, 3840].map((width) => `/images/ribbons/ribbon-${theme}-${ribbon}-${width}.avif ${width}w`).join(', ')}
-            sizes="(min-width: 64rem) 100vw, 200vw"
+            srcSet={[1280, 1920, 3840].map((width) => `/images/ribbons/ribbon-${theme}-${ribbon}-${width}.avif ${width}w`).join(', ')}
+            // Measured (Phase 07): about 1.3 to 1.5 times the screen's width on phones, 1.1 on tablets.
+            sizes="(min-width: 64rem) 100vw, 150vw"
           />
           <img data-ribbon-theme={theme} loading="lazy" decoding="async" src={`/images/ribbons/ribbon-${theme}-${ribbon}-3840.webp`} alt="" width={3840} height={2160} />
         </picture>
