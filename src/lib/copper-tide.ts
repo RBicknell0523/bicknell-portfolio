@@ -12,21 +12,11 @@
 
 type Point = [number, number];
 
-/** PROTOTYPE ONLY: both versions, chosen by ?tide=a or ?tide=b. Goes when Robert picks (deferred.md). */
-const VERSIONS = {
-  a: { ms: 600, reach: 0.22, skew: 0.08, flow: 0.05, turn: 0.4, edge: 2.5, keys: 30 },
-  b: { ms: 720, reach: 0.26, skew: 0.12, flow: 0.085, turn: 2.2, edge: 4.5, keys: 36 },
-} as const;
-const VERSION_KEY = 'tide-version';
-function version() {
-  const asked = /[?&]tide=([ab])\b/.exec(location.search)?.[1];
-  try {
-    if (asked) sessionStorage.setItem(VERSION_KEY, asked);
-    const kept = sessionStorage.getItem(VERSION_KEY);
-    if (kept === 'a' || kept === 'b') return VERSIONS[kept];
-  } catch {}
-  return VERSIONS[asked === 'b' ? 'b' : 'a'];
-}
+/**
+ * Restrained, chosen by Robert (copper-tide.md): length, how far it leans towards the far corner, how lopsided it is,
+ * how deep its S-curve is and how far that curve moves, the copper edge's width, and keyframes per wave.
+ */
+const WAVE = { ms: 600, reach: 0.22, skew: 0.08, flow: 0.05, turn: 0.4, edge: 2.5, keys: 30 };
 
 const POINTS = 24;
 const ROOT = '::view-transition-new(root)';
@@ -63,9 +53,9 @@ function curve(points: Point[]) {
 /**
  * The wave at each moment: a shape around the button that leans towards the far side of the screen. Its leading edge,
  * the part on screen, carries one long S-curve like the edge of a hero ribbon; the side behind the button stays plain.
- * In B the curve slowly moves along the edge as it travels. Never more than one S, so it never ripples like water.
+ * The curve moves a little along the edge as it travels. Never more than one S, so it never ripples like water.
  */
-function shapes(origin: Point, toLight: boolean, v: (typeof VERSIONS)[keyof typeof VERSIONS]) {
+function shapes(origin: Point, toLight: boolean, v: typeof WAVE) {
   const [w, h] = [innerWidth, innerHeight];
   const corners: Point[] = [[0, 0], [w, 0], [0, h], [w, h]];
   const far = corners.reduce((a, c) => (Math.hypot(c[0] - origin[0], c[1] - origin[1]) > Math.hypot(a[0] - origin[0], a[1] - origin[1]) ? c : a));
@@ -114,7 +104,7 @@ export function endTide() {
 export function playTide(from: Element | null | undefined, change: () => void): boolean {
   if (!from || !document.startViewTransition) return false;
   const root = document.documentElement;
-  const v = version();
+  const v = WAVE;
   const box = from.getBoundingClientRect();
   const origin: Point = [box.left + box.width / 2, box.top + box.height / 2];
   if (!box.width) return false;

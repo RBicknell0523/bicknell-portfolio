@@ -1,11 +1,11 @@
 # The Copper Tide
 
-**Status:** prototype on `experiment/copper-tide`, waiting for Robert to pick a version. Not part of the release candidate.
+**Status:** Robert chose A, Restrained (2026-12-21). On `experiment/copper-tide`; not part of the release candidate until Robert approves the merge.
 **Safe point to return to:** `38b0a7b` (`redesign/portfolio-2-before-tide`).
 
 The theme change as a wave. It starts at the theme button, and the new theme spreads behind an organic edge lit by a thin line of copper. For a moment both themes are on screen together.
 
-## Two versions
+## The two versions tried
 
 | | A, Restrained | B, Flowing |
 |---|---|---|
@@ -13,7 +13,7 @@ The theme change as a wave. It starts at the theme button, and the new theme spr
 | Shape | Leans towards the far side of the screen, one soft S along its front | The same, more pronounced, and the S travels along the front as it moves |
 | Copper edge | 2.5 px | 4.5 px |
 
-To compare: add `?tide=a` or `?tide=b` to any page address. The choice is kept for the rest of the visit, case studies included. That switch goes once a version is picked.
+**Chosen: A.** B and the `?tide=` switch used to compare them are removed. B's numbers are kept here and in the `tide-b-*` clips as a record.
 
 ## Choreography
 
@@ -24,7 +24,7 @@ To compare: add `?tide=a` or `?tide=b` to any page address. The choice is kept f
 | 250 to 500 ms | It crosses the screen, its S-curve leading |
 | 500 to 600 ms | It leaves the far corner; the copper fades out over the last 30% |
 
-B follows the same stages over 720 ms.
+B followed the same stages over 720 ms.
 
 **The two directions differ:**
 
@@ -126,13 +126,14 @@ The feed sends about 40 to 50 frames a second, with one pause of about 125 ms at
 | Speed | The same | The same |
 | Complexity | The same code, different numbers | The same code, different numbers |
 
-**Recommended: A, Restrained.** A theme change is a control people may use several times in a visit, so the quicker version wears better. At this speed most of B's extra movement is hard to see.
+**Recommended, and chosen by Robert: A, Restrained.** A theme change is a control people may use several times in a visit, so the quicker version wears better. At this speed most of B's extra movement is hard to see.
 
 ## Checked
 
 | Check | Result |
 |---|---|
-| `tests/site/copper-tide.spec.ts`, three browsers | 34 passed, 2 skipped on purpose (the copper worker check runs in Chrome) |
+| `tests/site/copper-tide.spec.ts`, three browsers, run twice after B was removed | 68 passed, 4 skipped on purpose (the copper worker check runs in Chrome) |
+| Theme, restore and travel tests, after B was removed | All passed |
 | Homepage, navigation, layout, restore, opening, theme, travel, Capabilities, motion and no-script tests | 569 passed |
 | One timing test without scripts | Failed once while three test groups shared the computer. Passed 6 of 6 repeated alone |
 | Frames looked at | Desktop hero both ways, Projects, Capabilities, Contact, a case study, phone with the menu open, sideways phone, tablet |

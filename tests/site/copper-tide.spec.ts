@@ -76,11 +76,17 @@ test('the wave starts at the button and is shaped, not a fade', async ({ page })
   const box = (await toggle(page).boundingBox())!;
   await toggle(page).click();
   await expect(html(page)).toHaveAttribute('data-tide', 'to-light');
-  const shape = await page.evaluate(() => {
-    const wave = document.getAnimations().find((a) => (a.effect as KeyframeEffect).pseudoElement === '::view-transition-new(root)');
-    return (wave?.effect as KeyframeEffect | undefined)?.getKeyframes()[0].clipPath as string | undefined;
-  });
-  expect(shape).toMatch(/^path\(/);
+  // The shape is added once the browser has its picture of the old page, a moment after the press.
+  let shape: string | undefined;
+  await expect
+    .poll(async () => {
+      shape = await page.evaluate(() => {
+        const wave = document.getAnimations().find((a) => (a.effect as KeyframeEffect).pseudoElement === '::view-transition-new(root)');
+        return (wave?.effect as KeyframeEffect | undefined)?.getKeyframes()[0].clipPath as string | undefined;
+      });
+      return shape;
+    })
+    .toMatch(/^path\(/);
   const [x, y] = (shape!.match(/M\s*([\d.]+)[\s,]+([\d.]+)/) ?? []).slice(1).map(Number);
   // The first shape is a few pixels round the middle of the button.
   expect(Math.abs(x - (box.x + box.width / 2))).toBeLessThan(12);
