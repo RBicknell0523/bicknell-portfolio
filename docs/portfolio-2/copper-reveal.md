@@ -1,0 +1,126 @@
+# The Copper Reveal
+
+**Status:** prototype on `experiment/copper-reveal`, waiting for Robert to pick a version. Not part of the release candidate.
+**Safe point to return to:** `becab2d` (`redesign/portfolio-2-before-reveal`).
+
+An opening for the first visit. Light uncovers the RB logo as metal, crosses it, and becomes the copper that uncovers the homepage.
+
+## Two versions
+
+| | A, Forged | B, Flowing |
+|---|---|---|
+| Logo and light | The same | The same |
+| Copper | A line of light cuts the screen through the logo. Two narrow copper edges pull it apart | One broad ribbon crosses the screen and carries the logo away |
+| Character | Precise, engineered | Organic, closest to the hero |
+| Turned by | 20 degrees | 32 degrees |
+
+To see one again in the same tab: `/preview?reveal=a` or `/preview?reveal=b`. That switch goes once a version is picked.
+
+## Storyboard
+
+| Time | What happens |
+|---|---|
+| 0 to 200 ms | The page's own background, with a faint reflection in the middle |
+| 160 to 680 ms | A narrow light passes from left to right and uncovers the logo |
+| 520 to 940 ms | A broader light crosses the finished metal. The logo grows by 3.5% over the whole stretch |
+| 560 to 1,200 ms | B: the ribbon crosses and uncovers the page |
+| 640 to 1,200 ms | A: the light runs out of the logo, cuts the screen, and copper edges draw it open |
+| From 720 ms | The hero's own entrance, a little closer together, as the copper uncovers it |
+| 1,200 ms | The layer is gone |
+
+## How it is built
+
+| Part | File |
+|---|---|
+| When it plays and how it ends | `src/lib/reveal-script.ts` |
+| Movement, themes and the hero's timing | `src/styles/copper-reveal.css` |
+| The layer: logo, light, cover, ribbon | `src/components/site/CopperReveal.tsx` |
+| The logo's shapes, now shared | `src/components/site/BrandMark.tsx` |
+
+- **Nothing new to download:** the logo is the approved one, the ribbon is drawn from the site's copper colors. No picture, library, second WebGL canvas or client component.
+- **Only position, size and transparency move**, so the browser can run it apart from the page's own work.
+- **The homepage is always there underneath.** The layer is hidden unless the script switches it on.
+
+## Themes
+
+The background, light and copper come from the theme that is already set before the first frame.
+
+- **Obsidian:** a pale metal R, a warm reflection under the logo.
+- **Ivory and Copper:** a dark metal R, deeper copper, and soft shadows in place of glow.
+
+## When it plays
+
+It plays on the first page opened in a tab, if that page is the homepage. It does not play:
+
+- after a refresh, Back or Forward, or on any later visit home in that tab
+- when the visit started on a case study
+- when the link points to a section, such as `/preview#contact`
+- with reduced motion or Pause motion
+- when the browser blocks storage, because it could not remember having played
+- in a tab opened in the background
+- without JavaScript, or in Windows high contrast mode
+
+## Getting out of the way
+
+- A press, key, wheel, touch, scroll or focus ends it at once. A press also reaches the page underneath, so nothing has to be pressed twice.
+- Screen readers never hear it, and it holds nothing that takes the focus.
+- No skip button: any input already skips it, and it is over in 1.2 seconds.
+- Three separate ways to end: the stylesheet hides it, the script removes it, and a 4 second limit removes it if both fail.
+
+## Fixed along the way
+
+On a short window (1280 by 720) the row that holds Pause motion lay over the lower half of **Explore My Work** and took its presses. This was already so before the reveal. Now only the button itself takes presses. Guard: `tests/site/responsive.spec.ts`.
+
+## Speed
+
+Lighthouse 13.9.0, three runs each, on this computer, 2026-12-21.
+
+| | No reveal | A | B | Phase 7 |
+|---|---|---|---|---|
+| Phone score | 99, 98, 100 | 100, 99, 99 | 100, 100, 99 | 100 |
+| Phone largest content | 1.2 s | 1.2 s | 1.2 s | 1.2 s |
+| Phone blocking time | 84 to 144 ms | 28 to 120 ms | 30 to 94 ms | 50 ms |
+| Phone Speed Index | 1.8 s | 2.4 to 2.6 s | 2.4 to 2.5 s | |
+| Desktop score | 100 | 100 | 100 | 100 |
+| Desktop Speed Index | 0.6 s | 0.9 s | 0.9 s | |
+| Layout shift | 0 | 0 | 0 | |
+
+Speed Index measures how soon the finished page can be seen, so an opening always costs some of it. The page weight grows by about 3 KB compressed.
+
+Smoothness in real time, Chrome, three first visits each:
+
+- **Desktop:** about 280 frames in 1.25 s on a fast screen, with one gap of about 50 ms at the start. The very first launch of the test browser was worse: one 567 ms gap.
+- **Phone size with the processor slowed four times:** the page's own start-up causes gaps of 170 to 325 ms. These were counted on the page's main thread. The reveal is built to move apart from that, but this has not been checked on a real phone.
+- **The live copper** was ready about 0.13 s after the reveal began on desktop, and 0.8 to 0.9 s on the slowed phone size. If it is later, its still glow shows, as it does without the reveal.
+
+## Clips
+
+In `copper-reveal/`: `a-forged-dark`, `a-forged-light`, `b-flowing-dark`, `b-flowing-light`, `b-flowing-phone-dark` (`.webm`).
+
+Each plays at full speed, then again at a third of the speed. They were photographed frame by frame at 60 frames a second, so they show the design, not how smoothly a given device plays it. The hero's live copper is held still in them.
+
+## Comparison and recommendation
+
+| | A, Forged | B, Flowing |
+|---|---|---|
+| Cinematic impact | Sharp and quick. Strong at the moment of the cut | Stronger: one large gesture |
+| Fit with the hero | Good. The straight cut is new to the site | Best: the same kind of ribbon as the hero |
+| Reading the page | The middle shows first, so the headline opens from its right-hand end | The headline appears first, left to right |
+| Accessibility | The same | The same |
+| Speed | The same | The same |
+| Complexity | Two covers and a line of light | One cover |
+
+**Recommended: B, Flowing.** It turns into the hero, shows the headline first and is the simpler of the two.
+
+## Checked
+
+- `tests/site/copper-reveal.spec.ts`, and the homepage, navigation, layout, motion, no-script and restore tests: 492 passed, 57 skipped on purpose, in three browsers.
+- Frames looked at in both themes on desktop, phone, sideways phone and tablet, though not every version in every one.
+
+**Not done yet:** a real phone, the full test suite, and Lighthouse on the other pages. These follow the choice and Phase 8F.
+
+## After Robert picks
+
+1. Remove the other version, `?reveal=` and `DEFAULT_VERSION`.
+2. Run the focused checks from the brief again.
+3. Merge into `redesign/portfolio-2`, once approved.

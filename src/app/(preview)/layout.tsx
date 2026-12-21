@@ -5,6 +5,7 @@ import { Big_Shoulders, IBM_Plex_Mono, Inter } from 'next/font/google';
 import { EntranceController } from '@/components/motion/EntranceController';
 import { caseStudyPath, HOME_PATH, site } from '@/content/site';
 import { themeScript } from '@/lib/theme-script';
+import { revealScript } from '@/lib/reveal-script';
 import { travelScript } from '@/lib/travel-script';
 
 /*
@@ -49,6 +50,7 @@ export default function PreviewLayout({ children }: { children: React.ReactNode 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: travelScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: prefetchRules }} />
       </head>
       <body className="min-h-dvh antialiased">
