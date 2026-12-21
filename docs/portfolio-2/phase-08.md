@@ -206,3 +206,23 @@ Both passed on the first real run, so no site change was needed. A first draft o
 **Not recommended:** Vercel's bot challenge on this endpoint. A challenged API route works only for a browser that has already passed a challenge page, so visitors' form posts could be refused.
 
 **To activate (Robert, or me with approval):** Vercel dashboard, Firewall, Configure, New Rule, Rate Limit, the settings above with action Log, Publish. After a week, change the action to 429 and publish again. To remove: delete the rule and publish.
+
+### Security settings and the policy report endpoint
+
+**Headers:** unchanged except one addition, `Cross-Origin-Opener-Policy: same-origin`, so pages this site opens, or that open it, get no handle on its window. Nothing on the site uses one. HSTS (two years) is already added by Vercel: checked on the live site. The content policy stays report-only (`deferred.md`).
+
+**Both endpoints read bodies with a limit** (`src/lib/read-limited.ts`, shared by `api/contact` and `api/csp-report`). Before, each read the whole body and then checked its size: a declared size was refused early, but a body sent in chunks declares none, so all of it was held in memory first. Reading now stops just past the limit (32 KB for the contact form, 16 KB for reports).
+
+**Report logging is capped** (`src/lib/report-log.ts`): at most 20 lines a minute per server instance, then one line saying how many were skipped. Anyone can post fake reports; a flood can no longer fill the log or bury real reports.
+
+**Real reports, sent by a browser that met a picture from another site:**
+
+| Browser | Result |
+|---|---|
+| Playwright's Firefox | Delivered and logged: `[csp-report] img-src blocked https://example.com/… on …/preview/work/dark-horde` |
+| Google Chrome | Builds the report for the right destination (seen in Chrome's own report queue), but sends nothing to a plain-HTTP local server, even with background networking allowed. To confirm on the HTTPS site after launch |
+| Playwright's WebKit | Sent nothing here. To confirm on a real Safari |
+
+**Tests added** (`tests/unit/request-limits.spec.ts`): a body within the limit is read whole; an endless body is abandoned just past the limit; exactly at the limit passes and one byte over doesn't; the log cap and its skipped count.
+
+**Checks:** types and lint clean. Server, unit, contact, search, travel, restore, wave and no-script tests: 327 passed, the skips on purpose, in three browsers.

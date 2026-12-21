@@ -1,11 +1,14 @@
 import { NextRequest } from 'next/server';
+import { readLimited } from '@/lib/read-limited';
+import { reportLog } from '@/lib/report-log';
 
 /*
   Receives content policy reports (next.config.js, report-only in Phase 07) and writes one short line to the server log:
   the rule, what it would have blocked, and the page's path. No visitor details, no query strings. Anything large or
-  malformed is ignored.
+  malformed is ignored. Bodies are read only up to the limit, and at most 20 lines a minute are written (Phase 8E).
 */
 const MAX_BYTES = 16_384;
+const log = reportLog();
 
 const short = (value: unknown) => {
   if (typeof value !== 'string') return '-';
@@ -29,8 +32,8 @@ export async function POST(req: NextRequest) {
   const none = new Response(null, { status: 204 });
   if (Number(req.headers.get('content-length') ?? 0) > MAX_BYTES) return none;
   try {
-    const raw = await req.arrayBuffer();
-    if (raw.byteLength > MAX_BYTES) return none;
+    const raw = await readLimited(req, MAX_BYTES);
+    if (!raw) return none;
     const parsed: unknown = JSON.parse(new TextDecoder().decode(raw));
     // report-uri sends { 'csp-report': {...} }; report-to sends [{ type, body: {...} }].
     const reports: Body[] = Array.isArray(parsed)
@@ -39,7 +42,7 @@ export async function POST(req: NextRequest) {
     for (const r of reports.slice(0, 5)) {
       const rule = ruleOf(r);
       if (!rule) continue; // Junk would hide the real reports.
-      console.warn(`[csp-report] ${rule} blocked ${short(r['blocked-uri'] ?? r.blockedURL)} on ${short(r['document-uri'] ?? r.documentURL)}`);
+      log(`[csp-report] ${rule} blocked ${short(r['blocked-uri'] ?? r.blockedURL)} on ${short(r['document-uri'] ?? r.documentURL)}`);
     }
   } catch {
     // Not a report.

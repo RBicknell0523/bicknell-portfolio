@@ -84,6 +84,7 @@ Not part of this portfolio. Each is fixed in its own repository.
 | `experimental.inlineCss` | Kept on: off was 0.1 s quicker on the homepage but 0.3 s slower on case studies ([phase-07.md](phase-07.md#f5-inlinecss-on-or-off)). Recheck at every Next.js upgrade |
 | Desktop `sizes` for the main project screens | 74vw is an upper bound: their width follows the window height. Revisit if image weight on desktop matters |
 | Contrast test over all 16 size and theme pairs | Passed in full on 2026-12-21, with the new headline. Run again if the hero's text, shade or copper changes |
+| Policy reports from Chrome and Safari | Firefox delivered one locally (Phase 8E). Chrome queued its report but sends none to a plain-HTTP server; WebKit sent none. After launch, trigger one on the HTTPS site and check Vercel's log for the `[csp-report]` line |
 | Content policy enforced (now report-only) | Set in `next.config.js` in Phase 07, with no reports on any page in Chrome or Firefox. Enforce it (rename the header to `Content-Security-Policy`) a week after the redesign goes live, if Vercel's logs show no `[csp-report]` lines from the site itself (browser extensions cause some) |
 | Content policy without `'unsafe-inline'` scripts | Needs nonces, which make every page render on request. Revisit if the site ever takes user content or loads outside scripts |
 | Worker source copied to `/_next/static/media/` by the server build | Harmless, never loaded. Revisit if Next.js changes how it bundles workers |

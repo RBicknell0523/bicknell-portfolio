@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { CONTACT_ERRORS, handleContact, MAX_BODY_BYTES, recentAttempts } from '@/lib/contact';
+import { readLimited } from '@/lib/read-limited';
 
 /*
   Contact form endpoint. Validation and message building live in src/lib/contact.ts.
@@ -26,9 +27,9 @@ export async function POST(req: NextRequest) {
 
   let body: unknown;
   try {
-    // Measure the raw bytes (not string length) so multibyte text counts correctly.
-    const raw = await req.arrayBuffer();
-    if (raw.byteLength > MAX_BODY_BYTES) return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 413 });
+    // Measure the raw bytes (not string length) so multibyte text counts correctly. Reading stops past the limit.
+    const raw = await readLimited(req, MAX_BODY_BYTES);
+    if (!raw) return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 413 });
     body = JSON.parse(new TextDecoder().decode(raw));
   } catch {
     return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 400 });
