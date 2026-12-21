@@ -109,10 +109,11 @@ export function startRibbons(stage: HTMLElement, { paused, onReady, onRenderer }
       small,
       onReady: report.drawn,
       // Lets tests see whether it moves, how strongly a pointer lights it, and its detail.
-      onFrame: ({ frame, lit, detail }) => {
+      onFrame: ({ frame, lit, detail, still }) => {
         surface.dataset.frame = String(frame);
         surface.dataset.lit = lit.toFixed(2);
         surface.dataset.detail = String(detail);
+        surface.dataset.still = String(still);
       },
     });
   };

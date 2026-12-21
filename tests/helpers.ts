@@ -177,7 +177,7 @@ export async function tabStops(page: Page, max = 40, browserName = '') {
   The copper ribbons (Phase 07) draw in a worker where the browser can, and on the page otherwise.
   These helpers reach whichever is drawing, so the tests check the real drawing either way.
 */
-type CopperStats = { frame: number; lit: number; detail: number };
+type CopperStats = { frame: number; lit: number; detail: number; still: boolean };
 type Scope = typeof globalThis & { copper?: { stats: CopperStats; gl: WebGLRenderingContext } };
 
 /** The worker the copper draws in, or null when it draws on the page. */
@@ -199,7 +199,7 @@ export async function copperStats(page: Page): Promise<CopperStats> {
   if (worker) return worker.evaluate(() => ({ ...(self as Scope).copper!.stats }));
   return page.evaluate(() => {
     const canvas = document.querySelector<HTMLCanvasElement>('[data-ribbons] canvas');
-    return { frame: Number(canvas?.dataset.frame ?? 0), lit: Number(canvas?.dataset.lit ?? 0), detail: Number(canvas?.dataset.detail ?? 0) };
+    return { frame: Number(canvas?.dataset.frame ?? 0), lit: Number(canvas?.dataset.lit ?? 0), detail: Number(canvas?.dataset.detail ?? 0), still: canvas?.dataset.still === 'true' };
   });
 }
 

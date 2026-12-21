@@ -106,6 +106,18 @@ const FULL = DETAIL.length - 1;
 const KEEPS_UP_MS = 21;
 const TOO_SLOW_MS = 30;
 
+/*
+  Still frame (Phase 07). A device that can't keep up even at the lowest detail gets one still frame instead of a
+  stutter. Only after a long slow spell: at the lowest detail, frames slower than STILL_FRAME_MS (under 15 a second)
+  for at least half of each of two STILL_WINDOW_MS stretches in a row, so about 12 seconds of struggling. A startup
+  spike or a short busy moment never gets that far: the detail steps down first, and the count starts again on a new
+  detail level and whenever drawing stops (paused, off screen, hidden tab).
+  It tries moving again after each wait in STILL_RETRY_MS, then stays still for the rest of the visit.
+*/
+const STILL_FRAME_MS = 66;
+const STILL_WINDOW_MS = 6_000;
+const STILL_RETRY_MS = [30_000, 120_000, 600_000];
+
 /** Seconds the sheets take to follow the pointer. The light is quicker, and the gap between the two is the tug. */
 const SHEET_DELAY = 0.36;
 const LIGHT_DELAY = 0.12;
@@ -120,7 +132,7 @@ export type Pointer = { x: number; y: number; strength: number } | null;
 /** What the page tells the drawing. Sent whole at the start, then only what changed. */
 export type State = { paused: boolean; visible: boolean; size: Size; colors: Colors; pointer: Pointer };
 /** Read by tests: frames drawn, how strongly a pointer lights it, and the detail level. */
-export type Stats = { frame: number; lit: number; detail: number };
+export type Stats = { frame: number; lit: number; detail: number; still: boolean };
 
 type Options = State & {
   /** Phones and tablets draw fewer frames a second. */
@@ -148,7 +160,7 @@ export function startEngine(canvas: Surface, gl: WebGLRenderingContext, options:
   const cancelFrame = scope.cancelAnimationFrame ? scope.cancelAnimationFrame.bind(scope) : (id: number) => clearTimeout(id);
 
   const state: State = { paused: options.paused, visible: options.visible, size: options.size, colors: options.colors, pointer: options.pointer };
-  const stats: Stats = { frame: 0, lit: 0, detail: 0 };
+  const stats: Stats = { frame: 0, lit: 0, detail: 0, still: false };
 
   let uniforms: Record<'r' | 't' | 'lo' | 'acc' | 'hi' | 'ptr' | 'tip' | 'on' | 'phone' | 'day', WebGLUniformLocation | null>;
   let buildFrame = 0;
@@ -250,10 +262,41 @@ export function startEngine(canvas: Surface, gl: WebGLRenderingContext, options:
   let slow = 0;
   let calm = 0; // Rounds of 24 frames in a row that kept up.
   let calmNeeded = 1; // Grows with every step down, so the detail never goes back and forth.
+  let windowMs = 0; // Time drawn at the lowest detail, and how much of it was too slow.
+  let slowMs = 0;
+  let slowWindows = 0; // In a row.
+  let retries = 0;
+  let retryTimer: ReturnType<typeof setTimeout> | undefined;
   const restart = () => {
     frames = quick = slow = 0;
   };
+  /** The still window starts again on a new detail level and whenever drawing starts again. */
+  const restartWindow = () => {
+    windowMs = slowMs = slowWindows = 0;
+  };
+  const holdStill = () => {
+    stats.still = true;
+    setLevel(FULL); // One frame is cheap, so the still picture gets full detail, like a paused one.
+    draw();
+    schedule();
+    if (retries < STILL_RETRY_MS.length)
+      retryTimer = setTimeout(() => {
+        stats.still = false;
+        if (!state.paused) setLevel(0); // A paused picture keeps its full detail.
+        draw();
+        schedule();
+      }, STILL_RETRY_MS[retries++]);
+  };
   const judge = (passed: number) => {
+    if (level === 0) {
+      windowMs += passed;
+      if (passed > STILL_FRAME_MS) slowMs += passed;
+      if (windowMs >= STILL_WINDOW_MS) {
+        slowWindows = slowMs >= windowMs / 2 ? slowWindows + 1 : 0;
+        windowMs = slowMs = 0;
+        if (slowWindows >= 2) return holdStill();
+      }
+    }
     frames++;
     if (passed < keepsUpMs) quick++;
     if (passed > tooSlowMs) slow++;
@@ -273,6 +316,7 @@ export function startEngine(canvas: Surface, gl: WebGLRenderingContext, options:
   const setLevel = (next: number) => {
     level = next;
     restart();
+    restartWindow();
     fit();
   };
   const fit = () => {
@@ -285,9 +329,10 @@ export function startEngine(canvas: Surface, gl: WebGLRenderingContext, options:
   };
   const schedule = () => {
     cancelFrame(raf);
-    if (state.paused || !built || !state.visible) return;
+    if (state.paused || !built || !state.visible || stats.still) return;
     last = performance.now();
     restart();
+    restartWindow();
     raf = nextFrame(loop);
   };
 
@@ -319,6 +364,7 @@ export function startEngine(canvas: Surface, gl: WebGLRenderingContext, options:
       if ('paused' in patch || 'visible' in patch) schedule();
     },
     destroy() {
+      clearTimeout(retryTimer);
       cancelFrame(raf);
       cancelFrame(buildFrame);
       canvas.removeEventListener('webglcontextlost', onLost);

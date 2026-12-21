@@ -446,34 +446,105 @@ test.describe('ribbons and motion', () => {
     });
   }
 
-  test('the copper draws less detail on a busy computer, and recovers', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'same code in every browser; one is enough');
-    test.slow();
-    // A clock of our own: the result must not depend on how busy the test computer is.
-    await beforeCopper(page, () => {
-      const scope = globalThis as unknown as { gap: number; requestAnimationFrame: typeof requestAnimationFrame };
+  /*
+    A clock of our own for the copper, so results don't depend on how busy the test computer is: every drawn frame
+    moves it by `gap` ms, or by `pattern(n)` for the n-th frame when a pattern is set. `speed` makes its timers faster.
+  */
+  const fakeClock = (page: Page) =>
+    beforeCopper(page, () => {
+      const scope = globalThis as unknown as { gap: number; pattern?: (n: number) => number; speed: number; requestAnimationFrame: typeof requestAnimationFrame; setTimeout: typeof setTimeout };
       scope.gap = 12;
+      scope.speed = 1;
       const real = scope.requestAnimationFrame.bind(scope);
       let clock = 0;
       let seen = 0;
+      let n = 0;
       scope.requestAnimationFrame = (callback) =>
         real((now) => {
-          if (now !== seen) clock = Math.max(clock + scope.gap, clock ? 0 : now);
+          if (now !== seen) clock = clock ? clock + (scope.pattern ? scope.pattern(n++) : scope.gap) : now;
           seen = now;
           callback(clock);
         });
+      const wait = scope.setTimeout.bind(scope);
+      scope.setTimeout = ((fn: () => void, ms = 0) => wait(fn, ms / scope.speed)) as typeof setTimeout;
     });
+  const set = (page: Page, values: { gap?: number; speed?: number; pattern?: string }) =>
+    inCopper(
+      page,
+      ({ gap, speed, pattern }) => {
+        const scope = globalThis as unknown as { gap: number; speed: number; pattern?: (n: number) => number };
+        if (gap !== undefined) scope.gap = gap;
+        if (speed !== undefined) scope.speed = speed;
+        if (pattern !== undefined) scope.pattern = new Function('n', `return ${pattern}`) as (n: number) => number;
+      },
+      values,
+    );
+  const startClock = async (page: Page) => {
+    await fakeClock(page);
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(PREVIEW);
     test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');
     await expect.poll(() => ribbonState(page)).toBe('ready');
+    await expect.poll(async () => (await copperStats(page)).detail, { timeout: 15_000 }).toBe(2);
+  };
+
+  test('the copper draws less detail on a busy computer, and recovers', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'same code in every browser; one is enough');
+    test.slow();
+    await startClock(page);
     const detail = async () => (await copperStats(page)).detail;
-    const everyFrame = (ms: number) => inCopper(page, (gap) => ((globalThis as unknown as { gap: number }).gap = gap), ms);
-    await expect.poll(detail, { timeout: 15_000 }).toBe(2);
-    await everyFrame(80);
+    // Slow but usable (18 frames a second): less detail, never the still frame (Phase 07, below).
+    await set(page, { gap: 55 });
     await expect.poll(detail, { timeout: 15_000 }).toBe(0);
-    await everyFrame(30);
+    await set(page, { gap: 30 });
     await expect.poll(detail, { timeout: 45_000 }).toBe(1);
+    expect((await copperStats(page)).still).toBe(false);
+  });
+
+  // Phase 07 (F2): a device that can't keep up even at the lowest detail gets a still frame.
+  test.describe('still frame on a device that cannot keep up', () => {
+    test.beforeEach(({ browserName }) => {
+      test.skip(browserName !== 'chromium', 'same code in every browser; one is enough');
+      test.slow();
+    });
+
+    test('a long slow spell holds a still frame that follows the theme, then it tries again', async ({ page }) => {
+      await startClock(page);
+      await set(page, { gap: 100, speed: 4 }); // 10 frames a second; the 30-second retry comes after 7.5
+      await expect.poll(async () => (await copperStats(page)).still, { timeout: 30_000 }).toBe(true);
+      const still = await copperStats(page);
+      expect(still.detail, 'the still picture has full detail').toBe(2);
+      await page.waitForTimeout(1500);
+      expect((await copperStats(page)).frame, 'nothing moves').toBe(still.frame);
+      // The theme still changes it: one new frame, still not moving.
+      await page.evaluate(() => (document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+      await expect.poll(async () => (await copperStats(page)).frame).toBe(still.frame + 1);
+      await expect(page.locator('[data-ribbons]')).toHaveAttribute('data-ribbons', 'ready');
+      // Pausing and playing again doesn't restart it early.
+      const pause = page.locator('[data-hero]').getByRole('button', { name: 'Pause motion' });
+      await pause.click();
+      await pause.click();
+      await page.waitForTimeout(800);
+      expect((await copperStats(page)).still).toBe(true);
+      // The retry moves again, and a quick device climbs back up.
+      await set(page, { gap: 12 });
+      await expect.poll(async () => (await copperStats(page)).still, { timeout: 15_000 }).toBe(false);
+      // Climbing back is slow on purpose after stepping down twice (as in the busy-computer test above).
+      await expect.poll(async () => (await copperStats(page)).detail, { timeout: 45_000 }).toBeGreaterThan(0);
+    });
+
+    test('startup spikes and a short busy spell never hold it still', async ({ page }) => {
+      await startClock(page);
+      // A 400 ms hiccup every 20th frame.
+      await set(page, { pattern: 'n % 20 === 0 ? 400 : 12' });
+      await page.waitForTimeout(6000);
+      expect(await copperStats(page)).toMatchObject({ still: false, detail: 2 });
+      // Ten frames a second for 60 frames (6 seconds of its own time, part of it spent stepping down), then quick again:
+      // slow for most of one window, but not two in a row.
+      await set(page, { pattern: '(globalThis.spell = (globalThis.spell ?? 0) + 1) <= 60 ? 100 : 12' });
+      await page.waitForTimeout(6000);
+      expect((await copperStats(page)).still).toBe(false);
+    });
   });
 
   test('static glow stays when WebGL is missing, in the worker and on the page (M2)', async ({ page }) => {
