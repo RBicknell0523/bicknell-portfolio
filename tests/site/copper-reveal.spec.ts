@@ -7,7 +7,7 @@ import { blockStorage, failHydration, PREVIEW, seedStorage } from '../helpers';
 
 /*
   The Copper Reveal (docs/portfolio-2/copper-reveal.md): when it plays, that it always ends, and that it never stands
-  between the visitor and the page. `started` is recorded in the page, because the reveal lasts 1.2 seconds.
+  between the visitor and the page. `started` is recorded in the page, because the reveal lasts 1.8 seconds.
 */
 declare global {
   interface Window {
@@ -132,7 +132,7 @@ test('leaving during it, then coming back, shows the page', async ({ page }) => 
 test('an animation that never ends is removed anyway', async ({ page }) => {
   await slowly(page);
   await page.goto(PREVIEW);
-  await expect(layer(page)).toBeHidden({ timeout: 6000 });
+  await expect(layer(page)).toBeHidden({ timeout: 7000 });
 });
 
 test('failed hydration: it still plays and still ends', async ({ page }) => {

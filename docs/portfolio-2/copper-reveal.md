@@ -20,14 +20,16 @@ To see it again: open the homepage in a new tab.
 
 ## Storyboard
 
+Robert asked for it slower and more cinematic on 2026-12-21: every timing was stretched by 1.5, from 1.2 to 1.8 seconds.
+
 | Time | What happens |
 |---|---|
-| 0 to 200 ms | The page's own background, with a faint reflection in the middle |
-| 160 to 680 ms | A narrow light passes from left to right and uncovers the logo |
-| 520 to 940 ms | A broader light crosses the finished metal. The logo grows by 3.5% over the whole stretch |
-| 640 to 1,200 ms | The light runs out of the logo and cuts the screen. Copper edges draw it open from 760 ms |
-| From 720 ms | The hero's own entrance, a little closer together, as the copper uncovers it |
-| 1,200 ms | The layer is gone |
+| 0 to 300 ms | The page's own background, with a faint reflection in the middle |
+| 240 to 1,020 ms | A narrow light passes from left to right and uncovers the logo |
+| 780 to 1,410 ms | A broader light crosses the finished metal. The logo grows by 3.5% from 300 ms to the end |
+| 960 to 1,800 ms | The light runs out of the logo and cuts the screen. Copper edges draw it open from 1,140 ms |
+| From 1,080 ms | The hero's own entrance, a little closer together, as the copper uncovers it |
+| 1,800 ms | The layer is gone |
 
 ## How it is built
 
@@ -65,8 +67,8 @@ It plays on the first page opened in a tab, if that page is the homepage. It doe
 
 - A press, key, wheel, touch, scroll or focus ends it at once. A press also reaches the page underneath, so nothing has to be pressed twice.
 - Screen readers never hear it, and it holds nothing that takes the focus.
-- No skip button: any input already skips it, and it is over in 1.2 seconds.
-- Three separate ways to end: the stylesheet hides it, the script removes it, and a 4 second limit removes it if both fail.
+- No skip button: any input already skips it, and it is over in 1.8 seconds.
+- Three separate ways to end: the stylesheet hides it, the script removes it, and a 5 second limit removes it if both fail.
 
 ## Fixed along the way
 
@@ -74,7 +76,7 @@ On a short window (1280 by 720) the row that holds Pause motion lay over the low
 
 ## Speed
 
-Lighthouse 13.9.0, three runs each, on this computer, 2026-12-21. Measured with both versions in place.
+Lighthouse 13.9.0, three runs each, on this computer, 2026-12-21. Measured with both versions in place, at the first speed of 1.2 seconds.
 
 | | No reveal | A | B | Phase 7 |
 |---|---|---|---|---|
@@ -88,7 +90,7 @@ Lighthouse 13.9.0, three runs each, on this computer, 2026-12-21. Measured with 
 
 Speed Index measures how soon the finished page can be seen, so an opening always costs some of it. The page weight grows by about 3 KB compressed.
 
-Smoothness in real time, Chrome, three first visits each:
+Smoothness in real time, Chrome, three first visits each, at 1.2 seconds:
 
 - **Desktop:** about 280 frames in 1.25 s on a fast screen, with one gap of about 50 ms at the start. The very first launch of the test browser was worse: one 567 ms gap.
 - **Phone size with the processor slowed four times:** the page's own start-up causes gaps of 170 to 325 ms. These were counted on the page's main thread. The reveal is built to move apart from that, but this has not been checked on a real phone.
@@ -101,7 +103,7 @@ In `copper-reveal/`, all `.webm`:
 - **Forged, the chosen one:** `a-forged-dark`, `a-forged-light`, `a-forged-phone-dark`
 - **Flowing, for the record:** `b-flowing-dark`, `b-flowing-light`, `b-flowing-phone-dark`
 
-Each plays at full speed, then again at a third of the speed. They were photographed frame by frame at 60 frames a second, so they show the design, not how smoothly a given device plays it. The hero's live copper is held still in them.
+Each plays at full speed, then again at a third of the speed. The Forged clips were recorded again at 1.8 seconds; the Flowing ones are at the first speed, 1.2 seconds. They were photographed frame by frame at 60 frames a second, so they show the design, not how smoothly a given device plays it. The hero's live copper is held still in them.
 
 ## Comparison and recommendation
 
@@ -118,7 +120,7 @@ I recommended B, for its fit with the hero and its simplicity. **Robert chose A,
 
 ## Forged alone
 
-Measured again after B was removed, three runs each:
+Measured again after B was removed, three runs each, at 1.2 seconds:
 
 | | Phone | Desktop |
 |---|---|---|
@@ -128,6 +130,8 @@ Measured again after B was removed, three runs each:
 | Speed Index | 2.3 s | 0.8 s |
 | Layout shift | 0 | 0 |
 | Accessibility | 100 | 100 |
+
+**At 1.8 seconds**, two runs each: phone 99 and 100, desktop 100 and 100. Largest content is unchanged (1.2 s phone, 0.3 s desktop), blocking time 38 to 112 ms on phone and 0 on desktop, no layout shift, accessibility 100. Speed Index rises to 2.6 to 2.8 s on phone and 0.9 s on desktop.
 
 Phase 7's targets still hold: phone 90 or more, desktop 95 or more, largest content within 2.5 s, blocking time within 200 ms, layout shift within 0.1.
 
@@ -146,3 +150,10 @@ Phase 7's targets still hold: phone 90 or more, desktop 95 or more, largest cont
 ## Next
 
 Merge into `redesign/portfolio-2` once Robert approves it.
+
+## Checked after slowing it down
+
+- Reveal, homepage and navigation tests: 229 passed, 35 skipped on purpose.
+- Travel, restore, motion and no-script tests: 189 passed, 18 skipped on purpose.
+- One travel test failed three times against one server run, then passed 4 of 4 on the build before the change and 6 of 6 on a fresh build with it. Its cause was not found. Watch for it in Phase 8F.
+- Frames and new clips looked at in both themes, desktop and phone.

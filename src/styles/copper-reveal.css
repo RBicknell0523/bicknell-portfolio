@@ -21,7 +21,7 @@ html[data-opening] [data-copper-reveal] {
   overflow: hidden;
   contain: strict;
   pointer-events: none;
-  animation: reveal-over 1200ms step-end both;
+  animation: reveal-over 1800ms step-end both;
 }
 /* The last word: hidden for good once the time is up, with or without a script to remove it. */
 @keyframes reveal-over { to { visibility: hidden; } }
@@ -30,7 +30,7 @@ html[data-opening][data-theme='light'] [data-copper-reveal] { --reveal-letter-1:
 
 /* --- The logo ----------------------------------------------------------------------------------------------------- */
 
-.reveal-mark { position: absolute; left: 50%; top: 50%; width: var(--mark); height: var(--mark); margin: calc(var(--mark) / -2) 0 0 calc(var(--mark) / -2); animation: reveal-presence 1000ms var(--ease-arrive) 200ms both; }
+.reveal-mark { position: absolute; left: 50%; top: 50%; width: var(--mark); height: var(--mark); margin: calc(var(--mark) / -2) 0 0 calc(var(--mark) / -2); animation: reveal-presence 1500ms var(--ease-arrive) 300ms both; }
 @keyframes reveal-presence { from { transform: scale(.965); } }
 .reveal-letters { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* What it stands on: a soft shadow on paper, a faint warm reflection on obsidian. */
@@ -38,18 +38,18 @@ html[data-opening][data-theme='light'] [data-copper-reveal] { --reveal-letter-1:
 [data-theme='light'] .reveal-shadow { background: radial-gradient(closest-side, rgba(var(--graphic-lo), .3), transparent); }
 /* The dark that light clears away, in the page's own color. */
 .reveal-dark { position: absolute; inset: -30%; overflow: hidden; }
-.reveal-dark i { position: absolute; inset: 0 -20% 0 -110%; background: linear-gradient(100deg, transparent 30%, rgba(var(--graphic-base), .55) 41%, rgb(var(--graphic-base)) 52%); animation: reveal-clear 520ms cubic-bezier(.45, .05, .3, 1) 160ms both; }
+.reveal-dark i { position: absolute; inset: 0 -20% 0 -110%; background: linear-gradient(100deg, transparent 30%, rgba(var(--graphic-base), .55) 41%, rgb(var(--graphic-base)) 52%); animation: reveal-clear 780ms cubic-bezier(.45, .05, .3, 1) 240ms both; }
 @keyframes reveal-clear { from { transform: translateX(0); } to { transform: translateX(100%); } }
 /* The light itself, only on the metal: a first narrow pass that uncovers it, then a broad one that shows its depth. */
 .reveal-glint { position: absolute; inset: 0; clip-path: url(#reveal-letters); }
 .reveal-glint i { position: absolute; inset: -5% 0; }
 .reveal-glint i::before, .reveal-glint i::after { content: ''; position: absolute; inset: 0 auto 0 0; }
-.reveal-glint i::before { width: 34%; background: linear-gradient(90deg, transparent, rgb(var(--graphic-hi)) 55%, transparent); animation: reveal-pass 470ms cubic-bezier(.45, .05, .3, 1) 190ms both; }
-.reveal-glint i::after { width: 70%; background: linear-gradient(90deg, transparent, rgba(var(--graphic-accent), .5) 30%, rgba(var(--graphic-hi), .95) 56%, rgba(var(--graphic-accent), .4) 70%, transparent); animation: reveal-pass 420ms var(--ease-state) 520ms both; }
+.reveal-glint i::before { width: 34%; background: linear-gradient(90deg, transparent, rgb(var(--graphic-hi)) 55%, transparent); animation: reveal-pass 705ms cubic-bezier(.45, .05, .3, 1) 285ms both; }
+.reveal-glint i::after { width: 70%; background: linear-gradient(90deg, transparent, rgba(var(--graphic-accent), .5) 30%, rgba(var(--graphic-hi), .95) 56%, rgba(var(--graphic-accent), .4) 70%, transparent); animation: reveal-pass 630ms var(--ease-state) 780ms both; }
 @keyframes reveal-pass { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
 
 /* The first thing seen: a quiet reflection in the middle, before there is a shape for it to fall on. */
-.reveal-air { position: absolute; left: 50%; top: 50%; width: 130vmin; height: 46vmin; margin: -23vmin 0 0 -65vmin; background: radial-gradient(closest-side, rgba(var(--graphic-accent), .17), rgba(var(--graphic-accent), .05) 55%, transparent); animation: reveal-air 700ms var(--ease-arrive) both; }
+.reveal-air { position: absolute; left: 50%; top: 50%; width: 130vmin; height: 46vmin; margin: -23vmin 0 0 -65vmin; background: radial-gradient(closest-side, rgba(var(--graphic-accent), .17), rgba(var(--graphic-accent), .05) 55%, transparent); animation: reveal-air 1050ms var(--ease-arrive) both; }
 @keyframes reveal-air { from { opacity: 0; transform: scaleX(.35); } }
 
 /* --- The cover ---------------------------------------------------------------------------------------------------- */
@@ -66,7 +66,7 @@ html[data-opening][data-theme='light'] [data-copper-reveal] { --reveal-letter-1:
 [data-theme='light'] .reveal-ribbon::before { background: linear-gradient(90deg, transparent, rgba(var(--graphic-lo), .26)); }
 
 /* The cover is cut in two along the light. */
-.reveal-left, .reveal-right { width: calc(var(--w) / 2 + 4px); animation: 440ms var(--ease-carry) 760ms both; }
+.reveal-left, .reveal-right { width: calc(var(--w) / 2 + 4px); animation: 660ms var(--ease-carry) 1140ms both; }
 .reveal-left { --go: calc(var(--w) / -2 - var(--band)); right: 50%; transform-origin: 100% 50%; animation-name: reveal-go; }
 .reveal-right { --go: calc(var(--w) / 2 + var(--band)); left: 50%; transform-origin: 0 50%; animation-name: reveal-go; }
 @keyframes reveal-go { from { transform: rotate(var(--tilt)); } to { transform: rotate(var(--tilt)) translateX(var(--go)); } }
@@ -74,19 +74,19 @@ html[data-opening][data-theme='light'] [data-copper-reveal] { --reveal-letter-1:
 .reveal-left .reveal-cut { right: -2px; }
 .reveal-left .reveal-scene { left: calc(100% - 2px - 50vw); }
 .reveal-right .reveal-scene { left: -50vw; }
-.reveal-cutaway .reveal-scene { animation: reveal-stay 440ms var(--ease-carry) 760ms both; }
+.reveal-cutaway .reveal-scene { animation: reveal-stay 660ms var(--ease-carry) 1140ms both; }
 @keyframes reveal-stay { from { transform: rotate(calc(var(--tilt) * -1)); } to { transform: translateX(calc(var(--go) * -1)) rotate(calc(var(--tilt) * -1)); } }
-.reveal-cutaway .reveal-ribbon { animation: reveal-widen 240ms var(--ease-arrive) 770ms both; }
+.reveal-cutaway .reveal-ribbon { animation: reveal-widen 360ms var(--ease-arrive) 1155ms both; }
 .reveal-left .reveal-ribbon { right: calc(var(--band) / -2); transform: scaleX(-1); --flip: -1; }
 .reveal-right .reveal-ribbon { left: calc(var(--band) / -2); --flip: 1; }
 @keyframes reveal-widen { from { opacity: 0; transform: scaleX(calc(var(--flip) * .04)); } 30% { opacity: 1; } to { transform: scaleX(var(--flip)); } }
 /* The light leaves the logo and runs along the cut. */
 .reveal-seam { position: absolute; left: 50%; top: calc(50% - var(--h) / 2); width: 6px; height: var(--h); margin-left: -3px; transform: rotate(var(--tilt)); }
-.reveal-seam i { position: absolute; inset: 0; background: linear-gradient(transparent, rgb(var(--graphic-accent)) 20%, rgb(var(--graphic-hi)) 50%, rgb(var(--graphic-accent)) 80%, transparent); animation: reveal-seam 300ms var(--ease-arrive) 640ms both, reveal-fade 100ms linear 830ms forwards; }
+.reveal-seam i { position: absolute; inset: 0; background: linear-gradient(transparent, rgb(var(--graphic-accent)) 20%, rgb(var(--graphic-hi)) 50%, rgb(var(--graphic-accent)) 80%, transparent); animation: reveal-seam 450ms var(--ease-arrive) 960ms both, reveal-fade 150ms linear 1245ms forwards; }
 @keyframes reveal-seam { from { opacity: 0; transform: scaleY(.08); } 35% { opacity: 1; } }
 @keyframes reveal-fade { to { opacity: 0; } }
 
 /* --- The page underneath ------------------------------------------------------------------------------------------- */
 
 /* The hero's own entrance, a little closer together, starts as the copper uncovers it. */
-html[data-opening-entrance]:not([data-arrived]).motion-ok:not(.entered) [data-enter] { animation-delay: calc(var(--d, 0ms) * .55 + 720ms); }
+html[data-opening-entrance]:not([data-arrived]).motion-ok:not(.entered) [data-enter] { animation-delay: calc(var(--d, 0ms) * .55 + 1080ms); }

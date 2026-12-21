@@ -17,7 +17,7 @@ import { HOME_PATH } from '@/content/site';
   animation by itself, and MAX_MS removes it whatever happens.
 */
 export const REVEAL_KEY = 'copper-reveal';
-const MAX_MS = 4000;
+const MAX_MS = 5000;
 
 export const revealScript = `(function(){
 var d=document.documentElement,w=window,timer,quiet;
