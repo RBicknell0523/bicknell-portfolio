@@ -1,6 +1,6 @@
 /*
   The Copper Reveal: choreography and material (docs/portfolio-2/copper-reveal.md). Imported by design-system.css.
-  When it plays is decided in lib/reveal-script.ts, which sets html[data-reveal]. Without it nothing here is displayed.
+  When it plays is decided in lib/reveal-script.ts, which sets html[data-opening]. Without it nothing here is displayed.
 
   Only transform and opacity move, so it runs apart from the page's own work while that loads. A cover that slides away
   while the scene on it stays still is two opposite moves with the same timing: the cover by --go, the scene by its reverse.
@@ -8,7 +8,7 @@
 */
 [data-copper-reveal] { display: none; }
 
-html[data-reveal] [data-copper-reveal] {
+html[data-opening] [data-copper-reveal] {
   --reveal-letter-1: #f5f2ed;
   --reveal-letter-2: #a59d94;
   --reveal-letter-3: #766f68;
@@ -25,9 +25,8 @@ html[data-reveal] [data-copper-reveal] {
 }
 /* The last word: hidden for good once the time is up, with or without a script to remove it. */
 @keyframes reveal-over { to { visibility: hidden; } }
-html[data-reveal][data-theme='light'] [data-copper-reveal] { --reveal-letter-1: #17171b; --reveal-letter-2: #5b5753; --reveal-letter-3: #0e0e11; }
-html[data-reveal='a'] .reveal-b, html[data-reveal='b'] .reveal-a { display: none; }
-@media (forced-colors: active) { html[data-reveal] [data-copper-reveal] { display: none; } }
+html[data-opening][data-theme='light'] [data-copper-reveal] { --reveal-letter-1: #17171b; --reveal-letter-2: #5b5753; --reveal-letter-3: #0e0e11; }
+@media (forced-colors: active) { html[data-opening] [data-copper-reveal] { display: none; } }
 
 /* --- The logo ----------------------------------------------------------------------------------------------------- */
 
@@ -56,8 +55,7 @@ html[data-reveal='a'] .reveal-b, html[data-reveal='b'] .reveal-a { display: none
 /* --- The cover ---------------------------------------------------------------------------------------------------- */
 
 /* Turned by --tilt, so it needs the size of the turned screen: width and height by its cosine and sine. */
-.reveal-a { --tilt: 20deg; --w: calc(94vw + 34.3vh); --h: calc(34.3vw + 94vh + 4px); --band: clamp(5rem, 15vmin, 11rem); }
-.reveal-b { --flow: cubic-bezier(.45, .05, .5, .95); --tilt: 32deg; --w: calc(84.9vw + 53vh); --h: calc(53vw + 84.9vh + 4px); --band: clamp(17rem, 62vmin, 46rem); }
+.reveal-cutaway { --tilt: 20deg; --w: calc(94vw + 34.3vh); --h: calc(34.3vw + 94vh + 4px); --band: clamp(5rem, 15vmin, 11rem); }
 .reveal-cover { position: absolute; top: calc(50% - var(--h) / 2); height: var(--h); will-change: transform; }
 .reveal-cut { position: absolute; inset: 0; overflow: hidden; background: rgb(var(--graphic-base)); }
 .reveal-scene { position: absolute; top: calc(50% - 50vh); width: 100vw; height: 100vh; will-change: transform; }
@@ -67,7 +65,7 @@ html[data-reveal='a'] .reveal-b, html[data-reveal='b'] .reveal-a { display: none
 .reveal-ribbon::before { content: ''; position: absolute; inset: 0 50% 0 -40%; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .45)); }
 [data-theme='light'] .reveal-ribbon::before { background: linear-gradient(90deg, transparent, rgba(var(--graphic-lo), .26)); }
 
-/* A, Forged. The cover is cut in two along the light. */
+/* The cover is cut in two along the light. */
 .reveal-left, .reveal-right { width: calc(var(--w) / 2 + 4px); animation: 440ms var(--ease-carry) 760ms both; }
 .reveal-left { --go: calc(var(--w) / -2 - var(--band)); right: 50%; transform-origin: 100% 50%; animation-name: reveal-go; }
 .reveal-right { --go: calc(var(--w) / 2 + var(--band)); left: 50%; transform-origin: 0 50%; animation-name: reveal-go; }
@@ -76,9 +74,9 @@ html[data-reveal='a'] .reveal-b, html[data-reveal='b'] .reveal-a { display: none
 .reveal-left .reveal-cut { right: -2px; }
 .reveal-left .reveal-scene { left: calc(100% - 2px - 50vw); }
 .reveal-right .reveal-scene { left: -50vw; }
-.reveal-a .reveal-scene { animation: reveal-stay 440ms var(--ease-carry) 760ms both; }
+.reveal-cutaway .reveal-scene { animation: reveal-stay 440ms var(--ease-carry) 760ms both; }
 @keyframes reveal-stay { from { transform: rotate(calc(var(--tilt) * -1)); } to { transform: translateX(calc(var(--go) * -1)) rotate(calc(var(--tilt) * -1)); } }
-.reveal-a .reveal-ribbon { animation: reveal-widen 240ms var(--ease-arrive) 770ms both; }
+.reveal-cutaway .reveal-ribbon { animation: reveal-widen 240ms var(--ease-arrive) 770ms both; }
 .reveal-left .reveal-ribbon { right: calc(var(--band) / -2); transform: scaleX(-1); --flip: -1; }
 .reveal-right .reveal-ribbon { left: calc(var(--band) / -2); --flip: 1; }
 @keyframes reveal-widen { from { opacity: 0; transform: scaleX(calc(var(--flip) * .04)); } 30% { opacity: 1; } to { transform: scaleX(var(--flip)); } }
@@ -88,18 +86,7 @@ html[data-reveal='a'] .reveal-b, html[data-reveal='b'] .reveal-a { display: none
 @keyframes reveal-seam { from { opacity: 0; transform: scaleY(.08); } 35% { opacity: 1; } }
 @keyframes reveal-fade { to { opacity: 0; } }
 
-/* B, Flowing. The cover rides on one ribbon, from the top left to where the hero's copper lies. */
-.reveal-flow { --half: calc(var(--band) / 2); --go: calc(var(--w) + var(--half) * 2); left: calc(50% - var(--w) / 2 - var(--half)); width: calc(var(--w) + var(--half) * 3); transform-origin: calc(var(--w) / 2 + var(--half)) 50%; }
-.reveal-flow { animation: reveal-flow 640ms var(--flow) 560ms both, reveal-fade 150ms linear 1050ms forwards; }
-@keyframes reveal-flow { from { transform: rotate(var(--tilt)) translateX(calc(var(--half) * -1)); } to { transform: rotate(var(--tilt)) translateX(calc(var(--go) - var(--half))); } }
-.reveal-flow .reveal-scene { left: calc(var(--w) / 2 + var(--half) - 50vw); animation: reveal-flow-stay 640ms var(--flow) 560ms both; }
-@keyframes reveal-flow-stay { from { transform: translateX(var(--half)) rotate(calc(var(--tilt) * -1)); } to { transform: translateX(calc(var(--half) - var(--go))) rotate(calc(var(--tilt) * -1)); } }
-.reveal-flow .reveal-ribbon { left: calc(var(--half) * -1); }
-/* It runs along its own length too, so its folds travel. */
-.reveal-flow .reveal-ribbon svg { animation: reveal-run 640ms linear 560ms both; }
-@keyframes reveal-run { from { transform: translateY(9%) scaleX(.8); } to { transform: translateY(-9%) scaleX(1.08); } }
-
 /* --- The page underneath ------------------------------------------------------------------------------------------- */
 
 /* The hero's own entrance, a little closer together, starts as the copper uncovers it. */
-html[data-reveal-entrance]:not([data-arrived]).motion-ok:not(.entered) [data-enter] { animation-delay: calc(var(--d, 0ms) * .55 + 720ms); }
+html[data-opening-entrance]:not([data-arrived]).motion-ok:not(.entered) [data-enter] { animation-delay: calc(var(--d, 0ms) * .55 + 720ms); }

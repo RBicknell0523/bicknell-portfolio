@@ -25,7 +25,7 @@ const slowly = (page: Page) =>
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    new MutationObserver(() => (window.started ??= document.documentElement?.dataset.reveal)).observe(document, { subtree: true, childList: true, attributes: true });
+    new MutationObserver(() => (window.started ??= document.documentElement?.dataset.opening)).observe(document, { subtree: true, childList: true, attributes: true });
   });
 });
 
@@ -38,7 +38,7 @@ for (const theme of ['dark', 'light'] as const) {
     await gone(page);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(page.locator('html')).toHaveClass(/entered/);
-    await expect(page.locator('html')).not.toHaveAttribute('data-reveal');
+    await expect(page.locator('html')).not.toHaveAttribute('data-opening');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 }

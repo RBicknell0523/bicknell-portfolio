@@ -161,17 +161,13 @@ export function CopperReveal() {
     <div data-copper-reveal aria-hidden="true">
       <MarkArt />
       <RibbonArt />
-      {/* A, Forged: the light splits the cover through the logo. */}
-      <div className="reveal-a">
+      {/* The light splits the cover through the logo. */}
+      <div className="reveal-cutaway">
         <Cover className="reveal-left" />
         <Cover className="reveal-right" />
         <div className="reveal-seam">
           <i />
         </div>
-      </div>
-      {/* B, Flowing: one broad ribbon carries the cover away. */}
-      <div className="reveal-b">
-        <Cover className="reveal-flow" />
       </div>
     </div>
   );

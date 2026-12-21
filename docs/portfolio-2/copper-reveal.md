@@ -1,11 +1,11 @@
 # The Copper Reveal
 
-**Status:** prototype on `experiment/copper-reveal`, waiting for Robert to pick a version. Not part of the release candidate.
+**Status:** Robert chose **A, Forged** on 2026-12-21. On `experiment/copper-reveal`, waiting for approval to merge into the release candidate.
 **Safe point to return to:** `becab2d` (`redesign/portfolio-2-before-reveal`).
 
 An opening for the first visit. Light uncovers the RB logo as metal, crosses it, and becomes the copper that uncovers the homepage.
 
-## Two versions
+## Two versions, and the choice
 
 | | A, Forged | B, Flowing |
 |---|---|---|
@@ -14,7 +14,9 @@ An opening for the first visit. Light uncovers the RB logo as metal, crosses it,
 | Character | Precise, engineered | Organic, closest to the hero |
 | Turned by | 20 degrees | 32 degrees |
 
-To see one again in the same tab: `/preview?reveal=a` or `/preview?reveal=b`. That switch goes once a version is picked.
+Robert chose A. B and the `?reveal=` switch used to compare them are gone. B's clips stay below as the record of the comparison.
+
+To see it again: open the homepage in a new tab.
 
 ## Storyboard
 
@@ -23,8 +25,7 @@ To see one again in the same tab: `/preview?reveal=a` or `/preview?reveal=b`. Th
 | 0 to 200 ms | The page's own background, with a faint reflection in the middle |
 | 160 to 680 ms | A narrow light passes from left to right and uncovers the logo |
 | 520 to 940 ms | A broader light crosses the finished metal. The logo grows by 3.5% over the whole stretch |
-| 560 to 1,200 ms | B: the ribbon crosses and uncovers the page |
-| 640 to 1,200 ms | A: the light runs out of the logo, cuts the screen, and copper edges draw it open |
+| 640 to 1,200 ms | The light runs out of the logo and cuts the screen. Copper edges draw it open from 760 ms |
 | From 720 ms | The hero's own entrance, a little closer together, as the copper uncovers it |
 | 1,200 ms | The layer is gone |
 
@@ -73,7 +74,7 @@ On a short window (1280 by 720) the row that holds Pause motion lay over the low
 
 ## Speed
 
-Lighthouse 13.9.0, three runs each, on this computer, 2026-12-21.
+Lighthouse 13.9.0, three runs each, on this computer, 2026-12-21. Measured with both versions in place.
 
 | | No reveal | A | B | Phase 7 |
 |---|---|---|---|---|
@@ -95,7 +96,10 @@ Smoothness in real time, Chrome, three first visits each:
 
 ## Clips
 
-In `copper-reveal/`: `a-forged-dark`, `a-forged-light`, `b-flowing-dark`, `b-flowing-light`, `b-flowing-phone-dark` (`.webm`).
+In `copper-reveal/`, all `.webm`:
+
+- **Forged, the chosen one:** `a-forged-dark`, `a-forged-light`, `a-forged-phone-dark`
+- **Flowing, for the record:** `b-flowing-dark`, `b-flowing-light`, `b-flowing-phone-dark`
 
 Each plays at full speed, then again at a third of the speed. They were photographed frame by frame at 60 frames a second, so they show the design, not how smoothly a given device plays it. The hero's live copper is held still in them.
 
@@ -110,17 +114,35 @@ Each plays at full speed, then again at a third of the speed. They were photogra
 | Speed | The same | The same |
 | Complexity | Two covers and a line of light | One cover |
 
-**Recommended: B, Flowing.** It turns into the hero, shows the headline first and is the simpler of the two.
+I recommended B, for its fit with the hero and its simplicity. **Robert chose A, Forged.**
+
+## Forged alone
+
+Measured again after B was removed, three runs each:
+
+| | Phone | Desktop |
+|---|---|---|
+| Score | 100, 99, 99 | 100, 100, 100 |
+| Largest content | 1.2 s | 0.3 s |
+| Blocking time | 37 to 96 ms | 0 ms |
+| Speed Index | 2.3 s | 0.8 s |
+| Layout shift | 0 | 0 |
+| Accessibility | 100 | 100 |
+
+Phase 7's targets still hold: phone 90 or more, desktop 95 or more, largest content within 2.5 s, blocking time within 200 ms, layout shift within 0.1.
 
 ## Checked
 
-- `tests/site/copper-reveal.spec.ts`, and the homepage, navigation, layout, motion, no-script and restore tests: 492 passed, 57 skipped on purpose, in three browsers.
-- Frames looked at in both themes on desktop, phone, sideways phone and tablet, though not every version in every one.
+| Check | Result |
+|---|---|
+| Reveal tests, three browsers | All pass: first visit in both themes; no replay after refresh, case study, Back or a section link; skipped with reduced motion, Pause motion or blocked storage; Escape, Tab, the wheel and switching motion off end it; a press reaches the page; leaving during it; an animation that never ends; failed hydration; no JavaScript; silent for screen readers |
+| Homepage, navigation, layout, motion, no-script, restore and capability tests | 530 passed, 57 skipped on purpose |
+| One layout check in Firefox | Timed out loading the page once while three test groups shared the computer. Passed 27 out of 27 when repeated |
+| Frames looked at | Phone, sideways phone, tablet, laptop, 1920 by 1080, both themes |
+| Types and lint | Clean |
 
-**Not done yet:** a real phone, the full test suite, and Lighthouse on the other pages. These follow the choice and Phase 8F.
+**Not done yet:** a real phone (`deferred.md`), and the full test suite and Lighthouse on the other pages, which come with Phase 8F.
 
-## After Robert picks
+## Next
 
-1. Remove the other version, `?reveal=` and `DEFAULT_VERSION`.
-2. Run the focused checks from the brief again.
-3. Merge into `redesign/portfolio-2`, once approved.
+Merge into `redesign/portfolio-2` once Robert approves it.
