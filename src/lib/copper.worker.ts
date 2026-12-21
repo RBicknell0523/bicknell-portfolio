@@ -7,7 +7,7 @@ import { CONTEXT, startEngine, type Engine, type State } from './copper-engine';
 export type ToWorker =
   | ({ type: 'start'; canvas: OffscreenCanvas; small: boolean } & State)
   | { type: 'update'; patch: Partial<State> };
-export type FromWorker = { type: 'alive' } | { type: 'ready'; ok: boolean };
+export type FromWorker = { type: 'ready'; ok: boolean };
 
 // Typed by hand: the project's TypeScript setup has the page's types, not the worker's.
 const scope = self as unknown as {
@@ -29,4 +29,3 @@ scope.onmessage = ({ data }: MessageEvent<ToWorker>) => {
   }
 };
 // The page ends it with terminate(), which also frees the graphics memory.
-send({ type: 'alive' });

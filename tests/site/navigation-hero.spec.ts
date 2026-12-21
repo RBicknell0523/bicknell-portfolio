@@ -638,6 +638,46 @@ test.describe('copper worker fallbacks', () => {
     await drawsOnPage(page, 20_000);
   });
 
+  // Phase 8E: the time limit used to end at the worker's first message, before it had set up graphics.
+  test('the worker starts, then stalls before drawing', async ({ page }) => {
+    test.slow();
+    await beforeCopper(page, () => {
+      if (globalThis.document) return;
+      const scope = globalThis as unknown as { postMessage: (message: { type: string }) => void };
+      const send = scope.postMessage.bind(scope);
+      scope.postMessage = (message) => message.type !== 'ready' && send(message);
+    });
+    await page.goto(PREVIEW);
+    await expect.poll(() => copperRenderer(page)).toBe('worker');
+    await drawsOnPage(page, 20_000);
+  });
+
+  test('a tab opened in the background gives a slow worker its full time once it is shown', async ({ page }) => {
+    test.slow();
+    await page.addInitScript(() => {
+      (globalThis as unknown as { hide: (h: boolean) => void }).hide = (h) => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+        document.dispatchEvent(new Event('visibilitychange'));
+      };
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    });
+    await beforeCopper(page, () => {
+      if (globalThis.document) return;
+      const scope = globalThis as unknown as { postMessage: (message: { type: string }) => void };
+      const send = scope.postMessage.bind(scope);
+      scope.postMessage = (message) => message.type !== 'ready' && send(message);
+    });
+    await page.goto(PREVIEW);
+    await expect.poll(() => copperRenderer(page)).toBe('worker');
+    await page.waitForTimeout(11_000);
+    // Hidden all along: not yet counted as failed.
+    expect(await copperRenderer(page)).toBe('worker');
+    await page.evaluate(() => (globalThis as unknown as { hide: (h: boolean) => void }).hide(false));
+    await page.waitForTimeout(6_000);
+    expect(await copperRenderer(page)).toBe('worker');
+    await drawsOnPage(page, 12_000);
+  });
+
   test('the graphics context is lost and never comes back', async ({ page }) => {
     await page.goto(PREVIEW);
     test.skip(!(await hasWebGL(page)), 'no WebGL in this browser build');

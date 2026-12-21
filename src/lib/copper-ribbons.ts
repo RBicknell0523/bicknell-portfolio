@@ -12,7 +12,10 @@ import type { FromWorker, ToWorker } from './copper.worker';
 
 /** How strongly a finger lights the copper, against 1 for a mouse: a touch is a quieter answer. */
 const FINGER = 0.6;
-/** A worker that hasn't started in this long is treated as failed. */
+/**
+ * A worker that hasn't drawn its first frame in this long, with the tab in view, is treated as failed (Phase 8E: the limit
+ * used to end at the worker's first message, so one that stalled while setting up graphics left only the glow).
+ */
 const WORKER_SILENT_MS = 10_000;
 /** A lost graphics context the browser hasn't given back in this long, with the page in view: start again on a fresh canvas. */
 const LOST_MS = 5_000;
@@ -79,10 +82,27 @@ export function startRibbons(stage: HTMLElement, { paused, onReady, onRenderer }
       worker.terminate();
       return null;
     }
-    const silent = window.setTimeout(report.failed, WORKER_SILENT_MS);
+    /*
+      Counts only while the tab is in view: a hidden tab may hold back the worker's frames, and the shader is built frame
+      by frame. Each return to the tab gives it the full time again.
+    */
+    let silent = 0;
+    let waiting = true;
+    const countDown = () => {
+      window.clearTimeout(silent);
+      if (waiting && !document.hidden) silent = window.setTimeout(report.failed, WORKER_SILENT_MS);
+    };
+    const stopCounting = () => {
+      waiting = false;
+      window.clearTimeout(silent);
+      document.removeEventListener('visibilitychange', countDown);
+    };
+    document.addEventListener('visibilitychange', countDown);
+    countDown();
     worker.onmessage = ({ data }: MessageEvent<FromWorker>) => {
-      if (data.type === 'alive') window.clearTimeout(silent);
-      else report.drawn(data.ok);
+      // Its first report, drawn or not, ends the wait. A later loss is handled by the lost-context wait (begin).
+      stopCounting();
+      report.drawn(data.ok);
     };
     // A script that won't load, an error while drawing, a message it can't read: draw on the page instead.
     worker.onerror = (event) => {
@@ -95,7 +115,7 @@ export function startRibbons(stage: HTMLElement, { paused, onReady, onRenderer }
     return {
       update: (patch) => post({ type: 'update', patch }),
       destroy: () => {
-        window.clearTimeout(silent);
+        stopCounting();
         worker.terminate(); // Ends it at once, with its graphics memory.
       },
     };

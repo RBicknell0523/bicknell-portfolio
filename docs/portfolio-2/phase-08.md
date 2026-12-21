@@ -113,8 +113,38 @@ Layout tests passed after the size they expect was updated. The readability chec
 Its first run failed on ten: it had measured the hidden screen reader text beside the new last line. It now measures only what is seen, and the full place of the longest word.
 The full suite and Lighthouse run in Stage 8F.
 
-## Known for Stage 8E
+## Stage 8E
 
-| Item | Note |
+### Copper start-up recovery (fixed)
+
+**The fault:** the copper's 10-second limit ended at the worker's first message, sent before it had set up graphics. A worker that stalled after that left only the static glow, for good. On 2026-12-21 one of six windows opened together got no copper in 30 seconds, with a game using the graphics card. Likely this fault; not confirmed.
+
+**The fix** (`src/lib/copper-ribbons.ts`, `src/lib/copper.worker.ts`):
+
+- The limit now lasts until the worker's first report that it has drawn, or that it can't. Then the copper is drawn on the page instead.
+- It counts only while the tab is in view. A tab opened in the background holds back the worker's frames, and the shader is built frame by frame. Each return to the tab gives the full 10 seconds again.
+- The worker's "alive" message is gone; nothing needs it now.
+
+**Tests** (`tests/site/navigation-hero.spec.ts`, copper worker fallbacks):
+
+| Test | Old code | New code |
+|---|---|---|
+| The worker starts, then stalls before drawing | Failed: stayed on the glow | Passes: drawn on the page |
+| A tab opened in the background: not failed while hidden, full time once shown | Failed | Passes |
+
+The 8 earlier fallback tests still pass.
+
+### Restored pages with the Reveal and the Tide (checked)
+
+Refinement 5 fixed theme and pause on pages restored by Back and Forward. The two design additions came after it, so two restore tests were added (`tests/site/restore.spec.ts`, real Chrome with the cache on):
+
+| Left while | Comes back with |
 |---|---|
-| Copper startup recovery | The 10-second limit ends when the worker says it is alive, not when it has drawn. A worker that stalls after that leaves only the glow. On 2026-12-21, one of six windows opened together got no copper in 30 seconds, with a game using the graphics card. Likely the same fault, not confirmed |
+| A theme wave runs | The new theme, no trace of the wave, the right label. The next press plays exactly one wave |
+| The opening runs | No opening, not played again, the hero visible, motion still on |
+
+Both passed on the first real run, so no site change was needed. A first draft of the wave test failed twice, both test mistakes: its storage helper re-seeded the old theme on every load, and its slow-down also stretched Back's own transition.
+
+**Still by hand:** real Firefox and Safari restore pages differently, and neither is installed here (`deferred.md`).
+
+**Checks:** types and lint clean. Hero and copper, wave, opening, restore and no-script tests: 323 passed, the skips on purpose, in three browsers. All restore tests run twice: 20 of 20.

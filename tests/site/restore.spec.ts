@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { homeProjectPath, projects } from '../../src/content/projects';
 import { caseStudyPath } from '../../src/content/site';
-import { blockStorage, seedStorage } from '../helpers';
+import { blockStorage, PREVIEW, seedStorage } from '../helpers';
 
 /*
   Phase 05 closeout (docs/portfolio-2/refinement-5.md): pages restored by Back and Forward from the browser's
@@ -28,6 +28,7 @@ declare global {
     restored?: boolean;
     firstFrame?: { theme?: string; paused: boolean };
     revealed?: { ran: boolean };
+    tides?: number;
   }
 }
 
@@ -201,4 +202,69 @@ test('with storage blocked, a restored page keeps its own theme', async ({ page 
   await restore(page, 'back', homeProjectPath(first));
   await expect(html(page)).toHaveAttribute('data-theme', 'light');
   await expect(themeButton(page)).toHaveAccessibleName(/^Theme: Light\./);
+});
+
+// Phase 8E: the two design additions, left while they run.
+const viewTransitionAnimations = (page: Page) =>
+  page.evaluate(() => document.getAnimations().filter((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition')).length);
+
+test('a page left during a theme wave comes back clean, and the next press plays one wave', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  // Seeded once: seedStorage writes again on every load, which would undo the choice on the next page.
+  await page.goto(homeProjectPath(first));
+  await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+  await page.reload();
+  await settled(page);
+  await expect(html(page)).toHaveAttribute('data-theme', 'dark');
+  // The wave lasts 20 seconds, so it is certainly running when the page is left. Only the wave: Back's own transition is left as it is.
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      return animate.call(this, keyframes, typeof options === 'object' && options.pseudoElement ? { ...options, duration: 20000 } : options);
+    };
+  });
+  await themeButton(page).click();
+  await expect.poll(() => viewTransitionAnimations(page)).toBeGreaterThan(0);
+  await expect(html(page)).toHaveAttribute('data-tide', 'to-light');
+  await page.evaluate((path) => (location.href = path), firstPath);
+  await page.waitForURL(`**${firstPath}`);
+  await restore(page, 'back', homeProjectPath(first));
+  await expect(html(page)).toHaveAttribute('data-theme', 'light');
+  await expect(html(page)).not.toHaveAttribute('data-tide');
+  await expect(html(page)).not.toHaveAttribute('data-tide-edge');
+  await expect(page.locator('[data-copper-tide]')).toBeHidden();
+  // Back plays its own short page transition; once it ends, nothing of the wave is left.
+  await expect.poll(() => viewTransitionAnimations(page), { message: 'nothing left of the wave' }).toBe(0);
+  await expect(themeButton(page)).toHaveAccessibleName(/^Theme: System\./);
+
+  await page.evaluate(() => {
+    window.tides = 0;
+    new MutationObserver(() => document.documentElement.dataset.tide && window.tides!++).observe(document.documentElement, { attributeFilter: ['data-tide'] });
+  });
+  await themeButton(page).click();
+  await expect(html(page)).toHaveAttribute('data-theme', 'light');
+  await expect(themeButton(page)).toHaveAccessibleName(/^Theme: Light\./);
+  await themeButton(page).click();
+  await expect(html(page)).toHaveAttribute('data-theme', 'dark');
+  await expect.poll(() => page.evaluate(() => 'tide' in document.documentElement.dataset), { timeout: 30_000 }).toBe(false);
+  expect(await page.evaluate(() => window.tides)).toBe(1);
+});
+
+test('a page left during the opening comes back without it, and does not play it again', async ({ page }) => {
+  await page.addInitScript(() => {
+    // The opening lasts 20 seconds, so it is certainly running when the page is left.
+    document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: '[data-opening] *, [data-opening] *::before, [data-opening] *::after { animation-duration: 20s !important; }' })));
+  });
+  await page.goto(PREVIEW);
+  await expect(html(page)).toHaveAttribute('data-opening', 'on');
+  await page.evaluate((path) => (location.href = path), firstPath);
+  await page.waitForURL(`**${firstPath}`);
+  await restore(page, 'back', PREVIEW);
+  await expect(html(page)).not.toHaveAttribute('data-opening');
+  await expect(html(page)).not.toHaveAttribute('data-opening-entrance');
+  await expect(page.locator('.reveal-cutaway')).toBeHidden();
+  await expect(page.locator('h1').first()).toBeVisible();
+  await page.waitForTimeout(3200);
+  await expect(html(page)).not.toHaveClass(/motion-recovered/);
+  await expect(html(page)).toHaveClass(/motion-ok/);
 });
