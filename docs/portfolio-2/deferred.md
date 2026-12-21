@@ -8,6 +8,7 @@
 |---|---|
 | New wording | The case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
+| Copper Tide | Approval to merge into the redesign (A, Restrained, chosen) |
 | Portrait | A larger original, if there is one |
 | Dark Horde screenshots (optional) | New ones whose title bar says 2.1.0. The current ones show 2.1.0 but are labelled 2.0.1 |
 
@@ -25,6 +26,7 @@
 | Item | Why |
 |---|---|
 | Teaching figures | They keep growing |
+| Copper Tide on a real phone, and phone speed on a quiet computer | Measured with other programs running: phone score 93 to 98 |
 | Copper Reveal on a real phone | Only checked in a slowed-down simulation. Watch for stutter while the page loads |
 | LMS status | Two pull requests were still in review |
 | Dark Horde version, and every "in development" status | They go out of date |

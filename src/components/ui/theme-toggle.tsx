@@ -14,7 +14,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       // Read the live preference at click time, so fast repeated clicks never reuse a stale value.
-      onClick={() => setThemePref(nextThemePref(readPref()))}
+      onClick={(event) => setThemePref(nextThemePref(readPref()), event.currentTarget)}
       aria-label={`Theme: ${LABEL[pref]}. Switch to ${LABEL[next]}`}
       className={cn(
         'inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-4 text-sm font-medium',
