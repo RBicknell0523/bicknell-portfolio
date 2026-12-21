@@ -1,0 +1,213 @@
+{
+ "open menu": [
+  {
+   "ms": 72,
+   "longTasksAfterLoad": [
+    75,
+    86
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 192,
+   "longTasksAfterLoad": [
+    176
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 160,
+   "longTasksAfterLoad": [
+    146
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 160,
+   "longTasksAfterLoad": [
+    146
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 120,
+   "longTasksAfterLoad": [
+    109
+   ],
+   "ready": "ready"
+  }
+ ],
+ "switch theme": [
+  {
+   "ms": 128,
+   "longTasksAfterLoad": [
+    113,
+    55
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 120,
+   "longTasksAfterLoad": [
+    106,
+    52
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 152,
+   "longTasksAfterLoad": [
+    138,
+    52
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 152,
+   "longTasksAfterLoad": [
+    140,
+    51
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 144,
+   "longTasksAfterLoad": [
+    133,
+    52
+   ],
+   "ready": "ready"
+  }
+ ],
+ "pause motion": [
+  {
+   "ms": 144,
+   "longTasksAfterLoad": [
+    111
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 128,
+   "longTasksAfterLoad": [
+    112
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 128,
+   "longTasksAfterLoad": [
+    114
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 136,
+   "longTasksAfterLoad": [
+    115
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 168,
+   "longTasksAfterLoad": [
+    150
+   ],
+   "ready": "ready"
+  }
+ ],
+ "primary action": [
+  {
+   "ms": 224,
+   "longTasksAfterLoad": [
+    101,
+    110
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 160,
+   "longTasksAfterLoad": [
+    136
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 160,
+   "longTasksAfterLoad": [
+    138
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 128,
+   "longTasksAfterLoad": [
+    105
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 128,
+   "longTasksAfterLoad": [
+    104
+   ],
+   "ready": "ready"
+  }
+ ],
+ "scroll": [
+  {
+   "ms": 330
+  },
+  {
+   "ms": 323
+  },
+  {
+   "ms": 322
+  },
+  {
+   "ms": 340
+  },
+  {
+   "ms": 337
+  }
+ ],
+ "open case study": [
+  {
+   "ms": 533
+  },
+  {
+   "ms": 449
+  },
+  {
+   "ms": 450
+  },
+  {
+   "ms": 442
+  },
+  {
+   "ms": 436
+  }
+ ],
+ "startup": [
+  {
+   "readyAfterLoad": 272,
+   "longestAfterLoad": 70
+  },
+  {
+   "readyAfterLoad": 286,
+   "longestAfterLoad": 72
+  },
+  {
+   "readyAfterLoad": 264,
+   "longestAfterLoad": 65
+  },
+  {
+   "readyAfterLoad": 243,
+   "longestAfterLoad": 60
+  },
+  {
+   "readyAfterLoad": 238,
+   "longestAfterLoad": 59
+  }
+ ]
+}

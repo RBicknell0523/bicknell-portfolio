@@ -1,0 +1,22 @@
+dark-horde-desktop-1.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.3 s | main thread 0.1 s | JS 
+dark-horde-desktop-2.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.3 s | main thread 0.1 s | JS 0.0 s
+dark-horde-desktop-3.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.3 s | main thread 0.1 s | JS 0.0 s
+dark-horde-mobile-1.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.9 s LCP 1.6 s TBT 20 ms CLS 0 SI 0.9 s | main thread 0.6 s | JS 0.2 s
+dark-horde-mobile-2.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.9 s LCP 1.6 s TBT 30 ms CLS 0 SI 0.9 s | main thread 0.6 s | JS 0.2 s
+dark-horde-mobile-3.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.9 s LCP 1.6 s TBT 20 ms CLS 0 SI 0.9 s | main thread 0.6 s | JS 0.2 s
+preview-desktop-1.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 0 ms CLS 0 SI 0.6 s | main thread 0.4 s | JS 0.1 s
+preview-desktop-2.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 0 ms CLS 0 SI 0.6 s | main thread 0.4 s | JS 0.1 s
+preview-desktop-3.report | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 0 ms CLS 0 SI 0.6 s | main thread 0.3 s | JS 0.1 s
+preview-mobile-1.report | perf 100 a11y 100 bp 100 seo 63 | FCP 1.2 s LCP 1.2 s TBT 20 ms CLS 0 SI 1.8 s | main thread 1.4 s | JS 0.2 s
+preview-mobile-2.report | perf 100 a11y 100 bp 100 seo 63 | FCP 1.2 s LCP 1.2 s TBT 20 ms CLS 0 SI 1.8 s | main thread 1.5 s | JS 0.2 s
+preview-mobile-3.report | perf 100 a11y 100 bp 100 seo 63 | FCP 1.2 s LCP 1.2 s TBT 80 ms CLS 0 SI 1.8 s | main thread 1.5 s | JS 0.2 s
+preview-mobile-dark.report | perf 100 a11y 100 bp 100 seo 63 | FCP 1.2 s LCP 1.2 s TBT 50 ms CLS 0 SI 1.8 s | main thread 1.6 s | JS 0.2 s
+off-desktop-1 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 0 ms CLS 0 SI 0.5 s | main thread 0.3 s | JS 0.1 s
+off-desktop-2 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 0 ms CLS 0 SI 0.5 s | main thread 0.3 s | JS 0.0 s
+off-desktop-3 | perf 100 a11y 100 bp 100 seo 63 | FCP 0.3 s LCP 0.3 s TBT 0 ms CLS 0 SI 0.5 s | main thread 0.3 s | JS 0.0 s
+off-dh-mobile-2 | perf 100 a11y 100 bp 100 seo 63 | FCP 1.1 s LCP 1.9 s TBT 10 ms CLS 0 SI 1.1 s | main thread 0.6 s | JS 0.2 s
+off-dh-mobile-3 | perf 100 a11y 100 bp 100 seo 63 | FCP 1.1 s LCP 1.9 s TBT 10 ms CLS 0 SI 1.1 s | main thread 0.5 s | JS 0.2 s
+off-dh-mobile | perf 97 a11y 100 bp 100 seo 63 | FCP 1.1 s LCP 2.6 s TBT 10 ms CLS 0 SI 1.1 s | main thread 0.5 s | JS 0.2 s
+off-mobile-1 | perf 100 a11y 100 bp 100 seo 63 | FCP 1.1 s LCP 1.1 s TBT 10 ms CLS 0 SI 1.9 s | main thread 1.5 s | JS 0.2 s
+off-mobile-2 | perf 100 a11y 100 bp 100 seo 63 | FCP 1.1 s LCP 1.1 s TBT 10 ms CLS 0 SI 1.9 s | main thread 1.5 s | JS 0.2 s
+off-mobile-3 | perf 100 a11y 100 bp 100 seo 63 | FCP 1.1 s LCP 1.1 s TBT 10 ms CLS 0 SI 1.9 s | main thread 1.5 s | JS 0.2 s

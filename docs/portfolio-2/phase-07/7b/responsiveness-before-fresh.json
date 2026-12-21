@@ -1,0 +1,236 @@
+{
+ "open menu": [
+  {
+   "ms": 64,
+   "longTasksAfterLoad": [
+    61,
+    137
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 72,
+   "longTasksAfterLoad": [
+    68,
+    119
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 80,
+   "longTasksAfterLoad": [
+    62,
+    130
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 72,
+   "longTasksAfterLoad": [
+    62,
+    128
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 64,
+   "longTasksAfterLoad": [
+    58,
+    130
+   ],
+   "ready": "ready"
+  }
+ ],
+ "switch theme": [
+  {
+   "ms": 88,
+   "longTasksAfterLoad": [
+    62,
+    122,
+    52
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 80,
+   "longTasksAfterLoad": [
+    60,
+    130,
+    51
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 88,
+   "longTasksAfterLoad": [
+    61,
+    121,
+    53
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 88,
+   "longTasksAfterLoad": [
+    58,
+    132,
+    55
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 112,
+   "longTasksAfterLoad": [
+    62,
+    120,
+    72
+   ],
+   "ready": "ready"
+  }
+ ],
+ "pause motion": [
+  {
+   "ms": 64,
+   "longTasksAfterLoad": [
+    58,
+    85
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 56,
+   "longTasksAfterLoad": [
+    61,
+    124
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 56,
+   "longTasksAfterLoad": [
+    66,
+    122
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 56,
+   "longTasksAfterLoad": [
+    60,
+    118
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 56,
+   "longTasksAfterLoad": [
+    58,
+    111
+   ],
+   "ready": "ready"
+  }
+ ],
+ "primary action": [
+  {
+   "ms": 144,
+   "longTasksAfterLoad": [
+    58,
+    112,
+    76
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 160,
+   "longTasksAfterLoad": [
+    63,
+    114,
+    79
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 160,
+   "longTasksAfterLoad": [
+    57,
+    97,
+    120
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 144,
+   "longTasksAfterLoad": [
+    60,
+    116,
+    117
+   ],
+   "ready": "ready"
+  },
+  {
+   "ms": 144,
+   "longTasksAfterLoad": [
+    58,
+    104,
+    114
+   ],
+   "ready": "ready"
+  }
+ ],
+ "scroll": [
+  {
+   "ms": 708
+  },
+  {
+   "ms": 695
+  },
+  {
+   "ms": 683
+  },
+  {
+   "ms": 692
+  },
+  {
+   "ms": 620
+  }
+ ],
+ "open case study": [
+  {
+   "ms": 700
+  },
+  {
+   "ms": 702
+  },
+  {
+   "ms": 691
+  },
+  {
+   "ms": 702
+  },
+  {
+   "ms": 687
+  }
+ ],
+ "startup": [
+  {
+   "readyAfterLoad": 578,
+   "longestAfterLoad": 173
+  },
+  {
+   "readyAfterLoad": 591,
+   "longestAfterLoad": 159
+  },
+  {
+   "readyAfterLoad": 578,
+   "longestAfterLoad": 176
+  },
+  {
+   "readyAfterLoad": 572,
+   "longestAfterLoad": 164
+  },
+  {
+   "readyAfterLoad": 575,
+   "longestAfterLoad": 164
+  }
+ ]
+}

@@ -87,7 +87,9 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Dependency warnings | `npm audit fix`, not forced |
 | Unused template code | `integrations.config.tsx`, and `ui/form.tsx` with `react-hook-form` |
 | Edge runtime warning | The link preview picture's route |
-| `experimental.inlineCss` | Recheck at every Next.js upgrade. Measured on and off in Phase 07 (finding F5 in [phase-07.md](phase-07.md#3-findings)) |
+| `experimental.inlineCss` | Kept on: off was 0.1 s quicker on the homepage but 0.3 s slower on case studies ([phase-07.md](phase-07.md#f5-inlinecss-on-or-off)). Recheck at every Next.js upgrade |
+| Desktop `sizes` for the main project screens | 74vw is an upper bound: their width follows the window height. Revisit if image weight on desktop matters |
+| Worker source copied to `/_next/static/media/` by the server build | Harmless, never loaded. Revisit if Next.js changes how it bundles workers |
 | Lighthouse on the other four case studies | Phase 07 measured the homepage and Dark Horde only (Robert's choice, 2026-12-21). Run all six pages if a case study's code or pictures change, and before launch |
 
 ## Release steps

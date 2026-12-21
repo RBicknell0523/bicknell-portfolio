@@ -1,6 +1,6 @@
 # Phase 07 — Performance, accessibility and technical quality
 
-**Status:** Stage 7A (baseline audit) done. Stages 7B to 7F wait for Robert's approval of the plan in section 4.
+**Status:** Stage 7A approved 2026-12-21 (independent review 9.5/10). Stage 7B done (section 5). Stages 7C to 7F next.
 
 **Baseline:** `3ae5da3` (Phase 06, approved 9.2/10). Nothing in the site was changed in Stage 7A.
 
@@ -107,6 +107,135 @@ Measured problems first, then smaller ones, then things checked and left alone.
 
 **Quiet computer needed twice more:** once at the end of 7B (about 10 minutes) and once in 7F (about 10 to 12 minutes).
 
+## 5. Stage 7B results
+
+**Approved 2026-12-21** (independent review 9.5/10). Same build type, computer, Lighthouse version and settings as the
+baseline, on a quiet computer, three runs each, median shown.
+
+### Before and after (lab)
+
+| Measure | Baseline | After 7B | Change | Target met |
+|---|---|---|---|---|
+| Homepage phone, speed score | 77 | **100** (100, 100, 100) | +23 | Yes (90) |
+| Homepage desktop, speed score | 88 | **100** (100, 100, 100) | +12 | Yes (95) |
+| Homepage phone, blocking time (TBT) | 1,090 ms | **20 ms** (20, 20, 80) | -1,070 ms | Yes (200) |
+| Homepage desktop, blocking time | 290 ms | **0 ms** | -290 ms | Yes |
+| Homepage phone, main content (LCP) | 1.2 s | 1.2 s | none | Yes (2.5 s) |
+| Layout shift (CLS), all pages | 0 | 0 | none | Yes (0.1) |
+| Dark Horde phone / desktop | 100 / 100 | 100 / 100 (LCP 1.6 s / 0.5 s) | none | Yes |
+| Homepage phone, dark theme (one run) | not run | 100, TBT 50 ms | | Yes |
+| Homepage phone, page main-thread work | 3.3 s | 1.5 s | -1.8 s | |
+| Homepage phone, script running time | 1.9 s | 0.2 s | -1.7 s | |
+| Homepage phone, script download | 180 KB | 182 KB | +2 KB (worker start-up code) | |
+| Homepage phone, image download (Lighthouse load) | 264 KB | 231 KB | -33 KB | |
+| Projects pictures, whole page on a 390 px phone at 3x | 607 KB | 570 KB | -37 KB | |
+| Copper, real window, frames a second | 80 desktop, 40 phone | unchanged (same frame caps) | none | |
+| Accessibility / best practices | 100 / 100 | 100 / 100 | none | Yes |
+
+SEO stays 63 on purpose (hidden pages ask not to be indexed, section 2).
+
+**Lab, not field.** These come from one fast computer with simulated phone settings. There is still no real-visitor data:
+the preview is hidden and has no analytics.
+
+**The copper is drawn in the worker during these runs.** The hero reports where it draws (`data-renderer`), and a traced
+run shows the 349 ms graphics set-up on the worker's thread, with no task over 83 ms on the page's thread.
+
+### Real responsiveness while the copper starts (F1, brief section 5)
+
+A simulated phone (390 x 844, processor 4 times slower), Chrome with a window, each action made the moment the page has
+loaded, five fresh loads each. "Fresh browser" starts Chrome anew for every load, like Lighthouse; graphics set-up is
+slowest then. Data: [responsiveness-*.json](phase-07/7b/).
+
+| Measure, fresh browser | Before (copper on the page) | After (worker) |
+|---|---|---|
+| Longest page task after load, nothing pressed | 159 to 176 ms | **59 to 70 ms** |
+| Copper task during an action | 119 to 137 ms, in every action | **none** |
+| Open the menu, time to next paint | 72 ms | 72 ms |
+| Switch theme | 88 ms | 88 ms |
+| Pause motion | 56 ms | 64 ms |
+| Explore My Work button | 144 ms | 152 ms |
+| Open a case study (press to new page) | 700 ms | **442 ms** |
+| Scroll (until the page sees it) | 692 ms | 684 ms |
+| Copper ready after load (worker start, measured apart) | 572 to 591 ms | 498 to 607 ms |
+
+The freeze is gone from the page. The actions themselves (menu, theme) take about as long as before: their time is their
+own work, which the copper never caused. With the browser already warm (graphics set up by an earlier page), neither
+version showed a large freeze, which is why Lighthouse, a fresh browser every run, showed it most.
+
+### F1: copper drawn in a worker
+
+| Part | Where | What it does |
+|---|---|---|
+| `src/lib/copper-engine.ts` | Worker or page | The shader (unchanged, moved), timing, pointer easing, detail levels, still frame, lost context. No page access |
+| `src/lib/copper.worker.ts` | Worker | Receives the canvas, starts the engine, passes on changes, reports ready |
+| `src/lib/copper-ribbons.ts` | Page | Measures the canvas; watches size, visibility, tab, theme and pointer; sends only changes; picks where to draw and handles failures |
+
+- **One drawing, two places.** The worker and the page fallback run the same engine, so there's one shader and one animation.
+- **Messages.** Changes only. Pointer moves are combined into at most one message a frame (and the canvas position is
+  read then, once). No message goes back each frame: tests read frame counts from the worker directly.
+- **Clean-up.** Leaving the page ends the worker at once (`terminate`), which frees its graphics memory. The page fallback
+  gives its graphics context back on clean-up.
+- **Fallbacks, each on a fresh canvas** (a canvas given to a worker can't be used on the page again): no worker canvas in
+  the browser; no WebGL in the worker; the worker script fails to load; an error while drawing; a worker that never
+  answers (10 s); a context lost and not given back (5 s). Then the page draws it. If that fails too, the static glow
+  stays. The canvas only fades in after a frame is drawn.
+- **Back and Forward:** the worker is kept with the page in the browser's cache and carries on drawing (tested).
+- **Visual check:** with reduced motion both versions draw the same still frame, so they were compared pixel by pixel:
+  desktop identical (largest difference 1 level of 255), phone 0.002% of pixels (a few dots).
+  [Phone, dark](phase-07/7b/copper-before-after-phone-dark.webp), [desktop, light](phase-07/7b/copper-before-after-desktop-light.webp).
+
+**Browsers:** Chrome and Firefox draw in the worker. Playwright's WebKit on Windows has no worker canvas and draws on the
+page, as before. Safari 17 and later on Apple devices support worker canvases; not checked on a real device yet (7D checklist).
+
+**Build note:** the server build also copies the worker's source file to `/_next/static/media/`. Nothing loads it (the
+browser runs the bundled worker), and the repository is public anyway. Left as it is.
+
+**Tests.** Tests can't hook WebGL inside a worker from the page, so hooks are now put in front of the worker's real script
+as the browser downloads it (`beforeCopper` in `tests/helpers.ts`), and results are read in the worker. The same checks
+run on both paths: moving, pausing, the mouse light, off-screen stop, reduced motion, colour in transparent pixels,
+context loss. Seven new tests cover the fallbacks and Back/Forward. Nothing was mocked: the tests read the real drawing.
+
+### F2: still frame on a device that can't keep up
+
+| Rule | Value | Why |
+|---|---|---|
+| Too slow | A frame over 66 ms (under 15 a second) | Below that, motion reads as stutter |
+| Only at | The lowest detail | Lowering detail comes first |
+| How long | At least half of each of two 6-second windows in a row (about 12 s) | Start-up spikes and short busy spells never qualify |
+| Starts again | On a new detail level, and whenever drawing stops (paused, off screen, hidden tab) | So an interruption never counts |
+| Still picture | Full detail, one frame; still follows theme changes | Looks like the paused copper |
+| Tries again | After 30 s, 2 min, 10 min; then stays still for the visit | No flicking between moving and still |
+
+Tested with the copper's own clock: a long slow spell goes still, follows a theme change, stays still through pause and
+play, and moves again at the retry; a 400 ms hiccup every 20 frames and a 60-frame slow spell don't. The existing
+busy-computer test now uses 55 ms frames (slow but usable) to step down, instead of 80 ms, which is now "can't keep up".
+
+### F3, F4: pictures
+
+- **Projects copper pictures:** measured at 1.3 to 1.5 times the screen width on phones; `sizes` said 2 times. Now 1.5,
+  with new 1280-wide copies (13 to 14 KB each, same AVIF settings as the others). A 3x phone gets the 1920 file instead of
+  the 3840 one. No visible change: the file chosen is still wider than shown.
+- **Project front screens:** `sizes` from measured widths, with the missing tablet value. The Lighthouse phone now gets the
+  256-wide lesson panel instead of 384.
+- **Left:** from 1024 px the main project screens' width follows the window height, which `sizes` can't express; 74vw is
+  an upper bound, 15 to 25% more pixels than shown on most desktops. Lighthouse doesn't flag it.
+
+### F5: `inlineCss` on or off
+
+| Three runs each | On (kept) | Off |
+|---|---|---|
+| Homepage phone LCP | 1.2 s | 1.1 s |
+| Homepage phone, page HTML / total | 76 / 655 KB | 31 / 633 KB |
+| Dark Horde phone LCP | **1.6 s** | **1.9 s** (2.6, 1.9, 1.9) |
+| Desktop | 100, 0.3 s | 100, 0.3 s |
+
+Mixed: the homepage gains 0.1 s, the case studies lose 0.3 s. As the brief asks for a mixed result, the setting stays on.
+Off, the CSS would also cache between pages; worth another look at the next Next.js upgrade.
+
+### F6
+
+Accepted, as approved: about 67 KB of unused or older-browser code inside Next.js and React's shared chunks.
+
 ## Evidence
 
 - [Homepage phone, median run](phase-07/baseline/lighthouse-preview-mobile-2.html)
@@ -115,3 +244,4 @@ Measured problems first, then smaller ones, then things checked and left alone.
 - [Dark Horde desktop](phase-07/baseline/lighthouse-dark-horde-desktop-2.html)
 - [All 12 runs](phase-07/baseline/lighthouse-all-runs.txt)
 - [Downloads per page](phase-07/baseline/downloads.json)
+- 7B: [Lighthouse reports, all runs, responsiveness data and copper comparisons](phase-07/7b/)
