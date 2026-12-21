@@ -6,7 +6,6 @@
 
 | Item | Needed |
 |---|---|
-| Résumé file | A new one. The changes are listed in [phase-08.md](phase-08.md#stage-8b-résumé-not-started) |
 | New wording | The case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
 | Portrait | A larger original, if there is one |

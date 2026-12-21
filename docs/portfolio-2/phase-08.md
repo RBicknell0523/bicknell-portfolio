@@ -1,6 +1,6 @@
 # Phase 08: production readiness and release
 
-**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stage 8A done. The design is frozen. Nothing is merged or deployed.
+**Started:** 2026-12-21, from commit `ad4d16f`. **Status:** Stage 8A done, résumé done. The design is frozen. Nothing is merged or deployed.
 
 ## Stage 8A: facts and wording
 
@@ -32,16 +32,16 @@ Every homepage and case study claim was checked against GitHub, the live sites, 
 **Checks:** types and lint clean. About and Experience tests passed in three browsers (27), case study tests in Chromium (27).
 No sideways overflow at 1440 px and 390 px. The full suite runs in Stage 8F.
 
-## Stage 8B: résumé, not started
+## Stage 8B: résumé
 
-`public/resume.pdf` still disagrees with the site. It needs:
+**Approved by Robert, 2026-12-21**, and now `public/resume.pdf`. The live site keeps the old file until launch.
 
-- The ERA Solutions title and dates above, and "over six years" of service in place of seven
-- The teaching work, LMS work and certifications
-- TypeScript, Next.js, Node.js, PostgreSQL and Tailwind CSS in the skills
-- The main projects, in place of the old portfolio description
-- No phone number, ZIP code, birthplace or photo
-- The broken phrase "training personnel, and assets" corrected
+- It matches the confirmed ERA Solutions title and dates, "more than six years" of service, and the certification issuer.
+- It adds the teaching work, LMS work, main projects and current skills. Docker and Azure were added by Robert. They are not in the site's Capabilities, where each tool group links to example projects.
+- No phone number, ZIP code, birthplace or photo.
+- Checked on desktop and phone sizes in Chromium: the hero button downloads the new file, and the menu link opens it.
+
+The case studies in this stage, including the new Portfolio 2.0 performance text, are not started.
 
 ## Known for Stage 8E
 
