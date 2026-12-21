@@ -76,7 +76,8 @@ void main(){
   strip(col,a,p,1.,-.04,.12,1.75,.4,.21,1.25);
   float shown=mix(
     smoothstep(.04,.62,uv.x-.2*(1.-smoothstep(.1,.5,uv.y)))*smoothstep(0.,.16,uv.y)*(1.-.75*smoothstep(.84,1.,uv.y)),
-    smoothstep(0.,.12,uv.y)*(1.-.6*smoothstep(.84,1.,uv.y)),
+    // Fades out behind the header (the top tenth), so the name and Menu always read over it.
+    smoothstep(0.,.12,uv.y)*(1.-.94*smoothstep(.78,.92,uv.y)),
     phone);
   // Premultiplied: transparent pixels carry no colour. Some browser and GPU combinations add it anyway,
   // which showed as a solid copper box.

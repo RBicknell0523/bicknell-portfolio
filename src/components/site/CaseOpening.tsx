@@ -32,7 +32,9 @@ export function CaseOpening({ project }: { project: Project }) {
       const end = pinned
         ? start - parseFloat(getComputedStyle(inner).top) + (outer.offsetHeight - inner.offsetHeight) * 0.8
         : start - Math.max(0, window.innerHeight - inner.offsetHeight) / 2;
-      outer.style.setProperty('--grow', Math.min(1, Math.max(0, window.scrollY / end)).toFixed(4));
+      // A picture already in the middle of the first screen is simply full size.
+      const grow = end <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / end));
+      outer.style.setProperty('--grow', grow.toFixed(4));
     };
     const ask = () => {
       frame ||= requestAnimationFrame(draw);

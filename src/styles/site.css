@@ -51,8 +51,9 @@
   background: linear-gradient(transparent, rgba(var(--graphic-base), .5) 2.5rem, rgba(var(--graphic-base), .91) 5rem calc(100% - 5rem), rgba(var(--graphic-base), .5) calc(100% - 2.5rem), transparent);
   pointer-events: none;
 }
-/* Wider than the text: fade sideways too, or the clearing would end in a straight line. */
-@media (width >= 35rem) {
+/* Desktop: wider than the text, so fade sideways too, or the clearing would end in a straight line. Phones and tablets keep
+   the full-width band (Phase 06): the copper runs behind the text there, and a round clearing left its corners exposed. */
+@media (width >= 64rem) {
   [data-clearing]::before {
     inset: -5rem -9rem -5rem -6rem;
     background: radial-gradient(closest-side, rgba(var(--graphic-base), .86) 30%, rgba(var(--graphic-base), .74) 50%, rgba(var(--graphic-base), .4) 70%, rgba(var(--graphic-base), .12) 88%, transparent);
@@ -70,10 +71,19 @@
     z-index: -1;
     /* The soft top edge ends above the small identity line, which needs the full shade (4.5:1). */
     inset: -2.75rem calc(-1 * var(--spacing-gutter)) -1.75rem;
-    background:
-      linear-gradient(rgba(var(--graphic-base), .6) 0 calc(2.75rem + 4.25rem), transparent calc(2.75rem + 5.5rem)),
-      linear-gradient(90deg, rgba(var(--graphic-base), .9), rgba(var(--graphic-base), .88) 85%, rgba(var(--graphic-base), .8));
+    background: linear-gradient(90deg, rgba(var(--graphic-base), .9), rgba(var(--graphic-base), .88) 85%, rgba(var(--graphic-base), .8));
     mask: linear-gradient(transparent, #000 1.75rem calc(100% - 1.75rem), transparent);
+    pointer-events: none;
+  }
+  /* The small identity line needs 4.5:1, so it gets a little more, sized by the line itself however it wraps. */
+  [data-hero-id] { position: relative; }
+  [data-hero-id]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -.75rem calc(-1 * var(--spacing-gutter));
+    background: rgba(var(--graphic-base), .6);
+    mask: linear-gradient(transparent, #000 .75rem calc(100% - .75rem), transparent);
     pointer-events: none;
   }
 }
@@ -366,7 +376,8 @@
 /* Phones (Phase 06): the picture runs edge to edge and is nearly full size from the start. It grows the last step as it
    scrolls into view, without holding still, so there is no empty screen above or below it. */
 @media (width < 48rem) {
-  [data-case-pin] { width: 100vw; margin-inline: calc(50% - 50vw); }
+  /* Out to the page edges by the gutter, not 100vw, which counts a desktop scrollbar and would scroll sideways. */
+  [data-case-pin] { width: auto; margin-inline: calc(-1 * var(--spacing-gutter)); }
   [data-case-main] { border-radius: 0; border-inline: 0; }
   [data-case-phone] { right: var(--spacing-gutter); }
   .motion-ok:not(.motion-paused) {

@@ -6,6 +6,8 @@ import { contrast, failHydration, heroOpacity, nextStop, PREVIEW, revealAll, rgb
 /* Phase 03A: navigation and hero. Requirement numbers are from docs/portfolio-2/phase-03-requirements.md. */
 
 const PHONE = { width: 390, height: 844 };
+// Phase 06: the copper runs behind the text below 1024px, so a tablet is checked too.
+const TABLET = { width: 768, height: 1024 };
 const DESKTOP = { width: 1440, height: 900 };
 const LARGE = { width: 2560, height: 1300 };
 const menuButton = (page: Page) => page.locator('summary', { hasText: 'Menu' });
@@ -484,7 +486,7 @@ test.describe('text stays readable over the ribbons', () => {
   // One after another: test browsers draw the ribbons without a graphics card, and six at once starve each other.
   test.describe.configure({ mode: 'default' });
   for (const theme of THEMES) {
-    for (const viewport of [PHONE, DESKTOP, LARGE]) {
+    for (const viewport of [PHONE, TABLET, DESKTOP, LARGE]) {
       test(`worst contrast behind hero text (${theme}, ${viewport.width}px)`, async ({ page, browserName }) => {
         test.skip(browserName !== 'chromium', 'same drawing code in every browser; one is enough');
         test.setTimeout(240_000);

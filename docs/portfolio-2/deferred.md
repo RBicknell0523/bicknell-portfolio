@@ -93,7 +93,7 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 after Phase 06, with a game running: 977 passed, 50 skipped, 2 load failures that pass alone ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
+| Full test run in three browsers, and the check that the hidden page stays hidden | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
 | Move the routes | `HOME_PATH` in `src/content/site.ts`, then the sitemap |
 | Browser tab icon | `src/app/icon.png` is still the old design, because the live site uses it |
 | Link preview picture | Add PostgreSQL in `src/app/(site)/opengraph-image.tsx` |

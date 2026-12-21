@@ -32,8 +32,12 @@ hardware. See section 7.
 - **First screen, within reason.** On a phone on its side the name, headline and main button fit. On the narrowest ones
   (667 and 740 wide) the second button sits just below, which the brief allows. On a 320 x 568 phone held upright the
   buttons are still below the first screen: fitting them would mean shrinking the headline or cutting approved text.
-- **Shade, not a dark overlay.** The headline shade is the page colour at 70% on the left, fading to 10% on the right,
-  with soft top and bottom edges. Cream in light mode, near-black in dark mode, so each theme keeps its own look.
+- **Readability first, behind the letters only.** The name and headline sit on a shade in the page colour: 90% on the left,
+  80% at the right edge, with soft top and bottom edges, and a little more behind the small identity line. Cream in light
+  mode, near-black in dark mode, so each theme keeps its own look. The copper stays at full strength around the text:
+  beside the short lines, at the right edge and below the buttons. It fades out behind the header. Below 1024 px the intro
+  keeps the full-width band shade instead of the round desktop one. The cost: on the smallest phones (320 and 375 wide) the
+  copper is subtle on the first screen. A lighter shade failed the contrast test (section 5).
 - **Touch light without tracking.** Listeners are passive and cancel nothing. The light follows a finger only until the
   browser decides the gesture is a scroll (`pointercancel`), so nothing is tracked while the page moves. There are no React
   updates: it all runs inside the copper's own drawing loop, which stops when motion is paused or reduced.
@@ -76,9 +80,9 @@ All on 2026-12-20, on the final code, with World of Warcraft running on the same
 | Production build, with and without the preview flag | Both pass |
 | Hidden page stays hidden without the flag | 1 passed |
 | New responsive tests (`responsive.spec.ts`) | 25 per browser, all pass; the 2 touch tests run in Chromium only (they send touch through its DevTools protocol) |
-| Hero text over the copper, worst pixel over 12 copper positions | 6 of 6 pass (phone, desktop, large; both themes) |
-| Complete run, three browsers, final code | **977 passed, 50 skipped, 2 failed** |
-| The 2 failures | Chromium, Projects section. Under load the browser could not even write its own trace file. Alone: 9 of 9 pass. Repeated 4 times with 3 at once: 36 of 36 pass. Treated as load, per Robert's rule |
+| Hero text over the copper, worst pixel over 12 copper positions | 8 of 8 pass (phone, tablet, desktop, large; both themes). Also checked once at 600, 820 and 320 px: all pass, apart from a 320 px reading below the bottom of the screenshot, which the test reads as black |
+| Complete run, three browsers, final code (after the review fixes) | **981 passed, 54 skipped, 0 failed** |
+| Complete run before the review fixes | 977 passed, 50 skipped, 2 failed: Chromium, Projects section, from computer load (alone 9 of 9 pass; 4 repeats with 3 at once, 36 of 36) |
 
 **The first complete run found 16 failures, 5 real causes, all fixed:**
 
@@ -105,13 +109,26 @@ All on 2026-12-20, on the final code, with World of Warcraft running on the same
 | `phone-case-opening.webm` | The case study picture growing to full size as it scrolls in |
 | `phone-capabilities.webm` | The Capabilities story on a phone, picture and text together |
 
+**Code review of the first Phase 06 commit (`ae99f58`), all fixed:**
+
+| Issue | Fix |
+|---|---|
+| The extra shade behind the identity line had a fixed height, so a line that wraps on narrow phones could fall outside it | The extra shade is on the identity line itself and follows its height |
+| The edge-to-edge case study picture used `100vw`, which counts a desktop scrollbar: a narrow desktop window (under 768 px, Windows scrollbars) scrolled sideways | It reaches the page edges by the gutter instead. At 700 px wide: no sideways scroll |
+| On a tall, narrow window the phone picture's growth could divide by zero or a negative number and stay at 90% | A picture already in the middle of the first screen is simply full size |
+
+Checking the first fix at more sizes found two more real problems, now fixed. The copper's top edge could pass behind the
+header's name ("Robert Bicknell", 2.96:1 at 320 px), so the phone sweep now fades out behind the header. On tablets the
+intro's round shade left its corners over the metal (1.7:1 at 768 px), so tablets now use the phones' full-width band.
+The contrast test now runs at 768 px as well, so this cannot come back unnoticed.
+
 ## Self-review
 
 Scores out of 10, from three points of view. Honest, not padded.
 
 | Criterion | Recruiter | Senior developer | UI/UX designer | Note |
 |---|---|---|---|---|
-| First impression on a phone | 8 | 8 | 8 | Copper and name from the first screen; the copper is quieter behind the letters than at the edges |
+| First impression on a phone | 8 | 8 | 7 | Copper and name from the first screen. Behind the letters the copper is shaded for contrast, so on the smallest phones it is subtle |
 | Readability | 9 | 9 | 9 | Every hero text passes its worst-pixel contrast in both themes |
 | Phone on its side | 8 | 8 | 7 | Works and fits; the side-by-side layout is tidy rather than striking |
 | Short laptops | 9 | 9 | 8 | Buttons now fit at 1280 x 600 to 1280 x 800 |
@@ -138,7 +155,7 @@ Scores out of 10, from three points of view. Honest, not padded.
 | `src/components/site/SiteFooter.tsx` | Links at least 44 px wide |
 | `src/components/layout/Container.tsx` | Passes attributes through (needed for `data-hero-body`) |
 | `tests/site/responsive.spec.ts` | New: 25 tests per browser |
-| `tests/site/case-study.spec.ts`, `navigation-hero.spec.ts`, `restore.spec.ts`, `travel.spec.ts` | Follow the new design: phone case picture, Pause in the menu |
+| `tests/site/case-study.spec.ts`, `navigation-hero.spec.ts` (contrast now also at 768 px), `restore.spec.ts`, `travel.spec.ts` | Follow the new design: phone case picture, Pause in the menu |
 | `src/components/site/CaseOpening.tsx` | On phones, full size at the middle of the screen |
 | `docs/portfolio-2/phase-06.md`, `phase-06/`, `deferred.md` | This record |
 
