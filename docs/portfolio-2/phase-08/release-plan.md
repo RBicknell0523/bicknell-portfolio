@@ -1,6 +1,6 @@
 # Release and rollback plan
 
-Stage 8E, written 2026-12-21; updated after Codex's final audit the same day. **No release step has been done.**
+Stage 8E, written 2026-12-21; updated after Codex's final audit the same day. **Released 2026-12-21** (see below).
 Every step marked *Robert's OK* waits for his explicit approval.
 
 ## What a release is
@@ -46,6 +46,19 @@ launch without doing the device walkthrough (2) and the facts confirmation (3) f
 3. Merge the pull request. Vercel builds production (about 2 minutes).
 4. Run the smoke test below on robert-bicknell.com.
 5. Change the Portfolio 2.0 case study's status from "In development" to "Online" (a small follow-up change, same route).
+
+## Release record (2026-12-21)
+
+| Step | Result |
+|---|---|
+| Pull request | [#3](https://github.com/RBicknell0523/bicknell-portfolio/pull/3), `redesign/portfolio-2` into `main` |
+| Exact preview | Checked: homepage, case studies, 404 with header, `/preview` to `/`, `/design-system` 404, sitemap with six pages |
+| Merge | `08690dc`. Vercel production build succeeded |
+| Smoke test | Passed: every page 200, `/preview` 308 to `/`, `/no-such-page` and `/design-system` 404, sitemap lists the homepage and five case studies, résumé 200, security headers and HSTS present, share title and picture are the new ones, empty form shows three errors with focus on Name, Back from a case study returns to Projects |
+| Status | Portfolio 2.0 case study changed to "Online" in a follow-up pull request |
+| Rollback point | The previous production deployment (`a215322`) in Vercel |
+
+One console message during the smoke test, from a page transition in a background tab: see `deferred.md`, "After launch".
 
 ## Smoke test after the release (about 10 minutes)
 

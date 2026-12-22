@@ -442,7 +442,7 @@ export const projects: readonly Project[] = [
       ],
       tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Playwright'],
       aiAssisted: true,
-      status: 'In development',
+      status: 'Online',
       phone: screen('portfolio-2-phone', 'The same homepage on a phone.', 1170, 2532),
       sections: [
         {
