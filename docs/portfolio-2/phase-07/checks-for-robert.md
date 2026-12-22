@@ -48,7 +48,7 @@ The release goes ahead only if none of this finds something that breaks a page o
 - [ ] The keyboard's Next button moves name, email, message in order
 - [ ] Type an email like "name@": the error says how to fix it
 - [ ] The keyboard shows @ for the email field
-- [ ] Optional, and this is the one real test email: send yourself a short message. It should say "Message sent",
+- [x] Done 2026-12-21: Robert sent one from the branch's Vercel preview; the page said "Message sent" and it arrived in his Gmail. Was: optional, the one real test email: send yourself a short message. It should say "Message sent",
       and arrive in the inbox within a minute. Replying should go to the address you typed
 
 ## 2. Android phone (Chrome)
@@ -98,7 +98,7 @@ Vercel dashboard, the project, Settings.
 - [ ] Environment Variables, Production: `ENABLE_DESIGN_PREVIEW` is **not** listed
 - [ ] Firewall: the rule "Contact form rate limit" is there and its action is still Log
 - [ ] Deployments: the current production deployment (the old site, commit `a215322`) is there, so it can be rolled back to
-- [ ] Still open: the one real test email, only if you decide to send it (section 1)
+- [x] The one real test email (section 1): done 2026-12-21: Robert sent one from the branch's Vercel preview; the page said "Message sent" and it arrived in his Gmail
 
 The security policy stays in report-only mode at launch; nothing to check in Vercel for that.
 

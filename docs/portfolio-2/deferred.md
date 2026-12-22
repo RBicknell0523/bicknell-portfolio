@@ -16,7 +16,6 @@
 | Item | Why |
 |---|---|
 | Push, merge and deploy | Each one, every time |
-| One real test message | The form has only been tested without sending. Last item of [the device walkthrough](phase-07/checks-for-robert.md) |
 
 ## Check again right before release
 

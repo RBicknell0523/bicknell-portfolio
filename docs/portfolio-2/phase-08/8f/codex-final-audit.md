@@ -177,7 +177,7 @@ Types and lint clean after every change.
 6. Robert explicitly authorizes the release
 
 Kept as they are at launch, with follow-ups in `deferred.md`: firewall rule on Log, content policy report-only,
-repeated-message guard per server instance. The real test email is still not sent and needs Robert's approval.
+repeated-message guard per server instance. The real test email: sent by Robert from the preview on 2026-12-21 and received.
 
 ## 7. Codex's delta review of `4fbab3b..7ab18f6` (Codex)
 

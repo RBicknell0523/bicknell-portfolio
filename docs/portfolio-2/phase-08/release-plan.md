@@ -55,7 +55,7 @@ Still to do, in this order:
 | `/robots.txt`, `/sitemap.xml` | The sitemap lists the homepage and the five case studies |
 | Response headers | Security headers present, HSTS from Vercel |
 | Link preview | Pasting the address in a chat shows the new picture and title |
-| Contact form | Errors show for an empty form. The one real test email, only if Robert approved it |
+| Contact form | Errors show for an empty form. The real email path was confirmed on the preview on 2026-12-21; no further test email at launch unless Robert asks |
 | Firewall | The rule still lists as Log in the Vercel dashboard |
 
 ## Rolling back

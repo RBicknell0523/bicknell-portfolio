@@ -319,7 +319,7 @@ All seven pages (homepage, five case studies, 404) in dark and light, at 1440 px
 ### Not covered here
 
 - Real phones, real Safari, screen readers: Robert's [device walkthrough](phase-07/checks-for-robert.md)
-- The one real test email: waiting for Robert's approval
+- The one real test email: done 2026-12-21: Robert sent one from the branch's Vercel preview; the page said "Message sent" and it arrived in his Gmail
 - Policy reports from Chrome and Safari, and the firewall's traffic: after launch (`deferred.md`)
 
 ## Codex final audit and follow-up (2026-12-21)

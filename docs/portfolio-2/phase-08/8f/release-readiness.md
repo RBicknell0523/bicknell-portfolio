@@ -42,15 +42,15 @@
 | Risk | Size | Why acceptable |
 |---|---|---|
 | Real phones, Safari, screen readers untested by automation | Medium | Robert's walkthrough is a release condition |
-| Real email delivery unverified | Low | Same mail setup as the live form; one test email waits for Robert's approval |
 | Intermittent Firefox and WebKit test failures | Low | Not reproduced by hand; on the manual checklist |
 | Firewall on Log, policy report-only | Low | Accepted for launch; dated follow-ups |
 
 ## 6. Decisions for Robert
 
 1. Do the walkthrough and Vercel checks, and confirm the facts ([checklist](../../phase-07/checks-for-robert.md))
-2. Whether to send the one real test email
-3. Authorize the release
+2. Authorize the release
+
+Done: the one real test email, sent from the preview and received (2026-12-21).
 
 ## 7. Manual checks, short form
 
