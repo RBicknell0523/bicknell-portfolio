@@ -20,7 +20,9 @@ const MAIL_TIMEOUTS = { connectionTimeout: 10_000, greetingTimeout: 10_000, sock
 export async function POST(req: NextRequest) {
   // Browsers mark posts from other sites' pages. Tools that send no such mark get the same checks as everyone.
   if (req.headers.get('sec-fetch-site') === 'cross-site') return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 403 });
-  if (!/^application\/json\b/i.test(req.headers.get('content-type') ?? '')) return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 415 });
+  // The media type alone, before any parameters such as charset, must be exactly JSON.
+  const mediaType = (req.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (mediaType !== 'application/json') return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 415 });
 
   const declared = Number(req.headers.get('content-length') ?? 0);
   if (declared > MAX_BODY_BYTES) return NextResponse.json({ error: CONTACT_ERRORS.invalid }, { status: 413 });

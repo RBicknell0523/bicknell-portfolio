@@ -23,6 +23,18 @@ test.describe('contact route', () => {
     expect(res.status()).toBe(415);
   });
 
+  // Codex audit P2-01: only the JSON media type itself, with or without parameters. An empty object fails validation, so nothing is sent.
+  for (const type of ['application/json-patch+json', 'application/json.foo', 'application/jsonx', 'text/plain', 'text/plain; x=application/json']) {
+    test(`content type "${type}" returns 415`, async ({ request }) => {
+      expect((await post(request, '{}', { 'content-type': type })).status()).toBe(415);
+    });
+  }
+  for (const type of ['application/json', 'application/json; charset=utf-8', 'Application/JSON ; charset=UTF-8']) {
+    test(`content type "${type}" reaches validation`, async ({ request }) => {
+      expect((await post(request, '{}', { 'content-type': type })).status()).toBe(400);
+    });
+  }
+
   test('malformed JSON returns 400 with a generic message', async ({ request }) => {
     const res = await post(request, '{"name": "Jordan", ');
     expect(res.status()).toBe(400);
