@@ -128,6 +128,9 @@ Whether you'd like to discuss a development opportunity, a potential project, or
 
 Connect with me.
 
+**Form confirmation** (Robert, 2026-12-22): heading "Message sent", then "I'll get back to you as soon as possible!"
+Was: "Thank you. I have your message and your email address."
+
 ## SEO and short biography
 
 - Title: Robert Bicknell | Full-Stack Developer & U.S. Army Veteran
