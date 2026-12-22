@@ -17,7 +17,7 @@ test.describe('about', () => {
   test('current role matches the experience section and links to it', async ({ page }) => {
     await page.goto(PREVIEW);
     const section = page.locator('#about');
-    for (const text of [roles[0].title, roles[0].organization, roles[0].program!, roles[0].since!]) {
+    for (const text of [roles[0].title, roles[0].organization, roles[0].program!]) {
       await expect(section.getByText(text, { exact: true })).toBeVisible();
     }
     await expect(section.getByRole('link', { name: 'See my experience' })).toHaveAttribute('href', '#experience');

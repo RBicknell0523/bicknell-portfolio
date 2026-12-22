@@ -5,11 +5,11 @@ import { PREVIEW } from '../helpers';
 /* Phase 03G: experience. Axe, outlines, reflow, no-JS and hydration checks for the whole page are in navigation-hero.spec.ts. */
 
 test.describe('experience', () => {
-  test('each role shows its title, dates, figures and approved description', async ({ page }) => {
+  test('each role shows its title, figures and approved description', async ({ page }) => {
     await page.goto(PREVIEW);
     for (const role of roles) {
       const article = page.locator('#experience').getByRole('article', { name: role.organization });
-      for (const text of [role.title, role.dates, ...(role.description ? [role.description] : []), ...(role.program ? [role.program] : []), ...(role.history ? [role.history] : []), ...(role.focus ?? []), ...(role.duties ?? []).flatMap((d) => [d.name, d.text])]) {
+      for (const text of [role.title, ...(role.description ? [role.description] : []), ...(role.program ? [role.program] : []), ...(role.focus ?? []), ...(role.duties ?? []).flatMap((d) => [d.name, d.text])]) {
         await expect(article.getByText(text, { exact: true }), text).toBeVisible();
       }
       for (const { value, label } of role.figures) {
@@ -21,7 +21,7 @@ test.describe('experience', () => {
   test('education and both certificate groups are listed separately', async ({ page }) => {
     await page.goto(PREVIEW);
     const section = page.locator('#experience');
-    for (const text of [education.school, education.program, education.dates, education.status, education.description]) {
+    for (const text of [education.school, education.program, education.status, education.description]) {
       await expect(section.getByText(text, { exact: true })).toBeVisible();
     }
     for (const { title, issuer, items } of certificates) {
@@ -59,6 +59,15 @@ test.describe('experience', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await scrollTo(0);
     await expect.poll(filled).toBe(1);
+  });
+
+  // Robert, 2026-12-22: no dates in Professional experience or the About facts. The résumé keeps them.
+  test('no dates in Professional experience or the About facts', async ({ page }) => {
+    await page.goto(PREVIEW);
+    for (const id of ['#experience', '#about']) {
+      const text = await page.locator(id).innerText();
+      expect(text, id).not.toMatch(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b|\b(19|20)\d{2}\b|\bPresent\b|\bsince\b/i);
+    }
   });
 
   test('outdated claims stay off the page', async ({ page }) => {
