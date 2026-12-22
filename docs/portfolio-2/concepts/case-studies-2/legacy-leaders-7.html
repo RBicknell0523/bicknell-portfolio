@@ -1,0 +1,208 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Legacy Leaders 7 case study mockup</title>
+<style>@font-face{font-family:'Big Shoulders';font-weight:100 900;src:url(../projects/big-shoulders.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(../projects/inter.woff2)}
+[data-theme='dark']{  color-scheme: dark;
+  --background: #060608;          /* obsidian */
+  --card: #0e0f12;                /* surface */
+  --muted: #17181c;               /* elevated */
+  --sunk: #0b0a0b;                /* recessed, warm */
+  --foreground: #f3eee7;          /* 17.54 */
+  --muted-foreground: #a7a6ab;    /* 8.37 */
+  --primary: #d4925f;             /* copper, 7.79 */
+  --primary-hover: #edb98e;
+  --primary-foreground: #060608;  /* 7.79 on copper */
+  --border: #22232a;              /* decorative only, 1.29 */
+  --input: #6e7078;               /* control border, 4.10 (3.88 on card) */
+  --ring: #edb98e;
+  --status: #6fa593;              /* verdigris, 7.21 */
+  --destructive: #f08a76;         /* 8.29 */
+  --overlay: rgb(6 6 8 / .74);
+  --graphic-base: 6, 6, 8;
+  --graphic-accent: 212, 146, 95;
+  --graphic-hi: 255, 226, 198;
+  --graphic-lo: 52, 22, 12;
+  --hero-wash: rgb(176 106 66 / .12);
+  --elevation: inset 0 1px 0 rgb(255 255 255 / .05);
+  /* Copper ramp. Darkest stop is 4.81 on background, so gradient text stays AA. */
+  --cu-1: #b06a42;
+  --cu-2: #e2a576;
+  --cu-3: #fbe4cd;
+  --cu-4: #c98b5e;
+  /* Button highlight. Dark labels (#060608) on every button stop: lowest is cu-1, 4.81. */
+  --cu-btn-hi: #fbe4cd;
+  --glass: linear-gradient(118deg, rgb(170 180 210 / .05) 0%, transparent 32%, transparent 68%, rgb(170 180 210 / .035) 100%);}[data-theme='light']{  color-scheme: light;
+  --background: #f5f2ed;          /* paper */
+  --card: #ffffff;
+  --muted: #eae5de;
+  --sunk: #ebe3d9;                /* recessed, warm */
+  --foreground: #0e0e11;          /* obsidian ink, 17.26 */
+  --muted-foreground: #62605d;    /* 5.61 */
+  --primary: #8a4a2a;             /* 6.08 */
+  --primary-hover: #6b3519;
+  --primary-foreground: #ffffff;  /* 6.79 on copper */
+  --border: #ded8cf;
+  --input: #857e75;               /* 3.59 (4.01 on card) */
+  --ring: #8a4a2a;
+  --status: #3f6f60;              /* 5.15 */
+  --destructive: #b3261e;         /* 5.85 */
+  --overlay: rgb(245 242 237 / .78);
+  --graphic-base: 245, 242, 237;
+  --graphic-accent: 178, 102, 60;
+  --graphic-hi: 255, 222, 194;
+  --graphic-lo: 84, 38, 18;
+  --hero-wash: rgb(196 150 116 / .42);
+  --elevation: 0 1px 2px rgb(74 36 16 / .08), 0 24px 48px -24px rgb(74 36 16 / .32);
+  /* Display ramp (--metal): lowest stop cu-3 is 3.67 on paper and 4.10 on white, so metal TEXT is
+     large-only (24px+, or 18.66px+ bold). Buttons use --metal-button instead (see below). */
+  --cu-1: #4a2410;
+  --cu-2: #9c5a35;
+  --cu-3: #b06d45;
+  --cu-4: #6b3519;
+  /* Button highlight. White labels on every button stop: lowest is this one, 5.10 (cu-2 5.35). */
+  --cu-btn-hi: #a05d37;
+  --glass: linear-gradient(118deg, rgb(156 90 53 / .08) 0%, transparent 36%, transparent 66%, rgb(156 90 53 / .05) 100%);}:root{--gutter:clamp(1.25rem,4vw,3.5rem);--edge:max(var(--gutter),calc((100% - 90rem)/2 + var(--gutter)))}
+[data-theme]{--metal-button:linear-gradient(100deg,var(--cu-1) 0%,var(--cu-2) 24%,var(--cu-btn-hi) 40%,var(--cu-1) 47%,var(--cu-2) 68%,var(--cu-4) 84%,var(--cu-1) 100%)}
+*{box-sizing:border-box;margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit}html{scroll-behavior:smooth}img{display:block;width:100%;height:auto}
+@media(width>=90rem){html{font-size:max(100%,min(100% + (100vw - 90rem)*.0054,1.85svh,150%))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--background);color:var(--foreground);font:400 1rem/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Big Shoulders','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;font-variation-settings:'opsz' 72;line-height:.95;text-wrap:balance}
+.soft,dt{color:var(--muted-foreground)}a{color:inherit;font-weight:500;text-underline-offset:.25em}a:hover{color:var(--primary)}:focus-visible{outline:2px solid var(--ring);outline-offset:4px}
+section,.next{position:relative;padding-inline:var(--edge)}
+.mode{position:fixed;z-index:9;right:1rem;bottom:1rem;min-height:2.75rem;padding:0 1rem;border:1px solid var(--input);border-radius:10px;background:var(--card);font-size:.8125rem;font-weight:500;cursor:pointer}
+.screen{overflow:hidden;border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border));background:#08090b}
+
+/* Opening: the name, then the real site running off the page. */
+.open{z-index:1;padding-top:1.5rem;overflow-x:clip}.back{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
+h1{margin:1rem 0 1.5rem;font-size:clamp(3.25rem,9.4vw,9rem);line-height:.92}.lead{font-size:1.1875rem;line-height:1.5;font-weight:500;max-width:34rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.links a{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border:1px solid var(--input);border-radius:10px;text-decoration:none;font-weight:600}.links a:first-child{border:0;background:var(--metal-button);color:var(--primary-foreground)}
+.show{position:relative;margin-top:2.5rem}.show .wide{border-radius:.75rem}.show .tall{position:absolute;right:0;bottom:-2.5rem;width:27%;border-radius:.9rem;box-shadow:0 1.5rem 3rem rgb(0 0 0/.6)}
+
+/* The short facts. */
+.brief{display:grid;gap:2.5rem;padding-block:clamp(5.5rem,10vw,9rem) clamp(4rem,8vw,7rem)}h2{font-size:clamp(2.4rem,6.2vw,5.75rem);line-height:1}
+.brief h2{font-size:clamp(2rem,3.6vw,3.25rem);margin-bottom:1rem}.part li{padding:.8rem 0;border-top:1px solid var(--border);font-size:1.25rem;font-weight:500;line-height:1.35}
+.facts div{display:grid;grid-template-columns:6.5rem 1fr;gap:.75rem;padding:.8rem 0;border-top:1px solid var(--border)}.facts ul{display:flex;flex-wrap:wrap;gap:0 1rem}.facts dd{font-weight:500}
+
+/* The booking: one phone stays put while the steps go past. */
+.booking{padding-block:clamp(4rem,9vw,8rem);background:var(--card);border-block:1px solid var(--border)}
+.steps{margin-top:2.5rem}.step{padding-bottom:4.5rem}.step:last-child{padding-bottom:0}
+.step h3{font-size:clamp(2.25rem,5vw,4.25rem)}.step p{margin-top:1rem;max-width:32rem}.n{display:grid;place-items:center;width:2.5rem;height:2.5rem;margin-bottom:1rem;border:2px solid var(--primary);border-radius:50%;color:var(--primary);font:800 1.25rem/1 'Big Shoulders',sans-serif}
+.phone{border:0;background:linear-gradient(150deg,var(--cu-2),var(--cu-4) 22%,var(--cu-btn-hi) 38%,var(--cu-4) 52%,var(--cu-2) 78%,var(--cu-4));width:min(17rem,74vw);border-radius:2.25rem;padding:3px;margin:2rem auto 0;box-shadow:0 2rem 4rem -1rem rgb(0 0 0/.7)}.phone img{border-radius:calc(2.25rem - 3px)}.stage{display:none}
+.days{display:inline-grid;grid-template-columns:1fr 1fr;margin-top:1.5rem;padding:.25rem;border:1px solid var(--input);border-radius:12px}.days button{min-height:2.75rem;padding:0 1.25rem;border:0;border-radius:9px;background:none;font-weight:600;cursor:pointer}.days [aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.hours{min-height:1.6em;font-weight:500}
+
+/* What the customer does not see. */
+.behind{padding-block:clamp(4rem,9vw,8rem)}.behind dl{display:grid;gap:2rem;margin-top:2.5rem}.behind dt{font:800 clamp(1.75rem,2.8vw,2.5rem)/1 "Big Shoulders",sans-serif;text-transform:uppercase;color:var(--foreground);padding-top:1rem;border-top:2px solid var(--primary)}.behind dd{margin-top:.5rem;color:var(--muted-foreground);max-width:34rem}
+.next{display:block;padding-block:clamp(3rem,7vw,6rem);border-top:1px solid var(--border);text-decoration:none}.next span{display:block;color:var(--muted-foreground);font-weight:400}.next b{display:block;margin-top:.5rem;font:800 clamp(2.75rem,8vw,7.5rem)/.95 'Big Shoulders',sans-serif;text-transform:uppercase}
+
+@media(width>=64rem){
+.head{display:grid;grid-template-columns:8fr 4fr;gap:3rem;align-items:end}h1{margin-bottom:0}.links{margin-top:1.25rem}
+.show{margin:3rem calc(var(--gutter)*-1) 0 0}.show .wide{scale:calc(.94 + var(--p,1)*.06);transform-origin:50% 0}.show .tall{right:calc(var(--gutter)*2);bottom:-4rem;width:17%;border-radius:1.4rem;translate:0 calc((1 - var(--p,1))*6rem)}
+.brief{grid-template-columns:6fr 5fr;gap:7rem}
+.booking>h2{max-width:9em}.walk{display:grid;grid-template-columns:5fr 6fr;gap:7rem}.steps{margin:0}
+.step{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:92svh;padding:0;}.step .phone{display:none}.step h3{font-size:clamp(3rem,5.4vw,5.25rem)}.step p{font-size:1.125rem}
+.stage{display:block;position:sticky;top:0;height:100svh}.stage .phone{position:absolute;inset:0;margin:auto;width:auto;height:min(82svh,46rem);aspect-ratio:.474;border-radius:2.5rem}.stage::before{content:"";position:absolute;inset:8% -14%;background:radial-gradient(closest-side,color-mix(in srgb,var(--primary) 30%,transparent),transparent)}.stage .phone div{position:relative;height:100%;overflow:hidden;border-radius:calc(2.5rem - 3px);background:#08090b}
+.stage img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:0;opacity:0;translate:0 2.5rem;transition:opacity .45s,translate .6s cubic-bezier(.2,.8,.2,1)}.stage img.on{opacity:1;translate:0 0}.stage img.past{translate:0 -2.5rem}
+.behind dl{grid-template-columns:1fr 1fr;gap:5rem;margin-top:3.5rem}.behind dd{font-size:1.125rem}
+}
+
+/* ---- The other four case studies ---- */
+.pages{position:fixed;z-index:9;left:1rem;bottom:1rem;display:flex;gap:.25rem;padding:.25rem;border:1px solid var(--input);border-radius:12px;background:var(--card)}
+.pages a{display:grid;place-items:center;min-height:2.25rem;padding:0 .75rem;border-radius:8px;text-decoration:none;font-size:.8125rem}.pages [aria-current]{background:var(--primary);color:var(--primary-foreground)}
+.mode{right:1rem}
+/* Opening, as built: a small window that grows. */
+.track{margin-top:2.5rem;--r:1.6;--w:min(100vw - 2*var(--gutter),90rem - 2*var(--gutter),(100svh - 1.5rem)*var(--r))}.track::after{content:'';display:block;height:32svh}
+.pin{position:sticky;top:max(.75rem,(100svh - var(--w)/var(--r))/2);width:min(100%,var(--w));margin-inline:auto}
+.pin .wide{border-radius:.75rem;transform-origin:50% 0;scale:calc(.6 + .4*var(--grow,0))}
+.pin .tall{--up:clamp(0,(var(--grow,0) - .7)/.3,1);position:absolute;right:0;bottom:-2.5rem;width:27%;border-radius:.9rem;opacity:var(--up);translate:0 calc((1 - var(--up))*5rem);box-shadow:0 1.5rem 3rem rgb(0 0 0/.6)}
+.kind{scroll-margin-top:2rem}.kind>h2{max-width:11em}.soft,.lead,.pair p{text-wrap:pretty}.kind>.soft{margin-top:1.25rem;max-width:38rem;font-size:1.125rem}
+.plain{padding-block:clamp(4rem,9vw,8rem)}.tone{background:var(--card);border-block:1px solid var(--border);padding-block:clamp(4rem,9vw,8rem)}
+.pair{display:grid;gap:2.5rem;margin-top:3rem}.pair h3{font-size:clamp(1.75rem,2.8vw,2.5rem);line-height:1}.pair>*{padding-top:1rem;border-top:2px solid var(--primary)}.pair p{margin-top:.5rem;max-width:34rem;color:var(--muted-foreground)}
+.list li{padding:.6rem 0;border-bottom:1px solid var(--border);font-weight:500}.list{margin-top:.75rem}
+.note{margin-top:2.5rem;max-width:40rem;font-size:.9375rem;color:var(--muted-foreground)}
+.switch{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:1.5rem;padding:.25rem;border:1px solid var(--input);border-radius:12px}.switch button{min-height:2.75rem;padding:0 1.25rem;border:0;border-radius:9px;background:none;font-weight:600;cursor:pointer}.switch [aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.who{display:inline-block;margin-bottom:1rem;padding:.25rem .875rem;border:1px solid var(--primary);border-radius:99px;color:var(--primary);font-weight:600}
+.phone.light img{background:#fff}
+
+/* LMS: two phones, student behind staff; the one being talked about comes forward. */
+.duo{display:none}
+.after{display:grid;gap:2.5rem}.after .phone{margin-top:0}
+
+/* Compare: drag the line. */
+.cmp{position:relative;margin-top:2rem;overflow:hidden;border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border));border-radius:.75rem;--x:50%;touch-action:pan-y;aspect-ratio:16/10}
+.cmp img{position:absolute;inset:0;height:100%;object-fit:cover}.cmp .over{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.bar{position:absolute;z-index:1;inset:0 auto 0 var(--x);width:2px;margin-left:-1px;background:var(--cu-2);pointer-events:none}.bar::after{content:'';position:absolute;top:50%;left:50%;width:3rem;height:3rem;translate:-50% -50%;border-radius:50%;background:var(--metal-button);box-shadow:0 .5rem 1.5rem rgb(0 0 0/.6)}
+.bar svg{position:absolute;z-index:1;top:50%;left:50%;width:1.5rem;translate:-50% -50%;fill:none;stroke:var(--primary-foreground);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cmp:focus-within{outline:2px solid var(--ring);outline-offset:4px}
+.ends{display:flex;justify-content:space-between;margin-top:.875rem;font-weight:600}
+
+/* Dark Horde: a camera over one real screen. */
+.cam{overflow:hidden;border-radius:.75rem;aspect-ratio:16/10;margin-top:2rem}.cam img{transform-origin:0 0;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--z,1))}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:.875rem 1.5rem;margin-top:1.5rem}.areas dt{font-weight:600;color:var(--foreground)}.areas dd{font-size:.9375rem;color:var(--muted-foreground);line-height:1.45}
+.line{position:relative;display:grid;gap:2.25rem;margin-top:3rem;--f:1}.line::before,.line::after{content:'';position:absolute;left:1.25rem;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--border)}.line::after{background:linear-gradient(var(--cu-2),var(--cu-1));transform-origin:0 0;transform:scaleY(var(--f))}
+.line li{position:relative;z-index:1;padding-left:3.75rem}.line .n{position:absolute;left:0;top:0;margin:0;background:var(--background)}.line h3{font-size:clamp(1.75rem,2.8vw,2.5rem);padding-top:.35rem}.line p{margin-top:.5rem;color:var(--muted-foreground);max-width:22rem}
+
+/* Portfolio: every direction slides over the last. */
+.deck{margin-top:2.5rem}.deck li{position:sticky;top:calc(1rem + var(--i)*.75rem);margin-bottom:2rem}.deck li:last-child{margin-bottom:0}
+.card{overflow:hidden;border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border));border-radius:1rem;background:var(--background);box-shadow:0 -1rem 3rem rgb(0 0 0/.45)}[data-theme=light] .card{box-shadow:0 -1rem 3rem rgb(74 36 16/.2)}
+.card .say{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.5rem;padding:1rem 1.25rem}.card h3{font-size:clamp(1.75rem,3vw,2.75rem)}.card .chosen{color:var(--primary);font-weight:600}
+
+@media(width>=64rem){
+.track::after{height:45svh}.pin .wide{scale:calc(.4 + .6*var(--grow,0))}.pin .tall{right:6%;bottom:-4rem;width:18%;border-radius:1.4rem}
+.pair{grid-template-columns:1fr 1fr;gap:5rem}.pair p{font-size:1.125rem}
+.stage::before{inset:8% -10%}
+.duo{display:block;position:absolute;inset:0}.duo .phone{inset:auto;top:50%;margin:0;height:min(74svh,42rem);translate:0 -50%;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}.duo .phone.st{left:-1rem}.duo .phone.sf{right:-2rem}
+.duo .phone.st{transform:translateY(-5%) scale(.86);filter:brightness(.45)}.duo .phone.sf{transform:translateY(7%) scale(.86);filter:brightness(.45)}.duo .phone.front{z-index:2;transform:none;filter:none}
+.walk.wideleft{grid-template-columns:7fr 4fr;gap:4rem}.wideleft .step h3{font-size:clamp(2.5rem,4vw,4rem)}
+.step .cam{display:none}.stage .cam{position:absolute;inset:0;height:max-content;margin:auto;width:100%;border-radius:1rem;box-shadow:0 2rem 5rem -1rem rgb(0 0 0/.8)}.stage .cam img{opacity:0;translate:none;object-fit:cover;transition:opacity .5s,transform 1.1s cubic-bezier(.65,0,.25,1)}.stage .cam img.on{opacity:1}
+.after{grid-template-columns:6fr 5fr;gap:7rem;align-items:center}.after .phone{height:min(78svh,42rem);width:auto;aspect-ratio:.474}.after .phone img{height:100%;object-fit:cover;object-position:0 0}
+.line{grid-template-columns:repeat(4,1fr);gap:2rem}.line::before,.line::after{left:0;right:0;top:1.25rem;bottom:auto;width:auto;height:2px;margin:-1px 0 0}.line::after{background:linear-gradient(90deg,var(--cu-2),var(--cu-1));transform:scaleX(var(--f))}.line li{padding:0}.line .n{position:static;margin-bottom:1.25rem}
+.deck{width:min(100%,(100svh - 10rem)*1.6);margin-inline:auto}.deck li{top:calc(1.25rem + var(--i)*.875rem);margin-bottom:12svh}
+.cmp{width:min(100%,(100svh - 8rem)*1.6);margin-inline:auto}.ends{width:min(100%,(100svh - 8rem)*1.6);margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){.pin .wide{scale:1}.pin .tall{opacity:1;translate:none}.track::after{height:0}}
+[hidden]{display:none!important}
+@media(width<40rem){.mode{top:1rem;bottom:auto}}
+</style></head><body>
+<nav class="pages" aria-label="Mockups"><a href="era-lms.html" >LMS</a><a href="legacy-leaders-7.html" aria-current="page">LL7</a><a href="dark-horde.html" >Dark Horde</a><a href="portfolio-2.html" >Portfolio</a></nav><button type="button" class="mode">Light or dark</button>
+<main><section class="open" style="overflow:visible"><a class="back" href="#top">All projects</a><div class="head"><h1>Legacy Leaders 7</h1><div><p class="lead">A collaborative client website redesign focused on translating stakeholder requirements into a cohesive, responsive digital experience using modern frontend technologies.</p><p class="links"><a href="https://legacy-leaders-7.vercel.app">Visit the site</a></p></div></div>
+<div class="track"><div class="pin"><div class="screen wide"><img src="../../../../public/images/projects/legacy-leaders-7.webp" width="1600" height="1000" alt="Legacy Leaders 7 homepage: the headline "Build a future that lasts" beside a portrait of the two founders, on black and purple."></div><div class="screen tall"><img src="shots/ll7-phone.webp" width="780" height="1688" alt="The same homepage on a phone."></div></div></div></section>
+<section class="brief"><div class="part"><h2>My part</h2><ul><li>Original redesign concept</li><li>Story, process, footer and video sections</li><li>Accessibility, SEO and speed fixes</li></ul></div><dl class="facts"><div><dt>Type</dt><dd>Client website, team of three</dd></div><div><dt>Built with</dt><dd><ul><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>AI-assisted development</li></ul></dd></div><div><dt>Status</dt><dd>Online, still in development</dd></div></dl></section>
+<section class="tone kind"><h2>From concept to live site</h2><p class="soft">I designed a separate concept project first. Its story, process, footer and photo sections then moved into the live site.</p><div class="switch" role="group" aria-label="Section to compare"><button type="button" data-v="process" aria-pressed="true">Process</button><button type="button" data-v="story" aria-pressed="false">Story</button></div>
+<div data-for="process"><div class="cmp"><img src="shots/live-process.webp" alt="Live site: the same three steps and rising line, now ending in the outline of a house."><img class="over" src="shots/concept-process.webp" alt="Concept: three steps along a rising line, under "Your plan starts with a conversation"."><input type="range" min="0" max="100" value="50" aria-label="Show more of the concept or the live site"><span class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span></div></div>
+<div data-for="story" hidden><div class="cmp"><img src="shots/live-story.webp" alt="Live site: the same story and layout in the final colors and lettering."><img class="over" src="shots/concept-story.webp" alt="Concept: the founders' story on the left, their portraits and biographies on the right."><input type="range" min="0" max="100" value="50" aria-label="Show more of the concept or the live site"><span class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span></div></div>
+<p class="ends"><span>My concept</span><span>Live site</span></p></section>
+<section class="plain kind"><h2>What I built</h2><div class="pair"><div><h3>The video section</h3><p>The client's own YouTube Shorts sit in one simple row, above a grid of event photos.</p></div><div><h3>Fixes from testing</h3><p>Found by Lighthouse and code review.</p><ul class="list"><li>Phone links</li><li>Search engine files</li><li>Security headers</li><li>Headings</li><li>Mobile speed</li></ul></div></div></section>
+<a class="next" href="dark-horde.html"><span>Next project</span><b>Dark Horde</b></a></main>
+<script>const all = (s, r = document) => [...r.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v) => Math.max(0, Math.min(1, v));
+let queued = false, step = -1;
+const CAM = { whole: [1, 0, 0], menu: [1.7, 0, 0.2], ask: [1.65, 1, 0.12], report: [1.6, 0.53, 0.72] };
+// Moves the camera: [zoom, how far right 0-1, how far down 0-1].
+const aim = (img) => { const [z, x, y] = CAM[img.dataset.cam]; img.style.setProperty('--z', z); img.style.setProperty('--tx', `${-(z - 1) * 100 * x}%`); img.style.setProperty('--ty', `${-(z - 1) * 100 * y}%`); };
+all('.step .cam img').forEach(aim);
+function draw() {
+  queued = false;
+  const track = document.querySelector('.track'), pin = document.querySelector('.pin');
+  const end = track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pin).top) + (track.offsetHeight - pin.offsetHeight) * 0.8;
+  track.style.setProperty('--grow', still.matches ? 1 : clamp(scrollY / end).toFixed(4));
+  const line = document.querySelector('.line');
+  if (line) line.style.setProperty('--f', still.matches ? 1 : clamp((innerHeight * 0.85 - line.getBoundingClientRect().top) / (innerHeight * 0.5)).toFixed(3));
+  const steps = all('.step');
+  if (!steps.length) return;
+  const far = steps.map((s) => { const r = s.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }), now = far.indexOf(Math.min(...far));
+  if (now === step) return;
+  step = now;
+  const want = steps[now].dataset;
+  all('.duo .phone').forEach((p) => p.classList.toggle('front', p.classList.contains(want.who)));
+  if (want.screen) all(`.duo .${want.who} img`).forEach((i) => i.classList.toggle('on', i.dataset.s === want.screen));
+  if (want.cam) all('.stage .cam img').forEach((i) => { const on = i.dataset.s === want.screen; i.classList.toggle('on', on); if (on) { i.dataset.cam = want.cam; aim(i); } });
+}
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
+all('.cmp input').forEach((i) => { i.oninput = () => i.parentElement.style.setProperty('--x', `${i.value}%`); });
+// A switch shows the [data-for] parts with the chosen name.
+all('.switch').forEach((s) => all('button', s).forEach((b) => { b.onclick = () => { all('button', s).forEach((o) => o.setAttribute('aria-pressed', o === b)); all('[data-for]', s.closest('section')).forEach((e) => { e.hidden = e.dataset.for !== b.dataset.v; }); }; }));
+const html = document.documentElement, saved = sessionStorage.getItem('mock-theme'); if (saved) html.dataset.theme = saved;
+document.querySelector('.mode').onclick = () => { html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; sessionStorage.setItem('mock-theme', html.dataset.theme); };
+</script></body></html>

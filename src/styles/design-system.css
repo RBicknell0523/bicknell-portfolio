@@ -1,0 +1,305 @@
+/*
+  Portfolio 2.0 design system (Phase 02).
+  Approved direction: Concept D, obsidian and metallic copper (docs/portfolio-2/README.md).
+  The site's only stylesheet since Phase 8E, when the redesign replaced the old site at the root
+  and retires src/styles/tailwind.css.
+
+  Token names follow shadcn/ui so the existing ui/ controls restyle without edits:
+  muted = raised fill, muted-foreground = secondary text, input = control border, ring = focus.
+  Contrast figures are against --background (WCAG 2.2: 4.5 text, 3 large text and controls).
+*/
+@import 'tailwindcss';
+@import './motion.css';
+@import './travel.css';
+@import './site.css';
+@import './capabilities.css';
+@import './copper-reveal.css';
+@import './copper-tide.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* Short screens: a phone on its side, or a browser window that is wide but not tall (Phase 06). */
+@custom-variant short (@media (height < 32rem));
+
+/* Dark is also the default before (or without) the head script. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #060608;          /* obsidian */
+  --card: #0e0f12;                /* surface */
+  --muted: #17181c;               /* elevated */
+  --sunk: #0b0a0b;                /* recessed, warm */
+  --foreground: #f3eee7;          /* 17.54 */
+  --muted-foreground: #a7a6ab;    /* 8.37 */
+  --primary: #d4925f;             /* copper, 7.79 */
+  --primary-foreground: #060608;  /* 7.79 on copper */
+  --border: #22232a;              /* decorative only, 1.29 */
+  --input: #6e7078;               /* control border, 4.10 (3.88 on card) */
+  --ring: #edb98e;
+  --status: #6fa593;              /* verdigris, 7.21 */
+  --destructive: #f08a76;         /* 8.29 */
+  --overlay: rgb(6 6 8 / .74);
+  --graphic-base: 6, 6, 8;
+  --graphic-accent: 212, 146, 95;
+  --graphic-hi: 255, 226, 198;
+  --graphic-lo: 52, 22, 12;
+  --hero-wash: rgb(176 106 66 / .12);
+  --elevation: inset 0 1px 0 rgb(255 255 255 / .05);
+  /* Copper ramp. Darkest stop is 4.81 on background, so gradient text stays AA. */
+  --cu-1: #b06a42;
+  --cu-2: #e2a576;
+  --cu-3: #fbe4cd;
+  --cu-4: #c98b5e;
+  /* Button highlight. Dark labels (#060608) on every button stop: lowest is cu-1, 4.81. */
+  --cu-btn-hi: #fbe4cd;
+  --glass: linear-gradient(118deg, rgb(170 180 210 / .05) 0%, transparent 32%, transparent 68%, rgb(170 180 210 / .035) 100%);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --background: #f5f2ed;          /* paper */
+  --card: #ffffff;
+  --muted: #eae5de;
+  --sunk: #ebe3d9;                /* recessed, warm */
+  --foreground: #0e0e11;          /* obsidian ink, 17.26 */
+  --muted-foreground: #62605d;    /* 5.61 */
+  --primary: #8a4a2a;             /* 6.08 */
+  --primary-foreground: #ffffff;  /* 6.79 on copper */
+  --border: #ded8cf;
+  --input: #857e75;               /* 3.59 (4.01 on card) */
+  --ring: #8a4a2a;
+  --status: #3f6f60;              /* 5.15 */
+  --destructive: #b3261e;         /* 5.85 */
+  --overlay: rgb(245 242 237 / .78);
+  --graphic-base: 245, 242, 237;
+  --graphic-accent: 178, 102, 60;
+  --graphic-hi: 255, 222, 194;
+  --graphic-lo: 84, 38, 18;
+  --hero-wash: rgb(196 150 116 / .42);
+  --elevation: 0 1px 2px rgb(74 36 16 / .08), 0 24px 48px -24px rgb(74 36 16 / .32);
+  /* Display ramp (--metal): lowest stop cu-3 is 3.67 on paper and 4.10 on white, so metal TEXT is
+     large-only (24px+, or 18.66px+ bold). Buttons use --metal-button instead (see below). */
+  --cu-1: #4a2410;
+  --cu-2: #9c5a35;
+  --cu-3: #b06d45;
+  --cu-4: #6b3519;
+  /* Button highlight. White labels on every button stop: lowest is this one, 5.10 (cu-2 5.35). */
+  --cu-btn-hi: #a05d37;
+  --glass: linear-gradient(118deg, rgb(156 90 53 / .08) 0%, transparent 36%, transparent 66%, rgb(156 90 53 / .05) 100%);
+}
+
+/*
+  No JavaScript (or the head script never ran) on a light OS. Must match the light block above
+  exactly: scripts/check-contrast.mjs fails the build if they drift.
+*/
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --background: #f5f2ed;          /* paper */
+    --card: #ffffff;
+    --muted: #eae5de;
+  --sunk: #ebe3d9;                /* recessed, warm */
+    --foreground: #0e0e11;          /* obsidian ink, 17.26 */
+    --muted-foreground: #62605d;    /* 5.61 */
+    --primary: #8a4a2a;             /* 6.08 */
+    --primary-foreground: #ffffff;  /* 6.79 on copper */
+    --border: #ded8cf;
+    --input: #857e75;               /* 3.59 (4.01 on card) */
+    --ring: #8a4a2a;
+    --status: #3f6f60;              /* 5.15 */
+    --destructive: #b3261e;         /* 5.85 */
+    --overlay: rgb(245 242 237 / .78);
+    --graphic-base: 245, 242, 237;
+    --graphic-accent: 178, 102, 60;
+    --graphic-hi: 255, 222, 194;
+  --graphic-lo: 84, 38, 18;
+  --hero-wash: rgb(196 150 116 / .42);
+  --elevation: 0 1px 2px rgb(74 36 16 / .08), 0 24px 48px -24px rgb(74 36 16 / .32);
+    /* Display ramp (--metal): lowest stop cu-3 is 3.67 on paper and 4.10 on white, so metal TEXT is
+     large-only (24px+, or 18.66px+ bold). Buttons use --metal-button instead (see below). */
+    --cu-1: #4a2410;
+    --cu-2: #9c5a35;
+    --cu-3: #b06d45;
+    --cu-4: #6b3519;
+    /* Button highlight. White labels on every button stop: lowest is this one, 5.10 (cu-2 5.35). */
+    --cu-btn-hi: #a05d37;
+    --glass: linear-gradient(118deg, rgb(156 90 53 / .08) 0%, transparent 36%, transparent 66%, rgb(156 90 53 / .05) 100%);
+  }
+}
+
+/* Derived per theme scope, so a nested [data-theme] panel computes its own ramp. */
+:root,
+[data-theme] {
+  /* Display type only (large text, 3:1). */
+  --metal: linear-gradient(100deg, var(--cu-1) 0%, var(--cu-2) 24%, var(--cu-3) 40%, var(--cu-1) 47%, var(--cu-2) 68%, var(--cu-4) 84%, var(--cu-1) 100%);
+  /* Buttons (normal-size labels, 4.5:1 at every stop and every hover frame). Same shape, capped highlight. */
+  --metal-button: linear-gradient(100deg, var(--cu-1) 0%, var(--cu-2) 24%, var(--cu-btn-hi) 40%, var(--cu-1) 47%, var(--cu-2) 68%, var(--cu-4) 84%, var(--cu-1) 100%);
+  /* shadcn aliases */
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive-foreground: var(--background);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-sunk: var(--sunk);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-status: var(--status);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --font-display: var(--font-big-shoulders), 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'Cascadia Mono', monospace;
+
+  /* Type scale (spec 2.3). Hero 40 to 112px, section 32 to 72px, project 24 to 44px. */
+  --text-hero: clamp(2.5rem, 7.8vw, 7rem);
+  --text-hero--line-height: .86;
+  /* Hero headline set on four short lines. Phones: fills the column. From 1024px: up to 136px, capped by
+     window height (--hero-size below) so the buttons stay on the first screen. */
+  --text-hero-stacked: var(--hero-size);
+  --text-hero-stacked--line-height: .86;
+  --text-section: clamp(2.4rem, 6.2vw, 5.75rem);
+  --text-section--line-height: 1;   /* room for a comma above the next line */
+  /* Case study title. Short screens (phones on their side, short laptops) cap it by height too. */
+  --text-case: min(clamp(3.25rem, 9.4vw, 9rem), max(2.5rem, 16svh));
+  --text-case--line-height: .92;
+  --text-tile: clamp(2rem, 5vw, 4.5rem);
+  --text-tile--line-height: .95;
+  --text-stop: clamp(2.25rem, 5vw, 4.25rem);
+  --text-stop--line-height: .92;
+  --text-figure: clamp(2.125rem, 11.5vw, 3.25rem);
+  --text-figure--line-height: .95;
+  --text-lead: clamp(1.1875rem, 1.05rem + .5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-project: clamp(1.5rem, 3vw, 2.75rem);
+  --text-project--line-height: .95;
+  /* Title of a large project. Smaller than the hero headline, except on short screens, where the hero is capped by height. */
+  --text-scene: var(--scene-size);
+  --text-scene--line-height: .86;
+  --text-body: clamp(1rem, .93rem + .25vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-meta: .8125rem;
+  --text-meta--line-height: 1.4;
+
+  /* Layout (spec 2.4): 1440px container, 64 to 144px section spacing. */
+  --container-site: 90rem;
+  --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --spacing-section: clamp(4rem, 9vw, 9rem);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  /* Phones fill the column. Short screens (a phone on its side) are capped by height, so the name and headline fit. */
+  :root { --hero-size: clamp(2.625rem, min(14.1vw, 15svh), 6.5rem); --scene-size: clamp(2.5rem, min(14vw, 13svh), 4.5rem); }
+  @media (width >= 64rem) {
+    /* The last term keeps the buttons on the first screen of a short laptop (Phase 06); from about 860px tall it no longer applies. */
+    :root { --hero-size: max(4rem, min(4.7vw + 2rem, 8.5rem, 11.5svh, 29svh - 7.75rem)); --scene-size: min(6.6vw, 11svh); }
+  }
+  /* Sticky headers reserve this much space for focus scrolling and #anchors (WCAG 2.4.11).
+     The preview header is sticky only at md+ with at least 32rem of height. 6rem is the no-JS
+     default (the header is 65px without JS); StickyHeaderOffset replaces it with the measured height. */
+  html { scroll-padding-top: var(--sticky-offset, 0px); }
+  @media (width >= 48rem) and (height >= 32rem) {
+    :root { --sticky-offset: 6rem; }
+  }
+  /* Large screens: past the 90rem page width the base size grows with the window, so the whole page scales up
+     together instead of staying a laptop-sized column. Window height limits it, to keep the hero on one screen.
+     Never below 100%, so a larger browser font size still counts. Image sizes in components/site follow the .0054. */
+  @media (width >= 90rem) {
+    html { font-size: max(100%, min(100% + (100vw - 90rem) * .0054, 1.85svh, 150%)); }
+  }
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    transition: background-color var(--dur-theme) var(--ease-state), color var(--dur-theme) var(--ease-state);
+  }
+  .font-display { font-variation-settings: 'opsz' 72; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  ::selection { background: color-mix(in srgb, var(--primary) 35%, transparent); color: var(--foreground); }
+}
+
+/* Twelve/eight/four column grid (spec 2.4). */
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1rem;
+  @media (width >= 48rem) { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 1.25rem; }
+  @media (width >= 64rem) { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
+}
+
+/* Same side margins as Container, for content in a full-width block. */
+@utility page-edges {
+  margin-inline: max(var(--spacing-gutter), calc((100% - 90rem) / 2 + var(--spacing-gutter)));
+}
+
+/* Polished copper text. Large text only: 24px+ (or 18.66px+ bold), because the ramp's lowest stop
+   is 3:1-grade in light mode. Apply to the words themselves, never to a parent of clipped children. */
+@utility text-metal {
+  background: var(--metal);
+  background-size: 220% 100%;
+  background-position: 40% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  @media (forced-colors: active) { background: none; color: CanvasText; }
+}
+
+/* Brushed copper button fill; light slides across on hover. */
+@utility btn-metal {
+  background: var(--metal-button);
+  background-size: 220% 100%;
+  background-position: 70% 0;
+  color: var(--primary-foreground);
+  border-color: transparent;
+  transition: background-position 700ms var(--ease-arrive), transform var(--dur-micro) var(--ease-arrive);
+  &:hover { background-position: 10% 0; }
+  &:active { transform: translateY(1px); }
+  @media (forced-colors: active) { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+}
+
+/* Section rule: copper fading into the control border. */
+@utility rule-metal {
+  border-top: 1px solid;
+  border-image: linear-gradient(90deg, var(--cu-2), var(--cu-1) 30%, var(--input) 70%) 1;
+}
+
+/* Raised panel: a lit top edge on obsidian, a warm shadow on paper. */
+@utility elevate {
+  box-shadow: var(--elevation);
+}
+
+/* Glass surface: faint cool reflection on obsidian, a warm copper tint on white. */
+@utility surface-glass {
+  background: var(--glass), var(--card);
+}

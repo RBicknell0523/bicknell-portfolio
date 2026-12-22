@@ -1,0 +1,303 @@
+{
+  "base": "http://127.0.0.1:3200",
+  "date": "2026-12-18T04:09:43.133Z",
+  "results": [
+    {
+      "page": "/design-system",
+      "preset": "mobile",
+      "runs": 5,
+      "median": {
+        "performance": 91,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 50,
+        "lcp": 3206.799,
+        "cls": 0,
+        "tbt": 171.62170000000003,
+        "fcp": 754.7315000000001
+      },
+      "perRun": [
+        {
+          "performance": 91,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 3225.5132,
+          "cls": 0,
+          "tbt": 171.62170000000003,
+          "fcp": 760.7565999999999
+        },
+        {
+          "performance": 91,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 3212.8656,
+          "cls": 0,
+          "tbt": 176.78359999999998,
+          "fcp": 756.4328
+        },
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 3206.799,
+          "cls": 0,
+          "tbt": 181.80025,
+          "fcp": 754.3995
+        },
+        {
+          "performance": 93,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 3206.4629999999997,
+          "cls": 0,
+          "tbt": 0,
+          "fcp": 754.7315000000001
+        },
+        {
+          "performance": 93,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 3204.6656000000003,
+          "cls": 0,
+          "tbt": 0,
+          "fcp": 754.3327999999999
+        }
+      ],
+      "failingAudits": [
+        "largest-contentful-paint",
+        "is-crawlable",
+        "meta-description"
+      ],
+      "lighthouse": "12.8.2",
+      "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36"
+    },
+    {
+      "page": "/design-system",
+      "preset": "desktop",
+      "runs": 5,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 50,
+        "lcp": 621.8396,
+        "cls": 0,
+        "tbt": 19.540099999999995,
+        "fcp": 204.9198
+      },
+      "perRun": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 620.9148,
+          "cls": 0,
+          "tbt": 18.771299999999997,
+          "fcp": 204.4574
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 621.8396,
+          "cls": 0,
+          "tbt": 19.540099999999995,
+          "fcp": 204.9198
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 621.9884000000001,
+          "cls": 0,
+          "tbt": 27.50290000000001,
+          "fcp": 204.99419999999998
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 621.8548000000001,
+          "cls": 0,
+          "tbt": 30.536299999999983,
+          "fcp": 204.92739999999998
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 50,
+          "lcp": 620.2516,
+          "cls": 0,
+          "tbt": 16.937099999999987,
+          "fcp": 204.12580000000003
+        }
+      ],
+      "failingAudits": [
+        "is-crawlable",
+        "meta-description"
+      ],
+      "lighthouse": "12.8.2",
+      "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36"
+    },
+    {
+      "page": "/",
+      "preset": "mobile",
+      "runs": 5,
+      "median": {
+        "performance": 91,
+        "accessibility": 91,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcp": 3444.0445999999997,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 904.8628000000001
+      },
+      "perRun": [
+        {
+          "performance": 93,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 3213.6532,
+          "cls": 0,
+          "tbt": 1,
+          "fcp": 905.8266000000001
+        },
+        {
+          "performance": 91,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 3449.8458,
+          "cls": 0,
+          "tbt": 1.5,
+          "fcp": 905.4229
+        },
+        {
+          "performance": 91,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 3442.4339999999997,
+          "cls": 0,
+          "tbt": 0,
+          "fcp": 904.4670000000001
+        },
+        {
+          "performance": 91,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 3444.0445999999997,
+          "cls": 0,
+          "tbt": 0,
+          "fcp": 904.7723000000001
+        },
+        {
+          "performance": 91,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 3444.7255999999998,
+          "cls": 0,
+          "tbt": 0,
+          "fcp": 904.8628000000001
+        }
+      ],
+      "failingAudits": [
+        "largest-contentful-paint",
+        "color-contrast",
+        "heading-order",
+        "target-size"
+      ],
+      "lighthouse": "12.8.2",
+      "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36"
+    },
+    {
+      "page": "/",
+      "preset": "desktop",
+      "runs": 5,
+      "median": {
+        "performance": 92,
+        "accessibility": 91,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcp": 771.5282500000001,
+        "cls": 0,
+        "tbt": 222.50000000000023,
+        "fcp": 244.89300000000003
+      },
+      "perRun": [
+        {
+          "performance": 89,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 815.8546,
+          "cls": 0,
+          "tbt": 263,
+          "fcp": 245.9273
+        },
+        {
+          "performance": 92,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 769.8010999999999,
+          "cls": 0,
+          "tbt": 222.50000000000023,
+          "fcp": 244.86739999999998
+        },
+        {
+          "performance": 93,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 779.4162,
+          "cls": 0,
+          "tbt": 199,
+          "fcp": 244.9581
+        },
+        {
+          "performance": 91,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 771.5282500000001,
+          "cls": 0,
+          "tbt": 230.15725000000003,
+          "fcp": 244.6855
+        },
+        {
+          "performance": 93,
+          "accessibility": 91,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcp": 757.8395,
+          "cls": 0,
+          "tbt": 201,
+          "fcp": 244.89300000000003
+        }
+      ],
+      "failingAudits": [
+        "total-blocking-time",
+        "color-contrast",
+        "heading-order",
+        "target-size"
+      ],
+      "lighthouse": "12.8.2",
+      "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36"
+    }
+  ]
+}

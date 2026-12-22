@@ -1,0 +1,30 @@
+/*
+  The Copper Tide: the theme change as a wave from the theme button (lib/copper-tide.ts, docs/portfolio-2/copper-tide.md).
+  html[data-tide] is set only while a wave plays: 'to-light' or 'to-dark'. Without it, the approved cross-fade (motion.css).
+*/
+
+/* The two pictures of the page sit on top of each other unchanged. The script cuts the new one into the wave's shape. */
+html[data-tide]::view-transition-old(root),
+html[data-tide]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-tide]::view-transition-group(copper-tide) { animation: none; z-index: 1; }
+html[data-tide]::view-transition-new(copper-tide) { animation: none; }
+
+/* The copper edge: a full screen of metal, of which the script shows only a thin band along the wave. */
+/* A wave that failed part-way (lib/copper-tide.ts, fade): its edge is already in the new picture and is never shown.
+   The two pictures blend as the browser's own cross-fade does. */
+html[data-tide-fade]::view-transition-group(copper-tide) { opacity: 0; }
+html[data-tide-fade]::view-transition-old(root), html[data-tide-fade]::view-transition-new(root) { mix-blend-mode: plus-lighter; }
+[data-copper-tide] { display: none; }
+html[data-tide][data-tide-edge] [data-copper-tide] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  view-transition-name: copper-tide;
+  /* Light coming in: the bright copper of the dark theme. Shadow coming in: the deeper copper of the light one. */
+  --tide-1: #b06a42;
+  --tide-2: #e2a576;
+  --tide-3: #fbe4cd;
+  background: conic-gradient(from 20deg at var(--tide-x) var(--tide-y), var(--tide-2), var(--tide-3) 8%, var(--tide-1) 20%, var(--tide-2) 34%, var(--tide-3) 46%, var(--tide-1) 60%, var(--tide-2) 72%, var(--tide-3) 84%, var(--tide-2));
+}
+html[data-tide='to-dark'][data-tide-edge] [data-copper-tide] { --tide-1: #6b3519; --tide-2: #9c5a35; --tide-3: #c98b5e; }

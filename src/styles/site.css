@@ -1,0 +1,448 @@
+/* Portfolio 2.0 homepage parts that utilities can't express. Imported by design-system.css. */
+
+/*
+  Header surface: clear at the top of the page, solid once scrolled. Solid is the default, so text
+  never runs under a see-through header without JavaScript or after a failed hydration.
+*/
+[data-header-surface] { transition: opacity var(--dur-component) var(--ease-state); }
+@media (scripting: enabled) {
+  html:not(.motion-recovered) [data-at-top] [data-header-surface] { opacity: 0; }
+}
+
+/* Header links: a copper line grows under the one pointed at, and stays under the section being read. */
+[data-nav-link] { position: relative; }
+[data-nav-link]::after {
+  content: '';
+  position: absolute;
+  inset: auto .75rem .375rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cu-1), var(--cu-btn-hi) 45%, var(--cu-2));
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale var(--dur-component) var(--ease-arrive);
+}
+[data-nav-link]:is(:hover, :focus-visible)::after { scale: .4 1; }
+[data-nav-link][aria-current]::after { scale: 1; }
+@media (forced-colors: active) { [data-nav-link]::after { background: LinkText; } }
+[data-brand-shine] { transform: translateX(-16px) skewX(-18deg); }
+.motion-ok:not(.motion-paused) [data-brand]:is(:hover, :focus-visible) [data-brand-shine] { transform: translateX(46px) skewX(-18deg); transition: transform 900ms var(--ease-arrive); }
+
+/* The copper drifts and dims as the hero scrolls away, so it hands over to Projects instead of being cut off. */
+@supports (animation-timeline: view()) {
+  [data-hero] { view-timeline: --hero block; }
+  .motion-ok:not(.motion-paused) [data-ribbons] { animation: hero-leave linear both; animation-timeline: --hero; animation-range: exit 15% exit 100%; }
+}
+@keyframes hero-leave { to { opacity: .15; translate: 0 9rem; } }
+
+/* Hero background: the static glow shows until the ribbons can draw, and again if they stop. */
+[data-ribbons-glow] {
+  background:
+    radial-gradient(var(--glow-size, 70% 22%) at var(--glow-at, 70% 90%), rgba(var(--graphic-accent), .55), transparent 70%),
+    radial-gradient(30% 30% at 86% var(--glow-top, 100%), rgba(var(--graphic-hi), .25), transparent 70%);
+  transition: opacity 600ms var(--ease-state);
+}
+/* Small text over the ribbons: a soft clearing in the page color, sized by the text itself, with no edge to see. */
+[data-clearing] { position: relative; }
+[data-clearing]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -5rem calc(-1 * var(--spacing-gutter));
+  background: linear-gradient(transparent, rgba(var(--graphic-base), .5) 2.5rem, rgba(var(--graphic-base), .91) 5rem calc(100% - 5rem), rgba(var(--graphic-base), .5) calc(100% - 2.5rem), transparent);
+  pointer-events: none;
+}
+/* Desktop: wider than the text, so fade sideways too, or the clearing would end in a straight line. Phones and tablets keep
+   the full-width band (Phase 06): the copper runs behind the text there, and a round clearing left its corners exposed. */
+@media (width >= 64rem) {
+  [data-clearing]::before {
+    inset: -5rem -9rem -5rem -6rem;
+    background: radial-gradient(closest-side, rgba(var(--graphic-base), .86) 30%, rgba(var(--graphic-base), .74) 50%, rgba(var(--graphic-base), .4) 70%, rgba(var(--graphic-base), .12) 88%, transparent);
+  }
+}
+/* Where the text is narrower than the screen (tablets, a phone on its side), the band runs past it and fades out, so it has no straight edge. */
+@media (width >= 40rem) and (width < 64rem) {
+  [data-clearing]::before { right: -7rem; mask: linear-gradient(90deg, #000 calc(100% - 6rem), transparent); }
+}
+/* The identity line stays about as wide as before the clearance was added (the first two phrases, 42 characters of the mono face, on one line), so on desktop
+   it stays clear of the ribbons and the third phrase starts a second line, as it already does on phones. */
+[data-hero-id] > p { max-width: 43ch; }
+/* Warm light behind the ribbons only, so it never lowers the contrast of the text. */
+[data-hero] { --glow-size: 80% 40%; --glow-at: 72% 50%; --glow-top: 35%; background-image: radial-gradient(90% 45% at 70% 50%, var(--hero-wash), transparent); }
+/* Phones and tablets (Phase 06): the copper runs behind the headline, so the letters get a soft shade in the page color.
+   It dims the metal right behind the text and fades out at the edges, so the copper still reads between and beside the lines. */
+@media (width < 64rem) {
+  [data-hero-main] { position: relative; isolation: isolate; }
+  [data-hero-main]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    /* The soft top edge ends above the small identity line, which needs the full shade (4.5:1). */
+    inset: -2.75rem calc(-1 * var(--spacing-gutter)) -1.75rem;
+    background: linear-gradient(90deg, rgba(var(--graphic-base), .9), rgba(var(--graphic-base), .88) 85%, rgba(var(--graphic-base), .8));
+    mask: linear-gradient(transparent, #000 1.75rem calc(100% - 1.75rem), transparent);
+    pointer-events: none;
+  }
+  /* The small identity line needs 4.5:1, so it gets a little more, sized by the line itself however it wraps. */
+  [data-hero-id] { position: relative; }
+  [data-hero-id]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -.75rem calc(-1 * var(--spacing-gutter));
+    background: rgba(var(--graphic-base), .6);
+    mask: linear-gradient(transparent, #000 .75rem calc(100% - .75rem), transparent);
+    pointer-events: none;
+  }
+}
+@media (width >= 64rem) {
+  [data-ribbons-glow] { --glow-size: 42% 50%; --glow-at: 76% 46%; --glow-top: 30%; }
+  [data-hero] { background-image: radial-gradient(54% 48% at 82% 50%, var(--hero-wash), transparent); }
+}
+/*
+  Hero on short screens (Phase 06). A phone on its side: the name and headline on the left, the text and buttons
+  beside them, so the first screen holds the whole introduction. A short laptop: tighter spacing, and the text
+  runs a little wider, so the buttons stay on the first screen. Tall screens keep the approved layout.
+*/
+@media (width >= 40rem) and (width < 64rem) and (height < 32rem) {
+  /* Smaller, so the longest headline leaves room for the text and both buttons beside it. */
+  :root { --hero-size: max(2.5rem, 12.5svh); }
+  [data-hero-main]::before {
+    right: -7rem;
+    mask: linear-gradient(transparent, #000 1.75rem calc(100% - 1.75rem), transparent), linear-gradient(90deg, #000 calc(100% - 6rem), transparent);
+    mask-composite: intersect;
+  }
+  [data-hero-id]::before { right: 0; }
+  [data-hero-side] > [data-clearing]::before { mask: linear-gradient(90deg, transparent, #000 1.5rem calc(100% - 6rem), transparent); }
+  [data-hero-body] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: clamp(1.5rem, 5vw, 3.5rem); padding-block: 4.5rem 4.75rem; }
+  /* The headline sets the left column's width; the longer identity line wraps inside it instead of widening it. */
+  [data-hero-id] { margin-bottom: .75rem; contain: inline-size; }
+  [data-hero-side] { padding-top: clamp(.25rem, 4vw - 1.25rem, 1.5rem); }
+  [data-hero-side] > [data-clearing] { margin-top: 0; max-width: 46ch; font-size: .9375rem; line-height: 1.5; }
+  [data-hero-actions] { margin-top: 1.25rem; }
+}
+@media (width >= 64rem) and (height < 50rem) {
+  [data-hero-body] { padding-top: 6rem; }
+  /* The identity line runs to two lines since the clearance was added, so the gaps below it give back that height. */
+  [data-hero-id] { margin-bottom: .5rem; }
+  [data-hero-side] > [data-clearing] { margin-top: 1rem; max-width: 52ch; }
+  [data-hero-actions] { margin-top: 1rem; }
+}
+/*
+  The copper word (Phase 07; the whole last line since Phase 08). Its sheen sweeps every colour of the gradient over every letter, so each needs 3:1 against
+  what is behind it. Where the word reached a ribbon's edge (light desktop) or ran past the phone shade, none could. A soft
+  shade in the page colour behind the last line only, even over its longest form, "with creativity." (about 6.2em), and fading out beyond it, so
+  the copper still shows around it. The word's box runs about 1.25rem below the line and a little above it, so the shade does too.
+*/
+[data-hero] h1 { position: relative; }
+[data-hero] h1::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -3rem;
+  bottom: -3.5rem;
+  width: calc(6.2em + 7rem);
+  height: calc(1lh + 6.5rem);
+  background: rgba(var(--graphic-base), .9);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 3rem calc(100% - 3rem), transparent), linear-gradient(transparent, #000 2rem calc(100% - 2rem), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 3rem calc(100% - 3rem), transparent), linear-gradient(transparent, #000 2rem calc(100% - 2rem), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+/* Desktop: the copper starts right beside the word, so the shade thins out slowly there, or its corner would show. */
+@media (width >= 64rem) {
+  [data-hero] h1::before {
+    --x: linear-gradient(90deg, transparent, #000 3rem calc(100% - 16rem), rgb(0 0 0 / .72) calc(100% - 12.5rem), rgb(0 0 0 / .36) calc(100% - 8rem), rgb(0 0 0 / .1) calc(100% - 3.5rem), transparent);
+    --y: linear-gradient(transparent, rgb(0 0 0 / .1) 1.5rem, rgb(0 0 0 / .36) 3rem, rgb(0 0 0 / .72) 4.5rem, #000 6rem calc(100% - 5rem), rgb(0 0 0 / .5) calc(100% - 2.5rem), transparent);
+    bottom: -6.5rem;
+    width: calc(6.2em + 19rem);
+    height: calc(1lh + 13.5rem);
+    -webkit-mask: var(--x), var(--y);
+    -webkit-mask-composite: source-in;
+    mask: var(--x), var(--y);
+    mask-composite: intersect;
+  }
+}
+/* Short laptops (Phase 07): the copper sits higher, so it fades out under the header, and the text's clearing is fuller. */
+@media (width >= 64rem) and (height < 50rem) {
+  [data-ribbons] { mask: linear-gradient(transparent 2rem, #000 9rem); }
+  [data-clearing]::before {
+    background: radial-gradient(closest-side, rgba(var(--graphic-base), .9) 40%, rgba(var(--graphic-base), .85) 60%, rgba(var(--graphic-base), .7) 78%, rgba(var(--graphic-base), .35) 92%, transparent);
+  }
+}
+[data-ribbons] canvas { opacity: 0; transition: opacity 1350ms var(--ease-arrive); }
+[data-ribbons='ready'] canvas { opacity: 1; }
+[data-ribbons='ready'] [data-ribbons-glow] { opacity: 0; }
+@media (forced-colors: active) { [data-ribbons] { visibility: hidden; } }
+
+/*
+  Large projects. The copper ends with the pictures and fades at both ends, so it never runs behind the text below.
+  It shows the still picture that matches the theme; the light one also covers a light system without JavaScript.
+*/
+[data-scene-ribbon] {
+  --fade: linear-gradient(transparent, #000 3rem calc(100% - 3rem), transparent);
+  position: absolute;
+  z-index: -1;
+  inset: 35% 0 -1.5rem;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask: var(--fade);
+  mask: var(--fade);
+}
+[data-scene-ribbon] img { position: absolute; top: -15%; right: 0; height: 130%; width: auto; max-width: none; }
+[data-ribbon-theme='light'], [data-theme='light'] [data-ribbon-theme='dark'] { display: none; }
+[data-theme='light'] [data-ribbon-theme='light'] { display: block; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) [data-ribbon-theme='dark'] { display: none; }
+  :root:not([data-theme]) [data-ribbon-theme='light'] { display: block; }
+}
+[data-scene-front] { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / .75); }
+[data-theme='light'] [data-scene-front] { box-shadow: 0 2rem 4rem -1rem rgb(74 36 16 / .5); }
+@media (width >= 64rem) {
+  /* One screen per project: the picture takes the height left by the header, title and text row (14rem with gaps).
+     Never more than 42vw, so in tall, narrow windows the front screen stays on the page. */
+  [data-scene] {
+    --scene-h: clamp(18rem, calc(100svh - var(--sticky-offset, 6rem) - var(--scene-size) * .86 - 14rem), 42vw);
+    --scene-w: min(74%, calc(var(--scene-h) * 1.85));
+    /* Right-hand pictures: title and text start where the picture does, unless the text needs more room. */
+    --scene-inset: max(var(--spacing-gutter), min(100% - var(--scene-w), 100% - 60rem - max(var(--spacing-gutter), (100% - 90rem) / 2 + var(--spacing-gutter))));
+  }
+  [data-scene-ribbon] { --fade: linear-gradient(transparent, #000 9rem calc(100% - 9rem), transparent); inset: -9vw 0 -2.5rem; }
+  [data-scene-ribbon] img { top: 0; width: 100%; height: auto; }
+}
+@media (forced-colors: active) { [data-scene-ribbon] { display: none; } }
+/* Depth: the copper, the screen and the front screen move at different speeds while scrolling. Still where unsupported. */
+@supports (animation-timeline: view()) {
+  [data-scene] { view-timeline-name: --scene; }
+  .motion-ok:not(.motion-paused) :is([data-scene-ribbon] img, [data-scene-front]) {
+    animation: scene-drift linear both;
+    animation-timeline: --scene;
+  }
+  [data-scene-ribbon] img { --drift-from: 7rem; --drift-to: -7rem; }
+  /* Starts 1rem low: less than the gap between the front screen and the text (2rem on phones, 1.5rem on desktop). */
+  [data-scene-front] { --drift-from: 1rem; --drift-to: -2.5rem; }
+  .motion-ok:not(.motion-paused) [data-scene-main] {
+    animation: scene-settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes scene-drift { from { translate: 0 var(--drift-from); } to { translate: 0 var(--drift-to); } }
+@keyframes scene-settle { from { scale: 1.08; } }
+
+/* The Projects section's still picture of the hero ribbon, as a background for Capabilities and Contact. */
+:is([data-capabilities], [data-contact]) { --copper: image-set(url('/images/ribbons/ribbon-dark-1-3840.avif') type('image/avif'), url('/images/ribbons/ribbon-dark-1-3840.webp') type('image/webp')); }
+[data-theme='light'] :is([data-capabilities], [data-contact]) { --copper: image-set(url('/images/ribbons/ribbon-light-1-3840.avif') type('image/avif'), url('/images/ribbons/ribbon-light-1-3840.webp') type('image/webp')); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) :is([data-capabilities], [data-contact]) { --copper: image-set(url('/images/ribbons/ribbon-light-1-3840.avif') type('image/avif'), url('/images/ribbons/ribbon-light-1-3840.webp') type('image/webp')); }
+}
+
+/* About portrait: monochrome with a copper wash (Concept D). It fades into the page: downwards on phones, right and down on desktop. */
+[data-portrait] { --fade: linear-gradient(transparent, #000 12% 62%, transparent); -webkit-mask: var(--fade); mask: var(--fade); }
+[data-portrait] img { filter: grayscale(1) contrast(1.05) brightness(.95); transform-origin: 50% 30%; }
+[data-portrait]::before, [data-portrait]::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+[data-portrait]::before { background: var(--background); opacity: 0; }
+[data-portrait]::after { background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }
+
+/* Experience: one copper line through three stops. --x is where it runs. */
+[data-path] { --x: .4375rem; position: relative; }
+[data-path-line] { position: absolute; inset: .75rem auto 0 var(--x); width: 2px; margin-left: -1px; background: var(--border); }
+[data-path-line]::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--cu-2), var(--cu-1)); transform-origin: 0 0; }
+[data-stop] { position: relative; padding: 0 0 4rem 2.25rem; }
+[data-stop]:last-child { padding-bottom: 0; }
+[data-stop]::before {
+  content: '';
+  position: absolute;
+  top: .3125rem;
+  left: calc(var(--x) - .4375rem);
+  width: .875rem;
+  height: .875rem;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 .4rem color-mix(in srgb, var(--primary) 24%, transparent);
+}
+@media (forced-colors: active) { [data-stop]::before { background: CanvasText; } }
+[data-stop-dates] { order: -1; margin-bottom: .75rem; color: var(--primary); }
+[data-figure] { color: var(--primary); }
+
+/* What the work involved: name beside text, one line each. */
+[data-duties] > div { display: grid; gap: .25rem 2rem; padding-block: .8125rem; border-top: 1px solid var(--border); }
+[data-duties] > div:first-child { border-image: linear-gradient(90deg, var(--cu-2), var(--cu-1) 30%, var(--border) 70%) 1; }
+@media (width >= 80rem) { [data-duties] > div { grid-template-columns: 10.5rem 1fr; } }
+
+/* Contact */
+[data-contact-copper] {
+  --fade: linear-gradient(transparent, #000 45%);
+  position: absolute;
+  z-index: -1;
+  inset: 30% 0 0;
+  background: var(--copper) 50% 60% / cover;
+  -webkit-mask: var(--fade);
+  mask: var(--fade);
+}
+[data-contact-card] { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); box-shadow: 0 2rem 5rem -1rem rgb(0 0 0 / .7); }
+[data-theme='light'] [data-contact-card] { box-shadow: 0 2rem 5rem -1rem rgb(74 36 16 / .45); }
+@media (forced-colors: active) { [data-contact-copper] { display: none; } }
+
+@media (width >= 64rem) {
+  [data-portrait] { --fade: linear-gradient(90deg, #000 48%, transparent 98%), linear-gradient(transparent, #000 14% 58%, transparent 84%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  [data-path] { --x: 17.5rem; }
+  [data-figure] { font-size: min(6.6vw, 6rem); }
+  [data-stop] { padding: 0 0 clamp(5rem, 14svh, 9rem) 21rem; }
+  [data-stop-dates] { position: absolute; top: 0; left: 0; margin: 0; white-space: nowrap; }
+  [data-stop] h3[id] { margin-top: -.35rem; }
+  [data-contact-copper] {
+    --fade: linear-gradient(90deg, transparent 24%, #000 62%), linear-gradient(transparent, #000 25%);
+    inset: 0 0 0 26%;
+    background-position: 60% 50%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* Scrolling brings the portrait out of the page colour, fills the line, and lifts the copper into place.
+   Where this isn't supported, or motion is off, everything is simply in its finished state. */
+@supports (animation-timeline: view()) {
+  [data-portrait] { view-timeline: --portrait block; }
+  .motion-ok:not(.motion-paused) [data-portrait] img { animation: scene-settle linear both; animation-timeline: --portrait; animation-range: entry 10% entry 100%; }
+  .motion-ok:not(.motion-paused) [data-portrait]::before { animation: portrait-arrive linear both; animation-timeline: --portrait; animation-range: entry 10% entry 100%; }
+  /* A thin band just below the middle of the window: the copper always reaches down to it. */
+  [data-path] { view-timeline: --path block; view-timeline-inset: 57% 42%; }
+  [data-stop] { view-timeline: --stop block; view-timeline-inset: 57% 42%; }
+  .motion-ok:not(.motion-paused) [data-path-line]::after { animation: line-fill linear both; animation-timeline: --path; animation-range: cover; }
+  .motion-ok:not(.motion-paused) [data-stop]::before { animation: stop-dot linear both; animation-timeline: --stop; animation-range: cover 0% cover 8%; }
+  .motion-ok:not(.motion-paused) :is([data-stop-dates], [data-figure]) { animation: stop-words linear both; animation-timeline: --stop; animation-range: cover 0% cover 12%; }
+  [data-contact] { view-timeline: --contact block; }
+  .motion-ok:not(.motion-paused) [data-contact-copper] { animation: copper-return linear both; animation-timeline: --contact; animation-range: entry 10% entry 100%; }
+}
+@keyframes portrait-arrive { from { opacity: .7; } }
+@keyframes line-fill { from { transform: scaleY(0); } }
+@keyframes stop-dot { from { border-color: var(--input); background-color: var(--background); box-shadow: 0 0 0 0 transparent; } }
+@keyframes stop-words { from { color: var(--foreground); } }
+@keyframes copper-return { from { translate: 0 8rem; opacity: .2; } }
+
+/*
+  Case study walkthrough. Each step carries its own phone; where there is room and JavaScript runs,
+  one phone stays beside the steps instead.
+*/
+[data-phone] {
+  width: min(17rem, 74vw);
+  margin: 2rem auto 0;
+  padding: 3px;
+  border-radius: 2.25rem;
+  background: linear-gradient(150deg, var(--cu-2), var(--cu-4) 22%, var(--cu-btn-hi) 38%, var(--cu-4) 52%, var(--cu-2) 78%, var(--cu-4));
+  box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / .7);
+}
+[data-theme='light'] [data-phone] { box-shadow: 0 2rem 4rem -1rem rgb(74 36 16 / .5); }
+[data-phone] > div { overflow: hidden; border-radius: calc(2.25rem - 3px); background: #08090b; }
+[data-phone] img { width: 100%; height: auto; }
+[data-walk-grid] { margin-top: 2.5rem; }
+[data-walk-grid] li:not(:last-child) { padding-bottom: 4.5rem; }
+[data-walk-stage] { display: none; }
+@media (width >= 64rem) and (height >= 32rem) and (scripting: enabled) {
+  html:not(.motion-recovered) {
+    [data-walk-grid] { --walk-h: calc(100svh - var(--sticky-offset, 0px)); display: grid; grid-template-columns: 5fr 6fr; gap: 7rem; }
+    [data-walk-grid] li { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--walk-h); padding: 0; }
+    [data-walk-grid] [data-step-shot] { display: none; }
+    [data-walk-stage] { position: sticky; top: var(--sticky-offset, 0px); display: grid; place-items: center; height: var(--walk-h); }
+    [data-walk-stage]::before { content: ''; position: absolute; inset: 4% -14%; background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 30%, transparent), transparent); }
+    [data-walk-stage] [data-phone] { position: relative; width: auto; height: min(94%, 46rem); margin: 0; aspect-ratio: .466; border-radius: 2.5rem; }
+    [data-walk-stage] [data-phone] > div { position: relative; height: 100%; border-radius: calc(2.5rem - 3px); }
+    [data-walk-stage] img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; translate: 0 2.5rem; transition: opacity 450ms var(--ease-state), translate 600ms var(--ease-arrive), visibility 450ms; }
+    [data-walk-stage] img[data-past] { translate: 0 -2.5rem; }
+    [data-walk-stage] img[data-on] { opacity: 1; visibility: visible; translate: 0 0; }
+    /* A wide picture instead of a phone. */
+    [data-wide] { grid-template-columns: 7fr 4fr; gap: 4rem; }
+    [data-wide] h3 { font-size: clamp(2.5rem, 4vw, 4rem); }
+    [data-walk-stage] [data-camera] { position: relative; width: 100%; }
+    [data-walk-stage] [data-camera] img { translate: none; transition: opacity 500ms var(--ease-state), visibility 500ms, transform 1100ms cubic-bezier(.65, 0, .25, 1); }
+    /* Two phones: the one at the back is smaller and darker. */
+    [data-duo] [data-phone][data-phone] { position: absolute; height: min(86%, 42rem); transition: transform 700ms var(--ease-arrive), filter 500ms; }
+    [data-duo] [data-phone]:first-child { left: -1rem; transform: translateY(-5%) scale(.86); }
+    [data-duo] [data-phone]:last-child { right: -2rem; transform: translateY(7%) scale(.86); }
+    [data-duo] [data-phone]:not([data-front]) { filter: brightness(.45); }
+    [data-duo] [data-phone][data-front] { z-index: 1; transform: none; }
+    &:is(.motion-paused, :not(.motion-ok)) [data-walk-stage] :is(img, [data-phone]) { transition: none; translate: none; }
+  }
+}
+@media (forced-colors: active) { [data-phone] { border: 1px solid; } [data-walk-stage]::before { display: none; } }
+[data-camera] { overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border)); border-radius: var(--radius-lg, .75rem); background: #08090b; }
+[data-camera] img { width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; }
+
+/* One phone with a switch. */
+@media (width >= 64rem) and (height >= 32rem) {
+  [data-states] [data-phone] { width: auto; height: min(78svh, 42rem); margin-top: 0; aspect-ratio: .474; }
+  [data-states] [data-phone] > div { height: 100%; }
+  [data-states] [data-phone] img { height: 100%; object-fit: cover; object-position: 50% 0; }
+}
+
+/* Two pictures and a line between them. --at is where the line is. The range input covers the frame and is not drawn. */
+[data-compare], [data-compare-ends] { width: min(100%, max(18rem, (100svh - var(--sticky-offset, 0px) - 6rem) * 1.6)); margin-inline: auto; }
+[data-compare] { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border)); border-radius: var(--radius-lg, .75rem); }
+[data-compare] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-compare] img[data-over] { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+[data-compare] input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+[data-compare]:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 4px; }
+[data-compare-line] { position: absolute; z-index: 1; inset: 0 auto 0 var(--at); width: 2px; margin-left: -1px; background: var(--cu-2); pointer-events: none; }
+[data-compare-line] > span { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 3rem; height: 3rem; translate: -50% -50%; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .6); }
+
+/* Numbered steps on a line: down on phones, across on desktop. --from-scale is the empty line. */
+[data-line] { position: relative; }
+[data-line]::before, [data-line]::after { content: ''; position: absolute; inset: 0 auto 0 1.25rem; width: 2px; margin-left: -1px; background: var(--border); }
+[data-line]::after { background: linear-gradient(var(--cu-2), var(--cu-1)); transform-origin: 0 0; --from-scale: 1 0; }
+[data-line] li { z-index: 1; }
+@media (width >= 64rem) {
+  [data-line]::before, [data-line]::after { inset: 1.25rem 0 auto; width: auto; height: 2px; margin: -1px 0 0; }
+  [data-line]::after { background: linear-gradient(90deg, var(--cu-2), var(--cu-1)); --from-scale: 0 1; }
+}
+@supports (animation-timeline: view()) {
+  [data-line] { view-timeline: --line block; }
+  .motion-ok:not(.motion-paused) [data-line]::after { animation: line-grow linear both; animation-timeline: --line; animation-range: entry 40% cover 60%; }
+}
+@keyframes line-grow { from { scale: var(--from-scale); } }
+
+/* Cards that slide over each other. Each stops a little lower, so the edges of the earlier ones show. */
+[data-deck] { --rest: 7rem; }
+[data-deck] li { position: sticky; top: calc(var(--sticky-offset, 0px) + .75rem + var(--i) * .75rem); }
+[data-deck] li + li { margin-top: 2rem; }
+/* Keeps the taller cards in place until the last one has arrived. The last card ends in this room. */
+[data-deck]::after { content: ''; display: block; height: var(--rest); }
+[data-deck] li > div { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: 0 -1rem 3rem rgb(0 0 0 / .45); }
+[data-theme='light'] [data-deck] li > div { box-shadow: 0 -1rem 3rem rgb(74 36 16 / .2); }
+@media (width >= 64rem) {
+  [data-deck] { --rest: 3rem; margin-bottom: -3rem; width: min(100%, max(28rem, (100svh - var(--sticky-offset, 0px) - 10rem) * 1.6)); margin-inline: auto; }
+  [data-deck] li + li { margin-top: 12svh; }
+}
+
+/*
+  Case study opening: a small window that grows with the scroll (CaseOpening.tsx sets --grow). At full size the whole
+  picture fits under the header. It is drawn full size and scaled down, so it is always sharp and nothing below moves.
+*/
+[data-case-show] {
+  --show-w: min(100vw - 2 * var(--spacing-gutter), 90rem - 2 * var(--spacing-gutter), (100svh - var(--sticky-offset, 0px) - 1.5rem) * var(--ratio));
+}
+[data-case-pin] { position: relative; width: min(100%, max(var(--show-w), 18rem)); margin-inline: auto; }
+[data-case-show] [data-case-phone] { animation: none; }
+.motion-ok:not(.motion-paused) {
+  [data-case-show] { --from: .6; --hold: 32svh; }
+  /* Room for the picture to stay put. Padding would not count for position: sticky. */
+  [data-case-show]::after { content: ''; display: block; height: var(--hold); }
+  /* Stays in the middle of the space under the header while it grows. */
+  [data-case-pin] { position: sticky; top: max(var(--sticky-offset, 0px), (100svh + var(--sticky-offset, 0px) - var(--show-w) / var(--ratio)) / 2); }
+  [data-case-main] { transform-origin: 50% 0; scale: calc(var(--from) + (1 - var(--from)) * var(--grow, 0)); }
+  [data-case-phone] { --up: clamp(0, (var(--grow, 0) - .7) / .3, 1); opacity: var(--up); translate: 0 calc((1 - var(--up)) * 5rem); }
+  @media (width >= 64rem) { [data-case-show] { --from: .4; --hold: 45svh; } }
+}
+/* Phones (Phase 06): the picture runs edge to edge and is nearly full size from the start. It grows the last step as it
+   scrolls into view, without holding still, so there is no empty screen above or below it. */
+@media (width < 48rem) {
+  /* Out to the page edges by the gutter, not 100vw, which counts a desktop scrollbar and would scroll sideways. */
+  [data-case-pin] { width: auto; margin-inline: calc(-1 * var(--spacing-gutter)); }
+  [data-case-main] { border-radius: 0; border-inline: 0; }
+  [data-case-phone] { right: var(--spacing-gutter); }
+  .motion-ok:not(.motion-paused) {
+    [data-case-show] { --from: .9; --hold: 0px; }
+    [data-case-pin] { position: relative; top: 0; }
+  }
+}

@@ -1,0 +1,87 @@
+/*
+  Motion foundation (spec section 5).
+  Hidden "before" states only apply under html.motion-ok, which the head script adds when
+  JavaScript runs and reduced motion is off. Without it (no JS, failed hydration, reduced
+  motion) every element renders in its final, visible state.
+*/
+:root {
+  --dur-micro: 180ms;       /* buttons, links, focus */
+  --dur-component: 380ms;   /* nav, toggles, markers */
+  --dur-section: 600ms;     /* masked headings */
+  --dur-image: 600ms;       /* media reveals */
+  --dur-theme: 320ms;       /* theme change */
+  --dur-keyword-out: 280ms; /* hero keyword: the old word leaves... */
+  --dur-keyword-in: 440ms;  /* ...then the next one arrives */
+  --ease-arrive: cubic-bezier(.16, 1, .3, 1);   /* things entering */
+  --ease-state: cubic-bezier(.65, 0, .35, 1);   /* state changes */
+  --ease-leave: cubic-bezier(.5, 0, .75, 0);    /* things leaving */
+}
+
+/*
+  Entrance choreography: set --d per element (spec 5.1 offsets).
+  A CSS animation that starts at first paint, so the hero (the LCP element) never waits for
+  JavaScript to hydrate. It applies only until html.entered, which EntranceController adds once
+  these animations finish: re-adding motion-ok later (OS reduced motion toggled) cannot replay it.
+*/
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+/* data-enter="rise": movement only, fully opaque from first paint. Use it on the LCP element
+   (the hero headline) so it is never hidden by an animation (spec 9: hero not gated on motion). */
+@keyframes enter-rise { from { transform: translateY(14px); } }
+html:not([data-arrived]).motion-ok:not(.entered) [data-enter] { animation: enter 500ms var(--ease-arrive) var(--d, 0ms) both; }
+html:not([data-arrived]).motion-ok:not(.entered) [data-enter='rise'] { animation-name: enter-rise; }
+
+/* Masked line reveal */
+.mask-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.mask-line > span { display: block; }
+[data-reveal='mask'] .mask-line > span { transition: transform var(--dur-section) var(--ease-arrive); }
+[data-reveal='mask'] .mask-line:nth-child(2) > span { transition-delay: 80ms; }
+[data-reveal='mask'] .mask-line:nth-child(3) > span { transition-delay: 160ms; }
+.motion-ok [data-reveal='mask']:not([data-revealed]) .mask-line > span { transform: translateY(108%); }
+
+/* Clip reveal: the observed wrapper stays unclipped; its first child is masked. Small on purpose: the hero carries the drama. */
+[data-reveal='clip'] > * { transition: clip-path var(--dur-image) var(--ease-arrive); }
+[data-reveal='clip'] [data-reveal-inner] { transition: transform var(--dur-image) var(--ease-arrive); }
+.motion-ok [data-reveal='clip']:not([data-revealed]) > * { clip-path: inset(5% 0 5% 0 round var(--radius-md)); }
+.motion-ok [data-reveal='clip']:not([data-revealed]) [data-reveal-inner] { transform: scale(1.04); }
+
+/* Fade and rise */
+[data-reveal='fade'] { transition: opacity var(--dur-section) var(--ease-arrive), transform var(--dur-section) var(--ease-arrive); }
+.motion-ok [data-reveal='fade']:not([data-revealed]) { opacity: 0; transform: translateY(18px); }
+
+/* Straight segments drawn one after another: --i is the segment's place in the sequence. */
+[data-reveal='trace'] [data-trace-line] { transform-origin: 0 0; transition: transform 320ms linear calc(var(--i) * 320ms); }
+.motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace-line] { transform: scaleY(0); }
+@media (min-width: 64rem) { .motion-ok [data-reveal='trace']:not([data-revealed]) [data-trace-line] { transform: scaleX(0); } }
+
+/* Keyword swap: inline-grid sizes to the widest word, so the line never reflows. */
+.kw { display: inline-grid; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-block: -.03em -.08em; }
+/*
+  One word at a time, always fully opaque: the old word leaves, and only then does the next one arrive.
+  (Two half-faded words used to overlap mid-swap.) Words out of view are hidden, so no letter shows past the edge.
+  The .03em on top lets the copper fill reach the full height of the letters.
+*/
+.kw > span { --kw-away: calc(100% + .08em); grid-area: 1 / 1; padding-top: .03em; visibility: hidden; transform: translateY(var(--kw-away)); }
+.kw > span[data-active] { visibility: visible; transform: none; }
+.kw > span[data-leaving] { transform: translateY(calc(-1 * var(--kw-away))); }
+.motion-ok .kw > span[data-leaving] { transition: transform var(--dur-keyword-out) var(--ease-leave), visibility 0s var(--dur-keyword-out); }
+.motion-ok .kw > span[data-active] { transition: transform var(--dur-keyword-in) var(--ease-arrive) var(--dur-keyword-out), visibility 0s var(--dur-keyword-out); }
+
+/* Slow light sweep across metal text; stops when motion is paused. */
+@keyframes metal-sheen { from { background-position: 110% 0; } to { background-position: -110% 0; } }
+.motion-ok .metal-sheen { animation: metal-sheen 7s linear infinite; }
+.motion-paused .metal-sheen { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Theme change: one cross-fade of the whole page (lib/theme.ts). Clicks still reach the page during it.
+   Colors change at once underneath. Only fades that would start now are stopped: a heading already moving carries on. */
+[data-theme-changing], [data-theme-changing] :is(*, *::before, *::after) { transition-duration: 0s !important; transition-delay: 0s !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-theme); animation-timing-function: var(--ease-state); }

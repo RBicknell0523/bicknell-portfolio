@@ -1,0 +1,51 @@
+Design-system contrast (src/styles/design-system.css)
+
+Theme  Pair                                          Ratio    Min   Colours
+dark   text on background                            17.54    4.5   #f3eee7 on #060608
+dark   secondary text on background                  8.37     4.5   #a7a6ab on #060608
+dark   text on card                                  16.60    4.5   #f3eee7 on #0e0f12
+dark   secondary text on card                        7.93     4.5   #a7a6ab on #0e0f12
+dark   text on muted                                 15.37    4.5   #f3eee7 on #17181c
+dark   secondary text on muted                       7.34     4.5   #a7a6ab on #17181c
+dark   copper text on background                     7.79     4.5   #d4925f on #060608
+dark   copper hover text on background               11.50    4.5   #edb98e on #060608
+dark   status text on background                     7.21     4.5   #6fa593 on #060608
+dark   destructive text on background                8.29     4.5   #f08a76 on #060608
+dark   control border on background                  4.10     3     #6e7078 on #060608
+dark   focus ring on background                      11.50    3     #edb98e on #060608
+dark   metal display text on background (large only) 4.81     3     worst #b06a42 vs #060608 (401 samples)
+dark   copper text on card                           7.37     4.5   #d4925f on #0e0f12
+dark   copper hover text on card                     10.89    4.5   #edb98e on #0e0f12
+dark   status text on card                           6.83     4.5   #6fa593 on #0e0f12
+dark   destructive text on card                      7.85     4.5   #f08a76 on #0e0f12
+dark   control border on card                        3.88     3     #6e7078 on #0e0f12
+dark   focus ring on card                            10.89    3     #edb98e on #0e0f12
+dark   metal display text on card (large only)       4.55     3     worst #b06a42 vs #0e0f12 (401 samples)
+dark   label on solid copper button                  7.79     4.5   #060608 on #d4925f
+dark   label on destructive fill                     8.29     4.5   #060608 on #f08a76
+dark   label on copper metal button                  4.81     4.5   worst #b06a42 vs #060608 (401 samples)
+light  text on background                            17.26    4.5   #0e0e11 on #f5f2ed
+light  secondary text on background                  5.61     4.5   #62605d on #f5f2ed
+light  text on card                                  19.27    4.5   #0e0e11 on #ffffff
+light  secondary text on card                        6.27     4.5   #62605d on #ffffff
+light  text on muted                                 15.38    4.5   #0e0e11 on #eae5de
+light  secondary text on muted                       5.00     4.5   #62605d on #eae5de
+light  copper text on background                     6.08     4.5   #8a4a2a on #f5f2ed
+light  copper hover text on background               8.75     4.5   #6b3519 on #f5f2ed
+light  status text on background                     5.15     4.5   #3f6f60 on #f5f2ed
+light  destructive text on background                5.85     4.5   #b3261e on #f5f2ed
+light  control border on background                  3.59     3     #857e75 on #f5f2ed
+light  focus ring on background                      6.08     3     #8a4a2a on #f5f2ed
+light  metal display text on background (large only) 3.67     3     worst #b06d45 vs #f5f2ed (401 samples)
+light  copper text on card                           6.79     4.5   #8a4a2a on #ffffff
+light  copper hover text on card                     9.77     4.5   #6b3519 on #ffffff
+light  status text on card                           5.75     4.5   #3f6f60 on #ffffff
+light  destructive text on card                      6.54     4.5   #b3261e on #ffffff
+light  control border on card                        4.01     3     #857e75 on #ffffff
+light  focus ring on card                            6.79     3     #8a4a2a on #ffffff
+light  metal display text on card (large only)       4.10     3     worst #b06d45 vs #ffffff (401 samples)
+light  label on solid copper button                  6.79     4.5   #ffffff on #8a4a2a
+light  label on destructive fill                     5.85     4.5   #f5f2ed on #b3261e
+light  label on copper metal button                  5.10     4.5   worst #a05d37 vs #ffffff (401 samples)
+
+All 46 checks pass, and the no-JS light fallback matches the light theme.

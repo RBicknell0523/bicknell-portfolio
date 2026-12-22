@@ -1,0 +1,52 @@
+/*
+  Travel between pages (Phase 05). lib/travel-script.ts names the shared parts; this says how they move.
+  html[data-travel] is 'open' (homepage to case study), 'next' (case study to case study) or 'close' (back to the homepage).
+  Off with reduced motion, so the page simply loads. Paused motion skips it in the script.
+*/
+:root {
+  --dur-travel: 640ms;                          /* a project moving between pages */
+  --ease-travel: cubic-bezier(.6, 0, .1, 1);    /* leaves at once, lands softly */
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* The page left behind goes first, so its text never shows through the text of the next one. */
+[data-travel]::view-transition { background: var(--background); }
+[data-travel]::view-transition-image-pair(root) { isolation: auto; }
+[data-travel]::view-transition-old(root) { animation: travel-out 220ms var(--ease-state) both; mix-blend-mode: normal; }
+[data-travel]::view-transition-new(root) { animation: travel-in 420ms var(--ease-state) 160ms both; mix-blend-mode: normal; }
+
+/* Safari only (travel-script.ts): the arriving page as its own layer, behind everything that travels. */
+[data-travel]::view-transition-group(root) { z-index: -2; }
+[data-travel]::view-transition-group(.travel-page) { z-index: -1; }
+[data-travel]::view-transition-new(.travel-page) { animation: travel-in 420ms var(--ease-state) 160ms both; mix-blend-mode: normal; }
+
+[data-travel]::view-transition-group(*) { animation-duration: var(--dur-travel); animation-timing-function: var(--ease-travel); }
+[data-travel]::view-transition-group(site-header) { animation-duration: 320ms; }
+[data-travel]::view-transition-old(.travel-front),
+[data-travel]::view-transition-old(.travel-word):only-child { animation: travel-out 220ms var(--ease-state) both; }
+[data-travel]::view-transition-new(.travel-front),
+[data-travel]::view-transition-new(.travel-word):only-child { animation: travel-in 420ms var(--ease-state) 160ms both; }
+
+/* Safari's engine leaves out a new part that may reach past its box, so the title and header were missing until the end.
+   The margin keeps letters that do reach past it whole, where it is supported. */
+[data-travel]::view-transition-new(*) { overflow: clip; overflow-clip-margin: 1rem; }
+
+/* The picture fills its frame on both pages. The frames have different shapes, so it is cropped, never stretched. */
+[data-travel]::view-transition-old(.travel-picture),
+[data-travel]::view-transition-new(.travel-picture) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; overflow: clip; overflow-clip-margin: 0px; mix-blend-mode: normal; }
+/* The old one stays solid underneath, so the picture never goes pale or see-through halfway. */
+[data-travel]::view-transition-old(.travel-picture) { animation: none; }
+[data-travel]::view-transition-new(.travel-picture) { animation: travel-in 240ms var(--ease-state) both; }
+/* Two different pictures: the one that was chosen travels, and gives way to the other as it lands. */
+[data-travel]::view-transition-new(.travel-swap) { animation-delay: 340ms; }
+/* No picture on the page before: it comes up from below once the old page is gone. */
+[data-travel]::view-transition-old(.travel-picture):only-child { animation: travel-out 220ms var(--ease-state) both; }
+[data-travel]::view-transition-new(.travel-picture):only-child { animation: travel-rise 640ms var(--ease-arrive) 200ms both; }
+/* Still downloading: keep the travelling picture until it arrives. */
+[data-travel][data-travel-wait]::view-transition-new(.travel-picture) { animation-play-state: paused; }
+
+@keyframes travel-out { to { opacity: 0; } }
+@keyframes travel-in { from { opacity: 0; } }
+@keyframes travel-rise { from { opacity: 0; transform: translateY(5rem); } }

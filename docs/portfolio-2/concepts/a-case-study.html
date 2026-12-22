@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101115">
+<title>Case study route transition demo · Concept A</title>
+<script>
+  (function () { var p = localStorage.getItem('p2-theme') || 'system', d = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    var r = document.documentElement; r.dataset.theme = d ? 'dark' : 'light'; r.dataset.pref = p; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  :root { --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif; }
+  /* Cross-document View Transition: progressive enhancement. Browsers without support do a normal navigation. */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(wbc-media), ::view-transition-group(wbc-title) { animation-duration: 550ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  .cs { padding: 2rem 0 6rem; }
+  .back { display: inline-block; margin-bottom: 2rem; font-weight: 600; }
+  h1 { font: 800 clamp(3rem, 8vw, 6.5rem)/.88 var(--font-display); text-transform: uppercase; view-transition-name: wbc-title; }
+  .media { margin-top: 2.5rem; aspect-ratio: 21 / 9; border-radius: var(--radius-md); view-transition-name: wbc-media; }
+  .note { margin-top: 2rem; max-width: 60ch; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="container cs" id="main">
+  <a class="back" href="a-cinematic-editorial.html#work">Back to selected work</a>
+  <h1>Warriors Blood Coffee</h1>
+  <div class="media wire"><span class="wire-note">Wireframe: case-study hero media</span></div>
+  <p class="note">Route-transition demo only. The title and media morph from the homepage into this page with the cross-document View Transitions API (Chromium today). Other browsers navigate normally, and reduced motion turns the transition off. Case-study content is written in Phase 04 from verified project details.</p>
+</main>
+<div class="proto-tag">Concept A · case-study transition demo</div>
+</body>
+</html>

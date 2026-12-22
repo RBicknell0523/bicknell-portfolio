@@ -1,0 +1,1831 @@
+{
+ "phone /preview": {
+  "firstScreen": {
+   "Document": 76503,
+   "Font": 127828,
+   "Image": 138581,
+   "Script": 184120,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 76503,
+   "Font": 127828,
+   "Image": 621979,
+   "Script": 184120,
+   "Other": 36653
+  },
+  "requests": 29,
+  "list": [
+   [
+    "Image",
+    96117,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    77840,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-services.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Document",
+    76503,
+    "/preview",
+    "gzip"
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    60506,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Image",
+    58981,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Image",
+    54237,
+    "/images/ribbons/ribbon-light-2-3840.avif",
+    ""
+   ],
+   [
+    "Image",
+    53562,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Image",
+    48472,
+    "/images/ribbons/ribbon-light-1-3840.avif",
+    ""
+   ],
+   [
+    "Image",
+    48090,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-lesson-panel.webp&w=640&q=90",
+    ""
+   ],
+   [
+    "Image",
+    47901,
+    "/images/ribbons/ribbon-light-0-3840.avif",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    43914,
+    "/_next/image?url=%2Fimages%2Fabout%2Favatar.png&w=1200&q=75",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Image",
+    20090,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-process.webp&w=640&q=90",
+    ""
+   ],
+   [
+    "Script",
+    17404,
+    "/_next/static/chunks/2qsopaqdw2fy9.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    12269,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-booking-panel.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9702,
+    "/_next/static/chunks/16bjme6kf4jth.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    3319,
+    "/_next/static/chunks/2bmnfiq057a1u.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "phone /preview/work/liquid-mirror": {
+  "firstScreen": {
+   "Document": 63735,
+   "Font": 127828,
+   "Script": 165953,
+   "Image": 63720,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 63735,
+   "Font": 127828,
+   "Script": 165953,
+   "Image": 232641,
+   "Other": 36653,
+   "Prefetch": 61756
+  },
+  "requests": 22,
+  "list": [
+   [
+    "Image",
+    72671,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-service.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Document",
+    63735,
+    "/preview/work/liquid-mirror",
+    "gzip"
+   ],
+   [
+    "Prefetch",
+    61756,
+    "/preview/work/era-lms",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    39079,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-confirm.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Image",
+    34002,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Image",
+    29718,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-home.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    28826,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-cart.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Image",
+    28345,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-weekday.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "phone /preview/work/legacy-leaders-7": {
+  "firstScreen": {
+   "Document": 62280,
+   "Image": 97164,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 62280,
+   "Image": 193948,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653,
+   "Prefetch": 63141
+  },
+  "requests": 20,
+  "list": [
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Prefetch",
+    63141,
+    "/preview/work/dark-horde",
+    "gzip"
+   ],
+   [
+    "Document",
+    62280,
+    "/preview/work/legacy-leaders-7",
+    "gzip"
+   ],
+   [
+    "Image",
+    60506,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Image",
+    53083,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-concept-process.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    43701,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-process.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Image",
+    36658,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-phone.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "phone /preview/work/dark-horde": {
+  "firstScreen": {
+   "Document": 63141,
+   "Image": 128947,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 63141,
+   "Image": 266297,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653,
+   "Prefetch": 62998
+  },
+  "requests": 20,
+  "list": [
+   [
+    "Image",
+    90960,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde-crafts.webp&w=2048&q=90",
+    ""
+   ],
+   [
+    "Image",
+    75385,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde.webp&w=2048&q=90",
+    ""
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Document",
+    63141,
+    "/preview/work/dark-horde",
+    "gzip"
+   ],
+   [
+    "Prefetch",
+    62998,
+    "/preview/work/portfolio-2",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Image",
+    53562,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    46390,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde-report.webp&w=2048&q=90",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "phone /preview/work/era-lms": {
+  "firstScreen": {
+   "Document": 61756,
+   "Image": 49131,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 61756,
+   "Image": 310910,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653,
+   "Prefetch": 62280
+  },
+  "requests": 21,
+  "list": [
+   [
+    "Image",
+    97475,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-student.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Image",
+    89100,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-open.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Prefetch",
+    62280,
+    "/preview/work/legacy-leaders-7",
+    "gzip"
+   ],
+   [
+    "Document",
+    61756,
+    "/preview/work/era-lms",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Image",
+    49131,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    38233,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-queue.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Image",
+    36971,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-class.webp&w=828&q=90",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "phone /preview/work/portfolio-2": {
+  "firstScreen": {
+   "Document": 62998,
+   "Image": 99276,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 62998,
+   "Image": 345452,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653,
+   "Prefetch": 63735
+  },
+  "requests": 23,
+  "list": [
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Prefetch",
+    63735,
+    "/preview/work/liquid-mirror",
+    "gzip"
+   ],
+   [
+    "Document",
+    62998,
+    "/preview/work/portfolio-2",
+    "gzip"
+   ],
+   [
+    "Image",
+    58981,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Image",
+    57533,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-b.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Image",
+    57084,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-light.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    46405,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-d.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Image",
+    43995,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-c.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Image",
+    41159,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-a.webp&w=1200&q=90",
+    ""
+   ],
+   [
+    "Image",
+    40295,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-phone.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "desktop /preview": {
+  "firstScreen": {
+   "Document": 76503,
+   "Script": 184120,
+   "Font": 127828,
+   "Image": 114914,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 76503,
+   "Script": 184120,
+   "Font": 127828,
+   "Image": 383669,
+   "Other": 36653
+  },
+  "requests": 30,
+  "list": [
+   [
+    "Document",
+    76503,
+    "/preview",
+    "gzip"
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Image",
+    52256,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7.webp&w=1080&q=90",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Image",
+    48472,
+    "/images/ribbons/ribbon-light-1-3840.avif",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    42887,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms.webp&w=1080&q=90",
+    ""
+   ],
+   [
+    "Image",
+    39116,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-services.webp&w=1080&q=90",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Image",
+    34345,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2.webp&w=750&q=90",
+    ""
+   ],
+   [
+    "Image",
+    27950,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde.webp&w=750&q=90",
+    ""
+   ],
+   [
+    "Image",
+    25962,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-lesson-panel.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    22353,
+    "/images/ribbons/ribbon-light-0-1920.avif",
+    ""
+   ],
+   [
+    "Image",
+    21600,
+    "/_next/image?url=%2Fimages%2Fabout%2Favatar.png&w=750&q=75",
+    ""
+   ],
+   [
+    "Image",
+    21312,
+    "/images/ribbons/ribbon-light-2-1920.avif",
+    ""
+   ],
+   [
+    "Image",
+    20208,
+    "/images/ribbons/ribbon-light-1-1920.avif",
+    ""
+   ],
+   [
+    "Image",
+    20090,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-process.webp&w=640&q=90",
+    ""
+   ],
+   [
+    "Script",
+    17404,
+    "/_next/static/chunks/2qsopaqdw2fy9.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9702,
+    "/_next/static/chunks/16bjme6kf4jth.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    7118,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-booking-panel.webp&w=256&q=90",
+    ""
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    3319,
+    "/_next/static/chunks/2bmnfiq057a1u.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "desktop /preview/work/liquid-mirror": {
+  "firstScreen": {
+   "Document": 63735,
+   "Image": 73637,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 63735,
+   "Image": 163795,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "requests": 22,
+  "list": [
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Document",
+    63735,
+    "/preview/work/liquid-mirror",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Image",
+    55661,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Image",
+    32539,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-service.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    17976,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-home.webp&w=256&q=90",
+    ""
+   ],
+   [
+    "Image",
+    16741,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-confirm.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    16161,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-weekend.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    12371,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-weekday.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    12346,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fliquid-mirror-phone-cart.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "desktop /preview/work/legacy-leaders-7": {
+  "firstScreen": {
+   "Document": 62280,
+   "Image": 126485,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 62280,
+   "Image": 295497,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "requests": 19,
+  "list": [
+   [
+    "Image",
+    103345,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    94804,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-concept-process.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    74208,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-process.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Document",
+    62280,
+    "/preview/work/legacy-leaders-7",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Image",
+    23140,
+    "/_next/image?url=%2Fimages%2Fprojects%2Flegacy-leaders-7-phone.webp&w=256&q=90",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "desktop /preview/work/dark-horde": {
+  "firstScreen": {
+   "Document": 63141,
+   "Image": 75384,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 63141,
+   "Image": 212732,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "requests": 18,
+  "list": [
+   [
+    "Image",
+    90959,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde-crafts.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    75384,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Document",
+    63141,
+    "/preview/work/dark-horde",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    46389,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fdark-horde-report.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "desktop /preview/work/era-lms": {
+  "firstScreen": {
+   "Document": 61756,
+   "Image": 96117,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 61756,
+   "Image": 236206,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "requests": 20,
+  "list": [
+   [
+    "Image",
+    96117,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Document",
+    61756,
+    "/preview/work/era-lms",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Image",
+    36401,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-student.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    34828,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-open.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    34673,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-queue.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Image",
+    34187,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fera-lms-phone-class.webp&w=384&q=90",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ },
+ "desktop /preview/work/portfolio-2": {
+  "firstScreen": {
+   "Document": 62998,
+   "Image": 129221,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "whole": {
+   "Document": 62998,
+   "Image": 555965,
+   "Font": 127828,
+   "Script": 165953,
+   "Other": 36653
+  },
+  "requests": 22,
+  "list": [
+   [
+    "Image",
+    103334,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    101322,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-light.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    98908,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-b.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    80770,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-d.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Image",
+    74640,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-c.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Script",
+    72637,
+    "/_next/static/chunks/1kh4iistgevf_.js",
+    "gzip"
+   ],
+   [
+    "Image",
+    71104,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-design-a.webp&w=1920&q=90",
+    ""
+   ],
+   [
+    "Document",
+    62998,
+    "/preview/work/portfolio-2",
+    "gzip"
+   ],
+   [
+    "Font",
+    58596,
+    "/_next/static/media/b321c3467f72ab6d.p.2mx8o19a7jz1u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    48560,
+    "/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+    ""
+   ],
+   [
+    "Script",
+    46493,
+    "/_next/static/chunks/28t4773c9b6qv.js",
+    "gzip"
+   ],
+   [
+    "Other",
+    36653,
+    "/icon.png?icon.1_zuina6_hclc.png",
+    ""
+   ],
+   [
+    "Image",
+    25887,
+    "/_next/image?url=%2Fimages%2Fprojects%2Fportfolio-2-phone.webp&w=256&q=90",
+    ""
+   ],
+   [
+    "Script",
+    12258,
+    "/_next/static/chunks/3d9o061iyobzt.js",
+    "gzip"
+   ],
+   [
+    "Font",
+    10356,
+    "/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+    ""
+   ],
+   [
+    "Font",
+    10316,
+    "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+    ""
+   ],
+   [
+    "Script",
+    9563,
+    "/_next/static/chunks/2gry78ob-n1ai.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    9256,
+    "/_next/static/chunks/1lylm4bdt5_vn.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    6767,
+    "/_next/static/chunks/3m1ey3ae31zl2.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    5008,
+    "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    2425,
+    "/_next/static/chunks/1oyrxi90x4jw8.js",
+    "gzip"
+   ],
+   [
+    "Script",
+    1546,
+    "/_next/static/chunks/2nyg9d58sa85w.js",
+    "gzip"
+   ]
+  ]
+ }
+}
