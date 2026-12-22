@@ -9,7 +9,6 @@
 | New wording | The case study headings and descriptions, the philosophy examples, form labels and messages, and the Liquid Mirror text |
 | Desktop hero | Approval |
 | Portrait | A larger original, if there is one |
-| Résumé certifications | The site lists five certifications and five courses (2026-12-21); `public/resume.pdf` still has three and two. The clearance is on it since 2026-12-21. Source: `docs/private/resume/resume.html` |
 | Dark Horde screenshots (optional) | New ones whose title bar says 2.1.0. The current ones show 2.1.0 but are labelled 2.0.1 |
 
 ## Needs Robert's approval when the time comes
