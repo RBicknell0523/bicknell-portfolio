@@ -193,7 +193,10 @@ repeated-message guard per server instance. The real test email: sent by Robert 
 
 **One finding, P3, not new:** on a phone on its side (667 x 375) with Reduce Motion on, the Pause motion control
 overlaps the bottom edge of Download Résumé by about 6 px. Codex: defer until after launch. Registered in
-`deferred.md` with its trigger; no code changed.
+`deferred.md` with its trigger; no code changed before launch. **Fixed after launch** at Robert's request: on a phone
+on its side the note "Reduced by your system setting" sits beside the button instead of under it, so the control
+keeps the button's height and clears Download Résumé by 16 px. New test: the control covers no hero button or text at
+eight sizes, with motion on and off.
 
 Codex's remaining conditions: Robert's device walkthrough, the Vercel settings check, the facts, the optional real
 test email, and the check of the exact merge preview. No merge or deploy until Robert authorizes the launch, and no

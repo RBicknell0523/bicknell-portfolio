@@ -1,6 +1,6 @@
 # Everything left to do before release
 
-**Collected:** 2026-12-19, from every phase note. **Updated:** 2026-12-21 (Stage 8E.2: closed rows removed; Codex delta review: one row added). This is the list to keep up to date. The older notes keep their own tables as a record.
+**Collected:** 2026-12-19, from every phase note. **Updated:** 2026-12-21 (Stage 8E.2: closed rows removed; Codex delta review: one row added, then closed after launch). This is the list to keep up to date. The older notes keep their own tables as a record.
 
 ## Robert decides or supplies
 
@@ -68,7 +68,6 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Item | Note |
 |---|---|
 | A real phone: finger scrolling and frame rate | Only a simulated phone so far. Covered by [the device walkthrough](phase-07/checks-for-robert.md). On a real iPhone and Android phone, check: swiping over the copper, the finger light, the phone hero's readability in sunlight, the menu on a phone on its side, Safari's moving address bar, and Back restoring the page ([phase-06.md](phase-06.md#7-limits-and-what-is-still-open)) |
-| Phone on its side (667 x 375) with Reduce Motion: Pause motion overlaps Download Résumé by about 6 px | Codex delta review, 2026-12-21, P3, predates `4fbab3b`. Deferred until after launch at Codex's direction. Fix after launch, or sooner if Robert's walkthrough finds the button hard to tap |
 | 320 x 568 phone held upright | The hero buttons are just below the first screen. Revisit only if analytics show many visitors on that size |
 | "Book now" demo on two short sizes | Its visible box stays small; the tap area is 44 px. Revisit if the Capabilities picture is redrawn |
 | Real Safari and screen readers | Not checked yet. In [the device walkthrough](phase-07/checks-for-robert.md) |

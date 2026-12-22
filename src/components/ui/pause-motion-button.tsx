@@ -16,7 +16,7 @@ export function PauseMotionButton({ className }: { className?: string }) {
   const noteId = useId();
 
   return (
-    <span className={cn('inline-flex flex-col items-end gap-1', className)}>
+    <span data-pause-control className={cn('inline-flex flex-col items-end gap-1', className)}>
       <button
         type="button"
         aria-pressed={paused}
