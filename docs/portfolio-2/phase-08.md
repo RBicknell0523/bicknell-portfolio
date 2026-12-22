@@ -336,3 +336,11 @@ All seven pages (homepage, five case studies, 404) in dark and light, at 1440 px
 
 Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness report](phase-08/8f/release-readiness.md),
 [handoff to Codex](phase-08/8f/codex-handoff.md).
+
+## After launch
+
+- **Pause motion overlap fixed** (Codex delta review P3, at Robert's request): on a phone on its side with Reduce
+  Motion, the control's note now sits beside the button, so the control no longer covers Download Résumé (was 6 px,
+  now 16 px clear). New test in `tests/site/responsive.spec.ts` at eight sizes, motion on and off: red before the fix
+  (Download Résumé: 6 px), green after in Chromium, Firefox and WebKit. The note's contrast over the copper: 8.3:1
+  dark, 5.3:1 light

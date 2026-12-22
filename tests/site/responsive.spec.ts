@@ -35,6 +35,29 @@ test.describe('short screens (findings 1 to 5)', () => {
     });
   }
 
+  /* Codex delta review, 2026-12-21: with Reduce Motion the control's note made it taller, and at 667 x 375 it covered
+     the bottom of Download Résumé by about 6 px. The control must clear every hero button and text, with motion either way. */
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+    for (const [width, height] of [[667, 375], [740, 360], [844, 390], [932, 430], [1024, 600], [1280, 600], [1440, 900], [390, 844]]) {
+      test(`Pause motion covers nothing in the hero at ${width} x ${height}, motion ${reducedMotion}`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion });
+        await page.setViewportSize({ width, height });
+        await page.goto(PREVIEW);
+        await page.waitForFunction(() => document.documentElement.matches('.entered, .motion-recovered'));
+        await settle(page);
+        const hits = await page.evaluate(() => {
+          const pause = [...document.querySelectorAll('[data-hero] button[aria-pressed]')].find((b) => /Pause motion/.test(b.textContent ?? ''));
+          const c = pause!.parentElement!.getBoundingClientRect();
+          return [...document.querySelectorAll('[data-hero-actions] a, #hero-h, [data-hero-id], [data-clearing]')]
+            .map((e) => ({ name: e.textContent!.trim().slice(0, 30), r: e.getBoundingClientRect() }))
+            .filter(({ r }) => r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top)
+            .map(({ name, r }) => `${name}: ${Math.round(r.bottom - c.top)} px`);
+        });
+        expect(hits).toEqual([]);
+      });
+    }
+  }
+
   test('a phone on its side shows the case study title on the first screen', async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await page.goto(CASE);
