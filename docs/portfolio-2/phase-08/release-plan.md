@@ -24,8 +24,10 @@ Done:
 
 Still to do, in this order:
 
-1. **Codex verifies the changes since `4fbab3b`** ([8f/codex-handoff.md](8f/codex-handoff.md)). Its approval
-   covers only what it reviewed, so it must cover the final release candidate.
+1. **Codex verifies the changes since `4fbab3b`** ([8f/codex-handoff.md](8f/codex-handoff.md)). **Done 2026-12-21:**
+   `4fbab3b..7ab18f6` approved with conditions, 94/100, no new blockers
+   ([8f/codex-final-audit.md](8f/codex-final-audit.md#7-codexs-delta-review-of-4fbab3b7ab18f6-codex)). If the release
+   candidate changes again, Codex reviews the new changes too.
 2. **Robert's walkthrough** on the branch's Vercel preview ([checks-for-robert.md](../phase-07/checks-for-robert.md)),
    sections 1 to 5, with nothing found that breaks a page or blocks a visitor.
 3. **Robert confirms the facts** in section 7 of the same list, and the screenshot permissions.

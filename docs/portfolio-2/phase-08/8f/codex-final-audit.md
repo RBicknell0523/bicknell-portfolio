@@ -169,7 +169,7 @@ Types and lint clean after every change.
 
 ## 6. Release conditions
 
-1. Codex verifies the changes in section 4 ([codex-handoff.md](codex-handoff.md))
+1. ~~Codex verifies the changes in section 4~~ Done: section 7
 2. Robert's walkthrough on real devices and a screen reader finds nothing that breaks a page or blocks a visitor
 3. Robert confirms the facts and screenshot permissions (section 7 of the checklist)
 4. Robert confirms the Vercel settings by name, preview isolation and the rollback deployment (section 6)
@@ -178,3 +178,23 @@ Types and lint clean after every change.
 
 Kept as they are at launch, with follow-ups in `deferred.md`: firewall rule on Log, content policy report-only,
 repeated-message guard per server instance. The real test email is still not sent and needs Robert's approval.
+
+## 7. Codex's delta review of `4fbab3b..7ab18f6` (Codex)
+
+| Item | Result |
+|---|---|
+| Reviewed | Every change after the audited commit, up to `7ab18f6` |
+| Score | 94/100 |
+| Recommendation | Approved with conditions |
+| New release-blocking defects | None |
+| Reviewed and accepted | Contact route fix, logo ids, branding, Robert's supplied content, responsive changes, hero contrast fix, résumé |
+| Contrast fix on Linux | Confirmed. Four continuous contrast tests timed out under software rendering; all 24 batched checks with the same thresholds passed |
+| Release candidate | `7ab18f6`, kept as is |
+
+**One finding, P3, not new:** on a phone on its side (667 x 375) with Reduce Motion on, the Pause motion control
+overlaps the bottom edge of Download Résumé by about 6 px. Codex: defer until after launch. Registered in
+`deferred.md` with its trigger; no code changed.
+
+Codex's remaining conditions: Robert's device walkthrough, the Vercel settings check, the facts, the optional real
+test email, and the check of the exact merge preview. No merge or deploy until Robert authorizes the launch, and no
+further redesign or remediation phase.

@@ -16,7 +16,7 @@
 
 - **Corrected:** P2-01, P3-01, and one regression Claude's own full run found after the clearance was added
   (identity line contrast on desktop, `39f9424`)
-- **Deferred, with triggers in `deferred.md`:** P3-02; firewall Log to 429 (around 2026-12-28); content policy to
+- **Deferred, with triggers in `deferred.md`:** P3-02; the Pause overlap on a phone on its side (Codex delta review); firewall Log to 429 (around 2026-12-28); content policy to
   enforced (a week after launch, if no reports); repeated-message guard per instance; the Firefox Back to top
   intermittent test (also on `4fbab3b`)
 
@@ -41,7 +41,6 @@
 
 | Risk | Size | Why acceptable |
 |---|---|---|
-| Changes after Codex's audit not yet seen by Codex | Medium until verified | Handoff ready; release waits for it |
 | Real phones, Safari, screen readers untested by automation | Medium | Robert's walkthrough is a release condition |
 | Real email delivery unverified | Low | Same mail setup as the live form; one test email waits for Robert's approval |
 | Intermittent Firefox and WebKit test failures | Low | Not reproduced by hand; on the manual checklist |
@@ -49,11 +48,9 @@
 
 ## 6. Decisions for Robert
 
-1. Send Codex the handoff ([codex-handoff.md](codex-handoff.md)) for the changes since `4fbab3b`
-2. Do the walkthrough and Vercel checks, and confirm the facts ([checklist](../../phase-07/checks-for-robert.md))
-3. Whether to send the one real test email
-4. Push these local commits (needed so the Vercel preview shows them)
-5. Authorize the release
+1. Do the walkthrough and Vercel checks, and confirm the facts ([checklist](../../phase-07/checks-for-robert.md))
+2. Whether to send the one real test email
+3. Authorize the release
 
 ## 7. Manual checks, short form
 
@@ -72,7 +69,7 @@ Full list: [checks-for-robert.md](../../phase-07/checks-for-robert.md).
 
 From [release-plan.md](../release-plan.md), every step with Robert's OK:
 
-1. Codex verifies the changes since `4fbab3b`
+1. ~~Codex verifies the changes since `4fbab3b`~~ Done: `4fbab3b..7ab18f6` approved with conditions, 94/100
 2. Robert's walkthrough, facts and Vercel checks pass
 3. Pull request `redesign/portfolio-2` into `main`; check the exact Vercel preview of the merge
 4. Merge; Vercel builds production (about 2 minutes)
@@ -89,6 +86,6 @@ From [release-plan.md](../release-plan.md), every step with Robert's OK:
 
 ## 10. Recommendation
 
-**Ready to release once the conditions in section 8 are met.** Nothing open blocks a visitor. The one thing that
-must not be skipped is Codex's check of the changes since `4fbab3b`: Codex's approval doesn't automatically carry
-over to code it hasn't seen.
+**Ready to release once the conditions in section 8 are met.** Nothing open blocks a visitor. Codex reviewed
+`4fbab3b..7ab18f6` and approved it with conditions (94/100, one P3 deferred). If anything changes before the
+merge, Codex's approval doesn't carry over to the new code.

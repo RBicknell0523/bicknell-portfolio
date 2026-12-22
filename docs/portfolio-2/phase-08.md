@@ -330,7 +330,9 @@ All seven pages (homepage, five case studies, 404) in dark and light, at 1440 px
   contrast regression they caused was fixed (`39f9424`). Final full run: 1,117 passed, 3 failed and passed alone,
   141 skipped. Flag-off build passed
 - **Robert:** device and screen reader walkthrough, Vercel settings by name, facts to confirm, release approval
-- **Still needed:** Codex's check of everything after `4fbab3b`
+- **Codex delta review:** `4fbab3b..7ab18f6` approved with conditions, 94/100, no new blockers. One P3, older than
+  `4fbab3b`, deferred: Pause motion overlaps Download Résumé by about 6 px at 667 x 375 with Reduce Motion
+- **Release candidate:** `7ab18f6`
 
 Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness report](phase-08/8f/release-readiness.md),
 [handoff to Codex](phase-08/8f/codex-handoff.md).
