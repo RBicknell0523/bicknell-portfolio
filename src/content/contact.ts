@@ -26,7 +26,7 @@ export const contact = {
     submit: 'Send message',
     sending: 'Sending…',
     sentTitle: 'Message sent',
-    sentText: 'Thank you. I have your message and your email address.',
+    sentText: "I'll get back to you as soon as possible!",
     again: 'Send another message',
     failed: "Your message wasn't sent. Try again, or email me instead.",
     busy: 'Too many messages were sent from here just now. Wait a few minutes and try again, or email me instead.',
