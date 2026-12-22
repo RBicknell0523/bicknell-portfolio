@@ -1,9 +1,31 @@
-# Portfolio 2.0, Phase 01: Creative direction and concept exploration
+# Portfolio 2.0: design and engineering notes
 
-**Status:** **Concept D approved by Robert on 2026-12-17**, including the obsidian and metallic copper tokens and Big Shoulders as the display face. Phase 01 is closed. Phase 02 (design system foundation) is built and waiting for approval; see [`phase-02.md`](phase-02.md).
-**Branch:** `redesign/portfolio-2-phase-01` (local, not pushed). Production files are unchanged.
-**Source of truth:** [`../redesign-handoff/creative-direction-specification.md`](../redesign-handoff/creative-direction-specification.md) and [`../redesign-handoff/README.md`](../redesign-handoff/README.md)
-**Date:** 2026-12-17
+Everything written while redesigning [robert-bicknell.com](https://robert-bicknell.com): decisions, reviews and evidence.
+**Code:** branch `redesign/portfolio-2`. The live site is still the previous version on `main` until the release.
+
+## Start here
+
+| To find | Read |
+|---|---|
+| How the site is built | [../architecture.md](../architecture.md) |
+| What is left before release | [deferred.md](deferred.md) |
+| The current phase, release and rollback | [phase-08.md](phase-08.md), [phase-08/release-plan.md](phase-08/release-plan.md) |
+| Approved wording | [approved-copy.md](approved-copy.md) |
+| How to run the tests | [../../tests/README.md](../../tests/README.md) |
+| The repository cleanup | [repository-cleanup.md](repository-cleanup.md) |
+
+## History (kept as a record, not updated)
+
+| What | Where |
+|---|---|
+| Creative direction source | [../redesign-handoff/](../redesign-handoff/README.md) |
+| Phase 01 concepts and the choice of Concept D | Below on this page, prototypes in `concepts/`, screenshots in `screenshots/` |
+| Phase reports | `phase-02.md` to `phase-08.md`, `phase-03a.md` to `phase-03g.md` |
+| Design refinements | `refinement-1.md` to `refinement-5.md` |
+| Signature features | [hero-3.md](hero-3.md), [copper-quality.md](copper-quality.md), [copper-reveal.md](copper-reveal.md), [copper-tide.md](copper-tide.md) |
+| Evidence (screenshots, recordings, measurements) | `evidence/`, and the folder named after each phase |
+
+Measurements in these files were true when written. The current figures are in the latest phase report.
 
 ## Roadmap
 
@@ -16,9 +38,18 @@
 | 05 Motion and transitions | **Closed 2026-12-20**, reviewed at 9.5/10: [phase-05.md](phase-05.md), [refinement-5.md](refinement-5.md) |
 | 06 Phones and tablets | Done: [phase-06.md](phase-06.md) |
 | 07 Speed, accessibility and security | Done, reviewed at 9.3/10: [phase-07.md](phase-07.md) |
-| 08 Production readiness and release | Started 2026-12-21. Release needs Robert's approval: [phase-08.md](phase-08.md) |
+| 08 Production readiness and release | In progress: 8E done, 8F (final checks) next. Release needs Robert's approval: [phase-08.md](phase-08.md) |
 
 Everything postponed is in one list: [deferred.md](deferred.md). Each item is finished or accepted by Robert before release.
+
+---
+
+# Phase 01 report: creative direction and concept exploration (historical)
+
+**Status:** **Concept D approved by Robert on 2026-12-17**, including the obsidian and metallic copper tokens and Big Shoulders as the display face. Phase 01 is closed. Phase 02 (design system foundation) is built and waiting for approval; see [`phase-02.md`](phase-02.md).
+**Branch at the time:** `redesign/portfolio-2-phase-01` (local, no longer exists; its work continued on `redesign/portfolio-2`). Production files are unchanged.
+**Source of truth:** [`../redesign-handoff/creative-direction-specification.md`](../redesign-handoff/creative-direction-specification.md) and [`../redesign-handoff/README.md`](../redesign-handoff/README.md)
+**Date:** 2026-12-17
 
 ## How to view the prototypes
 

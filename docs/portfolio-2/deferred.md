@@ -1,6 +1,6 @@
 # Everything left to do before release
 
-**Collected:** 2026-12-19, from every phase note. **Updated:** 2026-12-21. This is the list to keep up to date. The older notes keep their own tables as a record.
+**Collected:** 2026-12-19, from every phase note. **Updated:** 2026-12-21 (Stage 8E.2: closed rows removed). This is the list to keep up to date. The older notes keep their own tables as a record.
 
 ## Robert decides or supplies
 
@@ -16,9 +16,7 @@
 | Item | Why |
 |---|---|
 | Push, merge and deploy | Each one, every time |
-| Vercel Firewall rule for the contact form | Second layer against spam, and a limit on message size |
-| One real test message | The form has only been tested without sending |
-| Vercel preview protection | Only if the hidden page is ever switched on there |
+| One real test message | The form has only been tested without sending. Last item of [the device walkthrough](phase-07/checks-for-robert.md) |
 
 ## Check again right before release
 
@@ -44,7 +42,6 @@
 
 | Item | Note |
 |---|---|
-| Moving between projects and case studies | **Closed 2026-12-20** ([phase-05.md](phase-05.md), [refinement-5.md](refinement-5.md)) |
 | Pages restored by Back in real Firefox and Safari | Playwright's browsers never restore from the cache. Check by hand: Phase 06 on a phone, Phase 07 on Safari ([refinement-5.md](refinement-5.md#13-still-open)) |
 | Restore tests | Run only where Google Chrome is installed. Elsewhere they are skipped, with the reason |
 | Safari, returning to the homepage | The old text disappears at once instead of fading. Safari's engine does not draw it. Look again when Playwright's WebKit is updated |
@@ -69,12 +66,11 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Speed score | Target 90. Last measured 73 to 75 |
-| Phone spacing and layout polish | **Done in Phase 06** ([phase-06.md](phase-06.md)) |
-| A real phone: finger scrolling and frame rate | Only a simulated phone so far. On a real iPhone and Android phone, check: swiping over the copper, the finger light, the phone hero's readability in sunlight, the menu on a phone on its side, Safari's moving address bar, and Back restoring the page ([phase-06.md](phase-06.md#7-limits-and-what-is-still-open)) |
+| Speed score | Target 90 on phones. Phase 07 measured 93 to 98 on a busy computer. Final measurement on a quiet computer, all six pages, in Stage 8F |
+| A real phone: finger scrolling and frame rate | Only a simulated phone so far. Covered by [the device walkthrough](phase-07/checks-for-robert.md). On a real iPhone and Android phone, check: swiping over the copper, the finger light, the phone hero's readability in sunlight, the menu on a phone on its side, Safari's moving address bar, and Back restoring the page ([phase-06.md](phase-06.md#7-limits-and-what-is-still-open)) |
 | 320 x 568 phone held upright | The hero buttons are just below the first screen. Revisit only if analytics show many visitors on that size |
 | "Book now" demo on two short sizes | Its visible box stays small; the tap area is 44 px. Revisit if the Capabilities picture is redrawn |
-| Real Safari and screen readers | Not checked yet |
+| Real Safari and screen readers | Not checked yet. In [the device walkthrough](phase-07/checks-for-robert.md) |
 | Final image compression and bundle size | With the speed work |
 
 ## Phase 07: code and security
@@ -96,5 +92,5 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Item | Note |
 |---|---|
 | Full test run in three browsers, and the check without the preview flag | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
-| `README.md` | New draft, 2026-12-21. Needs Robert's approval |
+| `README.md` | New draft, 2026-12-21, with additions proposed in Stage 8E.2 ([repository-cleanup.md](repository-cleanup.md)). Needs Robert's approval |
 | Release and rollback | Follow [phase-08/release-plan.md](phase-08/release-plan.md). Every step needs Robert's OK |
