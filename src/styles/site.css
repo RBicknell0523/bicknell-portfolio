@@ -27,12 +27,20 @@
 [data-brand-shine] { transform: translateX(-16px) skewX(-18deg); }
 .motion-ok:not(.motion-paused) [data-brand]:is(:hover, :focus-visible) [data-brand-shine] { transform: translateX(46px) skewX(-18deg); transition: transform 900ms var(--ease-arrive); }
 
-/* The copper drifts and dims as the hero scrolls away, so it hands over to Projects instead of being cut off. */
+/*
+  The copper drifts and dims as the hero scrolls away, so it hands over to About instead of being cut off.
+  Drifting down, it met the hero's bottom edge in a straight line just above the portrait (About follows the hero since
+  2026-12-22), so a fade in the page colour rises over that edge as the hero leaves. At rest it is invisible: the first
+  screen is unchanged, and with motion paused or reduced the copper never moves, so nothing is added.
+*/
 @supports (animation-timeline: view()) {
   [data-hero] { view-timeline: --hero block; }
+  [data-hero]::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgb(from var(--background) r g b / .6) 45%, var(--background) 85%); opacity: 0; pointer-events: none; }
   .motion-ok:not(.motion-paused) [data-ribbons] { animation: hero-leave linear both; animation-timeline: --hero; animation-range: exit 15% exit 100%; }
+  .motion-ok:not(.motion-paused) [data-hero]::after { animation: hero-seam linear both; animation-timeline: --hero; animation-range: exit 15% exit 45%; }
 }
 @keyframes hero-leave { to { opacity: .15; translate: 0 9rem; } }
+@keyframes hero-seam { to { opacity: 1; } }
 
 /* Hero background: the static glow shows until the ribbons can draw, and again if they stop. */
 [data-ribbons-glow] {
@@ -245,6 +253,10 @@
 [data-portrait]::before, [data-portrait]::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 [data-portrait]::before { background: var(--background); opacity: 0; }
 [data-portrait]::after { background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }
+/* Light theme (Robert, 2026-12-22): the photo's grey backdrop faded into the paper as a haze that reached the story, and
+   the darkening and copper tint made it flat. Here it is a little brighter and crisper, with a lighter tint. */
+[data-theme='light'] [data-portrait] img { filter: grayscale(1) contrast(1.12) brightness(1.03); }
+[data-theme='light'] [data-portrait]::after { opacity: .3; }
 
 /* Experience: one copper line through three stops. --x is where it runs. */
 [data-path] { --x: .4375rem; position: relative; }
@@ -288,6 +300,8 @@
 
 @media (width >= 64rem) {
   [data-portrait] { --fade: linear-gradient(90deg, #000 48%, transparent 98%), linear-gradient(transparent, #000 14% 58%, transparent 84%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  /* Light theme: the side fade ends well before the story, so no haze reaches the text. */
+  [data-theme='light'] [data-portrait] { --fade: linear-gradient(90deg, #000 40%, transparent 86%), linear-gradient(transparent, #000 14% 58%, transparent 84%); }
   [data-figure] { font-size: min(6.6vw, 6rem); }
   /* No dates column since 2026-12-22: the line stays at the left edge, as on phones, and the text starts beside it. */
   [data-stop] { padding: 0 0 clamp(5rem, 14svh, 9rem) 3rem; }

@@ -350,3 +350,7 @@ Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness repo
   "Node.js Version Override" notice and Node 26's `DEP0205` deprecation. Left: `npm warn Unknown env config
   "cache-dir"` comes from Vercel's build machines (the project has no `.npmrc`); harmless. Vercel's two
   recommendations (concurrent builds, skew protection) are optional and not taken
+- **About moved below the hero** (Robert, 2026-12-22): page order Hero, About, Work, Capabilities, Experience,
+  Development philosophy, Contact; header and footer links follow. A scroll-linked fade softens the hero's bottom edge
+  as the copper leaves, so it hands over to the portrait without a straight line. In light theme the portrait is crisper, with a lighter tint and a side fade that stops before the text (Robert's request). Assessment and results:
+  `portfolio-2/narrative/stage-a-assessment.md`; baseline screenshots in `portfolio-2/narrative/baseline/`

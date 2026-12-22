@@ -24,19 +24,22 @@ export const fromPage = (href: string, home = '') => (href.startsWith('#') ? `${
 
 /** #projects, #about and #contact match the current live site, so existing links keep working. */
 export const navigation = [
+  { label: 'About', href: '#about' },
   { label: 'Work', href: '#projects' },
   { label: 'Capabilities', href: '#capabilities' },
-  { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
   { label: 'Résumé', href: RESUME_URL },
 ] as const;
 
-/** Section headings in page order, one entry per visual line. Each section's content is in its own file here. */
+/**
+ * Section headings in page order, one entry per visual line. Each section's content is in its own file here.
+ * About follows the hero (Robert, 2026-12-22): who he is before what he has built. The navigation above follows the same order.
+ */
 export const sections = [
+  { id: 'about', lines: ['Discipline,', 'carried forward.'] },
   { id: 'projects', lines: ['Ideas into', 'implementation.'] },
   { id: 'capabilities', lines: ['The tools', 'behind the work.'] },
-  { id: 'about', lines: ['Discipline,', 'carried forward.'] },
   { id: 'experience', lines: ['Professional', 'experience'] },
   { id: 'philosophy', lines: ['Good development', 'starts with', 'understanding.'] },
   { id: 'contact', lines: ["Let's discuss", 'your vision.'] },
