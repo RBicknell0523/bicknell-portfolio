@@ -255,6 +255,7 @@
 [data-portrait]::after { background: rgb(var(--graphic-accent)); mix-blend-mode: soft-light; opacity: .55; }
 /* Light theme (Robert, 2026-12-22): the photo's grey backdrop faded into the paper as a haze that reached the story, and
    the darkening and copper tint made it flat. Here it is a little brighter and crisper, with a lighter tint. */
+[data-theme='light'] [data-portrait] { --fade: linear-gradient(transparent, #000 6% 70%, transparent 92%); }
 [data-theme='light'] [data-portrait] img { filter: grayscale(1) contrast(1.12) brightness(1.03); }
 [data-theme='light'] [data-portrait]::after { opacity: .3; }
 
@@ -300,8 +301,9 @@
 
 @media (width >= 64rem) {
   [data-portrait] { --fade: linear-gradient(90deg, #000 48%, transparent 98%), linear-gradient(transparent, #000 14% 58%, transparent 84%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-  /* Light theme: the side fade ends well before the story, so no haze reaches the text. */
-  [data-theme='light'] [data-portrait] { --fade: linear-gradient(90deg, #000 40%, transparent 86%), linear-gradient(transparent, #000 14% 58%, transparent 84%); }
+  /* Light theme: only narrow soft edges, so the photo stays at full strength; the side edge ends before the story and the
+     bottom edge before the facts' rule. */
+  [data-theme='light'] [data-portrait] { --fade: linear-gradient(90deg, #000 70%, transparent 90%), linear-gradient(transparent, #000 6% 74%, transparent 86%); }
   [data-figure] { font-size: min(6.6vw, 6rem); }
   /* No dates column since 2026-12-22: the line stays at the left edge, as on phones, and the text starts beside it. */
   [data-stop] { padding: 0 0 clamp(5rem, 14svh, 9rem) 3rem; }

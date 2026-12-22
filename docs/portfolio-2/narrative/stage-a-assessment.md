@@ -87,3 +87,10 @@ Checks: Chromium full suite 498 passed (before the portrait change); after it, A
 passed, navigation axe and headings 7 passed, Firefox 114 and WebKit 109 passed on the order-sensitive specs.
 Lighthouse home (median of 3): phone 99, LCP 1.32 s; desktop 100, LCP 0.35 s; CLS 0 (same as Stage 8F).
 Screenshots after the change: `narrative/after/`.
+
+**Light-theme portrait, second pass** (Robert, 2026-12-22, after #9: "still very faded"). The cause was the edge mask,
+not the tint: the photo was see-through from 58% of its height down and from 40% of its width across, so in light theme
+most of it sat half-dissolved in the paper. Light theme now keeps only narrow edges: desktop full strength to 70% across
+(gone by 90%, before the story) and from 6% to 74% down (gone by 86%, before the facts' rule); phones full strength from
+6% to 70% down (gone by 92%). The scroll-in wash was checked and clears fully. Worst contrast behind the About heading on
+phones: 7.30:1 at 320 px, 10.42:1 at 390 px. Dark theme unchanged.

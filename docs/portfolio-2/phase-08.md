@@ -352,5 +352,5 @@ Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness repo
   recommendations (concurrent builds, skew protection) are optional and not taken
 - **About moved below the hero** (Robert, 2026-12-22): page order Hero, About, Work, Capabilities, Experience,
   Development philosophy, Contact; header and footer links follow. A scroll-linked fade softens the hero's bottom edge
-  as the copper leaves, so it hands over to the portrait without a straight line. In light theme the portrait is crisper, with a lighter tint and a side fade that stops before the text (Robert's request). Assessment and results:
+  as the copper leaves, so it hands over to the portrait without a straight line. In light theme the portrait is crisper, with a lighter tint and a side fade that stops before the text (Robert's request). A second pass narrowed its edge fade so the photo stays at full strength (light theme only). Assessment and results:
   `portfolio-2/narrative/stage-a-assessment.md`; baseline screenshots in `portfolio-2/narrative/baseline/`
