@@ -277,3 +277,10 @@ The proposal as approved, from Vercel's documentation on 2026-12-21 (rate limiti
 ### Release and rollback plan
 
 Written, not started: [phase-08/release-plan.md](phase-08/release-plan.md). Release is one pull request into `main`; rollback is Vercel's Instant Rollback, or reverting the merge. Every step needs Robert's OK.
+
+## Stage 8E.2: repository cleanup
+
+Audit and approved cleanup recorded in [repository-cleanup.md](repository-cleanup.md): a broken picture script fixed,
+the Node requirement corrected to 20.9, the shadcn CLI and 133 packages removed, dead files, code and a colour token
+removed, a current docs index and a new [architecture page](../architecture.md). No change to what visitors see.
+The README additions wait for Robert's approval of the wording.
