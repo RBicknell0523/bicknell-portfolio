@@ -361,6 +361,6 @@ Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness repo
   presented as five years. Confirmed by Robert: several developers work on the LMS; he reviews pull requests outside
   the LMS; keep the Content Security Policy (report-only on this site) in the Security row. Lighthouse is claimed only
   where measured: Legacy Leaders 7 scored 100 in all four categories, phone and desktop, on 2026-12-22. Liquid Mirror
-  (performance 79 to 97, accessibility 94) is not claimed until it is fixed. Source: `docs/private/resume/resume.html`
+  (performance 79 to 97, accessibility 94) is not claimed until it is fixed. Added the same day from Robert's desktop projects: the Legacy Leaders 7 admin workspace (a working prototype on sample data, labelled as such), Warrior's Blood Coffee (an ERA Academy team project, five developers, Robert's 10 commits), and the barber shop and furniture sites in the one-line list of earlier sites. Source: `docs/private/resume/resume.html`
 - **Open:** Liquid Mirror Lighthouse to 100, then add it to the résumé's Performance row. Trigger: when that site is next
   worked on
