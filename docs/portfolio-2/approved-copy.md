@@ -4,7 +4,7 @@
 **Changed by Robert, 2026-12-21:** the first headline, "Engineering digital experiences with purpose.", is back, and the Contact heading is new.
 **Revised:** 13 targeted edits approved by Robert, 2026-12-18. They remove wording that framed development as a new start, and describe finished work as finished. This file holds the current text; git has the earlier one.
 **Rule:** use this wording as written. Don't rewrite it to fill space. Each section moves into `src/content/` when that section is built.
-**In code now:** hero, selected work, capabilities, about, experience, development philosophy, contact, navigation, page title and description, section headings (`src/content/`).
+**In code now:** hero, about, selected work, capabilities, experience, development philosophy, contact (About moved below the hero on 2026-12-22), navigation, page title and description, section headings (`src/content/`).
 
 ## Voice
 
