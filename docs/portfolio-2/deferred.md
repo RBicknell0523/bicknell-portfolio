@@ -92,5 +92,5 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Item | Note |
 |---|---|
 | Full test run in three browsers, and the check without the preview flag | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
-| `README.md` | New draft, 2026-12-21, with additions proposed in Stage 8E.2 ([repository-cleanup.md](repository-cleanup.md)). Needs Robert's approval |
+| `README.md` | New draft, 2026-12-21. The "How it's built" section and the environment variable table were approved by Robert the same day (Stage 8E.2). Read it once more on GitHub before release |
 | Release and rollback | Follow [phase-08/release-plan.md](phase-08/release-plan.md). Every step needs Robert's OK |

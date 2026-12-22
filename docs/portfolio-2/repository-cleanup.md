@@ -1,6 +1,6 @@
 # Repository cleanup (Stage 8E.2)
 
-**Status:** audit done 2026-12-21, approved by Robert ("Go ahead") the same day, and carried out. The README additions wait for his approval of the wording. Optional items B5 to B7 were not part of the approval and are not done.
+**Status:** audit done 2026-12-21, approved by Robert ("Go ahead") the same day, and carried out. The README additions were approved by Robert afterwards and added. Optional items B5 to B7 were not part of the approval and are not done.
 
 ## Baseline
 
@@ -142,7 +142,6 @@ A8 is local housekeeping and changes nothing in the repository.
 
 ## Remaining
 
-- README additions: wording for Robert to approve
 - Optional, not approved yet: B5 ignore `AGENTS.md`, B6 declare `sharp`, B7 machine name in three docs
 - After launch: Prettier decision; delete the merged `hotfix/*` branches and `redesign/portfolio-2-before-tide` once production is verified (*Robert's OK*)
 - Rows in `deferred.md` under "Robert decides or supplies" (new wording, desktop hero, portrait) may already be settled: Robert to confirm

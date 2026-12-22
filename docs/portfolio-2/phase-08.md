@@ -283,4 +283,4 @@ Written, not started: [phase-08/release-plan.md](phase-08/release-plan.md). Rele
 Audit and approved cleanup recorded in [repository-cleanup.md](repository-cleanup.md): a broken picture script fixed,
 the Node requirement corrected to 20.9, the shadcn CLI and 133 packages removed, dead files, code and a colour token
 removed, a current docs index and a new [architecture page](../architecture.md). No change to what visitors see.
-The README additions wait for Robert's approval of the wording.
+The README's new "How it's built" section and environment variable table were approved by Robert and added.
