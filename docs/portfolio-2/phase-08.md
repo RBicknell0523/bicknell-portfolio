@@ -321,3 +321,16 @@ All seven pages (homepage, five case studies, 404) in dark and light, at 1440 px
 - Real phones, real Safari, screen readers: Robert's [device walkthrough](phase-07/checks-for-robert.md)
 - The one real test email: waiting for Robert's approval
 - Policy reports from Chrome and Safari, and the firewall's traffic: after launch (`deferred.md`)
+
+## Codex final audit and follow-up (2026-12-21)
+
+- **Codex (independent):** audited `4fbab3b`: 94/100, approved with conditions, no P0 or P1 findings
+- **Claude:** fixed P2-01 (`6c0a11b`) and P3-01 (`3d02cf7`); P2-02 not reproduced in 80 repeats; P3-02 deferred.
+  Robert's clearance and certifications came after the audit (`eb48ffe`, `683c5de`, `dd842b8`, `07c1dd1`), and a
+  contrast regression they caused was fixed (`39f9424`). Final full run: 1,117 passed, 3 failed and passed alone,
+  141 skipped. Flag-off build passed
+- **Robert:** device and screen reader walkthrough, Vercel settings by name, facts to confirm, release approval
+- **Still needed:** Codex's check of everything after `4fbab3b`
+
+Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness report](phase-08/8f/release-readiness.md),
+[handoff to Codex](phase-08/8f/codex-handoff.md).

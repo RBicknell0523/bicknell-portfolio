@@ -1,7 +1,9 @@
 # Checks only a real device can do
 
-Phases 07 and 08. These need a real phone or a screen reader, which the test computer doesn't have.
-About 30 minutes in all. Write down only what looks wrong, and where.
+Phases 07 and 08, updated after Codex's final audit (2026-12-21). These need a real phone, a screen reader or your
+Vercel account, which the test computer doesn't have. About 45 minutes in all. Write down only what looks wrong, and where.
+
+The release goes ahead only if none of this finds something that breaks a page or blocks a visitor.
 
 ## Before you start
 
@@ -20,6 +22,8 @@ About 30 minutes in all. Write down only what looks wrong, and where.
 - [ ] Swiping up over the copper scrolls the page (it never gets stuck)
 - [ ] Touching and holding the copper makes it glow under your finger
 - [ ] Hero text is readable outdoors, in sunlight
+- [ ] "Pause motion" stops the copper and the changing word; pressing it again starts them
+- [ ] Capabilities: scrolling through it draws each picture in turn, and nothing gets stuck
 
 **Theme wave**
 
@@ -32,6 +36,8 @@ About 30 minutes in all. Write down only what looks wrong, and where.
 **Moving around**
 
 - [ ] The menu opens, closes, and fits with the phone on its side
+- [ ] With the phone on its side, the homepage shows your name, the headline and the main button on the first screen
+- [ ] Opening a case study plays the copper page transition, and the title is there when it ends
 - [ ] Safari's address bar shrinking and growing never makes the page jump
 - [ ] Open a case study, press Back: you return to the same place on the homepage
 - [ ] Change the theme on a case study, press Back: the homepage shows the new theme at once
@@ -39,6 +45,7 @@ About 30 minutes in all. Write down only what looks wrong, and where.
 **Contact form** (don't send unless you mean to: see the last item)
 
 - [ ] Press Send with the form empty: an error under each field, and the keyboard goes to the first
+- [ ] The keyboard's Next button moves name, email, message in order
 - [ ] Type an email like "name@": the error says how to fix it
 - [ ] The keyboard shows @ for the email field
 - [ ] Optional, and this is the one real test email: send yourself a short message. It should say "Message sent",
@@ -53,6 +60,8 @@ About 30 minutes in all. Write down only what looks wrong, and where.
 Turn it on (iPhone: Settings → Accessibility → VoiceOver). Swipe right to move item by item.
 
 - [ ] The page starts with "Skip to main content", then the header links
+- [ ] Using it lands on the page's content, not back at the top
+- [ ] Moving by headings reads each section's heading, in order
 - [ ] The opening says nothing, and doesn't stop you reaching the page
 - [ ] The headline is read as one sentence, not word by word
 - [ ] The changing copper word isn't read again every time it changes
@@ -64,9 +73,44 @@ Turn it on (iPhone: Settings → Accessibility → VoiceOver). Swipe right to mo
 
 ## 4. Firefox and Safari on a computer, if you have them
 
-- [ ] Firefox: the theme wave plays, and the contact form shows its errors as on the phone
-- [ ] Safari on a Mac: the same, and Back from a case study returns to the same place
+Codex saw one test fail once in each of these browsers (details in `phase-08/8f/codex-final-audit.md`).
+These checks cover the same situations by hand.
+
+- [ ] Leave the homepage open for 2 minutes: the copper keeps moving smoothly and the browser stays responsive
+- [ ] Pause motion, wait, then resume: the copper freezes and starts again
+- [ ] Open a case study and press the theme button while the copper transition is still playing: the new theme stays,
+      and nothing is left half-faded
+- [ ] Back and Forward between the homepage and a case study: same scroll position, same theme
+- [ ] Reload after changing the theme: the choice is kept
+- [ ] Nothing is ever left stuck: no frozen transition, no half-drawn copper, no dimmed page
+- [ ] The contact form shows its errors as on the phone
+- [ ] Firefox: "Back to top" in the footer returns to the top every time (try it several times)
 
 ## 5. Anything else
 
 - [ ] Nothing looks broken or cut off on a tablet, if you have one
+
+## 6. Vercel settings (names only, never copy a value)
+
+Vercel dashboard, the project, Settings.
+
+- [ ] Environment Variables, Production: `GMAIL_USER` and `GMAIL_APP_PASSWORD` are listed
+- [ ] Environment Variables, Production: `ENABLE_DESIGN_PREVIEW` is **not** listed
+- [ ] Firewall: the rule "Contact form rate limit" is there and its action is still Log
+- [ ] Deployments: the current production deployment (the old site, commit `a215322`) is there, so it can be rolled back to
+- [ ] Still open: the one real test email, only if you decide to send it (section 1)
+
+The security policy stays in report-only mode at launch; nothing to check in Vercel for that.
+
+## 7. Facts that may have changed
+
+Say "still right" or give the new value. Nothing is changed without your answer.
+
+- [ ] Classes and students you have taught (now 12 classes, 100+ students)
+- [ ] ERA Solutions LMS: the features shown are still under review or merged, as the case study says
+- [ ] Dark Horde: version 2.1.0 is still the latest
+- [ ] Legacy Leaders 7: the business still uses that name
+- [ ] Liquid Mirror: the $15 deposit and the booking steps are still how it works
+- [ ] Permission still stands to show the ERA Solutions, Legacy Leaders 7 and Liquid Mirror screenshots
+- [ ] The LinkedIn link opens your profile (automated checks can't, LinkedIn blocks them)
+- [ ] The downloadable résumé is the final one (updated 2026-12-21 with the clearance and certifications)

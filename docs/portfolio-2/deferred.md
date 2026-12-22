@@ -60,6 +60,8 @@ Not part of this portfolio. Each is fixed in its own repository.
 |---|---|---|
 | Capabilities: a press still arrives when its scroll is interrupted | Firefox only, about 1 in 40 runs, two different outcomes, cause unknown. Never in Chromium or WebKit. **Accepted by Robert on 2026-12-20, not fixed** ([refinement-5.md](refinement-5.md#16-closeout-run-after-the-review-of-cec942c)) | Looked at again only if a visitor could notice it |
 | Pause control: ribbons move, then freeze | The test pressed while the page was still scrolling. Fixed in refinement 3, and it has passed in every complete run since, Stage 8F included | An independent run confirms it |
+| Firefox: Back to top sometimes doesn't move (`contact.spec.ts:225`) | Seen 2026-12-21: 2 of 10 alone, 1 of 20 on `4fbab3b`, so not new. 20 clicks outside the test runner all worked. On Robert's Firefox checklist | It happens by hand, or fails more often |
+| Codex audit P2-02: Firefox pause and resume; WebKit theme change during a held transition | Each failed once in Codex's runs. 40 repeats each, alone, all passed (2026-12-21). No code change. On Robert's Firefox and Safari checklist | Either fails again |
 | Navigation: the section being read is marked | Failed once in Firefox during a complete run on 2026-12-19: nothing was marked at Projects. 44 repeats passed and the cause is unknown. Not seen again in Phase 05's complete runs, nor in Stage 8F's (2026-12-21) | The cause is found, or it fails again |
 
 ## Phase 06 and 07: phones and speed
@@ -82,6 +84,8 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Contact form rate limit: log to 429 | Active in log-only mode since 2026-12-21 (`phase-08.md`). Around 2026-12-28, check its traffic; with Robert's approval, switch the action to Too Many Requests (429) |
 | Policy reports from Chrome and Safari | Firefox delivered one locally (Phase 8E). Chrome queued its report but sends none to a plain-HTTP server; WebKit sent none. After launch, trigger one on the HTTPS site and check Vercel's log for the `[csp-report]` line |
 | Content policy enforced (now report-only) | Set in `next.config.js` in Phase 07, with no reports on any page in Chrome or Firefox. Enforce it (rename the header to `Content-Security-Policy`) a week after the redesign goes live, if Vercel's logs show no `[csp-report]` lines from the site itself (browser extensions cause some) |
+| Repeated messages: best effort only | The contact route ignores the same attempt sent twice within 10 minutes, remembered per server instance (`recentAttempts` in `src/lib/contact.ts`). Vercel may run several instances, so a repeat can still get through. Accepted for launch (Codex audit). Revisit only if duplicate emails actually arrive |
+| Old icon address `/icon.png` (Codex audit P3-02) | The live site serves its old logo there; the redesign returns 404, while every page declares its own icons. Left as is: no page of the new site uses it. If search results or bookmarks are seen asking for it after launch, redirect it to `/icon2.png` in `next.config.js` |
 | Content policy without `'unsafe-inline'` scripts | Needs nonces, which make every page render on request. Revisit if the site ever takes user content or loads outside scripts |
 | Worker source copied to `/_next/static/media/` by the server build | Harmless, never loaded. Revisit if Next.js changes how it bundles workers |
 | Lighthouse after changes | All six pages measured in Stage 8F: phone 99 to 100, desktop 100. Run again (Lighthouse 13.9.0) if a page's code or pictures change |
@@ -90,6 +94,6 @@ Not part of this portfolio. Each is fixed in its own repository.
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check without the preview flag | Stage 8F, 2026-12-21 on `3d0ecb4`: 1,112 passed, 139 skipped, 0 failed ([phase-08.md](phase-08.md)). Again only if code changes before release |
+| Full test run in three browsers, and the check without the preview flag | Final run on `39f9424` (2026-12-21): 1,117 passed, 3 failed and passed alone, 141 skipped ([codex-final-audit.md](phase-08/8f/codex-final-audit.md)). Stage 8F before it: 1,112 passed on `3d0ecb4`. The flag-off build passed the same day (`@flag-off` test, `/design-system` 404). Again only if code changes before release |
 | `README.md` | New draft, 2026-12-21. The "How it's built" section and the environment variable table were approved by Robert the same day (Stage 8E.2). Read it once more on GitHub before release |
 | Release and rollback | Follow [phase-08/release-plan.md](phase-08/release-plan.md). Every step needs Robert's OK |

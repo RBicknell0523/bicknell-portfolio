@@ -1,7 +1,7 @@
 # Release and rollback plan
 
-Stage 8E, written 2026-12-21. **Nothing here has been done.** Every step marked *Robert's OK* waits for his
-explicit approval after he has seen the release candidate (Stage 8F).
+Stage 8E, written 2026-12-21; updated after Codex's final audit the same day. **No release step has been done.**
+Every step marked *Robert's OK* waits for his explicit approval.
 
 ## What a release is
 
@@ -16,17 +16,27 @@ explicit approval after he has seen the release candidate (Stage 8F).
 
 ## Before the release
 
-1. Stage 8F finished: checks, cross-browser suite, Lighthouse on a quiet computer, visual review, independent review.
-2. Robert's device walkthrough done (`phase-07/checks-for-robert.md`) on the branch's Vercel preview.
-3. Production environment variables in Vercel, checked by name only:
-   - `GMAIL_USER` and `GMAIL_APP_PASSWORD`: already used by the live contact form, so already there
-   - `ENABLE_DESIGN_PREVIEW`: **must not** be set in Production. Without it, only `/design-system` is a 404
-4. Mark the old site so it is easy to find again: a tag `live-before-redesign` on `a215322`. *Robert's OK* to push the tag.
+Done:
+
+- Stage 8F checks on `4fbab3b`, and Codex's independent audit of it: 94/100, approved with conditions
+  ([8f/codex-final-audit.md](8f/codex-final-audit.md))
+- Codex's two fixes and the content changes after the audit, checked by Claude (same record)
+
+Still to do, in this order:
+
+1. **Codex verifies the changes since `4fbab3b`** ([8f/codex-handoff.md](8f/codex-handoff.md)). Its approval
+   covers only what it reviewed, so it must cover the final release candidate.
+2. **Robert's walkthrough** on the branch's Vercel preview ([checks-for-robert.md](../phase-07/checks-for-robert.md)),
+   sections 1 to 5, with nothing found that breaks a page or blocks a visitor.
+3. **Robert confirms the facts** in section 7 of the same list, and the screenshot permissions.
+4. **Robert checks Vercel** (section 6, names only): `GMAIL_USER` and `GMAIL_APP_PASSWORD` set in Production,
+   `ENABLE_DESIGN_PREVIEW` not set, the firewall rule still on Log, the old site's deployment there to roll back to.
+5. Optional: mark the old site with a tag `live-before-redesign` on `a215322`. *Robert's OK* to push the tag.
 
 ## Release steps (*Robert's OK*, once, for the whole list)
 
 1. Open a pull request from `redesign/portfolio-2` into `main`. Vercel builds a preview of the exact result.
-2. Check that preview: homepage, one case study, the 404 page, `/preview` redirects to `/`.
+2. Check that exact preview: homepage, one case study, the 404 page, `/preview` redirects to `/`, `/design-system` is 404.
 3. Merge the pull request. Vercel builds production (about 2 minutes).
 4. Run the smoke test below on robert-bicknell.com.
 5. Change the Portfolio 2.0 case study's status from "In development" to "Online" (a small follow-up change, same route).
