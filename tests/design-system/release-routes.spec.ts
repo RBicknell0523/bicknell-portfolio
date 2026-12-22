@@ -24,6 +24,26 @@ test.describe('release routes', () => {
     });
   }
 
+  // Codex audit P3-01: the header and footer both draw the logo, and each copy must point at its own gradients and clip.
+  test('no id is used twice on any page, and every logo reference points inside its own logo', async ({ page }) => {
+    for (const path of [...PAGES, '/no-such-page']) {
+      await page.goto(path);
+      const { duplicates, foreign } = await page.evaluate(() => {
+        const ids = [...document.querySelectorAll('[id]')].map((el) => el.id);
+        const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+        const foreign = [...document.querySelectorAll('svg')].flatMap((svg) =>
+          [...svg.querySelectorAll('[fill], [clip-path]')]
+            .flatMap((el) => [el.getAttribute('fill'), el.getAttribute('clip-path')])
+            .flatMap((value) => value?.match(/^url\(#(.+)\)$/)?.[1] ?? [])
+            .filter((id) => !svg.querySelector(`[id="${id}"]`)),
+        );
+        return { duplicates, foreign };
+      });
+      expect(duplicates, path).toEqual([]);
+      expect(foreign, path).toEqual([]);
+    }
+  });
+
   test('addresses shared during the preview lead to the same page at its new address', async ({ request }) => {
     const moves = [['/preview', HOME], ...projects.map(({ id }) => [`/preview/work/${id}`, caseStudyPath(id)])];
     for (const [from, to] of moves) {
