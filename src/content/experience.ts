@@ -79,12 +79,28 @@ export const education = {
     'Completed full-stack web development training encompassing frontend and backend development, database design, API integration, and responsive web applications. Applied these concepts through coursework, practical development projects, and technical assessments.',
 } as const;
 
-/** Exact titles and issuer from the certificates. Certifications and course completions stay separate. */
+/** Exact titles and issuer, as Robert typed them on 2026-12-21. Certifications and course completions stay separate. */
 export const certificates = [
   {
     title: 'Certifications',
     issuer: 'Issued by the Coalition of Information Technology Businesses (CoITB)',
-    items: ['Certified MySQL Backend Developer', 'Certified ReactJS Framework Developer', 'COITB Professional Python Developer'],
+    items: [
+      'HTML & CSS Professional Designer',
+      'Professional JavaScript Developer',
+      'Certified ReactJS Framework Developer',
+      'Certified MySQL Backend Developer',
+      'Professional Python Developer',
+    ],
   },
-  { title: 'Courses completed', issuer: undefined, items: ['HTML & CSS Design Course', 'Professional JavaScript Course'] },
+  {
+    title: 'Courses completed',
+    issuer: undefined,
+    items: [
+      'HTML & CSS Professional Designer Course',
+      'Professional JavaScript Developer Course',
+      'ReactJS Framework Developer Course',
+      'MySQL Backend Developer Course',
+      'Professional Python Developer Course',
+    ],
+  },
 ] as const;
