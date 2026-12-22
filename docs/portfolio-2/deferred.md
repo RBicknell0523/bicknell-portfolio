@@ -90,6 +90,15 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Worker source copied to `/_next/static/media/` by the server build | Harmless, never loaded. Revisit if Next.js changes how it bundles workers |
 | Lighthouse after changes | All six pages measured in Stage 8F: phone 99 to 100, desktop 100. Run again (Lighthouse 13.9.0) if a page's code or pictures change |
 
+## After launch
+
+Robert launched on 2026-12-21 before these were done ([release-plan.md](phase-08/release-plan.md#before-the-release)).
+
+| Item | Note |
+|---|---|
+| Device and screen reader walkthrough | [checks-for-robert.md](phase-07/checks-for-robert.md) sections 1 to 5, now on robert-bicknell.com. Anything that breaks a page or blocks a visitor: fix at once, or roll back |
+| Facts to confirm | Same list, section 7. Nothing changes without Robert's answer |
+
 ## Release steps
 
 | Item | Note |

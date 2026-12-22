@@ -33,6 +33,10 @@ Still to do, in this order:
 3. **Robert confirms the facts** in section 7 of the same list, and the screenshot permissions.
 4. **Robert checks Vercel** (section 6, names only): `GMAIL_USER` and `GMAIL_APP_PASSWORD` set in Production,
    `ENABLE_DESIGN_PREVIEW` not set, the firewall rule still on Log, the old site's deployment there to roll back to.
+**Robert's decision, 2026-12-21:** the Vercel check (4) passed and the real test email arrived. Robert authorized the
+launch without doing the device walkthrough (2) and the facts confirmation (3) first. Both move to after launch
+(`deferred.md`, "After launch"); a problem they find is fixed with a normal change, or the site is rolled back.
+
 5. Optional: mark the old site with a tag `live-before-redesign` on `a215322`. *Robert's OK* to push the tag.
 
 ## Release steps (*Robert's OK*, once, for the whole list)
