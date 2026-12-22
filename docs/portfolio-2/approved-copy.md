@@ -19,7 +19,8 @@
 ## Hero
 
 - Name: Robert Bicknell
-- Identity: Full-Stack Developer · U.S. Army Veteran
+- Identity: Full-Stack Developer · U.S. Army Veteran · Active Secret Clearance (clearance supplied by Robert, 2026-12-21; also in the footer, which shows the same line)
+- About facts: Clearance: Active Secret (supplied by Robert, 2026-12-21)
 - Headline: Engineering digital experiences with purpose.
 - Rotating last word: purpose, precision, creativity, intention
 - Intro: I develop modern web applications with a focus on thoughtful design, practical functionality, and maintainable code. I bring a background in leadership, instruction, and disciplined problem-solving to every project.

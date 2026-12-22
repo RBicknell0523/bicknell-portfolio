@@ -6,6 +6,7 @@ import { PauseMotionButton } from '@/components/ui/pause-motion-button';
 import { hero } from '@/content/hero';
 import { site } from '@/content/site';
 import { HeroHeadline } from './HeroHeadline';
+import { IdentityText } from './IdentityText';
 import { HeroRibbons } from './HeroRibbons';
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
@@ -27,7 +28,7 @@ export function Hero() {
         <div data-hero-main>
         <div data-enter data-hero-id className="mb-5" style={delay(220)}>
           <p className="text-lg font-semibold">{site.name}</p>
-          <p className="mt-1 font-mono text-meta uppercase text-muted-foreground">{hero.identity}</p>
+          <p className="mt-1 font-mono text-meta uppercase text-muted-foreground"><IdentityText /></p>
         </div>
         <HeroHeadline id="hero-h" />
         </div>

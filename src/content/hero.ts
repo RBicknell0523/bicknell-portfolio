@@ -2,7 +2,7 @@ import { RESUME_URL } from './site';
 
 /** Hero wording approved by Robert (docs/portfolio-2/approved-copy.md). The headline is Concept D's, brought back on 2026-12-21. */
 export const hero = {
-  identity: 'Full-Stack Developer · U.S. Army Veteran',
+  identity: 'Full-Stack Developer · U.S. Army Veteran · Active Secret Clearance',
   headline: {
     /** Fixed lines, one per visual line. */
     lines: ['Engineering', 'digital', 'experiences'],

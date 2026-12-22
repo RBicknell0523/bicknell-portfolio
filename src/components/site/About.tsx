@@ -13,6 +13,7 @@ const currentFacts = [
   { label: 'Organization', value: current.organization },
   { label: 'Program', value: current.program },
   { label: 'Dates', value: current.since ?? current.dates },
+  { label: 'Clearance', value: about.clearance },
 ];
 
 /** About: the portrait fills the left side and fades into the page, with the story on the right and the current role across the foot. Phones read portrait, heading, story, role. Portrait styles in site.css. */
@@ -48,8 +49,8 @@ export function About({ id, lines }: { id: string; lines: string[] }) {
             <p className="mt-7 border-l-2 border-primary pl-5 font-medium">{about.closing}</p>
           </div>
         </div>
-        <div className="rule-metal mt-10 pt-6 text-base lg:mt-14 lg:flex lg:items-end lg:justify-between lg:gap-10">
-          <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:flex lg:gap-x-14">
+        <div className="rule-metal mt-10 pt-6 text-base lg:mt-14 min-[90rem]:flex min-[90rem]:items-end min-[90rem]:justify-between min-[90rem]:gap-10">
+          <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 min-[90rem]:flex min-[90rem]:gap-x-14">
             {currentFacts.map(({ label, value }) => (
               <div key={label}>
                 <dt className="text-sm text-muted-foreground">{label}</dt>
@@ -59,7 +60,7 @@ export function About({ id, lines }: { id: string; lines: string[] }) {
           </dl>
           <a
             href="#experience"
-            className={cn('mt-3 inline-flex min-h-11 shrink-0 items-center font-medium underline underline-offset-4 hover:text-primary lg:mt-0 lg:min-h-8', colorTransition)}
+            className={cn('mt-3 inline-flex min-h-11 shrink-0 items-center font-medium underline underline-offset-4 hover:text-primary lg:mt-5 lg:min-h-8 min-[90rem]:mt-0', colorTransition)}
           >
             See my experience
           </a>

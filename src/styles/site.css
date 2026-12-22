@@ -111,7 +111,8 @@
   [data-hero-id]::before { right: 0; }
   [data-hero-side] > [data-clearing]::before { mask: linear-gradient(90deg, transparent, #000 1.5rem calc(100% - 6rem), transparent); }
   [data-hero-body] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: clamp(1.5rem, 5vw, 3.5rem); padding-block: 4.5rem 4.75rem; }
-  [data-hero-id] { margin-bottom: .75rem; }
+  /* The headline sets the left column's width; the longer identity line wraps inside it instead of widening it. */
+  [data-hero-id] { margin-bottom: .75rem; contain: inline-size; }
   [data-hero-side] { padding-top: clamp(.25rem, 4vw - 1.25rem, 1.5rem); }
   [data-hero-side] > [data-clearing] { margin-top: 0; max-width: 46ch; font-size: .9375rem; line-height: 1.5; }
   [data-hero-actions] { margin-top: 1.25rem; }

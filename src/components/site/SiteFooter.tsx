@@ -1,9 +1,9 @@
 import { Container } from '@/components/layout/Container';
-import { hero } from '@/content/hero';
 import { fromPage, navigation, site } from '@/content/site';
 import { colorTransition } from '@/lib/transitions';
 import { cn } from '@/lib/utils';
 import { BrandMark } from './BrandMark';
+import { IdentityText } from './IdentityText';
 
 const linkClass = cn('inline-flex min-h-11 min-w-11 items-center text-sm font-medium hover:text-primary', colorTransition);
 
@@ -16,7 +16,7 @@ export function SiteFooter({ home }: { home?: string }) {
           <BrandMark className="size-9 shrink-0" />
           <div>
             <p className="font-semibold">{site.name}</p>
-            <p className="text-sm text-muted-foreground">{hero.identity}</p>
+            <p className="text-sm text-muted-foreground"><IdentityText /></p>
           </div>
         </div>
         <nav aria-label="Footer">
