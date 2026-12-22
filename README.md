@@ -37,7 +37,7 @@ I designed and built this site with AI-assisted development.
 
 ## Run it on your computer
 
-You need Node.js 20.9 or later.
+You need Node.js 24.
 
 ```bash
 npm install

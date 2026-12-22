@@ -344,3 +344,9 @@ Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness repo
   now 16 px clear). New test in `tests/site/responsive.spec.ts` at eight sizes, motion on and off: red before the fix
   (Download Résumé: 6 px), green after in Chromium, Firefox and WebKit. The note's contrast over the copper: 8.3:1
   dark, 5.3:1 light
+- **Node pinned to 24** (Vercel build warnings, 2026-12-21): `engines` `>=20.9` made Vercel ignore the project's Node 24.x
+  setting and build and run on Node 26, upgrading on every new major. Now `24.x` in `package.json`, the lockfile and
+  the README, matching the Vercel setting and every local test run. This clears both engine warnings, the
+  "Node.js Version Override" notice and Node 26's `DEP0205` deprecation. Left: `npm warn Unknown env config
+  "cache-dir"` comes from Vercel's build machines (the project has no `.npmrc`); harmless. Vercel's two
+  recommendations (concurrent builds, skew protection) are optional and not taken
