@@ -48,7 +48,7 @@ for (const page of pages) {
     const reports = [];
     for (let i = 0; i < runs; i++) {
       const file = join(tmpdir(), `lh-${slug(page)}-${preset}-${i}.json`);
-      const args = ['-y', 'lighthouse@12.8.2', base + page, '--quiet', '--output=json', `--output-path=${file}`, // Quoted because npx needs a shell on Windows, which would split the flag list.
+      const args = ['-y', 'lighthouse@13.9.0', base + page, '--quiet', '--output=json', `--output-path=${file}`, // Quoted because npx needs a shell on Windows, which would split the flag list.
         '"--chrome-flags=--headless=new --no-first-run --disable-extensions"'];
       if (preset === 'desktop') args.push('--preset=desktop');
       if (preset === 'mobile-applied') args.push('--throttling-method=devtools');

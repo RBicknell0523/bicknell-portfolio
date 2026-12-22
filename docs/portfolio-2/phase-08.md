@@ -284,3 +284,40 @@ Audit and approved cleanup recorded in [repository-cleanup.md](repository-cleanu
 the Node requirement corrected to 20.9, the shadcn CLI and 133 packages removed, dead files, code and a colour token
 removed, a current docs index and a new [architecture page](../architecture.md). No change to what visitors see.
 The README's new "How it's built" section and environment variable table were approved by Robert and added.
+
+## Stage 8F: final checks (2026-12-21, on `3d0ecb4`)
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Types, lint, contrast (58 pairs) | Clean |
+| `npm audit` | 0 advisories |
+| Production build without the preview flag | No warnings. Every page 200, `/design-system` 404 (`@flag-off` test passed) |
+| Full suite with the flag, one browser at a time | Chromium 472 passed. Firefox 321 passed, 68 skipped. WebKit 318 passed, 71 skipped. **0 failed.** Skips are on purpose (Chromium-only checks, Chrome-only restore tests) |
+| Travel test that failed once | Passed in all three browsers |
+
+### Speed (Lighthouse 13.9.0, median of 3 runs, quiet computer)
+
+| Page | Phone | Desktop | Phone LCP | Phone TBT | CLS |
+|---|---|---|---|---|---|
+| Homepage | 99 | 100 | 1.32 s | 25 ms | 0 |
+| Liquid Mirror | 100 | 100 | 1.58 s | 1 ms | 0 |
+| ERA Solutions LMS | 100 | 100 | 1.66 s | 0 ms | 0 |
+| Legacy Leaders 7 | 99 | 100 | 1.88 s | 2 ms | 0 |
+| Dark Horde | 100 | 100 | 1.73 s | 1 ms | 0 |
+| Portfolio 2.0 | 99 | 100 | 1.88 s | 1 ms | 0 |
+
+Every target met: phone 90+, desktop 95+, LCP ≤ 2.5 s, TBT ≤ 200 ms, CLS ≤ 0.1. Accessibility, best practices and SEO 100 on every page and both presets. Summary and the homepage reports: [8f/lighthouse/](phase-08/8f/lighthouse/summary.md).
+
+**Tool version matters.** A first pass with Lighthouse 12.8.2, the version `scripts/lighthouse-median.mjs` was pinned to, gave phone scores of 86 to 90 and LCP of 3.6 to 4.1 s. The page behaved the same in both (Dark Horde first painted at about 0.2 s, after its scripts had loaded, as in Phase 07); 12.8.2's simulation then counts every script as delaying that paint. Removing the new opener-isolation header made no difference. Phase 07 recorded 13.9.0, so the runner is now pinned to it and the figures above are comparable with Phase 07's.
+
+### Visual review
+
+All seven pages (homepage, five case studies, 404) in dark and light, at 1440 px and 390 px: no broken layout, cut-off text, overflow or theme mismatch. The only console errors were the 404 page's own response. The Capabilities story checked at two scroll positions on desktop and phone. Sheets: [homepage](phase-08/8f/homepage-first-half.jpg), [case studies](phase-08/8f/case-studies.jpg), [Capabilities](phase-08/8f/capabilities.jpg). In full-page captures the scroll-pinned parts (Capabilities, the case study openings and walkthroughs) leave empty space; that is the capture, not the page.
+
+### Not covered here
+
+- Real phones, real Safari, screen readers: Robert's [device walkthrough](phase-07/checks-for-robert.md)
+- The one real test email: waiting for Robert's approval
+- Policy reports from Chrome and Safari, and the firewall's traffic: after launch (`deferred.md`)

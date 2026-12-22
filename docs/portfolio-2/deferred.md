@@ -23,7 +23,7 @@
 | Item | Why |
 |---|---|
 | Teaching figures | They keep growing |
-| Copper Tide on a real phone, and phone speed on a quiet computer | Measured with other programs running: phone score 93 to 98 |
+| Copper Tide on a real phone | In the device walkthrough. Phone speed on a quiet computer: done in Stage 8F |
 | Copper Reveal on a real phone | Only checked in a slowed-down simulation. Watch for stutter while the page loads |
 | LMS status | Two pull requests were still in review |
 | Dark Horde version, and every "in development" status | They go out of date |
@@ -59,14 +59,13 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Test | What is known | Closed when |
 |---|---|---|
 | Capabilities: a press still arrives when its scroll is interrupted | Firefox only, about 1 in 40 runs, two different outcomes, cause unknown. Never in Chromium or WebKit. **Accepted by Robert on 2026-12-20, not fixed** ([refinement-5.md](refinement-5.md#16-closeout-run-after-the-review-of-cec942c)) | Looked at again only if a visitor could notice it |
-| Pause control: ribbons move, then freeze | The test pressed while the page was still scrolling. Fixed in refinement 3, and it has passed in every complete run since | An independent run confirms it |
-| Navigation: the section being read is marked | Failed once in Firefox during a complete run on 2026-12-19: nothing was marked at Projects. 44 repeats passed and the cause is unknown. Not seen again in Phase 05's complete runs | The cause is found, or Phase 07's complete runs stay clean |
+| Pause control: ribbons move, then freeze | The test pressed while the page was still scrolling. Fixed in refinement 3, and it has passed in every complete run since, Stage 8F included | An independent run confirms it |
+| Navigation: the section being read is marked | Failed once in Firefox during a complete run on 2026-12-19: nothing was marked at Projects. 44 repeats passed and the cause is unknown. Not seen again in Phase 05's complete runs, nor in Stage 8F's (2026-12-21) | The cause is found, or it fails again |
 
 ## Phase 06 and 07: phones and speed
 
 | Item | Note |
 |---|---|
-| Speed score | Target 90 on phones. Phase 07 measured 93 to 98 on a busy computer. Final measurement on a quiet computer, all six pages, in Stage 8F |
 | A real phone: finger scrolling and frame rate | Only a simulated phone so far. Covered by [the device walkthrough](phase-07/checks-for-robert.md). On a real iPhone and Android phone, check: swiping over the copper, the finger light, the phone hero's readability in sunlight, the menu on a phone on its side, Safari's moving address bar, and Back restoring the page ([phase-06.md](phase-06.md#7-limits-and-what-is-still-open)) |
 | 320 x 568 phone held upright | The hero buttons are just below the first screen. Revisit only if analytics show many visitors on that size |
 | "Book now" demo on two short sizes | Its visible box stays small; the tap area is 44 px. Revisit if the Capabilities picture is redrawn |
@@ -85,12 +84,12 @@ Not part of this portfolio. Each is fixed in its own repository.
 | Content policy enforced (now report-only) | Set in `next.config.js` in Phase 07, with no reports on any page in Chrome or Firefox. Enforce it (rename the header to `Content-Security-Policy`) a week after the redesign goes live, if Vercel's logs show no `[csp-report]` lines from the site itself (browser extensions cause some) |
 | Content policy without `'unsafe-inline'` scripts | Needs nonces, which make every page render on request. Revisit if the site ever takes user content or loads outside scripts |
 | Worker source copied to `/_next/static/media/` by the server build | Harmless, never loaded. Revisit if Next.js changes how it bundles workers |
-| Lighthouse on the other four case studies | Phase 07 measured the homepage and Dark Horde only (Robert's choice, 2026-12-21). Run all six pages if a case study's code or pictures change, and before launch |
+| Lighthouse after changes | All six pages measured in Stage 8F: phone 99 to 100, desktop 100. Run again (Lighthouse 13.9.0) if a page's code or pictures change |
 
 ## Release steps
 
 | Item | Note |
 |---|---|
-| Full test run in three browsers, and the check without the preview flag | Last done 2026-12-20 after Phase 06, with a game running: 981 passed, 54 skipped, 0 failed ([phase-06.md](phase-06.md#5-verification)). Again on a quiet computer after the last change |
+| Full test run in three browsers, and the check without the preview flag | Stage 8F, 2026-12-21 on `3d0ecb4`: 1,112 passed, 139 skipped, 0 failed ([phase-08.md](phase-08.md)). Again only if code changes before release |
 | `README.md` | New draft, 2026-12-21. The "How it's built" section and the environment variable table were approved by Robert the same day (Stage 8E.2). Read it once more on GitHub before release |
 | Release and rollback | Follow [phase-08/release-plan.md](phase-08/release-plan.md). Every step needs Robert's OK |
