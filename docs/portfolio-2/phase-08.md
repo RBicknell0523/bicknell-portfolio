@@ -364,7 +364,7 @@ Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness repo
   (performance 79 to 97, accessibility 94) is not claimed until it is fixed. Added the same day from Robert's desktop projects: the Legacy Leaders 7 admin workspace (a working prototype on sample data, labelled as such), Warrior's Blood Coffee (an ERA Academy team project, five developers, Robert's 10 commits), and the barber shop and furniture sites in the one-line list of earlier sites. Source: `docs/private/resume/resume.html`
 - **Open:** Liquid Mirror Lighthouse to 100, then add it to the résumé's Performance row. Trigger: when that site is next
   worked on
-- **Résumé: full LMS work** (Robert, 2026-12-22; three pages allowed). The ERA Solutions entry now lists each LMS
+- **Résumé: full LMS work** (Robert, 2026-12-22; kept to two pages at his request, other entries shortened). The ERA Solutions entry now lists each LMS
   ticket with its honest status: Student Showcase (merged), staff review, finished-lesson access and the grading fix
   (in review), program setup (in progress, not yet pushed). Read from Robert's pull requests, branches and commits;
   the repository is private, so the résumé names no repository, ticket number, file or internal flag. Suite figures
