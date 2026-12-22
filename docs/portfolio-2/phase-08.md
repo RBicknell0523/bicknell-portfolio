@@ -354,3 +354,13 @@ Records: [audit and evidence](phase-08/8f/codex-final-audit.md), [readiness repo
   Development philosophy, Contact; header and footer links follow. A scroll-linked fade softens the hero's bottom edge
   as the copper leaves, so it hands over to the portrait without a straight line. In light theme the portrait is crisper, with a lighter tint and a side fade that stops before the text (Robert's request). A second pass narrowed its edge fade so the photo stays at full strength (light theme only). Assessment and results:
   `portfolio-2/narrative/stage-a-assessment.md`; baseline screenshots in `portfolio-2/narrative/baseline/`
+- **Résumé v2** (Robert, 2026-12-22, after his manager's review: show the depth of the work more clearly). Two pages:
+  a Technical strengths section; development work first, the Army role under Leadership experience; project bullets
+  that show decisions and results; a Training projects section (the ERA Academy online store and help desk apps, from
+  Robert's public repositories). Dates and claims unchanged: development experience starts in 2026 and is not
+  presented as five years. Confirmed by Robert: several developers work on the LMS; he reviews pull requests outside
+  the LMS; keep the Content Security Policy (report-only on this site) in the Security row. Lighthouse is claimed only
+  where measured: Legacy Leaders 7 scored 100 in all four categories, phone and desktop, on 2026-12-22. Liquid Mirror
+  (performance 79 to 97, accessibility 94) is not claimed until it is fixed. Source: `docs/private/resume/resume.html`
+- **Open:** Liquid Mirror Lighthouse to 100, then add it to the résumé's Performance row. Trigger: when that site is next
+  worked on

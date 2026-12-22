@@ -97,6 +97,7 @@ Robert launched on 2026-12-21 before these were done ([release-plan.md](phase-08
 |---|---|
 | Device and screen reader walkthrough | [checks-for-robert.md](phase-07/checks-for-robert.md) sections 1 to 5, now on robert-bicknell.com. Anything that breaks a page or blocks a visitor: fix at once, or roll back |
 | Facts to confirm | Same list, section 7. Nothing changes without Robert's answer |
+| Liquid Mirror Lighthouse on the résumé | Measured 2026-12-22: performance 79 to 97, accessibility 94, so the résumé claims 100 only for Legacy Leaders 7. When Liquid Mirror reaches 100, add it to the Performance row in `docs/private/resume/resume.html` and rebuild `public/resume.pdf` |
 | Console message after a page transition: "Transition was aborted because of invalid state. Page already revealed" | Seen once in the launch smoke test, after scripted clicks in a hidden (background) browser tab. The page worked and Back returned to Projects. Likely an unhandled `updateCallbackDone` promise in `src/lib/travel-script.ts` when the browser skips a transition; not verified. Look at it if it shows in a visible tab, or with the next code change to that file |
 
 ## Release steps
