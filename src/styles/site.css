@@ -63,6 +63,9 @@
 @media (width >= 40rem) and (width < 64rem) {
   [data-clearing]::before { right: -7rem; mask: linear-gradient(90deg, #000 calc(100% - 6rem), transparent); }
 }
+/* The identity line stays about as wide as before the clearance was added (the first two phrases, 42 characters of the mono face, on one line), so on desktop
+   it stays clear of the ribbons and the third phrase starts a second line, as it already does on phones. */
+[data-hero-id] > p { max-width: 43ch; }
 /* Warm light behind the ribbons only, so it never lowers the contrast of the text. */
 [data-hero] { --glow-size: 80% 40%; --glow-at: 72% 50%; --glow-top: 35%; background-image: radial-gradient(90% 45% at 70% 50%, var(--hero-wash), transparent); }
 /* Phones and tablets (Phase 06): the copper runs behind the headline, so the letters get a soft shade in the page color.
@@ -119,9 +122,10 @@
 }
 @media (width >= 64rem) and (height < 50rem) {
   [data-hero-body] { padding-top: 6rem; }
-  [data-hero-id] { margin-bottom: .75rem; }
-  [data-hero-side] > [data-clearing] { margin-top: 1.5rem; max-width: 52ch; }
-  [data-hero-actions] { margin-top: 1.5rem; }
+  /* The identity line runs to two lines since the clearance was added, so the gaps below it give back that height. */
+  [data-hero-id] { margin-bottom: .5rem; }
+  [data-hero-side] > [data-clearing] { margin-top: 1rem; max-width: 52ch; }
+  [data-hero-actions] { margin-top: 1rem; }
 }
 /*
   The copper word (Phase 07; the whole last line since Phase 08). Its sheen sweeps every colour of the gradient over every letter, so each needs 3:1 against
