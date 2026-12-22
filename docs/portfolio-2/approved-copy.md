@@ -42,6 +42,9 @@ I believe good development begins with understanding the problem, not simply wri
 
 ## Professional experience
 
+**No dates on the site** (Robert, 2026-12-22): the dates and the ERA history line below are kept as the record and stay on
+the résumé, but the website's Professional experience section and the About facts no longer show them.
+
 ### ERA Solutions, June 2026 – Present
 
 Software Developer Apprentice, Registered Apprenticeship Program. Apprentice since October 2026, contractor from June to October 2026 (Robert, 2026-12-21, matching the paperwork). Technical Instruction · Military Outreach · Web Development

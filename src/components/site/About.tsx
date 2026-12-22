@@ -12,7 +12,6 @@ const currentFacts = [
   { label: 'Current role', value: current.title },
   { label: 'Organization', value: current.organization },
   { label: 'Program', value: current.program },
-  { label: 'Dates', value: current.since ?? current.dates },
   { label: 'Clearance', value: about.clearance },
 ];
 
@@ -50,7 +49,7 @@ export function About({ id, lines }: { id: string; lines: string[] }) {
           </div>
         </div>
         <div className="rule-metal mt-10 pt-6 text-base lg:mt-14 min-[90rem]:flex min-[90rem]:items-end min-[90rem]:justify-between min-[90rem]:gap-10">
-          <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 min-[90rem]:flex min-[90rem]:gap-x-14">
+          <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 min-[90rem]:flex min-[90rem]:gap-x-14">
             {currentFacts.map(({ label, value }) => (
               <div key={label}>
                 <dt className="text-sm text-muted-foreground">{label}</dt>

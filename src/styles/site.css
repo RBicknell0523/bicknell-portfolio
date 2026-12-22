@@ -265,7 +265,6 @@
   box-shadow: 0 0 0 .4rem color-mix(in srgb, var(--primary) 24%, transparent);
 }
 @media (forced-colors: active) { [data-stop]::before { background: CanvasText; } }
-[data-stop-dates] { order: -1; margin-bottom: .75rem; color: var(--primary); }
 [data-figure] { color: var(--primary); }
 
 /* What the work involved: name beside text, one line each. */
@@ -289,10 +288,9 @@
 
 @media (width >= 64rem) {
   [data-portrait] { --fade: linear-gradient(90deg, #000 48%, transparent 98%), linear-gradient(transparent, #000 14% 58%, transparent 84%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-  [data-path] { --x: 17.5rem; }
   [data-figure] { font-size: min(6.6vw, 6rem); }
-  [data-stop] { padding: 0 0 clamp(5rem, 14svh, 9rem) 21rem; }
-  [data-stop-dates] { position: absolute; top: 0; left: 0; margin: 0; white-space: nowrap; }
+  /* No dates column since 2026-12-22: the line stays at the left edge, as on phones, and the text starts beside it. */
+  [data-stop] { padding: 0 0 clamp(5rem, 14svh, 9rem) 3rem; }
   [data-stop] h3[id] { margin-top: -.35rem; }
   [data-contact-copper] {
     --fade: linear-gradient(90deg, transparent 24%, #000 62%), linear-gradient(transparent, #000 25%);
@@ -314,7 +312,7 @@
   [data-stop] { view-timeline: --stop block; view-timeline-inset: 57% 42%; }
   .motion-ok:not(.motion-paused) [data-path-line]::after { animation: line-fill linear both; animation-timeline: --path; animation-range: cover; }
   .motion-ok:not(.motion-paused) [data-stop]::before { animation: stop-dot linear both; animation-timeline: --stop; animation-range: cover 0% cover 8%; }
-  .motion-ok:not(.motion-paused) :is([data-stop-dates], [data-figure]) { animation: stop-words linear both; animation-timeline: --stop; animation-range: cover 0% cover 12%; }
+  .motion-ok:not(.motion-paused) [data-figure] { animation: stop-words linear both; animation-timeline: --stop; animation-range: cover 0% cover 12%; }
   [data-contact] { view-timeline: --contact block; }
   .motion-ok:not(.motion-paused) [data-contact-copper] { animation: copper-return linear both; animation-timeline: --contact; animation-range: entry 10% entry 100%; }
 }
